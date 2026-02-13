@@ -1,0 +1,131 @@
+<form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+  <div>
+    <div class="tw-flex tw-justify-between tw-mb-2" *ngIf="saveButtonVisible">
+      <p class="tw-text-lg tw-font-semibold	tw-leading-7"><span *ngIf="!isUpdateAddress">Add</span><span *ngIf="isUpdateAddress">Edit</span> address</p>
+
+    </div>
+    <div class="tw-main-container">
+      <h2 class="tw-text-stone-900 tw-text-4xl tw-font-semibold tw-mb-3 max-xl:tw-text-2xl max-lg:tw-text-xl"><span *ngIf="isUpdateAddress">Update your location</span></h2>
+      <div class="tw-grid tw-grid-cols-12 tw-gap-x-3 tw-gap-y-4 max-md:tw-grid-cols-1 tw-mb-5">
+        <div class="tw-relative tw-col-span-12 tw-col-start-1" [ngClass]="{'cgInputGroup--focus': focusedInput === 1}">
+          <cg-search-input (emitData)="getGoogleSearchData($event)"></cg-search-input>
+        </div>
+
+        <ng-container *ngIf="isAddressFormVisible || isUpdateAddress">
+          <div class="tw-col-span-6 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control"
+                [ngClass]="{'is-invalid': control['addressLine1'].errors && (control['addressLine1'].touched || control['addressLine1'].dirty)}" placeholder="" id="address-line1"
+                autocomplete="off" formControlName="addressLine1">
+              <label class="cg-floating-label" for="address-line1">Address line 1 <sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="(control['addressLine1']?.touched || control['addressLine1']?.dirty)  && control['addressLine1']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['addressLine1']?.errors?.['required']">
+                  Enter your Address line
+                  1
+                </ng-container>
+                <ng-container *ngIf="control['addressLine1']?.errors?.['minlength']">Must contain minimum 5 characters</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-6 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control"
+                [ngClass]="{'is-invalid': control['addressLine2'].errors && (control['addressLine2'].touched || control['addressLine2'].dirty)}" placeholder="" id="address-line2"
+                autocomplete="off" formControlName="addressLine2">
+              <label class="cg-floating-label" for="address-line2">Address line 2 </label>
+              <div class="cg-floating-invalid" *ngIf="(control['addressLine2']?.touched || control['addressLine2']?.dirty)  && control['addressLine2']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['addressLine2']?.errors?.['required']">
+                  Enter your Address line
+                  2
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-4 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control is-readonly tw-cursor-not-allowed" [ngClass]="{
+                  'is-invalid':
+                    control['cityName'].errors &&
+                    (control['cityName'].touched || control['cityName'].dirty)
+                }" placeholder="" required id="city" autocomplete="off" formControlName="cityName" readonly />
+              <label class="cg-floating-label" for="city">City <sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="
+                  (control['cityName']?.touched ||
+                    control['cityName']?.dirty) &&
+                  control['cityName']?.errors
+                ">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['cityName']?.errors?.['required']">Enter your City</ng-container>
+                <span *ngIf="control['cityName']?.errors?.['pattern']">Enter Valid City</span>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-4 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control is-readonly tw-cursor-not-allowed" [ngClass]="{
+                  'is-invalid':
+                    control['stateName'].errors &&
+                    (control['stateName'].touched || control['stateName'].dirty)
+                }" required placeholder="" id="state" autocomplete="off" formControlName="stateName" readonly />
+              <label class="cg-floating-label" for="state">State <sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="
+                  (control['stateName']?.touched ||
+                    control['stateName']?.dirty) &&
+                  control['stateName']?.errors
+                ">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['stateName']?.errors?.['required']">Enter your State</ng-container>
+                <span *ngIf="control['stateName']?.errors?.['pattern']">Enter Valid State</span>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-4 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control is-readonly tw-cursor-not-allowed" [ngClass]="{
+                  'is-invalid':
+                    control['zipCode'].errors &&
+                    (control['zipCode'].touched || control['zipCode'].dirty)
+                }" required placeholder="" id="zipcode" autocomplete="off" formControlName="zipCode" maxlength="5" NumericDirective readonly />
+              <label class="cg-floating-label" for="zipcode">Zip code <sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="
+                  (control['zipCode']?.touched || control['zipCode']?.dirty) &&
+                  control['zipCode']?.errors
+                ">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['zipCode']?.errors?.['required']">Enter your zip code</ng-container>
+                <span *ngIf="control['zipCode']?.errors?.['pattern'] ||control['zipCode']?.errors?.['minlength']">Enter Valid zip code</span>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-12 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <textarea type="text" class="cg-floating-control  !tw-h-full" placeholder="" id="subject" formControlName="specialInstruction" autocomplete="off" rows="3"></textarea>
+              <label class="cg-floating-label" for="subject">
+                Add direction so that chef can find the address
+                easily
+              </label>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <h5 class="tw-text-base max-lg:tw-text-base tw-font-medium tw-leading-tight tw-mb-4">
+        Save address as
+      </h5>
+      <div class="tw-grid tw-grid-cols-5 max-[1439px]:tw-grid-cols-4 max-lg:tw-grid-cols-3 max-md:tw-grid-cols-3 max-[320px]:tw-grid-cols-2 tw-gap-6 tw-rounded-xl tw-pb-8">
+        <div *ngFor="let address of saveAddress; let i = index;" [id]="'address_type_' + i">
+          <cg-toggle-tag [idPrefix]="'address-type-tag'" [index]="i" class="tw-w-full tw-h-12" id="'address_type_tag_' + {{i}}" [label]="address.label" [selectable]="true"
+            [icon]="address.selected ? address.selectedIcon : address.icon" [iconColor]="'stone-900'" [selected]="address.selected" (click)="saveAddressAs(address)">
+          </cg-toggle-tag>
+        </div>
+      </div>
+      <div class="tw-flex tw-justify-end tw-items-center tw-gap-5" *ngIf="saveButtonVisible">
+        <button type="button" id="cancelNewAddress" cgButton="secondary" class="tw-w-48 !tw-text-sm !tw-font-normal" (click)="closeAddAddress()">Cancel</button>
+        <button type="submit" cgButton="success" class="tw-w-48 !tw-text-sm !tw-font-normal" [disabled]="this.addressForm.invalid || isDisabled" id="addNewAddress">
+          Add address
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

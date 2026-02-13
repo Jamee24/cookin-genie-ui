@@ -1,0 +1,75 @@
+<div class="inactiveReasonModal asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="d-block _close"
+          (click)="closeComponent()"
+          id="close_dialog"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+
+      <div class="col">
+        <h4 class="mb-0" *ngIf="statusId == true">Inactive Profile</h4>
+        <h4 class="mb-0" *ngIf="statusId == false">Active Profile</h4>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__body flex-fill">
+    <h3 class="fontsize-22 fw600 mb-4" *ngIf="statusId == true">
+      Write the Reason for Inactive
+    </h3>
+    <h3 class="fontsize-22 fw600 mb-4" *ngIf="statusId == false">
+      Write the Reason for Active
+    </h3>
+    <form class="formWrap" [formGroup]="inactiveReasonForm">
+      <textarea
+        class="form-control"
+        rows="9"
+        placeholder="Write the reason"
+        name="reason"
+        formControlName="reason"
+        maxlength="500"
+        id="reason"
+      ></textarea>
+      <div
+        *ngIf="
+          (submitted || inactiveReasonForm.get('reason')?.touched) &&
+          inactiveReasonForm.get('reason')?.errors
+        "
+        class="errorMsg text-danger"
+      >
+        Reason is required.
+      </div>
+    </form>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+          id="cancel_btn"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="onSubmitResponse()"
+          id="update_btn"
+        >
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

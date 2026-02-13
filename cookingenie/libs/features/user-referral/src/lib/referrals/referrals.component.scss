@@ -1,0 +1,38 @@
+.referralNav {
+  @apply tw-flex tw-items-start tw-gap-3 tw-transition-all tw-border-b tw-border-stone-100;
+
+  & > a {
+    @apply tw-text-stone-500 tw-relative tw-transition-all tw-whitespace-nowrap tw-font-normal tw-leading-tight;
+    &:hover,
+    &.active {
+      &:after {
+        @apply tw-w-6 tw-opacity-100;
+      }
+    }
+    &.active {
+      @apply tw-font-semibold;
+    }
+    &:after {
+      @apply tw-content-[''] tw-block tw-border-b-2 tw-border-stone-900 tw-mt-[3px] tw-w-0 tw-opacity-0 tw-transition-all;
+    }
+  }
+}
+
+.referralTableBlock{
+  table{
+    thead{
+      tr{
+        th{
+          @apply tw-bg-stone-100 tw-px-3 tw-py-3 tw-text-stone-400 tw-font-normal tw-text-left;
+        }
+      }
+    }
+    tbody {
+      tr{
+        td{
+          @apply tw-text-base tw-text-stone-900 tw-px-3 tw-py-4 tw-border-b tw-border-stone-100;
+        }
+      }
+    }
+  }
+}

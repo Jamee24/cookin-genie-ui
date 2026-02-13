@@ -1,0 +1,313 @@
+<div class="createComboWrapper" *ngIf="isLoaded; else loadingTemp">
+  <form novalidate #fb="ngForm">
+    <div class="row gutters-7 align-items-center mb-4">
+      <div class="col">
+        <h1 class="mb-0">
+          <a href="javascript:void(0);" class="me-2" (click)="goBack()" id="close_new_mealPrep">
+            <em class="icon-arrow-left p-t2"></em>
+          </a>
+          <ng-container *ngIf="model.id == emptyGuidId">Create New
+          </ng-container>
+          <ng-container *ngIf="model.id !== emptyGuidId">Update </ng-container>
+          Meal Prep
+        </h1>
+      </div>
+      <div class="col-auto" *ngIf="model.statusId === mealPrepStatus.Draft">
+        <button type="submit" class="button button-theme button-border button-rounded button-min-140 button-sm button-text-sm fw500"
+          (click)="onSubmitMealPrepForm(fb, mealPrepStatus.Draft)" [disabled]="saveButtonDisabled" [id]="'saveAsDraft'">
+          Save as Draft
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="button button-theme button-rounded button-min-140 button-sm button-text-sm fw500" (click)="onSubmitMealPrepForm(fb, mealPrepStatus.Online)"
+          [disabled]="saveButtonDisabled" [id]="'saveMealPrep'">
+          Save &
+          <ng-container *ngIf="model?.id === emptyGuidId">Add </ng-container>
+          <ng-container *ngIf="model?.id !== emptyGuidId">Update </ng-container>
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12 col-md-7">
+        <div class="card">
+          <div class="card-body">
+            <div class="row align-items-center gutters-7 mb-4">
+              <div class="col">
+                <h2 class="mb-1">Basic Details</h2>
+                <p class="mb-0">Add some basic details about this meal prep.</p>
+              </div>
+            </div>
+            <div class="formWrap">
+              <div class="row gutters-19">
+                <div class="col-12 col-md-6">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Select Genie<sup class="text-danger">*</sup></label>
+                    <ng-select class="ngSelectDefault-lg" appearance="outline" [searchable]="true" [clearable]="true" name="genieId" [(ngModel)]="model.genieId" #genieId="ngModel"
+                      [items]="genieList" bindLabel="name" bindValue="genieId" [readonly]="mealPrepId" required [id]="'genieName'">
+                      <ng-template ng-label-tmp let-item="item">
+                        <span>
+                          <img [src]="
+                              item.imagePath != null && item.imagePath != ''
+                                ? item.imagePath
+                                : './assets/images/user_default.png'
+                            " alt="" width="20px" height="20px" class="me-2" />
+                          {{ item.name }}
+                        </span>
+                      </ng-template>
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm" let-index="index">
+                        <span>
+                          <img [src]="
+                              item.imagePath != null && item.imagePath != ''
+                                ? item.imagePath
+                                : './assets/images/user_default.png'
+                            " alt="" width="20px" height="20px" class="me-2" />
+                          {{ item.name }}
+                        </span>
+                      </ng-template>
+                    </ng-select>
+                    <div *ngIf="fb.submitted && genieId.invalid" class="errorMsg text-danger">
+                      <div *ngIf="genieId.errors.required">
+                        Genie is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Meal Prep Name<sup class="text-danger">*</sup></label>
+                    <input type="text" class="form-control" placeholder="Enter name" name="name" #name="ngModel" [(ngModel)]="model.name" required [id]="'mealPrepName'" />
+                    <div *ngIf="fb.submitted && name.invalid" class="errorMsg text-danger">
+                      <div *ngIf="name.errors.required">Name is required</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12">
+                  <div class="rangeSelectionBlock mb-4">
+                    <div class="row g-0">
+                      <div class="col-12 col-lg-5 form-group mb-0 col_head">
+                        <label class="gProfileModal__label mb-0 fw500">Portion<sup class="text-danger">*</sup></label>
+                      </div>
+
+                      <div class="col-12 col-lg-7 form-group mb-0 col_head">
+                        <label class="gProfileModal__label mb-0 fw500">Price<sup class="text-danger">*</sup></label>
+                      </div>
+                    </div>
+                    <div class="p-3">
+                      <ng-container *ngFor="let item of model.fixedPortionPrice; let last = last; let i = index">
+                        <div class="row gutters-7">
+                          <div class="col-12 col-lg-5">
+                            <select class="form-select form-control-select" (change)="onSelected(model.fixedPortionPrice, i, $event)" name="minPortion_{{ i }}"
+                              [(ngModel)]="item.minPortion" #minPortion="ngModel" [required]="validateOnAdd" [id]="'mealPrepPortion_'+i">
+                              <option [value]="null" selected disabled hidden>Select</option>
+                              <option [value]="p.value" *ngFor="let p of portionCollection" [hidden]="checkHiddenOption( model.fixedPortionPrice, p.value)">{{ p.text }}
+                              </option>
+                            </select>
+                            <div class="errorMsg text-danger">
+                              <div *ngIf="validateOnAdd && minPortion.errors?.required">Portion is required</div>
+
+                              <div *ngIf="item.isOverlap">Portion has already been selected</div>
+                            </div>
+                          </div>
+                          <div class="col-12 col-lg-5">
+                            <div class="form-group  mb-0" [ngClass]="{'mb-3':!last}">
+                              <div class="input-group ">
+                                <span class="input-group-text fw600 " style="background-color: #cecece;">($)</span>
+                                <input type="text" class="form-control" name="price_{{ i }}" [(ngModel)]="item.price" #price="ngModel" placeholder="Enter price" appNumeric
+                                  decimals="2" maxlength="6" min="1" [required]="validateOnAdd" [id]="'mealPrepPrice_'+i" />
+                              </div>
+                              <div class="errorMsg text-danger">
+                                <div *ngIf="validateOnAdd && price.errors?.required">Price is required</div>
+                                <div *ngIf="validateOnAdd && price.value == 0 && price.value !== '' ">Price cannot be 0</div>
+
+                              </div>
+
+                            </div>
+                          </div>
+                          <div class="col-auto d-flex align-items-start">
+                            <div class="mt-2 ms-3 _actions">
+                              <ng-container *ngIf="last">
+                                <button type="button" class="button button-theme portionButtons px-1 me-2" (click)="addMorePortionPrice(i)" [id]="'addNewMealPrep'"
+                                  [disabled]="model.fixedPortionPrice.length >= portionCollection.length">
+                                  <em class="icon-plus"></em>
+                                </button>
+                              </ng-container>
+                              <a href="javascript:void(0);" class="button button-orange portionButtons px-1" *ngIf="model.fixedPortionPrice.length > 1"
+                                (click)="removePortionPrice(i)" [id]="'removePortionPrice_'+i">
+                                <em class="icon-delete-alt"></em>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Description</label>
+                    <textarea rows="4" class="form-control" [(ngModel)]="model.description" name="description" #description="ngModel" placeholder="Enter description"
+                      [id]="'mealPrepDescription'"></textarea>
+                    <div *ngIf="fb.submitted && description.invalid" class="errorMsg text-danger">
+                      <div *ngIf="description.errors.required">
+                        Description is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="form-group mb-4">
+                <app-image-upload
+                  [MinImageWidth]="100"
+                  [CropedImageWidth]="300"
+                  [ResizeImageMinWidth]="300"
+                  [AspectImageRatio]="1 / 1"
+                  [hasCoverImage]="true"
+                  [inputImagePath]="model.filePath"
+                  (emitOutput)="processToUploadServer($event)"
+                ></app-image-upload>
+              </div> -->
+              <div class="bannerImageWrap">
+                <div class="form-group mb-4 bannerImageCol2">
+                  <label class="control-label d-block fw500 mb-1">Thumbnail Image</label>
+                  <!-- <app-image-upload [MinImageWidth]="250" [CropedImageWidth]="250" [ResizeImageMinWidth]="250" [AspectImageRatio]="1 / 1" [hasCoverImage]="true" [inputImagePath]="model.thumbnailImage" (emitOutput)="processToUploadServer($event)"></app-image-upload> -->
+                  <app-image-upload [inputImagePath]="model.thumbnailImagePath" [MinImageWidth]="200" [CropedImageWidth]="200" [ResizeImageMinWidth]="200"
+                    [AspectImageRatio]="1 / 1" [HasRoundedBox]="true" [showRatioOption]="false" [thumnailFileBlockSizeClass]="'ratio_1_1 w-235'"
+                    (emitOutput)="processToUploadServer($event, true)"></app-image-upload>
+                </div>
+                <div class="form-group mb-4 bannerImageCol1">
+                  <label class="control-label d-block fw500 mb-1">Cover Image</label>
+                  <app-image-upload [MinImageWidth]="600" [CropedImageWidth]="600" [ResizeImageMinWidth]="600" [AspectImageRatio]="16 / 4" [hasCoverImage]="true"
+                    [inputImagePath]="model.filePath" (emitOutput)="processToUploadServer($event)"></app-image-upload>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <div class="card dishes_details">
+          <div class="card-body">
+            <div class="row align-items-center gutters-7 mb-4">
+              <div class="col">
+                <h2 class="mb-1">Dishes</h2>
+                <p class="mb-0">
+                  Add dishes for multiple days in your meal prep
+                </p>
+              </div>
+            </div>
+
+            <div class="daysWrap" *ngIf="daysCollection">
+              <ng-container *ngFor="let day of daysCollection; let i = index">
+                <div class="dayBlock mb-2">
+                  <div class="row gutters-10 align-items-start">
+                    <div class="col">
+                      <h3>Day {{ i + 1 }}</h3>
+                      <p class="mb-0">
+                        {{ getAddedDishesCount(day.categoryCollection) }} dishes
+                        added
+                      </p>
+                    </div>
+                    <div class="col-auto d-flex align-items-center">
+                      <a href="javascript:void(0);" class="_addButton" (click)="openDishesSidebar(i, day.categoryCollection)" [id]="'addNewDishes_'+i">
+                        <span class="_icon">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+                          </svg>
+                        </span>
+                        <span>Add dishes</span>
+                      </a>
+                      <button type="button" class="_removeButton" (click)="removeDay(i)" *ngIf="daysCollection.length > 1" [id]="'removeDay_'+i">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" height="100%" width="100%">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="fontsize-13" *ngFor="let item of day.categoryCollection">
+                        <strong> {{ item.mealPrepCategoryName }}:</strong>
+                        <ng-container *ngFor="let dish of item.dishes; let last = last">
+                          {{ dish.name
+                          }}<ng-container *ngIf="!last">,
+                          </ng-container> </ng-container>.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <div class="text-center pt-2" *ngIf="daysCollection.length < 7">
+                <button type="button" class="_addButton" (click)="addNewDay()" [id]="'addNewDay'">
+                  <span class="_icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+                    </svg>
+                  </span>
+                  <span>Add day</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<section class="asideLayoutWrapper" *ngIf="hasMenusVisible" [@slideInOut] [ngClass]="{ open: hasMenusVisible }">
+  <div class="asideLayoutWrap py-4" id="addMealPrepLayout" #container>
+    <app-add-meal-prep-dishes [dayNumber]="dayNumber" [genieId]="this.model.genieId" (emitCloseEvent)="closeAsideComponent($event)" (onScrollTop)="container.scrollTop = 0"
+      (emitMealPrepCategories)="onSelectDishesByCategory($event)" [mealPrepCategoryData]="mealPrepCategoryData"></app-add-meal-prep-dishes>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<ng-template #loadingTemp>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <app-skeleton-loader [width]="'300px'" [height]="'40px'"></app-skeleton-loader>
+    <app-skeleton-loader [width]="'100px'" [height]="'40px'"></app-skeleton-loader>
+  </div>
+  <div class="row">
+    <div class="col-12 col-md-7">
+      <div class="card">
+        <div class="card-body">
+          <app-skeleton-loader [width]="'40%'" [height]="'30px'"></app-skeleton-loader>
+          <app-skeleton-loader [width]="'65%'" [height]="'15px'"></app-skeleton-loader>
+
+          <div class="row">
+            <ng-container *ngFor="let item of [].constructor(4)">
+              <div class="col-6">
+                <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                <app-skeleton-loader [width]="'100%'" [height]="'46px'"></app-skeleton-loader>
+              </div>
+            </ng-container>
+            <div class="col-12">
+              <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+              <app-skeleton-loader [width]="'100%'" [height]="'90px'"></app-skeleton-loader>
+            </div>
+            <div class="col-12">
+              <app-skeleton-loader [width]="'100%'" [height]="'200px'"></app-skeleton-loader>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <app-skeleton-loader [width]="'40%'" [height]="'30px'"></app-skeleton-loader>
+          <app-skeleton-loader [width]="'65%'" [height]="'15px'"></app-skeleton-loader>
+          <ng-container *ngFor="let item of [].constructor(4)">
+            <app-skeleton-loader [width]="'100%'" [height]="'140px'"></app-skeleton-loader>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

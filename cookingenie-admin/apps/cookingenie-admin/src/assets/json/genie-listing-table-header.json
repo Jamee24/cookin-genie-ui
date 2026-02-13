@@ -1,0 +1,178 @@
+{
+  "reviewed": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Address",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Service area",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Experience",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Resume",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Interview",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Dish Count",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Profile completed",
+      "columnClass": ""
+    }
+  ],
+  "interview": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Address",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Applied Date",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Action",
+      "columnClass": "w50"
+    }
+  ],
+  "screening": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW220"
+    },
+    {
+      "displayName": "Service Area",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Cuisines",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Experience",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Request Date",
+      "columnClass": "w90"
+    },
+    {
+      "displayName": "Background Verification",
+      "columnClass": "w90"
+    },
+    {
+      "displayName": "Status",
+      "columnClass": "w90"
+    },
+    {
+      "displayName": "Action",
+      "columnClass": "w50"
+    }
+  ],
+  "active": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Address",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Service Area",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Cuisines",
+      "columnClass": "minW100"
+    },
+    {
+      "displayName": "Last Order",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Upcoming Order",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Total Order",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Rating",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Profile completed",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Action",
+      "columnClass": "w50"
+    }
+  ],
+  "inactive": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Address",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Last Login",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Reason",
+      "columnClass": ""
+    },
+    {
+      "displayName": "Profile completed",
+      "columnClass": "minW120"
+    },
+    {
+      "displayName": "Action",
+      "columnClass": "w50"
+    }
+  ],
+  "disqualified": [
+    {
+      "displayName": "Personal Detail",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Address",
+      "columnClass": "minW200"
+    },
+    {
+      "displayName": "Stage",
+      "columnClass": "w120"
+    },
+    {
+      "displayName": "Background Verification",
+      "columnClass": "w100"
+    },
+    {
+      "displayName": "Reason",
+      "columnClass": ""
+    }
+  ]
+}

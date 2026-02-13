@@ -1,0 +1,18 @@
+<div class="cg-modal-dialog cg-modal-{{size}}">
+  <div class="cg-modal-content">
+    <div class="cg-modal-header tw-flex tw-items-start tw-justify-between tw-w-full" *ngIf="!hideHeader">
+      <div class="tw-flex-auto">
+        <h4 class="tw-text-stone-900 tw-text-xl tw-font-semibold tw-font-sans tw-leading-normal">{{dialogTitle}}</h4>
+        <p class="tw-text-stone-500 tw-text-sm tw-font-normal tw-font-sans tw-leading-snug tw-mt-1.5">{{dialogHeaderContent}}</p>
+      </div>
+      <a href="javascript:void(0);" class="tw-transition-all tw-flex hover:tw-text-alert-900" id="cancel-dialog" (click)="closeModal();">
+        <i-icon [name]="'close'"></i-icon>
+      </a>
+    </div>
+    <div class="cg-modal-body">
+      <ng-content></ng-content>
+    </div>
+    <ng-content select="[footer]"></ng-content>
+  </div>
+</div>
+<!-- <div class="cg-modal-overlay tw-bg-black tw-bg-opacity-30 tw-z-[-1] tw-fixed tw-top-0 tw-left-0 tw-w-full tw-h-full" *ngIf="isOpen" [@fadeInDelay]="{value: '', params: { delay: 5000}}"></div> -->

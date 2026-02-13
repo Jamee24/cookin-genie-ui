@@ -1,0 +1,101 @@
+.up_addres_tabs_list {
+  border-radius: 8px;
+  border: 2px solid #e1efff;
+  display: block;
+  width: 100%;
+  padding: 5px 5px;
+  position: relative;
+  margin-bottom: 8px;
+  button {
+    background: transparent;
+    border: 0px;
+    position: absolute;
+    right: 10px;
+    top: 18px;
+  }
+}
+
+.gFont_20b {
+  border-bottom: solid 1px var(--light-periwinkle);
+  margin-bottom: 30px;
+  padding-bottom: 7px;
+}
+
+.add_aForm1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 25px;
+}
+
+.p_btng {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  float: right;
+}
+
+@media only screen and (max-width: 1000px) {
+  .add_aForm1 {
+    grid-template-columns: 1fr;
+  }
+  .addNewAddress {
+    grid-template-columns: 1fr;
+  }
+}
+
+.customerAddressTable {
+  tr {
+    td {
+      vertical-align: middle;
+    }
+  }
+}
+
+.accessoriesBadge {
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  border: 1px solid #e8e8e8;
+  background-color: #f6f6f6;
+  word-break: break-word;
+}
+
+.kitchenAltDataWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  & > h6 {
+    flex: 0 0 150px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.kitchenInfoList {
+  li {
+    display: flex;
+    gap: 10px;
+    padding: 3px 0;
+
+    label {
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    .kitchenAnswers {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+}
+
+.trItem {
+  color: #6c8aab;
+  padding-left: 10px;
+  margin-bottom: 8px;
+}

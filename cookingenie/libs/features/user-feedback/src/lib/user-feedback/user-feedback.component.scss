@@ -1,0 +1,18 @@
+.reviewBlock {
+  @apply tw-flex tw-items-start tw-gap-6 tw-py-3 tw-break-all;
+
+  .userImage {
+    @apply tw-basis-16 tw-flex-grow-0 tw-flex-shrink-0 tw-w-16 tw-h-16 tw-rounded-full tw-overflow-hidden;
+    & > img {
+      @apply tw-w-full tw-h-full tw-object-cover;
+    }
+  }
+
+  .reviewContent{
+    @apply tw-flex-1;
+    word-break: break-word;
+    .reviewContentTop{
+      @apply tw-flex tw-items-center tw-justify-between;
+    }
+  }
+}

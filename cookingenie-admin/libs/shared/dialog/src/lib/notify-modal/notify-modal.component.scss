@@ -1,0 +1,34 @@
+@import './base';
+
+.notifyModalWrapper {
+  &.modal-dialog {
+    max-width: 590px;
+  }
+
+  .modal-content {
+    @include radius(12px);
+  }
+
+  .modal-body {
+    @include padding(25);
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .closeButton {
+      @include square(32px);
+      @include radius(50%);
+      display: block;
+      line-height: 32px;
+      text-align: center;
+      background-color: $theme-tint-grey;
+
+      &:hover {
+        background-color: $base-orange;
+        color: $white;
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+<div class="authWrapper">
+  <button type="button" cgButton="secondary" [iconButton]="true" [size]="'lg'" [rounded]="'full'" class="tw-absolute tw-top-5 tw-left-5 tw-z-10" (click)="goBack();" id="go_back">
+    <i-icon [name]="'arrow-left'"></i-icon>
+  </button>
+  <div class="authInner">
+    <div class="tw-text-center tw-mb-5">
+      <a href="javascript:void(0);" class="tw-inline-block" [routerLink]="['/']" id="cg_home">
+        <img src="./assets/images/brand/cookingenie_logo_name.svg" alt="CookinGenie">
+      </a>
+    </div>
+    <div class="tw-text-center tw-mb-10">
+      <h1 class="tw-text-gray-900 tw-text-4xl tw-font-semibold tw-font-sans tw-leading-10 tw-mb-2">Create your account</h1>
+      <p class="tw-text-stone-500 tw-text-base tw-font-normal tw-font-sans tw-leading-snug">Your personal chef is clicks away!</p>
+    </div>
+    <form autocomplete="off" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="tw-mb-5 tw-relative">
+        <div formGroupName="name">
+          <div class="cg-floating-group tw-mb-6">
+            <input type="text" class="cg-floating-control" placeholder=" " id="firstName" formControlName="firstName" autocomplete="off"
+              [ngClass]="{'is-invalid': namecontrol['firstName'].errors && (namecontrol['firstName'].touched || namecontrol['firstName'].dirty)}">
+            <label class="cg-floating-label" for="firstName">First Name<sup>*</sup></label>
+            <div class="cg-floating-invalid" *ngIf="(namecontrol['firstName']?.touched || namecontrol['firstName']?.dirty)  && namecontrol['firstName']?.errors">
+              <i-icon name="info-filled"></i-icon>
+              <ng-container *ngIf="namecontrol['firstName']?.errors?.['required']">First name is required.</ng-container>
+              <ng-container *ngIf="namecontrol['firstName']?.errors?.['pattern'] || namecontrol['firstName']?.errors?.['minlength']">Please enter valid name</ng-container>
+            </div>
+          </div>
+          <div class="cg-floating-group tw-mb-6">
+            <input type="text" class="cg-floating-control" placeholder=" " id="lastName" formControlName="lastName" autocomplete="off">
+            <label class="cg-floating-label" for="lastName">Last Name</label>
+          </div>
+        </div>
+        <div class="cg-floating-group tw-mb-5">
+          <input type="text" class="cg-floating-control" placeholder=" " id="mobileNumber" formControlName="mobileNumber" prefix="+1  " mask="(000) 000-0000"
+            [ngClass]="{'is-invalid': control['mobileNumber'].errors && (control['mobileNumber'].touched || control['mobileNumber'].dirty)}">
+          <label class="cg-floating-label" for="mobileNumber">Phone Number<sup>*</sup></label>
+          <div class="cg-floating-invalid" *ngIf="(control['mobileNumber']?.touched || control['mobileNumber']?.dirty)  && control['mobileNumber']?.errors">
+            <i-icon name="info-filled"></i-icon>
+            <ng-container *ngIf="control['mobileNumber']?.errors?.['required']">Phone number is required.</ng-container>
+            <ng-container *ngIf="control['mobileNumber']?.errors?.['minlength']">Please enter valid phone number.</ng-container>
+            <ng-container *ngIf="control['mobileNumber']?.errors?.['notAllowed']">VoIP number is not allowed.</ng-container>
+            <ng-container *ngIf="control['mobileNumber']?.errors?.['alreadyExist']">Phone number is already exist.</ng-container>
+          </div>
+        </div>
+        <div class="cg-floating-group tw-mb-5">
+          <input type="text" class="cg-floating-control" placeholder=" " id="email" formControlName="email"
+            [ngClass]="{'is-invalid': control['email'].errors && (control['email'].touched || control['email'].dirty)}">
+          <label class="cg-floating-label" for="email">Email<sup>*</sup></label>
+          <div class="cg-floating-invalid" *ngIf="(control['email']?.touched || control['email']?.dirty)  && control['email']?.errors">
+            <i-icon name="info-filled"></i-icon>
+            <ng-container *ngIf="control['email']?.errors?.['required']">Email is required.</ng-container>
+            <ng-container *ngIf="control['email']?.errors?.['email']">Please enter valid email address.</ng-container>
+            <ng-container *ngIf="control['email']?.errors?.['alreadyExist']">Email already exists.</ng-container>
+          </div>
+        </div>
+        <div class="cg-floating-group tw-mb-6">
+          <input [type]="showPassword[0] ? 'text' : 'password'" class="cg-floating-control" placeholder=" " id="password" formControlName="password" minlength="8" maxlength="12"
+            autocomplete="off" [ngClass]="{'is-invalid': control['password'].errors && (control['password'].touched || control['password'].dirty)}">
+          <label class="cg-floating-label" for="password">Password<sup>*</sup></label>
+          <a href="javascript:void(0);" class="tw-absolute tw-top-[14px] tw-right-2" id="show_password" (click)="showPassword[0] = !showPassword[0]">
+            <i-icon name="eye" *ngIf="!showPassword[0]"></i-icon>
+            <i-icon name="eye-slash" *ngIf="showPassword[0]"></i-icon>
+          </a>
+          <div class="cg-floating-invalid" *ngIf="(control['password']?.touched || control['password']?.dirty)  && control['password']?.errors">
+            <i-icon name="info-filled" class="tw-grow-0 tw-shrink-0 tw-basis-6"></i-icon>
+            <ng-container *ngIf="control['password']?.errors?.['required']">Password is required.</ng-container>
+            <ng-container *ngIf="control['password']?.errors?.['minlength'] || control['password']?.errors?.['maxlength']">Password
+              must contain minimum 8 characters & maximum 12 characters.</ng-container>
+            <ng-container *ngIf="control['password']?.errors?.['pattern'] && !control['password']?.errors?.['minlength']">Password should be a combination of uppercase, lowercase,
+              numeric & special characters.</ng-container>
+          </div>
+        </div>
+        <div class="cg-floating-group tw-mb-6">
+
+          <input [type]="showPassword[1] ? 'text' : 'password'" class="cg-floating-control" placeholder=" " id="confirmPassword" formControlName="confirmPassword"  autocomplete="off"
+            [ngClass]="{'is-invalid': control['confirmPassword'].errors && (control['confirmPassword'].touched || control['confirmPassword'].dirty)}">
+          <label class="cg-floating-label" for="confirmPassword">Confirm Password<sup>*</sup></label>
+          <a href="javascript:void(0);" class="tw-absolute tw-top-[14px] tw-right-2" id="show_confirm_password" (click)="showPassword[1] = !showPassword[1]">
+            <i-icon name="eye" *ngIf="!showPassword[1]"></i-icon>
+            <i-icon name="eye-slash" *ngIf="showPassword[1]"></i-icon>
+          </a>
+          <div class="cg-floating-invalid" *ngIf="(control['confirmPassword']?.touched || control['confirmPassword']?.dirty)  && control['confirmPassword']?.errors">
+            <i-icon name="info-filled" class="tw-basis-6"></i-icon>
+            <ng-container *ngIf="control['confirmPassword']?.errors?.['required']">Confirm password is required.</ng-container>
+            <ng-container *ngIf="control['confirmPassword']?.errors?.['mustMatch'] ">Password does not match.</ng-container>
+          </div>
+        </div>
+        <div class="tw-mb-6 tw-flex tw-items-center tw-justify-between">
+          <label class="checkbox-label">
+            <input type="checkbox" class="peer" (change)="onChangeRerralCode()" id="has_referral_code">
+            <span>
+              <span class="checkbox-icon">
+                <i-icon name="checkbox-empty" height="tw-h-5" width="tw-w-5"></i-icon>
+                <i-icon class="tw-text-secondary-900" name="checkbox-checked" height="tw-h-5" width="tw-w-5"></i-icon>
+              </span>
+              I have a referral code
+            </span>
+          </label>
+        </div>
+        <div class="cg-floating-group tw-mb-6" *ngIf="isReferralCode" [@slideUpDown]>
+          <input type="text" class="cg-floating-control" placeholder=" " id="referralCode" formControlName="referralCode" autocomplete="off"
+            [ngClass]="{'is-invalid': control['referralCode'].errors && (control['referralCode'].touched || control['referralCode'].dirty)}">
+          <label class="cg-floating-label" for="referralCode">Referral Code</label>
+          <div class="cg-floating-invalid" *ngIf="(control['referralCode']?.touched || control['referralCode']?.dirty) && control['referralCode']?.errors">
+            <i-icon name="info-filled"></i-icon>
+            <ng-container *ngIf="control['referralCode']?.errors?.['required']">Referral code is required.</ng-container>
+          </div>
+        </div>        
+
+        <button type="submit" [cgButton]="'primary'" [block]="true" id="continue_btn">Continue</button>
+
+        <div class="tw-justify-center tw-items-center tw-flex tw-my-6 tw-text-center tw-gap-1">
+          <span class="tw-w-24 tw-h-px tw-bg-stone-200 tw-border-b tw-border-gray-300"></span>
+          <span class="text-stone-600 tw-text-base tw-font-medium tw-leading-tight">OR</span>
+          <span class="tw-w-24 tw-h-px tw-bg-stone-200 tw-border-b tw-border-gray-300"></span>
+        </div>
+        <div class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug tw-text-center">
+          Already have account ? <a href="javascript:void(0);" id="login_link" class="tw-text-orange-500 tw-font-semibold hover:tw-underline" [routerLink]="['../login']" [queryParams]="{auth:1}"> Log in</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

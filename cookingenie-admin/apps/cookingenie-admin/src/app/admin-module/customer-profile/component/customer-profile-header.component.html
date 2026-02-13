@@ -1,0 +1,206 @@
+<div class="nAd_tblP mb-4">
+  <div class="row px-10">
+    
+    <div class="topBlock row align-items-center ">
+      <div class="left col">
+       
+        <div class="col profile__metaBlock">
+          
+          <div class="adRnd_CImg">
+                    <img
+              *ngIf="customerData?.filePath != null"
+              src="{{ customerData?.filePath }}"
+              alt=""
+              id="customer-profile-img"
+            />
+            <img
+              *ngIf="customerData?.filePath === null"
+              src="./assets/images/defaul_user.jpg"
+              alt=""
+              id="customer-profile-img"
+            />
+          </div>
+          
+    <div class="profile__metaBlockContent">
+      <div class="row gutters-5 mb-1 align-items-center">
+          <p class="aFont_18b5 col-auto" id="customer-profile-name">{{ customerData?.customerName | titlecase }}</p>
+          <button
+            class="col-auto order_btnA w-auto upcoming"
+            *ngIf="customerData?.isHost"
+            id="customer-profile-isHost"
+          >
+            Host Customer
+          </button>
+        </div>
+        <div class="row gutters-5 align-items-center">
+          <div class="col-auto mb-1 d-flex align-items-center">
+            <em class="icon-phone-o me-2"></em>
+            <p *ngIf="customerData?.phone != ''" id="customer-profile-phone-num">
+              +1- {{ customerData?.phone | mask : '(000) 000-0000' }}
+            </p>
+          </div>
+          <div class="col-auto mb-1 d-flex align-items-center">
+            <em class="lh-base fw-bold ">·</em>
+          </div>
+          
+          <div class="col-auto mb-1 d-flex align-items-center">
+            <em class="icon-message me-2"></em>
+            <p id="customer-profile-email">{{ customerData?.email }}</p>
+          </div>
+        </div>
+         </div>
+        </div>
+      
+    
+    </div>
+
+    <div class="rightBlock col"> 
+      <div class="row justify-content-between">
+        <div class="col">
+          <p class="aFont_13b5">Note</p>
+          <p class="adlh_22p" id="customer-profile-note">
+            {{ customerData?.featureNote ? customerData?.featureNote : 'N/A'}}
+          </p>
+         </div>
+         <div class="col img-edit">
+          
+      <img
+        class="cursor w-auto flex-grow-0"
+        src="./assets/images/admin/edit-icon.svg"
+        alt="edit"
+        (click)="toggleBar(customerData)"
+        id="edit_customer"
+      /> 
+     </div>
+    </div>
+  </div>
+</div>
+
+    <div class="bottmBlock row ">
+      <div class="col">
+        <p class="aFont_13b5" >Date of birth</p>
+      <p class="adlh_22p" id="customer-profile-DOB" >
+        {{ customerData?.dateOfBirthday ? (customerData?.dateOfBirthday | date: 'MM/dd/yyyy' ): 'N/A'}}
+      </p>
+     
+      </div>
+      <div class="col">
+        <p class="aFont_13b5">Anniversary date</p>
+      <p class="adlh_22p" id="customer-profile-anniversary-date">
+        {{ customerData?.anniversaryDate ? (customerData?.anniversaryDate | date: 'MM/dd/yyyy' ): 'N/A'}}
+      </p>
+      
+      </div>
+      <div class="col">
+        
+          <p class="aFont_13b5">Dietary Restrictions</p>
+          <ng-container *ngIf="dietaryCollection">
+            <ng-container
+              *ngFor="let item of getSelectedDietaryItems() | slice : 0 : 2;let i=index"
+            >
+              <span class="ad_gSpan me-2 mb-2" *ngIf="item.name != 'other'" [id]="'dietary_'+i">
+                {{ item.name | titlecase }}
+              </span>
+              <span class="ad_gSpan me-1 mb-1" *ngIf="item.name === 'other'">
+                <strong class="fw600" id="other_dietary">{{ item.name | titlecase }}:</strong>
+                {{ item.otherDescription | slice : 0 : 60
+                }}<ng-container *ngIf="item.otherDescription.length > 60"
+                  >...
+                  <label
+                    class="viewButton"
+                    containerClass="dietaryPopover"
+                    [popover]="item.otherDescription"
+                    triggers="mouseenter:mouseleave"
+                    >View All</label
+                  ></ng-container
+                >
+              </span>
+            </ng-container>
+  
+            <ng-container *ngIf="getSelectedDietaryItems().length > 2">
+              <span
+                class="ad_gSpan me-1 mb-1 cursorPointer border-0"
+                [popover]="popDietaryTemplate"
+                containerClass="dietaryPopover"
+                triggers="mouseenter:mouseleave"
+                id="show_more_dietary"
+              >
+                +{{ getSelectedDietaryItems().length - 2 }}
+              </span>
+              <ng-template #popDietaryTemplate>
+                <ul>
+                  <li
+                    class="py-1"
+                    *ngFor="let item of getSelectedDietaryItems() | slice : 2;let i=index"
+                    [id]="'dietary_'+(2+i)"
+                  >
+                    <ng-container *ngIf="item.name !== 'other'" >
+                      {{ item.name }}
+                    </ng-container>
+                    <ng-container *ngIf="item.name === 'other'">
+                      <strong class="fw600">{{ item.name | titlecase }}:</strong>
+                      {{ item.otherDescription }}
+                    </ng-container>
+                  </li>
+                  <ng-container *ngFor="let item of dietaryCollection">
+                      <li class="py-1" *ngIf="item.dietaryName != 'other' && item.isSelected == true">{{item.dietaryName}}</li>
+                      <li class="py-1" *ngIf="item.dietaryName == 'other' && item.isSelected == true"><strong class="fw600">{{item.dietaryName}}: </strong> {{item.otherDescription}}</li>
+                    </ng-container>
+                 </ul>
+              </ng-template>
+            </ng-container>
+          </ng-container>
+          <span *ngIf="getSelectedDietaryItems().length == 0">N/A</span>
+        </div>
+     
+       <div class="col">
+        
+        <p class="aFont_13b5">Food Preference</p>
+        <ng-container
+          *ngIf="
+            customerData?.preference != null && customerData?.preference != ''
+          "
+        >
+          <span
+            class="ad_gSpan me-1 mb-1"
+            *ngFor="let item of customerData?.preference?.split(',');let i=index"
+            [id]="'food_preference_'+i"
+          >
+            {{ item }}
+          </span>
+        </ng-container>
+        <span
+          *ngIf="
+            customerData?.preference === null || customerData?.preference === ''
+          " [id]="'food_preference'"
+          >Not provided</span
+        >
+      
+    
+
+    </div>
+  </div>
+    
+</div>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasEditCustomerVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasEditCustomerVisible }"
+>
+  <div class="asideLayoutWrap size-lg">
+    <!-- <app-edit-customer
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [customerData]="customerEditData"
+      [dietaryData]="dietaryCollection"
+    ></app-edit-customer> -->
+    <app-edit-customer-dialog
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [customerData]="customerEditData"
+      [dietaryData]="dietaryCollection"
+    ></app-edit-customer-dialog>
+
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

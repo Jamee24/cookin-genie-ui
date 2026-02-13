@@ -1,0 +1,68 @@
+@import './base';
+
+.admin_BordTable {
+  .tableWrap {
+    &.Ad_coltr {
+      border-top: 1px solid $theme-light-grey !important;
+    }
+
+    .table {
+      &.table-bordered {
+        tbody {
+          tr {
+            td {
+              font-size: 13px;
+              border: 1px solid #dee2e6 !important;
+            }
+          }
+        }
+      }
+
+      thead {
+        tr {
+          th {
+            background-color: darken($white, 5%);
+            font-size: 13px;
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          td {
+            font-size: 13px;
+          }
+        }
+      }
+
+      tr {
+        &.active {
+          background-color: #f9f9f9;
+        }
+
+        td {
+          word-break: break-word;
+          @include fontsize(12);
+        }
+      }
+    }
+  }
+}
+
+.adg_action {
+  background: #eaeaea;
+}
+
+.mat-mdc-icon-button.mat-mdc-button-base {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 4px !important;
+}
+
+.fa-ellipsis-v:before {
+  content: "\f142" !important;
+}
+
+.fa {
+  font-size: 18px !important;
+}

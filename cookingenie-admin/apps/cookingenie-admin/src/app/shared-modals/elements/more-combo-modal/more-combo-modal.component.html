@@ -1,0 +1,389 @@
+<section class="comboModalWrapper d-flex flex-column">
+  <form novalidate #fb="ngForm">
+    <div class="container px-0">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb fw500 px-0">
+          <li class="breadcrumb-item">
+            <a (click)="gobacktomenu()" href="javascript:void(0)" id="back_to_genie_menu"
+              >{{ comboView?.genieName }}'s Menu</a
+            >
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Chef Special Detail
+          </li>
+        </ol>
+      </nav>
+      <div class="row">
+        <div class="col-12">
+          <div class="menuImageWrap mb-4">
+            <img
+              [src]="comboView?.bannerImagePath"
+              alt="combo_cookingenie"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+        <div class="col-12 order-lg-1">
+          <div class="metaInfo">
+            <div class="metaBlock mb-3">
+              <label class="mb-0" id="combo_genie"
+                >{{ comboView?.genieName }}'s Chef Special</label
+              >
+            </div>
+            <div class="row gutters-10 mb-4">
+              <div class="col-12 col-lg">
+                <h4 class="mb-2 fw600 combodescription" id="combo_name">
+                  {{ comboView?.comboName }}
+                </h4>
+                <div class="itemDescription">
+                  <p
+                  id="combo_description"
+                    class="mb-0 color-grey"
+                    *ngIf="comboView?.comboDescription"
+                  >
+                    <ng-container
+                      *ngIf="comboView?.comboDescription.length <= 60"
+                      >{{ comboView?.comboDescription }}</ng-container
+                    >
+                    <ng-container
+                      *ngIf="comboView?.comboDescription.length > 60"
+                    >
+                      <span
+                        class="mb-0 ms-1"
+                        [tooltip]="comboView?.comboDescription"
+                        >{{
+                          (comboView?.comboDescription | slice : 0 : 60) + '...'
+                        }}</span
+                      >
+                    </ng-container>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="comboDishesWrap">
+            <ng-container
+              *ngFor="
+                let menus of comboView?.comboViewCategoriesDto;
+                let i = index
+              "
+            >
+              <div class="comboGroupBlock" >
+                {{ comboViewCategoriesDto }}
+                <h5 class="fw600 mb-2 d-flex align-items-center" [id]="'combo_category_name_'+i">
+                  <span class="imgBlock me-3">
+                    <img
+                      alt="serving"
+                      class="img-fluid d-block"
+                      src="./assets/images/Soup&Salad.svg"
+                    />
+                  </span>
+                  {{ menus.categoryName }}
+                </h5>
+                <p class="color-grey mb-3">
+                  Any {{ menus.noOfItemAllowed
+                  }}{{ menus.noOfItemAllowed > 1 ? ' dishes' : ' dish' }} are
+                  included.
+                  <span *ngIf="menus?.price > 0"
+                    >Any extra dish costs
+                    {{ menus.price | currency }}/person.</span
+                  >
+                </p>
+
+                <ng-container
+                  *ngFor="let item of menus.comboViewDishesDto; let k = index"
+                >
+                  <div
+                    class="comboDishBlock"
+                    [ngClass]="{
+                      selected: item.isAlreadyInCart,
+                      disabled: item?.isDisabled
+                    }"
+                  >
+                    <div class="columnCheckbox">
+                      <label class="ch-checkbox ch-checkbox-bordered mb-0">
+                        <input
+                          type="checkbox"
+                          (change)="checkNoofItem($event, menus, item.dishId)"
+                          [ngModelOptions]="{ standalone: true }"
+                          [(ngModel)]="item.isAlreadyInCart"
+                          name="isAlreadyInCart"
+                          #isAlreadyInCart="ngModel"
+                          [disabled]="item?.isDisabled"
+                          id="category_{{i}}_dish_{{k}}"
+                        />
+                        <span>&nbsp;</span>
+                      </label>
+                    </div>
+                    <div class="columnImage">
+                      <div class="comboImageBlock">
+                        <img
+                          [src]="
+                            item.dishImage != null && item.dishImage != ''
+                              ? item.dishImage
+                              : './assets/images/dish_default.png'
+                          "
+                          [alt]="item.name_cookingenie"
+                          class="img-fluid"
+                          id="category_{{i}}_dishImg_{{k}}"
+                        />
+                      </div>
+                    </div>
+                    <div class="columnTitle">
+                      <div class="headingBlock">
+                        <div class="row gutters-7 align-items-center">
+                          <div
+                            class="col-12"
+                            [ngClass]="{
+                              'col-xl-auto': item.tagName,
+                              'col-xl': !item.tagName
+                            }"
+                          >
+                            <ng-container *ngIf="item.dishName.length <= 20">
+                              <span class="mb-0 ms-1" id="category_{{i}}_dishName_{{k}}">{{ item.dishName }}</span>
+                            </ng-container>
+                            <ng-container *ngIf="item.dishName.length > 20">
+                              <span
+                              id="category_{{i}}_dishName_{{k}}"
+                                class="mb-0 ms-1"
+                                [tooltip]="dishTooltipTemplate"
+                                >{{
+                                  (item.dishName | slice : 0 : 20) + '...'
+                                }}</span
+                              >
+                            </ng-container>
+                            <ng-template #dishTooltipTemplate>
+                              <ng-container>{{ item.dishName }}</ng-container>
+                            </ng-template>
+                          </div>
+                          <div class="col" *ngIf="item.tagName">
+                            <ng-container
+                              *ngFor="
+                                let tag of getTagArray(item.tagName);
+                                let count = count;
+                                let first = first;
+                                let last = last
+                              "
+                            >
+                              <label class="mb-0" *ngIf="first">
+                                {{ tag }}
+                              </label>
+                              <label
+                                class="mb-0 ms-1"
+                                *ngIf="last && count > 1"
+                                [tooltip]="tagTooltipTemplate"
+                                >+{{ count - 1 }}</label
+                              >
+                            </ng-container>
+                            <ng-template #tagTooltipTemplate>
+                              <ng-container
+                                *ngFor="
+                                  let tag of getTagArray(item.tagName)
+                                    | slice : 1;
+                                  let last = last
+                                "
+                              >
+                                {{ tag
+                                }}<ng-container *ngIf="!last"
+                                  >,&nbsp;</ng-container
+                                >
+                              </ng-container>
+                            </ng-template>
+                          </div>
+
+                          <div class="col-auto">
+                            <div
+                              class="extraPriceBlock"
+                              *ngIf="item.isAdditionalDish && menus.price > 0"
+                              id="category_{{i}}_dish_price_{{k}}"
+                            >
+                              +{{
+                                item.price * comboView?.selectedPortion
+                                  | currency
+                              }}
+                              <small class="d-block fw500" id="category_{{i}}_dish_person_{{k}}">
+                                for
+                                {{ comboView?.selectedPortion }} persons
+                              </small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="columnDescription">
+                      <p class="mb-0 color-grey" id="category_{{i}}_dish_instruction_{{k}}">
+                        <ng-container *ngIf="comboItemId != item.dishId">{{
+                          item?.description | slice : 0 : 70
+                        }}</ng-container>
+                        <ng-container *ngIf="comboItemId == item.dishId">{{
+                          item?.description
+                        }}</ng-container>
+                        <ng-container *ngIf="item?.description.length > 70">
+                          <a
+                            href="javascript:void(0);"
+                            class="color-brown fw500 text-nowrap"
+                            (click)="
+                              showComboItemDescription(item);
+                              $event.stopPropagation()
+                            "
+                            id="category_{{i}}_dish_readMore_{{k}}"
+                          >
+                            {{
+                              comboItemId == item.dishId
+                                ? ' Read Less'
+                                : '... Read More'
+                            }}
+                          </a>
+                        </ng-container>
+                      </p>
+                    </div>
+                    <div class="columnForm">
+                      <a
+                        href="javascript:void(0);"
+                        class="fw600 fontsize-14"
+                        (click)="openAddInstruction(item)"
+                        *ngIf="visibleInstruction != item.dishId"
+                        id="category_{{i}}_dish_add_instruction_{{k}}"
+                      >
+                        <em class="icon-plus me-2"></em> Add special
+                        instructions
+                      </a>
+                      <div
+                        class="formWrap"
+                        *ngIf="visibleInstruction == item.dishId"
+                      >
+                        <a
+                          href="javascript:void(0);"
+                          class="closeButton"
+                          (click)="closeInstruction(1, item)"
+                          id="category_{{i}}_dish_close_instruction_{{k}}"
+                        >
+                          <em class="icon-close"></em>
+                        </a>
+                        <div class="formWrapInner">
+                          <div class="row align-items-center gutters-5">
+                            <div
+                              class="col-12"
+                              [ngClass]="{ 'col-md': !isMobile }"
+                            >
+                              <div class="form-group">
+                                <h6 class="fw600 mb-3" *ngIf="isMobile">
+                                  Add Special Instructions:
+                                </h6>
+                                <textarea
+                                  class="form-control"
+                                  [(ngModel)]="item.instruction"
+                                  name="instruction"
+                                  #instruction="ngModel"
+                                  maxlength="300"
+                                  id="category_{{i}}_dish_instruction_input_{{k}}"
+                                ></textarea>
+                                <p class="max-characters">
+                                  <span class="d-md-none"
+                                    >Max 300 characters</span
+                                  >
+                                  <span
+                                    >{{
+                                      item.instruction?.length || 0
+                                    }}/300</span
+                                  >
+                                </p>
+                              </div>
+                            </div>
+                            <div
+                              class="col-12"
+                              [ngClass]="{ 'col-md-auto': !isMobile }"
+                            >
+                              <button
+                                type="button"
+                                class="button button-primary button-block button-rounded button-sm px-2 fw500"
+                                (click)="closeInstruction(0, null)"
+                                id="category_{{i}}_dish_save_instruction_{{k}}"
+                              >
+                                Save
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="addbutton mt-auto">
+      <div class="addMenuWrap">
+        <div class="row">
+          <div class="col-6">
+            <div class="portionSelectionBlock">
+              <button
+                type="button"
+                class="button button-theme button-border button-sm fontsize-16"
+                (click)="updateMenuPortion(-1, comboView?.portionPriceJson)"
+                [disabled]="
+                  comboView?.portionPriceJson[0].portion ==
+                  selectedDishItem.portion
+                "
+                id="decrease_combo_portion"
+              >
+                <em class="icon-minus p-t2"></em>
+              </button>
+              <div class="ppContent flex-fill fw500" id="person_count">
+                {{ selectedDishItem.portion }} Persons
+                <small id="person_per_person"
+                  >{{
+                    selectedDishItem.price / selectedDishItem.portion
+                      | currency
+                  }}/person</small
+                >
+              </div>
+              <button
+                type="button"
+                class="button button-theme button-border button-sm fontsize-16"
+                (click)="updateMenuPortion(1, comboView?.portionPriceJson)"
+                [disabled]="
+                  comboView?.portionPriceJson[
+                    comboView?.portionPriceJson.length - 1
+                  ].portion == selectedDishItem.portion
+                "
+                id="increase_combo_portion"
+              >
+                <em class="icon-plus p-t1"></em>
+              </button>
+            </div>
+          </div>
+          <div class="col-6">
+            <button
+              type="button"
+              class="button button-primary button-rounded button-block button-rounded button-addMenu fw500 fontsize-14 mt-2"
+              (click)="GetCheckComboDishes()"
+              id="add_combo"
+            >
+              <span *ngIf="comboView?.isUpdateMode == false"
+                >Add this Chef Specials</span
+              ><span *ngIf="comboView?.isUpdateMode == true"
+                >Update this Chef Specials</span
+              >
+              <span class="middot mx-1"></span>
+              <small class="fw400" id="total_combo_price">
+                Total
+                {{
+                  selectedDishItem.price + this.additionalCost | currency
+                }}</small
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

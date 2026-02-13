@@ -1,0 +1,170 @@
+<div class="tw-overflow-hidden tw-relative">
+  <ng-container *ngIf="isGenieLoaded; else loadingGenieCover">
+    <cg-chef-banner [sliderImageList]="coverImage"></cg-chef-banner>
+  </ng-container>
+  <div class="tw-container tw-absolute tw-top-8 tw-left-0 tw-right-0 tw-mx-auto">
+    <button cgIconButton="secondary" class="" (click)="goBack()" id="back-button">
+      <i-icon width="tw-w-4" height="tw-h-4" name="arrow-left"></i-icon>
+    </button>
+  </div>
+</div>
+<div class="tw-container tw-mx-auto tw-pb-24">
+
+  <div class="tw-flex tw-gap-8">
+    <aside class="chefAsidePanel">
+      <ng-container *ngIf="isGenieLoaded; else loadingGenieProfile">
+        <div
+          class="tw-flex-shrink-0 -tw-mt-28 tw-h-[235px] tw-z-[2] tw-relative tw-bg-white tw-w-[235px] tw-border-8 tw-border-white tw-rounded-full tw-overflow-hidden tw-mx-auto tw-shadow-lg">
+          <img class="tw-h-full tw-w-full tw-object-cover" [src]="genie?.genieImagePath || chefImage" />
+        </div>
+
+        <div class="asideCardWrap tw-text-center tw-mt-3" id="genie-meta-information" *ngIf="genie">
+          <h3 class="tw-text-xl !tw-leading-relaxed tw-mb-1 tw-font-bold" id="genie-name"> {{ genie.genieName }} </h3>
+          <cg-read-more [text]="genie.aboutMe" [clipLength]="120" [clipMaxLimit]="140" id="genie-about-read-more"></cg-read-more>
+          <div class="tw-flex tw-flex-wrap tw-justify-center tw-gap-2 tw-mt-4">
+            <div id="genie-meta-tag-{{info.name}}" *ngFor="let info of genieTagInfo; let i = index">
+              <cg-toggle-tag [idPrefix]="'genie-meta-tag'" [index]="i" id="genie-meta-tag-{{info.name}}" [label]="info.label" [icon]="info.icon" [iconColor]="info.color"
+                (click)="info.icon === 'star' ? scrollToRating($event, 'elem_Rating') : false" [ngClass]="{'tw-cursor-pointer': info.icon === 'star'}" class="!tw-px-1.5">
+              </cg-toggle-tag>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="isGenieLoaded && isAvailabilityLaoded; else loadingFilter">
+        <div class="asideCardWrap tw-my-3">
+          <div class="asideFilterWrapper" [ngClass]="{'asideFilterWrapper--floating': isCartGenie, 'open': showFloatingFilter}">
+            <div class="stickyCalendar">
+              <div class="tw-text-[18px] tw-leading-[26px] tw-font-medium tw-flex tw-items-center tw-justify-between tw-cursor-pointer" id="toggle-available-dates"
+                (click)="toggleAvailabilityCalendar = !toggleAvailabilityCalendar">
+                <span>Available dates</span>
+                <i-icon [@rotatedState]="toggleAvailabilityCalendar ? 'up' : 'down'" [name]="'angle-up'" height="tw-h-[18px]" width="tw-w-[18px]"></i-icon>
+              </div>
+              <ng-container *ngIf="toggleAvailabilityCalendar">
+                <cg-calendar class="tw-block tw-py-3 tw-px-2 tw-border tw-border-stone-100 tw-rounded-2xl" [selectedDate]="selectedDate" [isAvailabilityCheck]="true"
+                  [availability]="availableDates" (emitSelectDateEvent)="onDateSelection($event)" (emitMonthChange)="onCalendarMonthChange($event)">
+                </cg-calendar>
+                <ng-container *ngIf="!isTimeSlotsLoading; else loadingTimeSlots">
+                  <ng-container *ngIf="timeSlots.length">
+                    <div class="tw-flex tw-flex-wrap tw-gap-2">
+                      <p> When would you like your food to be served? </p>
+                      <div id="toggle-available-time-{{i}}" *ngFor="let item of timeSlots; let i = index">
+                        <cg-toggle-tag [idPrefix]="'time-slot'" [index]="i" class="tw-w-[100px] !tw-px-2" [id]="item.id" [label]="item.id" [selectable]="(cart && isCartGenie) ? true: false"
+                          [selected]="item.isSelected || false" (tagClicked)="onTimeSlotSelection($event, item)">
+                        </cg-toggle-tag>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="isGenieLoaded">
+        <cg-filter-card [filters]="genieOfferings" [selectable]="false" [filterStyleType]="'card'"></cg-filter-card>
+      </ng-container>
+
+    </aside>
+
+    <div class="tw-w-[730px] tw-flex-1 tw-py-6">
+      <nav class="chefCategoriesNav tw-pb-3 tw-z-20" id="chefCategoriesNav" *ngIf="isGenieLoaded">
+        <button type="button" class="navItem" id="chef-menu-chef-special-nav-tab" *ngIf="genie?.comboCount" [ngClass]="{'active': activeTabType === genieMenuType.COMBO_MENU}"
+          (click)="onChangeTab(genieMenuType.COMBO_MENU); scrollToWinTop()">
+          Chef Specials
+          <!-- ({{genie?.comboCount}}) -->
+        </button>
+        <button type="button" class="navItem" id="chef-menu-alacarte-nav-tab" *ngIf="genie?.dishCount" [ngClass]="{'active': activeTabType === genieMenuType.ALACARTE_MENU}"
+          (click)="onChangeTab(genieMenuType.ALACARTE_MENU); scrollToWinTop()">
+          À la carte menu
+          <!-- ({{genie?.dishCount}}) -->
+        </button>
+        <button type="button" class="navItem" id="chef-menu-mealprep-nav-tab" *ngIf="genie?.mealPrepCount" [ngClass]="{'active': activeTabType === genieMenuType.MEAL_PREP_MENU}"
+          (click)="onChangeTab(genieMenuType.MEAL_PREP_MENU); scrollToWinTop()">
+          Meal prep
+          <!-- ({{genie?.mealPrepCount}}) -->
+        </button>
+      </nav>
+
+      <div id="chefMenuElem" [ngSwitch]="activeTabType">
+        <ng-container *ngSwitchCase="genieMenuType.COMBO_MENU">
+          <ng-container *ngIf="!isSpecialsLoaded || specialsList.length">
+            <cg-chef-special-card-list [isLoaded]="isSpecialsLoaded && isGenieLoaded" [specialsList]="specialsList" [size]="'full'" [cart]="cart">
+
+            </cg-chef-special-card-list>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngSwitchCase="genieMenuType.MEAL_PREP_MENU">
+          <cg-meal-prep-list [mealPrep]="mealPrepCollection" [isLoaded]="isMealPrepLoaded" [cart]="cart" class="tw-mt-3 tw-block"></cg-meal-prep-list>
+        </ng-container>
+        <ng-container *ngSwitchDefault>
+          <ng-container *ngIf="!isMenuLoaded || genieMenu.length">
+            <cg-dish-list [totalCount]="totalDishCount" [genieId]="chefId" [genieName]="genie?.genieName || ''" [genieImagePath]="genie?.genieImagePath || ''"
+              [searchInfo]="searchInfo" [isLoaded]="isMenuLoaded" [menu]="genieMenu">
+            </cg-dish-list>
+          </ng-container>
+        </ng-container>
+      </div>
+
+
+
+      <div class="tw-mt-8" [id]="'elem_Rating'" #reviewElemRef>
+        <ng-container *ngIf="!isReviewLoaded || reviews.length">
+          <cg-review-list [totalRecords]="totalReviews" [pagingModel]="reviewPageModel" [isLoaded]="isReviewLoaded && isGenieLoaded" [reviews]="reviews"
+            (pageChanged)="onPageChanged($event)">
+          </cg-review-list>
+        </ng-container>
+      </div>
+    </div>
+
+  </div>
+
+
+  <ng-template #loadingGenieCover>
+    <cg-skeleton-loader class="!tw-h-[308px] !tw-w-full"></cg-skeleton-loader>
+  </ng-template>
+
+  <ng-template #loadingGenieProfile>
+    <div class="tw-flex tw-flex-col tw-gap-4 tw-relative tw-z-10 tw-mb-4">
+      <div class="tw-flex-shrink-0 -tw-mt-28 tw-h-[235px] tw-w-[235px] tw-border-8 tw-border-white tw-rounded-full tw-overflow-hidden tw-mx-auto tw-shadow-lg">
+        <cg-skeleton-loader class="!tw-h-full !tw-w-full"></cg-skeleton-loader>
+      </div>
+      <div class="tw-bg-white tw-border tw-border-stone-100 tw-p-4 tw-rounded-xl">
+        <ng-container *ngFor="let info of [].constructor(3)">
+          <cg-skeleton-loader class="!tw-h-4 !tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+        </ng-container>
+        <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-center tw-gap-4">
+          <ng-container *ngFor="let info of [].constructor(3)">
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-28 !tw-rounded-full"></cg-skeleton-loader>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #loadingFilter>
+    <div class="tw-flex tw-flex-col tw-gap-12 tw-py-8 tw-px-4 tw-border tw-border-stone-100 tw-rounded-2xl">
+      <ng-container *ngFor="let item of [].constructor(12);">
+        <cg-skeleton-loader class="!tw-h-4 !tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+      </ng-container>
+    </div>
+  </ng-template>
+
+  <ng-template #loadingTimeSlots>
+    <div class="tw-flex tw-flex-wrap tw-gap-2 tw-w-full">
+      <ng-container *ngFor="let _ of [].constructor(6)">
+        <cg-skeleton-loader class="!tw-h-6 !tw-w-[100px] !tw-rounded-full"></cg-skeleton-loader>
+      </ng-container>
+    </div>
+  </ng-template>
+
+</div>
+<ng-container *ngIf="isGenieLoaded && (isSpecialsLoaded || isMealPrepLoaded || isMenuLoaded)">
+  <div (click)="scrollToWinTop()" class="tw-fixed tw-bottom-2 tw-right-2 tw-cursor-pointer tw-transition-opacity tw-duration-300 tw-ease-in tw-z-10" *ngIf="isWindowScrolled"
+    id="scrollToTop">
+    <button class="cg-button-primary-alt tw-rounded-full tw-w-[60px] tw-h-[60px] tw-pt-1 tw-shadow-lg">
+      <i-icon name="arrow-up" width="tw-h-8" height="tw-h-8"></i-icon>
+    </button>
+  </div>
+</ng-container>

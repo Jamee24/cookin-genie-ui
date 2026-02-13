@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "P962FQ64P4.com.app.cookingenie"
+        ],
+        "components": [
+          {
+            "/": "/genieapp/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "P962FQ64P4.com.app.cookingenieuser"
+        ],
+        "components": [
+          {
+            "/": "/*"
+          }
+        ]
+      }
+    ]
+  }
+}

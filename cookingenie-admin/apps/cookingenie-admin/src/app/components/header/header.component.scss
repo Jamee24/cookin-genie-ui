@@ -1,0 +1,91 @@
+#admin_header {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto;
+  color: #717171;
+}
+p {
+  margin: 0;
+}
+.admin_pro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto;
+  align-items: center;
+  grid-column-gap: 40px;
+}
+
+.a_user {
+  background: #fff;
+}
+
+.a_u_block {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 60px auto 20px;
+  grid-template-rows: auto;
+  align-items: center;
+  grid-column-gap: 10px;
+  padding-right: 5px;
+  p {
+    color: #8d8d8d;
+    font-size: 15px;
+  }
+  > img {
+    width: 60px;
+  }
+}
+
+.a_menuL {
+  font-size: 22px;
+  display: grid;
+  grid-template-columns: 50px 300px;
+  grid-template-rows: auto;
+  i {
+    cursor: pointer;
+  }
+}
+
+::ng-deep .mat-menu-panel {
+  width: 228px;
+  min-height: auto !important;
+}
+
+.mat-menu-item {
+  height: auto;
+  line-height: normal;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  i {
+    color: #5a5a5a;
+    width: 15px;
+  }
+}
+
+.mat-menu-item:hover {
+  color: #22647a;
+}
+
+.a_notif {
+  position: relative;
+  img {
+    width: 32px;
+  }
+  span {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #ed7576;
+    right: -1px;
+    top: -1px;
+    border-radius: 50%;
+    text-align: center;
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.7rem;
+  }
+}
+
+.ags_block {
+  background: #fff;
+}

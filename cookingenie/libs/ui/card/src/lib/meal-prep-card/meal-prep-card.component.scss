@@ -1,0 +1,28 @@
+.mealPrepCard {
+  @apply tw-border tw-border-stone-100 tw-rounded-xl tw-bg-white tw-p-4 tw-relative tw-flex tw-gap-5 tw-shadow-sm;
+  &__ {
+    &Banner {
+      @apply tw-h-[212px] tw-w-[212px] tw-grow-0 tw-shrink-0 tw-basis-[212px] tw-bg-stone-200 tw-rounded-3xl tw-overflow-hidden;
+    }
+    &Content {
+      @apply tw-flex-1 tw-flex tw-flex-col tw-gap-5;
+      h2 {
+        @apply tw-text-[26px] tw-font-semibold tw-text-stone-900 tw-leading-relaxed;
+      }
+      p {
+        @apply tw-text-base tw-leading-relaxed tw-text-stone-500;
+      }
+      ._days {
+        & > li {
+          @apply tw-text-base tw-leading-relaxed tw-text-stone-500 tw-py-4;
+          &:not(:last-child) {
+            @apply tw-border-b tw-border-dashed tw-border-stone-200;
+          }
+          &:last-child {
+            @apply tw-pb-0;
+          }
+        }
+      }
+    }
+  }
+}

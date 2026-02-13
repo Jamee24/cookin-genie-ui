@@ -1,0 +1,2982 @@
+{
+  "genieProfileDetail": {
+    "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+    "genieName": "LaMont Denny",
+    "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+    "serviceArea": "15",
+    "city": "Cleveland",
+    "state": "Ohio",
+    "rating": 4.8,
+    "reviewCount": 10,
+    "totalDish": 31,
+    "minimumDishPrice": 0,
+    "minimumOrderValue": 99,
+    "aboutMe": "be a Shopkeeper and Entrepreneur. Yet in 2013 I was awarded the opportunity to compete and win a chance to appear on Master-Chef Season 4, who would have guessed I’d make it to the finals but unfortunately not on the show. No worries though I had a GREAT time! And by late 2017, I had to shut the doors of my brick and mortar Metaphysical dream, which by some strange turn of events led me to live and work in Yellowstone National Park and eventually the Asticou Inn and Restaurant in Acadia National Park where I, (together with a team) were privilege to prepare a meal for Martha Stewart. My food journey, my experience, is still unfolding as I will always be learning. It is in this that I want to share with you, the passport stamps of my palate per se, for what is any meal but a culinary journey, simplicity is truly a point of arrival, the wine is bottled poetry, the cook is the artist, the plate the canvas ....and the secret ingredient is, well, Love. Bon Appetit!!",
+    "cuisines": [
+      "American",
+      "British",
+      "French",
+      "Indian",
+      "Italian",
+      "Thai",
+      "English",
+      "Desserts & Bakery"
+    ],
+    "isFav": false,
+    "jobCompletedCount": 70,
+    "coverImagePath": [],
+    "avalilabilityByMonth": [
+      {
+        "calenderDate": "2022-09-09T00:00:00",
+        "weekDayName": "Fri",
+        "date": "09/09/2022",
+        "month": "Sep",
+        "day": 9
+      }
+    ]
+  },
+  "dishListGroupByCategory": [
+    {
+      "category": "Appetizer",
+      "dishList": [
+        {
+          "cuisineId": "f62cae63-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "French",
+          "dishId": "161b4307-48f2-4cf3-85c7-27bdd113a1f3",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/add87e7e-ad0e-41ac-a39a-a3213cdd0373.png",
+          "dishName": "Blooming Brie Bread Bowl with Seasonal Fruit and Genie Choice Salad",
+          "sequenceNo": 0,
+          "description": "A creamy, earthy wheel of brie cheese, baked in carved out sour dough bread. Topped with caramelized onions and herbs. and served with a side salad and seasonal fruit. Gooey and bubbling hot on the inside, the melty brie pairs wonderfully with sweet-spicy pepper jelly (or the options below). A fun, interactive appetizer that makes a great start to brunch or a dinner party.  *B.E.A.R., **F.R.O.G., ***T.O.E., ****Traffic Jam *B.E.A.R.: Blackberries, ElderBerry, Apples, Red Raspberries **F.R.O.G.: Figs, Orange, Ginger, Tangerine ***T.O.E.: Tangerine, Orange, Elderberry ****Traffic Jam: Strawberry, Raspberries, Cherries, Cranberries, Peaches ",
+          "ingredients": "Brie, Sourdough Bread, Onions, Garlic, Mozzarella Cheese, Parsley, Oregano, Thyme, Butter, Hot Pepper, Blueberry, Blackberries, ElderBerry, Apples, Red Raspberries, Figs, Orange, Ginger, Tangerine, Orange, Elderberry, Strawberry, Cherries, Cranberries, Peaches, Mesclun greens, carrots, raddish, celery, cucumbers,cherry tomato, snap peas, fennel, dried fruit, sprouts, olive oil, vinegar, salt, pepper",
+          "categoryId": "f690c7ad-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Appetizer",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "161b4307-48f2-4cf3-85c7-27bdd113a1f3",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 64.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 94,
+              "ingredients": "",
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 110,
+              "ingredients": "",
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 64.00, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 94, \"Portion\": 12, \"Ingredients\": \"\"}, {\"Price\": 110, \"Portion\": 16, \"Ingredients\": \"\"}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/7e1d1125-472e-48da-981b-b16728e8bf03.jpg",
+          "sortBy": 64.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 64.0,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca11e-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Italian",
+          "dishId": "f68af1c8-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/1b7b05b4-993c-4ce4-8fa9-f386b9e4e541.jpg",
+          "dishName": "Beet Carpaccio",
+          "sequenceNo": 0,
+          "description": "To make this chic vegetarian appetizer, juicy red beets are slowly roasted until tender, sliced thin, and topped with a fresh mixed green salad tossed with a tangy balsamic vinaigrette. The addition of toasted walnuts adds a nutty crunch and crumbles of briny feta cheese pairs wonderfully with the earthy beets, making a healthy, delicious dish. ",
+          "ingredients": "Large Red Beets, Mesclun and Frisee Lettuce, Olive Oil, Sunflower Seeds or Walnuts, Feta, Dijon Mustard, Balsamic Vinegar, Curry, Honey, Salt & Pepper",
+          "categoryId": "f690c7ad-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Appetizer",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af1c8-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            },
+            {
+              "tagId": "f695fe5d-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af1c8-9690-11eb-bc89-0242ac120006",
+              "tagName": "Low Carb",
+              "fileId": "f628ffcd-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/9e95145c-5e8d-4513-b78d-e755d8bc781f.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 4,
+              "price": 44.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 71.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 44.00, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 71.00, \"Portion\": 8, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/a82f2a4f-80a7-4e8a-9d9f-10780c5f5321.jpg",
+          "sortBy": 44.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 44.0,
+          "showPortion": 4,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "f68b47e5-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/18a290f0-524c-42ad-aa28-01ba62b93039.jpg",
+          "dishName": "Salmon Tartine, Endive Salad with Shallot Dressing and Crostini ",
+          "sequenceNo": 0,
+          "description": "Thinly sliced pieces of smoked salmon are beautifully arranged on cripspy baguettes with a tangy shallot dressing. Accompanied by a crunchy endive salad, this expertly-crafted dish is the perfect dinner party appetizer. ",
+          "ingredients": "Baguette, Canola Oil, Champagne Vinegar, Dijon Mustard, Dill, Endive, Garlic Powder, Lemongrass, Mayonnaise, Roma Tomato, Salmon (Fresh), Shallot, Snap Peas, Sour Cream, Spinach",
+          "categoryId": "f690c7ad-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Appetizer",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b47e5-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 73,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 84,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 95,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 106,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 117,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 150,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 161,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 173,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 184,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 195,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 206,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 217,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 228,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 51, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 73, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 84, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 95, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 106, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 117, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 150, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 161, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 173, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 184, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 195, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 206, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 217, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 228, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 51,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 51,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    },
+    {
+      "category": "Brunch",
+      "dishList": [
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "244b935b-b7a1-45e9-95eb-760f9bd7113b",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/2a762e1f-d98e-489a-a2da-c6a17092e104.png",
+          "dishName": "Fried Chicken & Waffles",
+          "sequenceNo": 0,
+          "description": "Fried Chicken and Waffles are popping up on brunch menus everywhere! It is truly an American invention. It is part of a variety of culinary traditions. Food scholars have plenty of origin theories including Pennsylvania Dutch Cuisine and of course soul food, but \"Chicken and Waffles is a Harlem thing\". The iconic around-the-clock breakfast spots don't serve chicken and waffles(no fryers on-premises), the dish is indeed a southern invention. Enjoy freshly made right in your kitchen, start your weekend morning on a yummy note! *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Chicken, Eggs, Milk, Butter, AP Flour, Rice, Seasoning Blend, Maple Syrup, Blueberry Syrup, Strawberry Syrup, Ginger-Elderberry Syrup, Bacon Butter, Honey Cinnamon Butter, Cinnamon, Sugar, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "244b935b-b7a1-45e9-95eb-760f9bd7113b",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 118,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 208,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 118, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 208, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 118,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 118,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "0faab3b7-892a-481c-bb82-eb467cbe174a",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/82f730d4-aa90-42d4-a265-7f99a607184d.png",
+          "dishName": "Eggs Royale",
+          "sequenceNo": 0,
+          "description": "There are a few stories about the origins of Eggs Benedict. One of them suggests, that in the 1860's Mrs. LeGrand Benedict, a regular at the restaurant, wanted something unique to eat and asked Chef Charles Ranhofer for some ideas. He offered to make her Eggs Benedict and published the recipe later in his cookbook in 1894. Coincidentally the same year, a banker named Lemuel Benedict ordered some buttered toast, crisp bacon, two poached eggs, and the hollandaise sauce at the Waldorf hotel. Their legendary chef was so impressed he added it to the menu and gave it Banker's name. We won't argue who came up with it, we are just happy someone did. :) Eggs Royale is served with Smoked Salmon, instead of Bacon. *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, English Muffins, Hollandaise, Smoked Salmon, Butter, Cream, Lime Juice, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "0faab3b7-892a-481c-bb82-eb467cbe174a",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 80,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 132,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 80, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 132, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 80,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 80,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "429aec33-c7ba-46d2-a323-00c86033a1e4",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/cac5264b-258f-45fc-81b1-4bbb6d09d0d5.png",
+          "dishName": "Eggs Irish Benedict",
+          "sequenceNo": 0,
+          "description": "There are a few stories about the origins of Eggs Benedict. One of them suggests, that in the 1860's Mrs. LeGrand Benedict, a regular at the restaurant, wanted something unique to eat and asked Chef Charles Ranhofer for some ideas. He offered to make her Eggs Benedict and published the recipe later in his cookbook in 1894. Coincidentally the same year, a banker named Lemuel Benedict ordered some buttered toast, crisp bacon, two poached eggs, and the hollandaise sauce at the Waldorf hotel. Their legendary chef was so impressed he added it to the menu and gave it Banker's name. We won't argue who came up with it, we are just happy someone did. :) Eggs Irish Benedict is served with Corned Beef. *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, English Muffins, Hollandaise, Corned Beef, Butter, Cream, Lime Juice, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "429aec33-c7ba-46d2-a323-00c86033a1e4",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 100,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 172,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 100, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 172, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 100,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 100,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "419e4e5a-555e-4416-bae9-e4f3db185cac",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/b248251f-319c-4d1e-b857-a67fa020200a.png",
+          "dishName": "Breakfast Sandwiches With Biscuit Or Muffins",
+          "sequenceNo": 0,
+          "description": "Breakfast Sandwiches had its humble beginnings in 19th century London. Factory workers would have a cup of coffee and grab an on-the-go breakfast sandwich on their way to work. It made its way over to the USA, during the industrial revolution. Options:* GEM aka Genie English Muffin - English Muffins, Egg, Cheese (Swiss, American, Cheddar), Canadian Bacon or Bacon, Hollandaise** B.E.L.T. or SB.E.L.T.: Biscuit or English Muffins, Bacon, Sausage-Bacon, Egg, Lettuce, Tomato*** O.A.P.L.T.: Biscuit or English Muffins, Grilled Onion, Avocado, Portobello Mushrooms with Egg, Lettuce, TomatoBuffet Style, will take 5-6 minutes per sandwich, with Breakfast Sandwich Maker. *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "English Muffin, Egg, American Cheese, Cheddar Cheese, Swiss Cheese, Sausage Bacon, Bacon, Hollandaise, Butter, Cream, Lime Juice, Cayenne, Nutmeg, Salt, Pepper, Muffin, Biscuit",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "419e4e5a-555e-4416-bae9-e4f3db185cac",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            },
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "419e4e5a-555e-4416-bae9-e4f3db185cac",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 55,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 55, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 55,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 55,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "2de5c61f-a0c3-4b11-897d-8ca1022557dc",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/3ded173a-e020-4bb6-90ad-a1b41bfdde2a.png",
+          "dishName": "Eggs Benedict",
+          "sequenceNo": 0,
+          "description": "There are a few stories about the origins of Eggs Benedict. One of them suggests, that in the 1860's Mrs. LeGrand Benedict, a regular at the restaurant, wanted something unique to eat and asked Chef Charles Ranhofer for some ideas. He offered to make her Eggs Benedict and published the recipe later in his cookbook in 1894. Coincidentally the same year, a banker named Lemuel Benedict ordered some buttered toast, crisp bacon, two poached eggs, and the hollandaise sauce at the Waldorf hotel. Their legendary chef was so impressed he added it to the menu and gave it Banker's name. We won't argue who came up with it, we are just happy someone did. :) *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, English Muffin, Hollandaise, Canadian Bacon",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "2de5c61f-a0c3-4b11-897d-8ca1022557dc",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 55,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 55, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 55,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 55,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "c186ac2d-861f-442f-b561-dcb88a2b72dc",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/2e621f17-f8f9-4f04-9261-0f2149b86a94.png",
+          "dishName": "Eggs Florentine",
+          "sequenceNo": 0,
+          "description": "There are a few stories about the origins of Eggs Benedict. One of them suggests, that in the 1860's Mrs. LeGrand Benedict, a regular at the restaurant, wanted something unique to eat and asked Chef Charles Ranhofer for some ideas. He offered to make her Eggs Benedict and published the recipe later in his cookbook in 1894. Coincidentally the same year, a banker named Lemuel Benedict ordered some buttered toast, crisp bacon, two poached eggs, and the hollandaise sauce at the Waldorf hotel. Their legendary chef was so impressed he added it to the menu and gave it Banker's name. We won't argue who came up with it, we are just happy someone did. :)Eggs Florentine is served with creamy spinach and a bechamel sauce. *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, English Muffins, Hollandaise, Spinach, Butter, Cream, Lime Juice, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "c186ac2d-861f-442f-b561-dcb88a2b72dc",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 55,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 55, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 55,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 55,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "5ff59aa1-e962-4c83-bc64-3915a6257806",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/30b8a862-8748-43d7-bdb8-36f01345f2be.png",
+          "dishName": "Waffle Wedges",
+          "sequenceNo": 0,
+          "description": "Waffles are a breakfast favorite for kids and adults alike! Served with a variety of syrups and butter. Buffet Style will be prepared on the fly. (4-5 mins per waffle)Approx serving size: 3 wedges per person. *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, Milk, Butter, Flour, Maple Syrup, Blueberry Syrup, Strawberry Syrup, Ginger-Elderberry Syrup, Bacon, Honey Cinnamon Butter",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "5ff59aa1-e962-4c83-bc64-3915a6257806",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 42,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 55,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 42, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 55, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 42,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 42,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "e108b0f4-5b0c-4553-afa9-2f3aef8a67e8",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/3ffcc263-947a-4054-8e0e-837be1200199.png",
+          "dishName": "Popovers ",
+          "sequenceNo": 0,
+          "description": "Popovers are best served warm. Carb Lover, that I am, I want you to enjoy these big fat fluffy popovers smeared with soft, savory/sweet butter and sweet jams, which will take your brunch to the next level of brunch bliss! *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, Milk, Flour, Butter, Salt, Grape, Strawberry, Orange Marmalade, Apple Butter",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 96,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 62, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 96, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 62,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 62,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "85b4f792-4b8d-4e2a-8cc1-e1afd2290165",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/a23157c3-4d6b-48ca-94cc-db236634de08.png",
+          "dishName": "Crustless Mini Quiches",
+          "sequenceNo": 0,
+          "description": "Crustless mini quiches are similar to traditional quiche as far as ingredients but without the crust. These are great if you are eating gluten-free or keto. Because there is no crust, they are a pure dose of protein, which we all need in the morning. Buffet style.*PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, Spinach, Portobello mushrooms, Tomato, Onion, Bacon, Sausage-Bacon, Cheddar Cheese, Swiss Cheese, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "85b4f792-4b8d-4e2a-8cc1-e1afd2290165",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            },
+            {
+              "tagId": "f695fc00-9690-11eb-bc89-0242ac120006",
+              "dishId": "85b4f792-4b8d-4e2a-8cc1-e1afd2290165",
+              "tagName": "Keto",
+              "fileId": "f628fc97-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/5bcf87ce-1659-49a4-95d9-58c8779e10fa.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 49,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 69,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 49, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 69, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 49,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 49,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "ea5a68ba-82b2-4690-a98c-f9de4558f4ac",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/2856f1d1-24d8-40c9-8f44-9d557ac9f043.png",
+          "dishName": "Breakfast Avocado with Genie Choice Salad",
+          "sequenceNo": 0,
+          "description": "Breakfast Avocado with Genie choice salad and freshly made salad dressing. Avocado halfs are baked with a filling of sausage and eggs. Served buffet style.*Bacon options: Pork, Turkey, Canadian, Sausage-Bacon ** Cheese options: Swiss, Cheddar, Gouda *** When available: Fried Green Tomatoes-*PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Avocado, Bacon*, Eggs, Tomato, Onion, Peppers, Portobello Mushrooms, Spinach, Cheese**, Hollandaise, Mesclun greens, Carrots, Celery, Radish, Cucumbers, Cherry Tomatoes, Snap Peas, dried fruit, Sprouts, Vinger, Salt, Pepper",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "ea5a68ba-82b2-4690-a98c-f9de4558f4ac",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 55,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 55, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 55,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 55,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "5ec1552e-cea4-439d-b5f6-f97c5f5dd347",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/e9ba1894-88ae-49fc-8098-df2f1930d22e.png",
+          "dishName": "Popovers with Premium Toppings",
+          "sequenceNo": 0,
+          "description": "Popovers are best served warm. Carb Lover, that I am, I want you to enjoy these big fat fluffy popovers smeared with soft, savory/sweet butter and sweet jams, which will take your brunch to the next level of brunch bliss! These popovers are served with premium toppings. Lemon Curd, Hot Pepper/Blueberry, Lavender, Bacon Butter, Cinnamon Honey Butter, *B.E.A.R., **F.R.O.G., ***T.O.E., ****Traffic Jam*B.E.A.R.: Blackberries, ElderBerry, Apples, Red Raspberries**F.R.O.G.: Figs, Orange, Ginger, Tangerine***T.O.E.: Tangerine, Orange, Elderberry****Traffic Jam: Strawberry, Raspberries, Cherries, Cranberries, Peaches *PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "Eggs, Milk, Flour, Butter, Salt, Lemon Curd, Hot Pepper/Blueberry, Lavender, Bacon Butter, Cinnamon Honey Butter, Blackberries, ElderBerry, Apples, Red Raspberries, Figs, Orange, Ginger, Tangerine, Strawberry, Cherries, Cranberries, Peaches.",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 69,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 109,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 69, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 109, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 69,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 69,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "2ec81fcc-71bd-447b-af1f-cd507d25e616",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "British",
+          "dishId": "2f69cf99-e659-49f1-8441-0653af3af64a",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/6575caa8-755d-4b4c-98f8-281ff86c49a8.png",
+          "dishName": "Breakfast Sandwiches With Bagels",
+          "sequenceNo": 0,
+          "description": "Breakfast Sandwiches had its humble beginnings in 19th century London. Factory workers would have a cup of coffee and grab an on-the-go breakfast sandwich on their way to work. It made its way over to the USA, during the industrial revolution. Options:* GEM aka Genie English Muffin - English Muffins, Egg, Cheese (Swiss, American, Cheddar), Canadian Bacon or Bacon, Hollandaise** B.E.L.T. or SB.E.L.T.: Bagels, Bacon, Sausage-Bacon, Egg, Lettuce, Tomato*** O.A.P.L.T.: Bagels, Grilled Onion, Avocado, Portobello Mushrooms with Egg, Lettuce, Tomato.Buffet Style, will take 5-6 minutes per sandwich, with Breakfast Sandwich Maker.*PLEASE NOTE: BRUNCH is Saturdays & Sundays Only from 10 AM – 3 PM….No FRIDAY BRUNCH SERVICE*",
+          "ingredients": "English Muffin, Egg, American Cheese, Cheddar Cheese, Swiss Cheese, Bacon, Hollandaise, Butter, Cream, Lime Juice, Cayenne, Nutmeg, Salt, Pepper, Bagel",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "2f69cf99-e659-49f1-8441-0653af3af64a",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 56,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 91,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 56, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 91, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0a3d5be6-0c62-4830-9bf0-e227a2a8a90e.jpg",
+          "sortBy": 56,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 56,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cae63-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "French",
+          "dishId": "985c8b5a-fc7d-4916-9500-d8133febe1a1",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/99d87001-b77e-4fab-8827-dc1e626a4c87.png",
+          "dishName": "Baked Brie en Croûte with Honey, Dried Fruit, Pecans & Rosemary",
+          "sequenceNo": 0,
+          "description": "A creamy, earthy wheel of brie cheese, wrapped in phyllo dough and baked until golden brown and flaky. Gooey and bubbling hot on the inside, the melty brie pairs wonderfully with sweet-spicy pepper jelly (or the options below). A fun, interactive appetizer that makes a great start to brunch or a dinner party.  *B.E.A.R., **F.R.O.G., ***T.O.E., ****Traffic Jam *B.E.A.R.: Blackberries, ElderBerry, Apples, Red Raspberries **F.R.O.G.: Figs, Orange, Ginger, Tangerine ***T.O.E.: Tangerine, Orange, Elderberry ****Traffic Jam: Strawberry, Raspberries, Cherries, Cranberries, Peaches (Brunch served on Weekends, 10 am - 3 pm only)",
+          "ingredients": "Brie, Phyllo Dough, Hot Pepper, Blueberry, Lavender, Blackberries, ElderBerry, Apples, Red Raspberries, Figs, Orange, Ginger, Tangerine, Orange, Elderberry, Strawberry, Cherries, Cranberries, Peaches",
+          "categoryId": "022c80df-d121-402b-a55e-6999bfa97542",
+          "categoryName": "Brunch",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "985c8b5a-fc7d-4916-9500-d8133febe1a1",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 8,
+              "price": 64.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 90,
+              "ingredients": "",
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 110,
+              "ingredients": "",
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 64.00, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 90, \"Portion\": 12, \"Ingredients\": \"\"}, {\"Price\": 110, \"Portion\": 16, \"Ingredients\": \"\"}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/7e1d1125-472e-48da-981b-b16728e8bf03.jpg",
+          "sortBy": 64.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 64.0,
+          "showPortion": 8,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    },
+    {
+      "category": "Dessert",
+      "dishList": [
+        {
+          "cuisineId": "f62cae63-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "French",
+          "dishId": "6846e069-0e68-4d35-a2eb-7ad72d0a3b55",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/97e86c3f-91bf-4b13-b8ed-dd04e1eaaa00.png",
+          "dishName": "Chocolate Mousse",
+          "sequenceNo": 0,
+          "description": "Chocolate mousse is always a good choice, anytime, after any meal. It is a deliciously rich, classical French dessert that is best served with freshly whipped cream and fresh berries. ",
+          "ingredients": "Semi-sweet Chocolate, Heavy cream, Sugar, Egg, Vanilla Extract, Butter, Strawberry, Mint, Blueberry",
+          "categoryId": "f690d19f-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Dessert",
+          "tagList": [],
+          "portionPriceJson": [
+            {
+              "portion": 4,
+              "price": 42.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 68.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 42.00, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 68.00, \"Portion\": 8, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/7e1d1125-472e-48da-981b-b16728e8bf03.jpg",
+          "sortBy": 42.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 42.0,
+          "showPortion": 4,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cbe17-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Desserts & Bakery",
+          "dishId": "f68b55e7-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/5614c0f8-b2a0-47d8-b2ef-2a07967895e7.jpg",
+          "dishName": "Chocolate Caramel Turtles",
+          "sequenceNo": 0,
+          "description": "Treat yourself to these addicting chocolate turtles. With whole pecans coated in a homemade salted caramel and dipped in a rich chocolate shell, these turtles are the perfect cap to any meal. ",
+          "ingredients": "Butter (Unsalted), Dark Chocolate, Heavy Cream, Milk Chocolate, Pecans, Salt, Sugar (Granulated), Vanilla Extract",
+          "categoryId": "f690d19f-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Dessert",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b55e7-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            },
+            {
+              "tagId": "f695f869-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b55e7-9690-11eb-bc89-0242ac120006",
+              "tagName": "Gluten Free",
+              "fileId": "f628f955-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/6e73ee4d-2dfe-4284-901a-135872bfcae2.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 41,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 48,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 54,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 61,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 67,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 74,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 80,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 109,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 116,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 122,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 129,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 135,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 142,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 148,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 155,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 41, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 48, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 54, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 61, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 67, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 74, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 80, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 109, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 116, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 122, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 129, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 135, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 142, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 148, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 155, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/35f80557-1585-422d-b0bc-ce1a709e343e.jpg",
+          "sortBy": 41,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 41,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    },
+    {
+      "category": "Entree",
+      "dishList": [
+        {
+          "cuisineId": "f62ca37c-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Indian",
+          "dishId": "f68af6e5-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/753f8375-cbe8-4651-8007-9feb2b8ca885.jpg",
+          "dishName": "Lentil Curry (Dal)",
+          "sequenceNo": 0,
+          "description": "Stewed lentils, or dal, are an integral part of Indian cuisine. To make this protein-packed dish, the lentils are slowly stewed until soft and tender with onions, tomatoes, and a vibrant array of Indian spices. Served over fluffy basmati rice to soak up the sauce, this simple entree is healthy delicious, and incredibly satisfying. ",
+          "ingredients": "Yellow or Red Lentils, Basmati Rice, Ghee, Yellow Onion, Red Onion, Dried Chilis, Garlic, Ginger, Tomato, Curry Leaves, Cumin, Turmeric Powder, Coriander, Garam Marsala, Bay Leaves, Salt, Black Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af6e5-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            },
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af6e5-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 40,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 45,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 57,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 68,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 74,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 102,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 113,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 119,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 124,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 130,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 136,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 141,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 40, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 45, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 51, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 57, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 68, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 74, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 102, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 113, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 119, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 124, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 130, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 136, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 141, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/becbe596-ce87-4d77-a0a1-e3abc07aef9e.jpg",
+          "sortBy": 40,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 40,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca11e-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Italian",
+          "dishId": "bb0559db-7868-4ae3-bed6-6748f6fca2a2",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/28b4b9d3-52d9-4318-bf6b-59d14d8178a3.png",
+          "dishName": "Skillet Mussels with Fennel, White Wine & Toast Points",
+          "sequenceNo": 0,
+          "description": "Mussels in broth, mussels in wine, so great, so tasty that divine brine! Fennel, green onions, shallots, cherry tomatoes, carrots, sun-dried tomatoes, thyme, and bay leaf take the flavor to the next level.  Dig a fork into the mussels to pull out the tender morsels and soak up the extra broth with a side of crispy, toasted baguette. ",
+          "ingredients": "Live Mussels, Ghee, Grape Seed Oil, Shallots, White Wine, Garlic, Bay Leaf, Thyme, Basil, Green Onions, Fennel, Carrots, Sun-Dried Tomatoes, Lemon, French Baguette, Salt, Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "bb0559db-7868-4ae3-bed6-6748f6fca2a2",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 40,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 45,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 56,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 68,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 73,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 101,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 112,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 118,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 124,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 129,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 135,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 140,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 40, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 45, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 51, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 56, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 68, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 73, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 101, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 112, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 118, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 124, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 129, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 135, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 140, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/a82f2a4f-80a7-4e8a-9d9f-10780c5f5321.jpg",
+          "sortBy": 40,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 40,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cae63-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "French",
+          "dishId": "8754f360-4a7b-4e6c-a27d-cfdbedb3557d",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/ef3d1bcb-f371-4b51-9557-075374244671.png",
+          "dishName": "Skillet Mussels with Toast points (Moules Mariniere or Moules Provencal )",
+          "sequenceNo": 0,
+          "description": "Mussels in broth, mussels in wine, so great, so tasty that divine brine! Moules Marinere (or Moules Provencal) is a dish reminiscent of sitting in an outdoor cafe somewhere in the south of France. This bright, elegant mussel dish pays homage to this classic French dish. Steamed with white wine, garlic, shallots, fresh herbs, green onions, and tomatoes. The mussels sit in a light, vibrant broth packed with incredible flavor. Dig a fork into the mussels to pull out the tender morsels and soak up the extra broth with a side of crispy, toasted baguette. ",
+          "ingredients": "Live Mussels, Ghee, Grape Seed Oil, Shallots, White Wine, Garlic, Bay Leaf, Thyme, Basil, Cherry Tomatoes, Green Onions, French Baguette, Salt, Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "8754f360-4a7b-4e6c-a27d-cfdbedb3557d",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 40,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 45,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 56,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 68,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 73,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 101,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 112,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 118,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 124,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 129,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 135,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 140,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 40, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 45, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 51, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 56, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 68, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 73, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 101, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 112, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 118, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 124, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 129, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 135, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 140, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/7e1d1125-472e-48da-981b-b16728e8bf03.jpg",
+          "sortBy": 40,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 40,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca960-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Thai",
+          "dishId": "80be02c8-c358-4f06-9775-a301ca3c01d7",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/544a2b2b-07a3-4428-aa19-6e7917e26ae9.png",
+          "dishName": "Thai Coconut Mussles with Lemongrass-Basil & Toast Points",
+          "sequenceNo": 0,
+          "description": "Mussels in broth, mussels in wine, so great, so tasty that divine brine! In this recipe, mussels are cooked in Thai-inspired style, with coconut milk, lemongrass, basil, and spices. Dig a fork into the mussels to pull out the tender morsels and soak up the flavorful coconut broth with a side of crispy, toasted baguette. ",
+          "ingredients": "Live Mussels, Ghee, Grape Seed Oil, Shallots, Ginger, Garlic, Lemongrass, Thai Basil, Unsweetened Coconut milk, White Wine, Rice Wine, Dry Sherry, Red Chillies, Thai Curry Paste, Lime, Red Peppers, Scallions, Lemon, French Baguette, Salt, Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "80be02c8-c358-4f06-9775-a301ca3c01d7",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 40,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 45,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 56,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 68,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 73,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 101,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 112,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 118,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 124,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 129,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 135,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 140,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 40, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 45, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 51, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 56, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 68, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 73, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 101, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 112, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 118, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 124, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 129, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 135, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 140, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/f7e2bfe4-286d-4b8d-a2ec-73c668093a80.jpg",
+          "sortBy": 40,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 40,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca37c-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Indian",
+          "dishId": "f0aac15d-8a1f-41e2-9f49-35f22f38354d",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/c2a85e83-ec34-4530-ae5a-851c11a40bcd.jpg",
+          "dishName": "Saffron Mussels Bisque with Basmati Rice & Naan",
+          "sequenceNo": 0,
+          "description": "Mussels in broth, mussels in wine, so great, so tasty that divine brine! Lots of fresh ingredients to get an explosion of flavors with this Indian-inspired Mussels curry which is further elevated with saffron. Dig a fork into the mussels to pull out the tender morsels and soak up the saffron curry with Basmati rice and Naan bread.",
+          "ingredients": "Live Mussels, Saffron, Coconut Oil, Ghee, Shallots, Garlic, Leeks, Heavy Cream, Honey, White Wine, Vegetable Stock, Fish Sauce, Red Peppers, Red Onions, Basmati Rice, Cashews, Golden Raisins, Cloves, Red Wine Vinegar, Cardamoms,  Collard Greens, Fenugreek, Scallions, Gluten-Free Flour, Naan, Salt, Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f0aac15d-8a1f-41e2-9f49-35f22f38354d",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 58,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 66,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 74,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 90,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 97,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 105,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 147,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 154,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 162,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 170,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 178,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 186,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 194,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 202,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 58, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 66, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 74, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 90, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 97, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 105, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 147, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 154, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 162, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 170, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 178, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 186, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 194, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 202, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/becbe596-ce87-4d77-a0a1-e3abc07aef9e.jpg",
+          "sortBy": 58,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 58,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca11e-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Italian",
+          "dishId": "f88f1c32-3128-4fa4-b0cd-d3da6b62ee91",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/eafb2ac0-ecde-474a-af48-6d1fffd5787a.png",
+          "dishName": "Garden Vegetable Risotto",
+          "sequenceNo": 0,
+          "description": "Meaty mushrooms, juicy cherry tomatoes, and wilted spinach with sweet peppers come together with creamy arborio rice to make this decadent vegetarian risotto. Butter and cheese are folded in at the end to give a rich finish to this truly indulgent dish. ",
+          "ingredients": "Arborio Rice, Butter (Unsalted), Wild Mushrooms, Sweet Peppers, Broccolini (Seasonal), Cherry Tomatoes, Onion (White), Parmesan (Shredded), Shallot, Spinach, Veggie Stock, White Wine",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f88f1c32-3128-4fa4-b0cd-d3da6b62ee91",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 69,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 75,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 82,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 88,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 95,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 101,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 147,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 153,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 160,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 166,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 172,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 179,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 185,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 192,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 62, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 69, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 75, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 82, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 88, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 95, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 101, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 147, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 153, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 160, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 166, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 172, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 179, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 185, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 192, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/a82f2a4f-80a7-4e8a-9d9f-10780c5f5321.jpg",
+          "sortBy": 62,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 62,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "f68f8124-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/165654c4-c533-4d82-a16e-5f3eeb769eb6.jpg",
+          "dishName": "Chicken Breast with Rice Pilaf and Glazed Green Beans with Almonds",
+          "sequenceNo": 0,
+          "description": "In this deliciously satisfying entrée, the chicken breast is generously seasoned with a handful of spices and oven-roasted until moist and juicy. Served alongside the tender chicken breast is a side of fluffy rice pilaf with carrots and onions, and crisp, honey-glazed green beans with toasted almonds. ",
+          "ingredients": "Black Pepper, Garlic Powder, Onion Powder, Salt, Carrots, Chicken Stock, Long Grain Rice, Onion (White), Almonds, Butter, Honey, Green Beans ",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68f8124-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 4,
+              "price": 68.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 110.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 68.00, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 110.00, \"Portion\": 8, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 68.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 68.0,
+          "showPortion": 4,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ce260-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "English",
+          "dishId": "f68af9c2-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/96be2466-a3f9-4c4b-94ff-d081317ea2e8.jpg",
+          "dishName": "Crispy Haddock in Lemon Butter Sauce with Creamy Leeks and Mustard infused Mash potato ",
+          "sequenceNo": 0,
+          "description": "Cripsy, flaky pan seared haddock comes together with rich mashed potatoes, creamy leeks, and a tangy lemon-butter sauce in this playful seafood entree. Note: If Haddock is unavailble, a similar whitefish such as cod, sole, or flounder will be used. ",
+          "ingredients": "Haddock (or other similar whitefish), Leeks, Potatoes, Mustard, Shallots, Lemons, Cream or Milk, Butter, White Wine, Flour, Salt & Pepper",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af9c2-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 4,
+              "price": 78.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 130.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 78.00, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 130.00, \"Portion\": 8, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/00f5eeed-176f-4402-a227-174cbc518771.jpg",
+          "sortBy": 78.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 78.0,
+          "showPortion": 4,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62ca960-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Thai",
+          "dishId": "f68b4655-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/232d1f97-bd50-40b7-adbc-e26b21a13c36.jpg",
+          "dishName": "Thai Curry with Coconut Ginger Shrimp",
+          "sequenceNo": 0,
+          "description": "Take your tastebuds to Thailand with this tantalizing red shrimp curry. The base of this dish is a vibrant red curry sauce, made with an exciting blend of Thai aromatics like lemongrass, lime leaves, ginger, and more. The coconut milk adds a creamy richness while lime and cilantro lend a fresh finish. ",
+          "ingredients": "Shrimp, Black Pepper, Brown Sugar, Cilantro, Coconut Milk, Fish Sauce, Galangal, Ginger (Fresh), Jalapeno, Kaffir Lime Leaves, Lemongrass, Lime, Olive Oil, Onion (Green), Red Curry Paste, Salt, Shiitake Mushrooms, Veggie Stock",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b4655-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            },
+            {
+              "tagId": "f695f57f-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b4655-9690-11eb-bc89-0242ac120006",
+              "tagName": "Dairy Free",
+              "fileId": "f628f8b1-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/56757f39-e881-4828-a0e7-ab17236d6843.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 59,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 71,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 83,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 95,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 119,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 130,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 170,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 182,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 194,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 206,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 218,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 230,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 242,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 253,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 59, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 71, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 83, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 95, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 119, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 130, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 170, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 182, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 194, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 206, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 218, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 230, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 242, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 253, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/f7e2bfe4-286d-4b8d-a2ec-73c668093a80.jpg",
+          "sortBy": 59,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 59,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "f68b54b2-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/042d967a-4ac3-41ed-96ee-60809ad51c24.jpg",
+          "dishName": "Pistachio Encrusted Salmon, Banana Jasmine Rice & Green Beans\u00A0",
+          "sequenceNo": 0,
+          "description": "This exciting entree elevates a tradtional salmon dish to delicious new heights. Coated in breadcrumbs and pistachio crusted, the salmon is pan-seared until crispy and golden brown on the outside and juicy and flaky in the middle. A side of sweet banana-infused rice and tender sauteed green beans tie together this amazing, well-rounded salmon dish. ",
+          "ingredients": "Salmon (Fresh), Banana, Black Pepper, Breadcrumbs, Butter (Unsalted), Dijon Mustard, Green Beans (Fresh), Honey, Jasmine Rice, Lemon, Olive Oil, Onion (White), Pistachio, Salt, Shallot, Veggie Stock",
+          "categoryId": "f690ccc3-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Entree",
+          "tagList": [
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b54b2-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 71,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 84,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 96,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 108,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 120,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 132,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 145,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 194,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 206,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 218,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 231,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 243,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 255,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 267,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 280,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 71, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 84, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 96, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 108, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 120, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 132, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 145, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 194, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 206, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 218, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 231, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 243, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 255, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 267, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 280, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 71,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 71,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    },
+    {
+      "category": "Soup",
+      "dishList": [
+        {
+          "cuisineId": "f62ca37c-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Indian",
+          "dishId": "f68b3ec1-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/f3d5d301-d568-4632-b360-7b5e8ed6bf77.jpg",
+          "dishName": "Red Lentil Soup (Masoor Dal)",
+          "sequenceNo": 0,
+          "description": "This hearty, protein-rich of soup of red lentils stewed with onions, tomatoes, and a variety of Indian spices is just as tasty as it is satisfying. ",
+          "ingredients": "Black Pepper, Celery, Chili Powder, Cilantro (Fresh), Clove, Coriander, Cumin, Garlic, Ginger (Fresh), Green Chilis, Lemon, Lentils, Mustard, Olive Oil, Onion (White), Salt, Tomato, Turmeric, Veggie Stock",
+          "categoryId": "f690db4a-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Soup",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b3ec1-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            },
+            {
+              "tagId": "f6960181-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b3ec1-9690-11eb-bc89-0242ac120006",
+              "tagName": "Protein",
+              "fileId": "f6290752-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/cc1e795d-2347-459c-aa8f-e07a07052cc8.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 40,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 45,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 51,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 57,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 62,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 68,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 74,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 102,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 107,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 113,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 119,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 124,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 130,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 136,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 141,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 40, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 45, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 51, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 57, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 62, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 68, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 74, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 102, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 107, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 113, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 119, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 124, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 130, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 136, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 141, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/becbe596-ce87-4d77-a0a1-e3abc07aef9e.jpg",
+          "sortBy": 40,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 40,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        },
+        {
+          "cuisineId": "f62cb8ad-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "American",
+          "dishId": "f68b423b-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/827bd6bf-cf86-42b9-bdf9-3138937980d4.jpg",
+          "dishName": "Sweet Potato & Roasted Red Pepper Bisque with Cashew Sour Cream",
+          "sequenceNo": 0,
+          "description": "This creamy, velvety sweet potato soup gets just a bright lift from white wine, a touch of spice from jalapenos, and a smoky backbone from the paprika. Finished with a rich cashew sour cream, this homey soup is an amazing comfort food dish. ",
+          "ingredients": "Potato (Sweet), Bell Pepper (Red), Bell Pepper (Yellow), Black Pepper, Garlic, Jalepeno, Onion (White), Salt, Smoked Paprika, Veggie Stock, White Wine, Sour Cream, Cashews",
+          "categoryId": "f690db4a-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Soup",
+          "tagList": [
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b423b-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            },
+            {
+              "tagId": "f6960249-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68b423b-9690-11eb-bc89-0242ac120006",
+              "tagName": "Soy Free",
+              "fileId": "f629089d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/4070b70e-aadd-4c4f-84de-9efca0ddecce.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 2,
+              "price": 36,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 3,
+              "price": 39,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 4,
+              "price": 43,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 5,
+              "price": 46,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 6,
+              "price": 50,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 7,
+              "price": 54,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 57,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 9,
+              "price": 83,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 10,
+              "price": 87,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 11,
+              "price": 90,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 12,
+              "price": 94,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 13,
+              "price": 97,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 14,
+              "price": 101,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 15,
+              "price": 105,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 16,
+              "price": 108,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 36, \"Portion\": 2, \"Ingredients\": null}, {\"Price\": 39, \"Portion\": 3, \"Ingredients\": null}, {\"Price\": 43, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 46, \"Portion\": 5, \"Ingredients\": null}, {\"Price\": 50, \"Portion\": 6, \"Ingredients\": null}, {\"Price\": 54, \"Portion\": 7, \"Ingredients\": null}, {\"Price\": 57, \"Portion\": 8, \"Ingredients\": null}, {\"Price\": 83, \"Portion\": 9, \"Ingredients\": null}, {\"Price\": 87, \"Portion\": 10, \"Ingredients\": null}, {\"Price\": 90, \"Portion\": 11, \"Ingredients\": null}, {\"Price\": 94, \"Portion\": 12, \"Ingredients\": null}, {\"Price\": 97, \"Portion\": 13, \"Ingredients\": null}, {\"Price\": 101, \"Portion\": 14, \"Ingredients\": null}, {\"Price\": 105, \"Portion\": 15, \"Ingredients\": null}, {\"Price\": 108, \"Portion\": 16, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/0834fb45-c7df-4cfd-a72d-a1a13c9cfff1.png",
+          "sortBy": 36,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 36,
+          "showPortion": 2,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    },
+    {
+      "category": "Vegetarian",
+      "dishList": [
+        {
+          "cuisineId": "f62ca11e-9690-11eb-bc89-0242ac120006",
+          "genieId": "f6b18d67-9690-11eb-bc89-0242ac120006",
+          "cuisine": "Italian",
+          "dishId": "f68af86b-9690-11eb-bc89-0242ac120006",
+          "imagePath": "https://dev.cookingenie.com/media/DishImage/35e4e05a-4020-4aa5-960b-e921285ab0ac.jpg",
+          "dishName": "Eggplant Caponata",
+          "sequenceNo": 0,
+          "description": "Caponata is a beloved Sicillian classic of eggplant slowly stewed until melt-in-your-mouth tender with onions, garlic, and tomatoes in an agridolce (sweet sour) sauce. This version is loaded with multi-colored peppers, crisp celery, and crunchy sunflower seeds, creating exciting layers of flavor, color, and texture. ",
+          "ingredients": "Garlic, Eggplant, Onion, Red Bell Pepper, Green Bell Pepper, Celery, Tomato, Olive Oil, Sunflower Seeds, Raisins, Parsley, Balsamic Vinegar, Salt, Black Pepper",
+          "categoryId": "f690da30-9690-11eb-bc89-0242ac120006",
+          "categoryName": "Vegetarian",
+          "tagList": [
+            {
+              "tagId": "f695f869-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af86b-9690-11eb-bc89-0242ac120006",
+              "tagName": "Gluten Free",
+              "fileId": "f628f955-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/6e73ee4d-2dfe-4284-901a-135872bfcae2.png"
+            },
+            {
+              "tagId": "f69604b2-9690-11eb-bc89-0242ac120006",
+              "dishId": "f68af86b-9690-11eb-bc89-0242ac120006",
+              "tagName": "Vegetariann",
+              "fileId": "f6290c9d-9690-11eb-bc89-0242ac120006",
+              "filePath": "https://dev.cookingenie.com/media/TagImage/273994a3-e574-4895-8bea-f0770dae46e6.png"
+            }
+          ],
+          "portionPriceJson": [
+            {
+              "portion": 4,
+              "price": 54.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            },
+            {
+              "portion": 8,
+              "price": 88.0,
+              "ingredients": null,
+              "isFilteredPortion": false,
+              "isCartPortion": false
+            }
+          ],
+          "portionPrice": "[{\"Price\": 54.00, \"Portion\": 4, \"Ingredients\": null}, {\"Price\": 88.00, \"Portion\": 8, \"Ingredients\": null}]",
+          "totalDish": 31,
+          "cuisineImagePath": "https://dev.cookingenie.com/media/Cuisine/a82f2a4f-80a7-4e8a-9d9f-10780c5f5321.jpg",
+          "sortBy": 54.0,
+          "email": "ldenny7037@yopmail.com",
+          "phoneNumber": "0743142378",
+          "showPrice": 54.0,
+          "showPortion": 4,
+          "cartDetailId": null,
+          "selectedCartPrice": 0,
+          "selectedCartPortion": 0,
+          "genieName": "LaMont Denny",
+          "genieImagePath": "https://dev.cookingenie.com/media/GenieImage/170b67d7-03ac-422a-9578-5155c711620e.jpg",
+          "rating": 4.8,
+          "reviewCount": 10,
+          "nextSchedule": "2022-09-09T00:00:00",
+          "firstName": "LaMont",
+          "lastName": "Denny",
+          "isSelected": false
+        }
+      ]
+    }
+  ]
+}

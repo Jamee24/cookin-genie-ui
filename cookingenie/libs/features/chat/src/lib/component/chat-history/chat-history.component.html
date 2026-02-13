@@ -1,0 +1,254 @@
+<section class="chatHistoryWrapper" [ngClass]="{'chatwrapper--mobile': hasMobileView}" #chatContainer (scroll)="onScrollChatContainer()">
+  <div class="start_conversation tw-flex tw-h-full tw-text-center" *ngIf="chatMessages?.chatList?.length === 0">
+    <div class="_block tw-text-center profile_img">
+      <div class="tw-inline-block _block_svg">
+        <img src="./assets/images/illustrations/no_chat.png" alt="start-conversation" class="img-fluid">
+      </div>
+    </div>
+    <div class="welcome_msg">
+      <div [ngSwitch]="model.orderStatus">
+        <h5 class="welcome_note tw-mt-3" *ngSwitchCase="OrderStatusTypeIds.upcoming">Start a Conversation</h5>
+        <h6 class="tw-font-semibold tw-text-lg tw-mt-2" *ngSwitchCase="OrderStatusTypeIds.completed">
+          Order completed. <br>
+          <span class="tw-text-sm tw-text-grey-400 tw-block">View past messages. You are unable to send or receive new messages.</span>
+        </h6>
+        <h6 class="tw-font-semibold tw-text-lg tw-mt-2" *ngSwitchCase="OrderStatusTypeIds.cancelled">
+          Order cancelled.
+          <span class="tw-text-sm tw-text-grey-400 tw-block">You are unable to send or receive new messages</span>
+        </h6>
+        <span *ngSwitchDefault></span>
+      </div>
+    </div>
+  </div>
+  <div class="chatHistoryWrapper__body" *ngIf="chatMessages?.chatList?.length > 0">
+    <ng-container *ngFor="let chat of chatMessages.chatList | groupBy : 'messageSendDate'; let i = index; let first = first">
+      <div class="tw-flex tw-justify-center tw-mb-3">
+        <label class="date tw-rounded-full tw-bg-stone-900 tw-py-1 tw-px-4 tw-text-center tw-text-base tw-text-white tw-font-medium">{{chat.key | niceDateFormat}}</label>
+      </div>
+      <ng-container *ngFor="let msg of chat.value">
+        <div class="tw-flex tw-mb-3" [ngClass]="{'tw-justify-start':!msg.isLoggedInUserSeneder, 'tw-justify-end':msg.isLoggedInUserSeneder}">
+          <div class="message--container" [ngClass]="{'message--container--other':!msg.isLoggedInUserSeneder, 'message--container--sender':msg.isLoggedInUserSeneder}">
+            <div class="message--block tw-mb-1">
+              <ng-container *ngIf="msg.extension">
+                <div class="message--imageContainer" *ngIf="!checkHasFileType(msg)">
+                  <div class="message--imageBlock">
+                    <img [src]="msg.filePath" [alt]="msg?.fileName" class="tw-block tw-w-full tw-h-full tw-object-contain">
+                  </div>
+                  <a href="javascript:void(0);" class="hover:tw-text-primary-500" (click)="downloadMediaQuickView(msg);">
+                    <!-- [ngClass]="!msg.isLoggedInUserSeneder ? 'tw-order-1' : ''" -->
+                    <i-icon name="download"></i-icon>
+                  </a>
+                </div>
+                <div class="message--fileContainer" *ngIf="checkHasFileType(msg)">
+                  <div class="tw-flex tw-items-start tw-gap-3">
+                    <i-icon name="file-{{ext}}" [height]="'tw-h-10'" [width]="'tw-w-10'" class="tw-text-stone-500"></i-icon>
+                    <div class="tw-text-left">
+                      <h6 class="tw-mb-1 tw-text-sm tw-font-semibold tw-break-words tw-text-stone-900">{{msg?.displayName}}{{msg?.extension}}</h6>
+                      <span class="tw-block tw-text-stone-300 tw-text-xs">{{msg?.actualSize}}</span>
+                    </div>
+                    <a href="javascript:void(0)" class="hover:tw-text-primary-500" (click)="downloadMediaQuickView(msg)">
+                      <i-icon name="download"></i-icon>
+                    </a>
+                  </div>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="msg.message">
+                <p class="message--text tw-mb-0">{{msg.message}}</p>
+              </ng-container>
+            </div>
+            <span class="tw-block tw-text-xs tw-text-stone-500"
+              [ngClass]="{'tw-text-left':!msg.isLoggedInUserSeneder,'tw-text-right':msg.isLoggedInUserSeneder}">{{msg.messageSendTime | date:'shortTime'}}</span>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</section>
+
+<!-- message -->
+<!-- <div class="tw-w-full px-5 flex tw-flex-col tw-justify-between">
+  <div class="tw-flex tw-flex-col tw-mt-5 tw-overflow-y-auto tw-overflow-x-hidden" style="height: calc(71Vh - 65px)" *ngIf="chatMessages?.chatList?.length > 0">
+    <ng-container *ngFor="let chat of chatMessages.chatList | groupBy : 'messageSendDate'; let i = index; let first = first">
+      <div class="tw-flex tw-justify-center tw-mb-3">
+        <label class="date tw-rounded-full tw-bg-stone-900 tw-py-1 tw-px-4 tw-text-center tw-text-base tw-text-white tw-font-medium">{{chat.key | niceDateFormat}}</label>
+      </div>
+
+      <div class="tw-flex tw-justify-end tw-mb-4">
+        <div class="tw-mr-2 tw-py-3 tw-px-4 tw-bg-secondary-100 tw-rounded-xl  tw-text-stone-900">
+          Welcome to group everyone !
+        </div>
+      </div>
+      <div class="tw-flex tw-justify-start tw-mb-4">
+        <div class="tw-ml-2 tw-py-3 tw-px-4 tw-bg-stone-100 tw-rounded-xl  tw-text-stone-900">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat
+          at praesentium, aut ullam delectus odio error sit rem. Architecto
+          nulla doloribus laborum illo rem enim dolor odio saepe,
+          consequatur quas?
+        </div>
+      </div>
+      <div class="tw-flex tw-justify-end mb-4">
+        <div>
+          <div class="tw-mr-2 tw-py-3 tw-px-4 tw-bg-secondary-100 tw-rounded-xl  tw-text-stone-900">
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+            Magnam, repudiandae.
+          </div>
+
+          <div class="tw-mt-4 tw-mr-2 tw-py-3 tw-px-4 tw-bg-secondary-100 tw-rounded-xl tw-text-stone-900">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Debitis, reiciendis!
+          </div>
+        </div>
+      </div>
+      <div class="tw-flex tw-justify-start tw-mb-4">
+        <div class="tw-ml-2 tw-py-3 tw-px-4 tw-bg-stone-100 tw-rounded-xl tw-ext-white">
+          happy holiday guys!
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+end message -->
+<!-- <div class="tw-flex tw-justify-center tw-items-center tw-h-[70vh]" *ngIf="chatMessages?.chatList?.length === 0">
+  <div class="tw-text-center">
+    <div class="tw-mb-2 tw-mt-3.5 -tw-mx-6 ">
+      <span _ngcontent-serverapp-c107="" class="imgBlk">
+        <i-icon height="tw-h-[132px]" width="tw-w-[132px]" class="img-fluid  tw-rounded-full" name="start-conversation"></i-icon>
+      </span>
+    </div>
+    <div class="tw-mt-5">
+      <h5 class="tw-text-2xl tw-leading-8 tw-mb-1 max-md:tw-text-base tw-font-semibold tw-text-slate-600">Start a Conversation</h5>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- <section class="chatwrapper" [ngClass]="{'chatwrapper--mobile': hasMobileView}" #chatContainer (scroll)="onScrollChatContainer()">
+  <div class="start_conversation d-flex h-100 text-center">
+    <div class="_block text-center profile_img">
+      <div class="_block_svg">
+        <img src="./assets/images/pages/chat/start-conversation.svg" alt="start-conversation" class="img-fluid">
+      </div>
+    </div>
+    <div class="welcome_msg">
+      <ng-container >
+        <h5 class="welcome_note fw600 mb-0 mt-2">Start a Conversation</h5>
+      </ng-container>
+      <h6 class="fw600 mb-0 mt-2" >Order completed. <br> View past messages. You are unable to send or receive new messages.</h6>
+      <h6 class="fw600 mb-0 mt-2" >Order cancelled. <br> You are unable to send or receive new messages</h6>
+    </div>
+  </div>
+  <div class="chat_history" >
+    <div class="card-body msg_card_body">
+      <ng-container *ngFor="let chat of chatMessages.chatList | groupBy : 'messageSendDate'; let i = index; let first = first">
+        <div class="row date_status gutters-7 align-items-center" [ngClass]="{'pt-0': first}">
+          <div class="col">
+            <span>
+              <hr>
+            </span>
+          </div>
+          <div class="col-auto">
+            <p class="mb-0">{{chat.key | niceDateFormat}}</p>
+          </div>
+          <div class="col">
+            <span>
+              <hr>
+            </span>
+          </div>
+        </div>
+
+        <div class="d-flex mb-4" *ngFor="let msg of chat.value" [ngClass]="{'justify-content-start':!msg.isLoggedInUserSeneder,'justify-content-end':msg.isLoggedInUserSeneder}">
+
+          <ng-container >
+            <div class="img_cont_msg">
+              <img [src]="msg.senderProfile?msg.senderProfile:'./assets/images/default/user.jpg'" class="rounded-circle user_img_msg">
+            </div>
+          </ng-container>
+          <div class="messageContainerBlock" [ngClass]="{'msg_cotainer':!msg.isLoggedInUserSeneder, 'msg_cotainer_send':msg.isLoggedInUserSeneder}">
+
+            <ng-container *ngIf="msg.extension">
+              <div class="img_container" *ngIf="!checkHasFileType(msg)">
+                <div class="d-flex img_msg gutters-3">
+                  <div class="col-auto me-3" *ngIf="msg.isLoggedInUserSeneder">
+                    <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+                      <em class="icon-download-arrow"></em>
+                    </a>
+                  </div>
+                  <div class="col dishImageBlock" >
+                    <img [src]="msg.filePath" [alt]="msg?.fileName" class="img-fluid">
+                  </div>
+                  <div class="col-auto" >
+                    <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+                      <em class="icon-download-arrow"></em>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="file_container" *ngIf="checkHasFileType(msg)">
+                <div class="file">
+                  <div class="row gutters-5">
+                    <div class="col-auto">
+                      <span>
+                        <ng-container *ngIf="ext ==='pdf'">
+                          <img src="./assets/images/icons/PDF.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                        <ng-container *ngIf="ext ==='xlsx'">
+                          <img src="./assets/images/icons/xlsx.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                        <ng-container *ngIf="ext ==='xls'">
+                          <img src="./assets/images/icons/xls.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                        <ng-container *ngIf="ext ==='doc'">
+                          <img src="./assets/images/icons/doc.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                        <ng-container *ngIf="ext ==='docx'">
+                          <img src="./assets/images/icons/docx.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                        <ng-container *ngIf="ext ==='txt'">
+                          <img src="./assets/images/icons/txt.svg" alt="" class="file-icon" title="{{ext}}">
+                        </ng-container>
+                      </span>
+                    </div>
+                    <div class="col">
+                      <h6 class="mb-1 file_name">{{msg?.displayName}}{{msg?.extension}}</h6>
+                      <span class="file_size d-block">{{msg?.actualSize}}</span>
+                    </div>
+                    <div class="col-auto">
+                      <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+                        <em class="icon-download-arrow"></em>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </ng-container>
+            <ng-container *ngIf="msg.message !== ''">
+              <p class="_messageBody mb-0"> {{msg.message}}</p>
+            </ng-container>
+            <span [ngClass]="{'msg_time':!msg.isLoggedInUserSeneder,'msg_time_send':msg.isLoggedInUserSeneder}">{{msg.messageSendTime | date:'shortTime'}}</span>
+          </div>
+          <ng-container *ngIf="msg.isLoggedInUserSeneder">
+            <div class="img_cont_msg">
+              <img [src]="msg.senderProfile?msg.senderProfile:'./assets/images/default/user.jpg'" class="rounded-circle user_img_msg">
+
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<ng-template #templateQuickView>
+  <div class="modal-body">
+    <a href="javascript:void(0)" class="download" (click)="downloadMediaQuickView(quickViewModel)">
+      <em class="icon-download-arrow"></em>
+    </a>
+    <a href="javascript:void(0);" class="closeButton close pull-right" aria-label="Close" >
+      <em class="icon-close"></em>
+    </a>
+    <div class="dishImageBlock">
+      <img [src]="quickViewModel?.filePath" alt="" class="img-fluid">
+    </div>
+  </div>
+</ng-template> -->

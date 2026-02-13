@@ -1,0 +1,21 @@
+<label class="addressCard" *ngIf="ctrlValue" [id]="'address_card_'+index">
+  <input
+    type="radio"
+    class="tw-absolute tw-opacity-0 tw-invisible"
+    [name]="name"
+    [disabled]="isDisabled"
+    [id]="'select_address_card_'+index"
+    [(ngModel)]="_selectedAddressId"
+    [value]="id"
+    (change)="onAddressChange(ctrlValue)">
+  <div class="cardBlock">
+    <i-icon [name]="addressIcon"
+      height="tw-h-6" width="tw-w-6"></i-icon>
+    <div class="tw-flex-1">
+      <h5>
+        {{ctrlValue.addressLine1}} {{ctrlValue.addressLine2}}, {{ctrlValue.city}},
+        {{ctrlValue.stateCode}} - {{ctrlValue.zipCode}}</h5>
+      <p>{{ctrlValue.specialInstruction ? ctrlValue.specialInstruction : 'N/A'}}</p>
+    </div>
+  </div>
+</label>

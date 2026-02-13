@@ -1,0 +1,163 @@
+@import './base';
+
+.text-green {
+  color: #545e62;
+}
+.ag_filterBlock {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto;
+  grid-column-gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+  p {
+    font-weight: 500;
+    color: #545e62;
+    font-size: 15px;
+  }
+}
+
+cursor {
+  cursor: pointer;
+}
+
+.admin_head {
+  margin-bottom: 10px;
+}
+
+.ag_filterIn {
+  display: grid;
+  grid-template-columns: 325px;
+  grid-template-rows: auto;
+}
+
+.alOrderBtn {
+  background: transparent;
+  border: 0px;
+  .fa {
+    color: #4bdfa9;
+    font-size: 20px;
+  }
+}
+
+.admin_body {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-column-gap: 0px;
+}
+
+p {
+  margin-bottom: 0px;
+}
+
+._filterDropdown {
+  display: $ib;
+  @include pos(r, null);
+
+  & > a {
+    display: $b;
+    border: 1px solid darken($white, 20%);
+    line-height: 44px;
+    background-color: $white;
+    @include padding(0 10);
+    @include radius(5px);
+  }
+
+  .dropdown-menu {
+    width: 700px;
+
+    @include media('<=1250px'){
+      width: 500px;
+    }
+
+    .form-group {
+      @include margin-bottom(25);
+
+      .control-label {
+        display: $b;
+        font-weight: 500;
+        @include margin-bottom(5);
+        @include fontsize(13);
+      }
+
+      .form-control {
+        height: 55px;
+        background-color: darken($white, 5%);
+        border-color: darken($white, 5%);
+
+        &:focus {
+          border-color: $theme;
+          background-color: $white;
+          @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+        }
+      }
+
+      ._dataPick {
+        @include pos(r, null);
+
+        .form-control {
+          @include padding-right(40);
+        }
+
+        em {
+          @include pos(ab, 15px 8px null null);
+          @include fontsize(24);
+          cursor: pointer;
+        }
+
+        .bsDrpContainer {
+          transform: translateX(0);
+          left: auto;
+          right: 0;
+        }
+      }
+    }
+
+    .filterButton {
+      height: 55px;
+      line-height: 53px;
+    }
+  }
+}
+
+._appliedFilter {
+  h6 {
+    @include fontsize(12);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  span {
+    color: $base-orange;
+    font-weight: 500;
+    display: $ib;
+    background-color: darken($white, 7%);
+    @include fontsize(11);
+    @include padding(4 7);
+    @include margin(5 5 5 0);
+    @include radius(2px);
+    @include display-flex(inline-flex);
+    @include align-items(center);
+
+    a {
+      color: darken($theme-grey, 10%);
+      @include fontsize(10);
+    }
+  }
+
+  .clearFilterButton {
+    color: $theme;
+    font-weight: 600;
+    display: $ib;
+    @include fontsize(15);
+
+    &:hover {
+      color: $base-danger;
+    }
+
+    em {
+      color: $base-danger;
+    }
+  }
+}

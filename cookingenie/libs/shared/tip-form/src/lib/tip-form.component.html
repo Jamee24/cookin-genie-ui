@@ -1,0 +1,39 @@
+<section class="tipFormWrapper">
+  <div class="">
+    <h5 class="tw-text-stone-900 tw-text-lg tw-font-semibold tw-leading-relaxed tw-mb-5" id="tip-section-title">Appreciate your chef</h5>
+  </div>
+  <div class="tw-inline-flex tw-flex-wrap tw-gap-4 tw-mb-4" *ngIf="tipCollection && tipCollection.length > 0">
+    <ng-container *ngFor="let item of tipCollection; let i = index">
+      <div class="tw-min-w-[120px]" [id]="'tip-section-tag-' + i">
+        <cg-toggle-tag [idPrefix]="'tip-tag'" [index]="i" class="tw-w-full tw-h-12" [label]="item.price + '%'" [id]="item.id" [selectable]="true" [selected]="item.isSelected || false"
+          (tagClicked)="onToggleTip($event)"></cg-toggle-tag>
+      </div>
+    </ng-container>
+    <div class="tw-min-w-[120px]">
+        <input type="text"
+        class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-h-12 tw-px-2 tw-py-2.5 tw-text-center tw-border tw-max-w-[125px] tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600 tw-text-sm tw-font-medium"
+        [ngClass]="{'tw-border-secondary-800 tw-bg-secondary-50': otherTipValue}" placeholder="Custom"
+        [(ngModel)]="otherTipValue" (ngModelChange)="onTipChange($event)" mask="percent.2" suffix="%" min="1" max="100" id="tip-custom-textbox" />
+    </div>
+    <div [hidden]="!showTipDeleteOption">
+      <button type="button" cgButton="alert" class="tw-self-center" [iconButton]="true" [size]="'xl'" (click)="DeleteConfirmationModal.openModal()" id="deleteTip">
+        <i-icon name="delete"></i-icon>
+      </button>
+    </div>
+  </div>
+  <p class="tw-text-stone-300 tw-text-sm tw-font-medium leading-snug" *ngIf="tipAmount > 0">*Tip amount <span class="tw-font-bold tw-text-secondary-500" id="tip-section-tipamount">{{tipAmount | currency}}</span> will be charged 48 hours after your order completion. You can make changes to the tip until then.</p>
+</section>
+
+
+<cg-dialog #DeleteConfirmationModal [dialogTitle]="''">
+  <div class="tw-text-center">
+    <h2 class="tw-text-2xl tw-text-stone-950 tw-mb-4 tw-font-bold">Delete Tip?</h2>
+    <p class="tw-text-base tw-text-stone-400">Are you sure you want to delete tip? This action cannot be undone.</p>
+  </div>
+  <ng-container footer>
+    <div class="tw-flex tw-gap-3 tw-justify-center tw-items-center tw-mt-4">
+      <button type="button" cgButton class="tw-min-w-[150px]" (click)="onConfirmDelete()" id="tip-confirmation-delete">Ok, Delete</button>
+      <button type="button" cgButton="secondary" class="tw-min-w-[150px]" (click)="DeleteConfirmationModal.closeModal()" id="tip-confirmation-cancel">Not now</button>
+    </div>
+  </ng-container>
+</cg-dialog>

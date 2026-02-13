@@ -1,0 +1,94 @@
+<div class="customizeChefSpecial">
+  <!-- <img class="tw-w-[786px] tw-h-[219px] tw-object-cover tw-rounded-3xl tw-my-3" [src]="!isImageError ? (comboDetail?.bannerImagePath || defaultImage) : defaultImage"
+    (error)="onImageError()" /> -->
+
+  <div class="tw-mb-1">
+    <h5 class="tw-text-stone-900 tw-text-[32px] tw-font-semibold !tw-leading-relaxed" id="chef-special-title">
+      {{ comboDetail?.comboName }}
+    </h5>
+    <p *ngIf="comboDetail && comboDetail.comboDescription" class="tw-text-stone-900 tw-text-[18px] tw-leading-[26px] tw-font-normal" id="chef-special-description">
+      <cg-read-more [text]="comboDetail.comboDescription" [clipLength]="200" [clipMaxLimit]="270"></cg-read-more>
+    </p>
+  </div>
+
+  <div *ngFor="let category of categories; let i = index" class="tw-pb-1 tw-relative">
+    <div class="tw-flex tw-items-center tw-gap-6 tw-py-5">
+      <h5 class="tw-text-2xl tw-leading-relaxed tw-font-semibold tw-text-stone-900">
+        <span id="chef-special-category-courseName">{{ category.courseName }}(s)</span> <span class="tw-text-lg tw-text-stone-400 tw-font-normal tw-italic">(select any <span
+            id="chef-special-category-noOfItemAllowed-{{i}}">{{ category.noOfItemAllowed}}</span>)</span>
+      </h5>
+      <span class="tw-text-slate-400">
+        <span *ngIf="category.price > 0"> Any extra dish costs <span id="chef-special-category-extra-price-{{i}}">{{ category.price |
+            currency:'USD':'symbol':'1.2-2'}}</span>/person.</span>
+      </span>
+    </div>
+    <div class="tw-flex tw-flex-col tw-gap-5">
+      <ng-container *ngFor="let dish of category.comboViewDishesDto; let j = index">
+        <div class="tw-flex tw-justify-between tw-gap-2.5 tw-bg-white tw-border tw-border-stone-100 tw-p-4 tw-rounded-2xl"
+          [ngClass]="{'tw-opacity-25 tw-cursor-not-allowed tw-select-none': dish.isDisabled }">
+          <div class="tw-shrink-0 tw-flex tw-flex-col tw-gap-2 tw-items-end tw-text-end">
+            <cg-checkbox [checked]="dish.isAlreadyInCart || dish.isAlreadyInOrder" [id]="'comboDish_' + i + '_' + j" [iconSize]="'large'" [disable]="dish.isDisabled || false"
+              (change)="toggleCheckbox($event, i, j)">
+            </cg-checkbox>
+          </div>
+          <div class="tw-flex-1">
+            <div class="tw-flex tw-flex-wrap tw-items-start tw-gap-2 tw-justify-between">
+              <h5 class="tw-text-xl tw-leading-none tw-mb-1.5 tw-font-semibold" id="chef-special-dish-name-{{i}}-{{j}}">
+                {{ dish.dishName }}
+              </h5>
+              <div *ngIf="dish.isAdditionalDish && category.price > 0" class="tw-font-normal tw-text-[13px] tw-inline-flex tw-items-center tw-gap-1">
+                <i-icon [name]="'info-filled'" [height]="'tw-h-4'" [width]="'tw-w-4'"></i-icon> Extra <span class="tw-font-semibold"
+                  id="chef-special-dish-extra-price-{{i}}-{{j}}">{{dish.price | currency:'USD':'symbol':'1.2-2'}}</span> per person
+              </div>
+            </div>
+
+            <p *ngIf="dish.description" class="tw-text-sm tw-leading-normal tw-font-normal tw-mb-1">
+              <cg-read-more [text]="dish.description" [clipLength]="190" [clipMaxLimit]="240" id="chef-special-dish-description-{{i}}-{{j}}"></cg-read-more>
+            </p>
+            <div *ngIf="dish.dishIngredients" class="tw-text-xs tw-text-stone-400 tw-leading-normal tw-font-normal tw-mb-1 tw-flex tw-flex-wrap tw-gap-1.5 tw-items-center"
+              id="chef-special-dish-ingredient-{{i}}-{{j}}">
+              <ng-container *ngFor="let ingredient of onChangeIngredientCollection(dish.dishIngredients); let last = last">
+                <span>{{ingredient}}</span> <span class="tw-h-1 tw-w-1 tw-rounded-full tw-bg-stone-200" *ngIf="!last">&nbsp;</span>
+              </ng-container>
+            </div>
+
+
+            <div class="tw-flex tw-gap-4">
+              <ng-container *ngIf="dish.isAlreadyInCart || dish.isAlreadyInOrder">
+                <button *ngIf="!dish.isEditInstruction" cgButton="link-alt" size="md" class="!tw-h-auto !tw-p-0" [id]="'comboInstructionAddUpdate'+ i + '_' + j"
+                  (click)="dish.isEditInstruction = !dish.isEditInstruction">
+                  <i-icon width="tw-w-5" height="tw-h-5" [name]="dish.tempInstruction ? 'edit' : 'plus'"></i-icon>
+                  {{dish.tempInstruction ? 'Edit Instruction' : 'Any Instructions?'}}
+                </button>
+              </ng-container>
+
+              <ng-container *ngIf="(dish.isAlreadyInCart || dish.isAlreadyInOrder) && dish.tempInstruction">
+                <button *ngIf="!dish.isEditInstruction" cgButton="link-alt" size="md" class="!tw-h-auto !tw-p-0" [id]="'comboInstructionRemove'+ i + '_' + j"
+                  (click)="removeInstruction(dish)">
+                  <i-icon width="tw-w-5" height="tw-h-5" name="delete"></i-icon>
+                  Remove
+                </button>
+              </ng-container>
+            </div>
+            <div *ngIf="dish.isEditInstruction" class="tw-flex tw-flex-col tw-gap-6 tw-items-end tw-mt-2">
+              <textarea #instructionCtrl="ngModel" [(ngModel)]="dish.tempInstruction" required cgNoWhitespaceOnly placeholder="Any special requests for this dish?"
+                class="tw-w-full tw-border tw-border-stone-300 tw-rounded-xl tw-p-3" id="chef-special-instruction-input-{{i}}-{{j}}">
+              </textarea>
+
+              <div class="tw-inline-flex tw-gap-5">
+                <button cgButton="link" size="md" (click)="cancelInstructionUpdate(dish)" [id]="'comboInstructionCancel'+ i + '_' + j">
+                  Cancel
+                </button>
+                <button cgButton="primary" size="md" class="tw-min-w-32" [disabled]="!!instructionCtrl.invalid" [id]="'comboInstructionSave'+ i + '_' + j"
+                  (click)="addUpdateItemInstruction(dish.tempInstruction, dish.dishId)">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

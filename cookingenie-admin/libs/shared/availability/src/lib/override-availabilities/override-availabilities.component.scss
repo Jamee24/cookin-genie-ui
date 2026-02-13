@@ -1,0 +1,58 @@
+@import './base';
+
+.overrideAvailability {
+  .overrideTable {
+    border: none;
+    tbody {
+      tr {
+        &:hover {
+          td {
+            background-color: rgba($black, 0.02);
+          }
+        }
+        td {
+          @include padding(8 5);
+          border: none;
+          vertical-align: top;
+          &:last-child {
+            text-align: right;
+          }
+
+          h6 {
+            padding: 5px 0;
+            // &._time{
+            //   display: flex;
+            //   align-items: center;
+            //   & > span{
+            //     flex: 1;
+            //   }
+            // }
+            &._unavailable {
+              color: #aaa;
+              font-weight: 400;
+            }
+          }
+
+          .remove {
+            height: 28px;
+            width: 28px;
+            padding: 5px;
+            color: #555;
+            border: none;
+            background-color: transparent;
+            outline: none;
+            box-sizing: none;
+            transition: all 0.4s;
+            &:hover {
+              color: #ef6125;
+            }
+            & > svg {
+              height: 18px;
+              width: 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

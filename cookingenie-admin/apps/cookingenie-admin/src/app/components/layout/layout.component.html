@@ -1,0 +1,23 @@
+<mat-sidenav-container class="matSidenavContainer">
+  <mat-sidenav
+    #sidenav
+    [mode]="mode"
+    [opened]="opened"
+    class="matSidenavWrapper"
+    [fixedInViewport]="fixedOption.fixed"
+    [fixedTopGap]="fixedOption.top"
+    [fixedBottomGap]="fixedOption.bottom"
+  >
+    <app-sidebar [identityDataModel]="identityData"></app-sidebar>
+  </mat-sidenav>
+  <mat-sidenav-content class="matMainContainer">
+    <main class="mainLayoutWrapper" id="myAdmin_div">
+      <div class="bodyLayoutWrapper">
+        <router-outlet></router-outlet>
+      </div>
+      <div class="foot_lay">
+        <app-admin-footer></app-admin-footer>
+      </div>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

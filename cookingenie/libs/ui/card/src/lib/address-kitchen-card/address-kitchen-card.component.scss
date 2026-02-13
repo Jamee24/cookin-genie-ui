@@ -1,0 +1,9 @@
+.addressCard {
+  @apply tw-relative tw-block tw-bg-white tw-rounded-xl tw-border tw-border-stone-100 tw-py-5 tw-px-4 tw-min-h-full;
+  &_block {
+    @apply tw-relative tw-flex tw-gap-2 tw-items-start;
+  }
+  &_kitchen{
+    @apply tw-border-t tw-border-stone-100 tw-pt-2 tw-pl-7 tw-mt-1.5;
+  }
+}

@@ -1,0 +1,129 @@
+<div class="up_addres_tabs" *ngIf="address.length > 0">
+  <p>{{ item | address }}</p>
+  <table class="admin_BordTable customerAddressTable" aria-describedby="Customer Table Listing">
+    <thead>
+      <tr>
+        <th scope="col">Address</th>
+        <th scope="col" style="width: 100px">Action</th>
+        <th scope="col" class="ad_tw45 w60"></th>
+      </tr>
+    </thead>
+
+    <ng-container *ngIf="address.length > 0; else noRecordFound">
+      <tbody *ngFor="let customer of address; let i = index" [ngClass]="{ trBodyActive: trFlag == i }">
+        <tr>
+          <td [id]="'customer_address_'+i">{{ customer | address }}</td>
+          <td>
+            <ng-container>
+              <button mat-icon-button [matMenuTriggerFor]="menu" [id]="'customer_address_options_'+i">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="addKitchen(customer.addressId)" id="customer_address_add_details_{{i}}">
+                  <mat-icon>cloud_upload</mat-icon>
+                  <span>Add Images/Accessories</span>
+                </button>
+              </mat-menu>
+            </ng-container>
+          </td>
+          <td>
+            <button *ngIf="trFlag != i" (click)="toggleTrFun(i, customer.addressId)" class="ad_colp_btn mt-2" 
+            id="customer_address_show_more_{{i}}">
+              <mat-icon>add</mat-icon>
+            </button>
+            <button *ngIf="trFlag == i" (click)="toggleTrFun(-1, null)" class="ad_colp_btn mt-2" id="customer_address_show_less_{{i}}">
+              <mat-icon>remove</mat-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="trFlag == i">
+          <div class="trItem" colspan="3">
+            <div class="kitchenAltDataWrap">
+              <h6>Address Instruction:</h6>
+              <div class="_content">
+                <label [id]="'customer_address_instruction_'+i">
+                  {{ customer.specialInstruction }}
+                </label>
+                <a href="javascript:void(0);" class="color-brown fw600 ms-1 p-1" container="body" containerClass="popOverWidthnew" [popover]="AddressinstructionPopover"
+                  #addressInstructionPop="bs-popover" [outsideClick]="true" (onShown)="onShownAddressInstruction(customer.specialInstruction)"
+                  (onHidden)="onHideAddressInstruction(customer)" id="add_instruction_{{i}}">
+                  <span [tooltip]="customer.specialInstruction ? 'Edit Instruction' : 'Add Instruction'">
+                    <em class="icon-edit-icon"></em>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="trItem mt-3" colspan="3">
+            <div class="kitchenAltDataWrap">
+              <h6 class="mt-2">Kitchen Accessories:</h6>
+              <div class="_content">
+                <ng-container *ngIf="!loadingAccessories; else loadingTemp">
+                  <ng-container *ngIf="kitchenAccessories">
+                    <ng-container *ngFor="let item of kitchenAccessories; let j = index">
+                      <label class="accessoriesBadge mb-2 me-2" [for]="'address_'+i+'_kitchenAccessories_'+j">
+                        <span class="ibv">{{ item }}</span>
+                      </label>
+                    </ng-container>
+                  </ng-container>
+                  <ng-container *ngIf="kitchenAccessories.length === 0">
+                    <span class="mt-2 d-inline-block">N/A</span>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </tr>
+
+      </tbody>
+    </ng-container>
+    <ng-template #noRecordFound>
+      <tr *ngIf="address.length == 0">
+        <td colspan="8" class="px-0">
+          <div class="noRecordFoundWrapper text-center">
+            <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+            <h5 class="mb-0 mt-4">No Data Found</h5>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </table>
+</div>
+
+<section class="asideLayoutWrapper" *ngIf="addKitchenBar" [@slideInOut] [ngClass]="{ open: addKitchenBar }">
+  <div class="asideLayoutWrap p-0">
+    <app-add-customer-kitchen-info (emitListRefresh)="recallapi()"></app-add-customer-kitchen-info>
+  </div>
+</section>
+
+
+<ng-template #noAccessoriesValuesTemp>
+  <span class="ps-2">N/A</span>
+</ng-template>
+
+
+<ng-template #AddressinstructionPopover>
+  <div class="form-group mb-3">
+    <textarea class="form-control instructiontext fontsize-14" name="instruction" maxlength="600" [(ngModel)]="tempAddressInstruction" placeholder="Enter address instruction" id="input_address_instruction"
+      rows="5" cols="100"></textarea>
+  </div>
+  <div class="row gutters-5 justify-content-end">
+    <div class="col-auto">
+      <button type="button" class="button button-danger button-border button-xs button-min-100 px-2 fw500" (click)="addressInstructionPop.hide()" id="cancel_btn">
+        Cancel
+      </button>
+    </div>
+    <div class="col-auto">
+      <button type="button" class="button button-orange button-xs button-min-100 px-2 fw500" id="save_btn" (click)="updateAddressInstruction(customer)">
+        Save
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+
+<ng-template #loadingTemp>
+  <ng-container *ngFor="let item of [].constructor(5)">
+    <app-skeleton-loader [width]="'120px'" class="me-2"></app-skeleton-loader>
+  </ng-container>
+</ng-template>

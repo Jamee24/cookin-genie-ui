@@ -1,0 +1,232 @@
+<div class="ad_filter_order" (click)="filtterToggle()" id="filter_orders">
+  <i class="fa fa-filter" aria-hidden="true"></i>
+  <span>Filter Orders</span>
+</div>
+
+<div class="a_filter_option_block" [hidden]="!filterAdmin">
+  <div class="a_filter_option shadow-sm">
+    <form [formGroup]="filterFormAdmin" (ngSubmit)="onSubmit()">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-4">
+            <p class="afilt_head">By Date:</p>
+            <div class="form-group mb-3">
+              <label for="from">From</label>
+
+              <div class="input_ic_date">
+                <div>
+                  <input
+                    [bsConfig]="bsConfig"
+                    type="text"
+                    class="form-control form-control-sm"
+                    formControlName="FromDate"
+                    readonly="readonly"
+                    autocomplete="off"
+                    id="from"
+                    bsDatepicker
+                    #dp="bsDatepicker"
+                  />
+                </div>
+                <span (click)="dp.show()">
+                  <img src="./assets/images/date-calendar.png" alt="date"
+                /></span>
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label for="toDate">To</label>
+
+              <div class="input_ic_date">
+                <div>
+                  <input
+                    [bsConfig]="bsConfig"
+                    type="text"
+                    class="form-control form-control-sm"
+                    formControlName="Todate"
+                    readonly="readonly"
+                    autocomplete="off"
+                    id="toDate"
+                    bsDatepicker
+                    #dpto="bsDatepicker"
+                  />
+                </div>
+                <span (click)="dpto.show()">
+                  <img src="./assets/images/date-calendar.png" alt="date"
+                /></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <p class="afilt_head">By Cooking Date:</p>
+            <div class="form-group mb-3">
+              <label for="from">From</label>
+
+              <div class="input_ic_date">
+                <div>
+                  <input
+                    [bsConfig]="bsConfig"
+                    type="text"
+                    class="form-control form-control-sm"
+                    formControlName="CookingFromDate"
+                    readonly="readonly"
+                    autocomplete="off"
+                    id="Cookingfrom"
+                    bsDatepicker
+                    #cdp="bsDatepicker"
+                  />
+                </div>
+                <span (click)="cdp.show()">
+                  <img src="./assets/images/date-calendar.png" alt="date" />
+              </span>
+              </div>
+            </div>
+            <div class="form-group mb-3">
+              <label for="toDate">To</label>
+
+              <div class="input_ic_date">
+                <div>
+                  <input
+                    [bsConfig]="bsConfig"
+                    type="text"
+                    class="form-control form-control-sm"
+                    formControlName="CookingToDate"
+                    readonly="readonly"
+                    autocomplete="off"
+                    id="CookingtoDate"
+                    bsDatepicker
+                    #cdpto="bsDatepicker"
+                  />
+                </div>
+                <span (click)="cdpto.show()">
+                  <img src="./assets/images/date-calendar.png" alt="date"
+                /></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p class="afilt_head">By Status:</p>
+            <div class="custom-control1 custom-radio1 mb-2 mt-3">
+              <input
+                type="radio"
+                id="success"
+                name="Status"
+                value="24"
+                formControlName="Status"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="success"
+                >Completed</label
+              >
+            </div>
+            <div class="custom-control1 custom-radio1 mb-2">
+              <input
+                type="radio"
+                id="Pending"
+                name="Status"
+                value="22"
+                formControlName="Status"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="Pending"
+                >Upcoming</label
+              >
+            </div>
+            <div class="custom-control1 custom-radio1 mb-2">
+              <input
+                type="radio"
+                id="Refund"
+                name="Status"
+                value="23"
+                formControlName="Status"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="Refund"
+                >Ongoing</label
+              >
+            </div>
+            <div class="custom-control1 custom-radio1 mb-2">
+              <input
+                type="radio"
+                id="Cancel"
+                name="Status"
+                value="25"
+                formControlName="Status"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="Cancel"
+                >Cancelled</label
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p class="afilt_head">By Marketing Channel:</p>
+            <div class="custom-control1 custom-radio1 mb-2 mt-3">
+              <input
+                type="radio"
+                id="flyer1"
+                name="Mode"
+                value="flyer1"
+                formControlName="Mode"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="flyer1"
+                >Flyer 1</label
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p class="afilt_head">By ACK Status:</p>
+            <div class="row mt-3">
+              <div class="col-md-6">
+            <div class="custom-control1 custom-radio1">
+              <input
+                type="radio"
+                id="Acknowledged"
+                name="ackStatus"
+                [value]="true"
+                formControlName="ackStatus"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="Acknowledged"
+                >Yes</label
+              >
+            </div>  </div>
+            <div class="col-md-6"><div class="custom-control1 custom-radio1">
+              <input
+                type="radio"
+                id="UnAcknowledged"
+                name="ackStatus"
+                [value]="false"
+                formControlName="ackStatus"
+                class="custom-control-input1"
+              />
+              <label class="custom-control-label1 ps-2" for="UnAcknowledged"
+                >No</label
+              >
+            </div>  </div>
+          </div>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-12">
+            <button
+              class="btn btn-sm btn-outline-secondary me-3"
+              (click)="reset()"
+              id="reset_order_filter"
+            >
+              Reset
+            </button>
+            <button
+              class="btn btn-sm btn-primary px-4"
+              type="submit"
+              [disabled]="filterFormAdmin.status === 'INVALID'"
+              id="apply_order_filter"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

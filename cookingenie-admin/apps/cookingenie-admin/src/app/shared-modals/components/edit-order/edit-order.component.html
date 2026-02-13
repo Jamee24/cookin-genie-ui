@@ -1,0 +1,1674 @@
+<section
+  class="editOrderModal"
+  [ngClass]="{ editOrderModalMobile: isMobileView }"
+>
+  <ng-container *ngIf="isMobileView">
+    <app-header-title [pageTitle]="'Edit Order'"></app-header-title>
+  </ng-container>
+  <div class="editOrderModal__header" *ngIf="!isMobileView">
+    <div class="row gutters-5 align-items-center" *ngIf="!hideGenieInfo">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="closeButton"
+          (click)="closeComponent()"
+          id="close_dialog"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h2 class="mb-0">Edit Order</h2>
+      </div>
+    </div>
+    <div class="row gutters-5 align-items-center" *ngIf="hideGenieInfo">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="closeButton"
+          (click)="backtomenu()"
+          id="back_to_menu"
+        >
+          <em class="icon-arrow-prev p-t4"></em>
+        </a>
+      </div>
+      <div class="col">
+        <h2 class="mb-0">Edit Order</h2>
+      </div>
+    </div>
+  </div>
+  <div
+    class="editOrderModal__body flex-fill pb-2"
+    [ngClass]="{ 'px-0': isMobileView, fixedheight: bodyheight }"
+  >
+    <ng-container *ngIf="orderDetail; else fakeLoaderTemp">
+      <div
+        class="editOrderModal__genieInfo mb-4"
+        *ngIf="!hasPaymentOnCard && !hideGenieInfo"
+      >
+        <h6 class="editOrderModal__sectionTitle mb-3">Genie Info</h6>
+        <div class="row gutters-5 align-items-center">
+          <div class="col-auto">
+            <div class="editOrderModal__genieInfoImage text-center">
+              <span class="mx-auto">
+                <img
+                  [src]="
+                    orderDetail?.imagePath != null &&
+                    orderDetail?.imagePath != ''
+                      ? orderDetail?.imagePath
+                      : './assets/images/defaul_user.jpg'
+                  "
+                  class="img-fluid"
+                />
+              </span>
+            </div>
+          </div>
+          <div class="col">
+            <h3 id="edit_order_genie">{{ orderDetail?.chefName }}</h3>
+            <div class="tags">
+              <ng-container
+                *ngFor="let item of getCuisineNames | slice : 0 : 1;let i =index"
+              >
+                <span id="genie_cuisine_{{i}}">{{ item }}</span>
+              </ng-container>
+              <ng-container *ngIf="getCuisineNames?.length > 1">
+                <span>+{{ getCuisineNames?.length - 1 }}</span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-container *ngIf="!isMoreDishes || isMobileView">
+        <ng-container *ngIf="!hasPaymentOnCard">
+          <div
+            class="editOrderModal__dateTimeWrap editOrderModal__borderBottom py-4"
+          >
+            <app-date-time-slot
+              [genieId]="orderDetail?.chefId"
+              [data]="orderDetail"
+              (emitChanges)="handleDateTimeChange($event)"
+            ></app-date-time-slot>
+          </div>
+
+          <div
+            class="editOrderModal__addressWrap editOrderModal__borderBottom py-4"
+          >
+            <app-address-modal
+              [data]="orderDetail"
+              (emitChanges)="handleAddressChange($event)"
+            ></app-address-modal>
+          </div>
+
+          <div
+            class="editOrderModal__dietaryWrap editOrderModal__borderBottom py-4"
+          >
+            <div class="row">
+              <div class="col-12">
+                <div class="row gutters-5 mb-3">
+                  <div class="col">
+                    <h5 class="mb-0">Dietary Restrictions</h5>
+                  </div>
+                  <div class="col-auto">
+                    <ng-container
+                      *ngIf="hasEditDietary; else hasEditDietaryTemp"
+                    >
+                      <div class="row">
+                        <div class="col-auto">
+                          <label
+                            class="ch-radio ch-radio-border ch-radio-brown mb-0"
+                          >
+                            <input
+                              type="radio"
+                              name="toggle"
+                              [(ngModel)]="isDietary"
+                              [value]="true"
+                              (ngModelChange)="onChangeDietaryRestriction(true)"
+                              id="dietary_yes"
+                            />
+                            <span>Yes</span>
+                          </label>
+                        </div>
+                        <div class="col-auto">
+                          <label
+                            class="ch-radio ch-radio-border ch-radio-brown mb-0"
+                          >
+                            <input
+                              type="radio"
+                              name="toggle"
+                              [(ngModel)]="isDietary"
+                              [value]="false"
+                              (ngModelChange)="
+                                onChangeDietaryRestriction(false)
+                              "
+                              id="dietary_no"
+                            />
+                            <span>No</span>
+                          </label>
+                        </div>
+                      </div>
+                    </ng-container>
+                    <ng-template #hasEditDietaryTemp>
+                      <a
+                        href="javascript:void(0);"
+                        class="fw600 color-brown"
+                        (click)="editDietaryRestriction()"
+                        id="edit_dietary"
+                        >Edit</a
+                      >
+                    </ng-template>
+                  </div>
+                </div>
+
+                <div
+                  class="dietaryList"
+                  *ngIf="isDietary && !hasEditDietary; else updateDietaryTemp"
+                >
+                  <ng-container
+                    *ngFor="
+                      let item of dietaryCollection
+                        | filterByKeyBoolean : 'isSelected' : true; let index=index
+                    "
+                  >
+                    <label *ngIf="item.name != 'other'" id="dietary_{{index}}">{{
+                      item.name | titlecase
+                    }}</label>
+                    <div *ngIf="item.name == 'other'">
+                      <label class="fw400" id="dietary_other">
+                        <span class="fw500">{{ item.name | titlecase }}:</span>
+                        {{
+                          item?.otherDescription | slice : 0 : slicedCharText
+                        }}
+                        <ng-container
+                          *ngIf="item?.otherDescription?.length > sliceCount"
+                        >
+                          <ng-container *ngIf="slicedCharText <= sliceCount"
+                            >...
+                          </ng-container>
+                          <a
+                            href="javascript:void(0);"
+                            class="color-brown text-nowrap text-decoration-underline"
+                            (click)="
+                              showFullInstrucitonToggle();
+                              $event.stopPropagation()
+                            "
+                            id="show_more_otherDescription"
+                          >
+                            {{
+                              slicedCharText > sliceCount
+                                ? 'View Less'
+                                : 'View More'
+                            }}
+                          </a>
+                        </ng-container>
+                      </label>
+                    </div>
+                  </ng-container>
+
+                  <label
+                    *ngIf="
+                      (
+                        dietaryCollection
+                        | filterByKeyBoolean : 'isSelected' : true
+                      ).length == 0
+                    "
+                    >No dietary restriction is added</label
+                  >
+                </div>
+                <ng-template #updateDietaryTemp>
+                  <div class="dietaryForm" *ngIf="isDietary">
+                    <ul>
+                      <ng-container
+                        *ngFor="
+                          let item of dietaryCollection;
+                          let i = index;
+                          let last = last
+                        "
+                      >
+                        <li [ngClass]="{ lastList: last }">
+                          <label class="ch-checkbox ch-checkbox-bordered">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="item.isSelected"
+                              (ngModelChange)="onDietaryChange($event, item)"
+                              required
+                              id="dietary_{{i}}"
+                            />
+                            <span class="pl25">{{
+                              item.name | titlecase
+                            }}</span>
+                          </label>
+                          <div
+                            class="mt-2"
+                            *ngIf="item.name == 'other' && item.isSelected"
+                          >
+                            <textarea
+                              rows="4"
+                              class="form-control"
+                              placeholder="Please write down your dietary restrictions"
+                              name="other"
+                              [(ngModel)]="item.otherDescription"
+                              #other="ngModel"
+                              (ngModelChange)="onOtherValueChange($event)"
+                              required
+                              id="other_dietary"
+                            ></textarea>
+                            <div
+                              *ngIf="
+                                other.invalid &&
+                                (other.touched || other.dirty || submitted)
+                              "
+                            >
+                              <p
+                                class="text-danger errorMsg"
+                                *ngIf="other.errors.required"
+                              >
+                                Please write down your dietary restrictions
+                              </p>
+                            </div>
+                          </div>
+                        </li>
+                      </ng-container>
+                    </ul>
+                  </div>
+                  <div class="dietaryList" *ngIf="!isDietary">
+                    <label>No dietary restriction is added</label>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="editOrderModal__orderList editOrderModal__borderBottom py-4"
+            *ngIf="
+              orderDetail?.giftItemList && orderDetail?.giftItemList.length > 0
+            "
+          >
+            <h6 class="editOrderModal__sectionTitle mb-3">Order Gifts</h6>
+            <ng-container *ngFor="let item of orderDetail?.giftItemList;let index = index">
+              <div
+                class="row align-items-center"
+                [ngClass]="{
+                  'gutters-10': !isMobileView,
+                  'gutters-5': isMobileView
+                }"
+              >
+                <div class="col-auto">
+                  <span class="orderImage">
+                    <img
+                      [src]="item.imagePath"
+                      alt="item.giftName_cookingenie"
+                      class="img-fluid"
+                      [id]="'giftCard_img_'+index"
+                    />
+                  </span>
+                </div>
+                <div class="col">
+                  <h3 class="mb-0" [id]="'giftCard_name_'+index">{{ item.giftName }}</h3>
+                </div>
+                <div class="col-auto col-lg-2">
+                  <label class="mb-0 editOrderModal__price fw600" [id]="'giftCard_price_'+index">{{
+                    item.price | currency
+                  }}</label>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="editOrderModal__orderList pt-4 pb-2">
+            <ng-container *ngIf="orderDetail?.comboItemList?.length > 0">
+              <h4 class="editOrderModal__sectionTitle mb-1">Chef Specials</h4>
+              <div
+                class="editOrderModal__dishItem"
+                *ngFor="let item of orderDetail?.comboItemList; let l = index"
+              >
+                <div class="row gutters-10 mb3">
+                  <div class="col-2 col-md-1">
+                    <span class="orderImage">
+                      <img
+                        [src]="item.comboBannerImage"
+                        alt="item.itemName_cookingenie"
+                        class="img-fluid"
+                        [id]="'combo_img_'+l"
+                      />
+                    </span>
+                  </div>
+                  <div class="col-8 col-md-10">
+                    <h4 [id]="'combo_name_'+l">{{ item?.comboName }}</h4>
+                    <div
+                      class="fw600 itemPortion portionSelectDropdown form-control-select d-inline-block"
+                    >
+                      <img
+                        src="./assets/images/icons/avatar.svg"
+                        alt="avatar_cookingenie"
+                        class="me-2 avataar_img"
+                      />
+                      <select
+                        class="personselect"
+                        [(ngModel)]="item.portionSize"
+                        (change)="
+                          handleComboChangePrice(
+                            item.id,
+                            item.portionSize,
+                            item.comboId
+                          )
+                        "
+                        id="select_combo_portion_{{l}}"
+                      >
+                        <ng-container
+                          *ngFor="let portion of item?.portionPriceJson"
+                        >
+                          <option [ngValue]="portion.portion">
+                            {{ portion.portion }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                    <a
+                      class="fw600 mb-0 mt-2 moreDishesLink d-inline-block ms-5"
+                      (click)="toggleCollapesible(l)"
+                      [ngClass]="{ opened: collapesSection == l }"
+                      id="view_combo_dishes_{{l}}"
+                    >
+                      <span class="">View Dishes</span
+                      ><em
+                        class="icon-angle-down d-inline-block color-brown ms-2 p-t2"
+                      ></em>
+                    </a>
+                  </div>
+                  <div class="col-2 col-md-1">
+                    <h6 class="fw600 itemPrice" [id]="'combo_price_'+l">{{ item.price | currency }}</h6>
+                    <a
+                      href="javascript:void(0);"
+                      class="py-1 py-lg-0 px-2 px-lg-0 removeButton"
+                      (click)="removeComboItem(l)"
+                      id="remove_combo_{{l}}"
+                    >
+                      <em class="icon-delete-alt p-t2"></em>
+                    </a>
+                  </div>
+                </div>
+                <div
+                  class="comboDishItemSection"
+                  *ngIf="collapesSection == l"
+                  [@fadeIn]
+                >
+                  <ng-container
+                    *ngFor="
+                      let comboDish of item.categoryCollection;
+                      let m = index
+                    "
+                  >
+                    <div class="item py-2">
+                      <h6
+                        class="fontsize-12 mb-2 color-gray text-uppercase fw600"
+                      >
+                        {{ comboDish.categoryName }}
+                      </h6>
+                      <ng-container
+                        *ngFor="
+                          let comboCategoryDish of comboDish.collection;
+                          let n = index
+                        "
+                      >
+                        <div class="row gutters-5 align-items-center">
+                          <div class="col-auto">
+                            <span class="orderImage">
+                              <img
+                                [src]="
+                                  comboCategoryDish.dishImagePath != null &&
+                                  comboCategoryDish.dishImagePath != ''
+                                    ? comboCategoryDish.dishImagePath
+                                    : './assets/images/dish_default.png'
+                                "
+                                class="img-fluid"
+                              />
+                            </span>
+                          </div>
+                          <div class="col text-truncate">
+                            <h6 class="mb-0 fw600 text-truncate" [id]="'combo_'+l+'_'+'dish_'+m+'_'+n">
+                              {{ comboCategoryDish.dishName }}
+                            </h6>
+                          </div>
+                          <div
+                            class="col-auto"
+                            *ngIf="comboCategoryDish.isExtraDish"
+                          >
+                            <label class="mb-0 color-grey fw500"
+                              >+{{ comboCategoryDish.price | currency }}</label
+                            >
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div
+                            class="col-11 editOrderModal__floatingLabel gridForm combofloatinglabel mt-lg-2"
+                          >
+                            <h6 *ngIf="!isMobileView" class="color-brown">
+                              Add Instruction
+                            </h6>
+                            <ng-container
+                              *ngIf="
+                                !isMobileView ||
+                                (isMobileView &&
+                                  hasInstructionVisibleIndex == i)
+                              "
+                            >
+                              <textarea
+                                rows="2"
+                                class="form-control"
+                                [(ngModel)]="comboCategoryDish.instruction"
+                                [id]="'combo_instruction_'+l+'_'+'dish_'+m+'_'+n"
+                              ></textarea>
+                            </ng-container>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="orderDetail?.itemList?.length > 0">
+              <h6 class="editOrderModal__sectionTitle mb-4">Order Dishes</h6>
+              <ng-container
+                *ngFor="let item of orderDetail?.itemList; let i = index"
+              >
+                <div
+                  class="editOrderModal__listItem"
+                  [ngClass]="{
+                    gridList: !isMobileView,
+                    gridListMob: isMobileView
+                  }"
+                >
+                  <div class="gridImage">
+                    <span class="orderImage">
+                      <img
+                        [src]="
+                          item.itemImage != null && item.itemImage != ''
+                            ? item.itemImage
+                            : './assets/images/dish_default.png'
+                        "
+                        [id]="'dishes_img_'+i"
+                        class="img-fluid"
+                      />
+                    </span>
+                  </div>
+                  <div class="gridTitle">
+                    <h3 class="mb-0" [id]="'dishes_name_'+i">{{ item.itemName }}</h3>
+                  </div>
+                  <div
+                    class="portions d-flex align-items-center gridPortion mt-lg-3 pt-lg-3"
+                  >
+                    <div
+                      class="portionSelectDropdown form-control-select d-inline-block"
+                      *ngIf="item?.portionPriceList"
+                    >
+                      <select
+                        class="form-select"
+                        [(ngModel)]="item.portion"
+                        (change)="
+                          handleChangePrice(item.id, item.portion, item)
+                        "
+                        id="dish_portion_{{i}}"
+                      >
+                        <ng-container
+                          *ngFor="let portion of item?.portionPriceList"
+                        >
+                          <option [ngValue]="portion.portion">
+                            {{ portion.portion }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="gridPrice mt-lg-3 pt-lg-3">
+                    <ng-container *ngIf="item.discount > 0">
+                      <label class="editOrderModal__price mb-0 me-2 fw400">
+                        <del>
+                          {{ item.price + item.discount | currency }}
+                        </del>
+                      </label>
+                    </ng-container>
+                    <label class="editOrderModal__price mb-0 fw600" id="dish_price_{{i}}">{{
+                      item.price | currency
+                    }}</label>
+                  </div>
+                  <div class="gridAction text-end mt-lg-3 pt-lg-3">
+                    <a
+                      href="javascript:void(0);"
+                      class="py-1 py-lg-0 px-2 px-lg-0 removeButton"
+                      (click)="removeDishItem(i)"
+                      id="remove_dish_{{i}}"
+                    >
+                      <em class="icon-delete-alt p-t2"></em>
+                    </a>
+                  </div>
+                  <div class="editOrderModal__floatingLabel gridForm mt-lg-2">
+                    <div *ngIf="isMobileView" class="toggleInstructionButton">
+                      <a
+                        href="javascript:void(0);"
+                        (click)="toggleInstruction(i)"
+                        id="add_dish_instruction_{{i}}"
+                      >
+                        <em
+                          class="icon me-2"
+                          [ngClass]="{
+                            'icon-plus':
+                              hasInstructionVisibleIndex == -1 ||
+                              hasInstructionVisibleIndex != i,
+                            'icon-minus': hasInstructionVisibleIndex == i
+                          }"
+                        ></em>
+                        Add Special Instruction
+                      </a>
+                    </div>
+                    <label *ngIf="!isMobileView">Special Instruction</label>
+                    <ng-container
+                      *ngIf="
+                        !isMobileView ||
+                        (isMobileView && hasInstructionVisibleIndex == i)
+                      "
+                    >
+                      <textarea
+                        rows="2"
+                        class="form-control"
+                        [(ngModel)]="item.instruction"
+                        id="dish_instruction_{{i}}"
+                      ></textarea>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+
+            <ng-container *ngIf="orderDetail?.mealPrepItemList?.length > 0">
+              <h4 class="editOrderModal__sectionTitle mb-1">MealPrep</h4>
+              <div
+                class="editOrderModal__dishItem"
+                *ngFor="
+                  let item of orderDetail?.mealPrepItemList;
+                  let l = index
+                "
+              >
+                <div class="row gutters-10 mb3">
+                  <div class="col-2 col-md-1">
+                    <span class="orderImage">
+                      <img
+                        [src]="
+                          item.bannerImage != null && item.bannerImage != ''
+                            ? item.bannerImage
+                            : './assets/images/dish_default.png'
+                        "
+                        id="mealprep_img_{{l}}"
+                        class="img-fluid"
+                      />
+                    </span>
+                  </div>
+                  <div class="col-8 col-md-10">
+                    <h4 id="mealprep_name_{{l}}">{{ item?.itemName }}</h4>
+                    <div
+                      class="fw600 itemPortion portionSelectDropdown form-control-select d-inline-block"
+                    >
+                      <img
+                        src="./assets/images/icons/avatar.svg"
+                        alt="avatar_cookingenie"
+                        class="me-2 avataar_img"
+                      />
+                      <select
+                        class="personselect"
+                        [(ngModel)]="item.portionSize"
+                        (change)="
+                          handleMealPrepChangePrice(
+                            item.id,
+                            item.portionSize,
+                            item
+                          )
+                        "
+                        id="meal_prep_portion_{{l}}"
+                      >
+                        <ng-container
+                          *ngFor="let portion of item?.mealPrepPortionPriceJson"
+                        >
+                          <option [ngValue]="portion.portion">
+                            {{ portion.portion }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-2 col-md-1">
+                    <h6 class="fw600 itemPrice" id="meslprep_price_{{l}}">{{ item.price | currency }}</h6>
+                    <a
+                      href="javascript:void(0);"
+                      class="py-1 py-lg-0 px-2 px-lg-0 removeButton"
+                      (click)="removeMealPrepItem(i)"
+                      id="remove_meal_prep_{{l}}"
+                    >
+                      <em class="icon-delete-alt p-t2"></em>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Extra Payment Option Field -->
+          <div class="editOrderModal__priceWrap pt-4 d-none">
+            <div class="row gutters-5 justify-content-end mb-4">
+              <div class="col col-lg-3">
+                <h6>Order Total:</h6>
+              </div>
+              <div class="col-auto col-lg-2 text-end">
+                <label class="editOrderModal__price fw600">{{
+                  DishesPriceTotal + GiftPriceTotal | currency
+                }}</label>
+              </div>
+            </div>
+            <div
+              class="row gutters-5 justify-content-end mb-4"
+              *ngIf="_cgWalletRedeemAmount > 0"
+            >
+              <div class="col col-lg-3">
+                <h6>CG Wallet:</h6>
+              </div>
+              <div class="col-auto col-lg-2 text-end">
+                <ng-container
+                  *ngIf="
+                    orderDetail?.cgWallet - _cgWalletRedeemAmount != 0 &&
+                    orderDetail?.cgWallet
+                  "
+                >
+                  <del class="editOrderModal__price--del fw500 me-2">{{
+                    orderDetail?.cgWallet | currency
+                  }}</del>
+                </ng-container>
+                <label class="editOrderModal__price fw600"
+                  >&nbsp;-{{ _cgWalletRedeemAmount | currency }}</label
+                >
+              </div>
+            </div>
+            <div
+              class="row gutters-5 justify-content-end mb-4"
+              *ngIf="orderDetail?.giftCode != null && _giftRedeemAmount > 0"
+            >
+              <div class="col col-lg-3">
+                <h6>
+                  Gift Card: <br />
+                  ({{ orderDetail?.giftCode }})
+                </h6>
+              </div>
+              <div class="col-auto col-lg-2 text-end">
+                <label class="editOrderModal__price fw600"
+                  >-{{ _giftRedeemAmount | currency }}</label
+                >
+              </div>
+            </div>
+            <div
+              class="row gutters-5 justify-content-end mb-4"
+              *ngIf="orderDetail?.couponCode && _couponRedeemAmount > 0"
+            >
+              <div class="col col-lg-3">
+                <h6>
+                  Coupon Discount: <br />
+                  ({{ orderDetail?.couponCode }})
+                </h6>
+              </div>
+              <div class="col-auto col-lg-2 text-end">
+                <label class="editOrderModal__price fw600"
+                  >-{{ _couponRedeemAmount | currency }}</label
+                >
+              </div>
+            </div>
+
+            <div
+              class="cardDetails"
+              *ngIf="orderDetail?.cardNumber && orderDetail?.cardPayment > 0"
+            >
+              <div
+                class="d-flex justify-content-between align-items-center"
+                *ngFor="let transaction of orderDetail?.transactionCards"
+              >
+                <div>
+                  <h6 class="text-start">
+                    Paid Via Credit Card <br />
+                    (****-****-****-{{ transaction?.cardNumber }})
+                  </h6>
+                </div>
+                <div>
+                  <label class="editOrderModal__price fw600">{{
+                    transaction?.cardPayment | currency
+                  }}</label>
+                </div>
+              </div>
+            </div>
+            <div class="totalBilling mb-4">
+              <div
+                class="row gutters-5 justify-content-end mt-2 pt-4"
+                *ngIf="totalBillAmount != 0 && !payLater"
+              >
+                <div class="col col-lg-3">
+                  <h6 class="color-orange fw700 mb-4">
+                    {{
+                      totalBillAmount > 0
+                        ? orderDetail?.cardNumber && cardNumberExist
+                          ? 'Additional amount on card ending ****-' +
+                            orderDetail?.cardNumber +
+                            ':'
+                          : 'Additional amount on card:'
+                        : 'Will get refund of:'
+                    }}
+                  </h6>
+                </div>
+                <div class="col-auto col-lg-2 text-end">
+                  <label class="editOrderModal__price fw700 color-orange">
+                    {{
+                      DishesPriceTotal +
+                        GiftPriceTotal +
+                        serviceStyleTotal +
+                        orderDetail?.serviceFee +
+                        modifiedServiceFee -
+                        (orderDetail?.cardPayment != null
+                          ? orderDetail?.cardPayment
+                          : 0) -
+                        (_giftRedeemAmount +
+                          _couponRedeemAmount +
+                          _cgWalletRedeemAmount) | currency
+                    }}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container
+          *ngIf="
+            orderDetail?.itemList?.length > 0 ||
+            orderDetail?.comboItemList?.length > 0
+          "
+        >
+          <div class="editOrderModal__priceWrap pt-4 pb-2">
+            <div class="mb-4">
+              <h6 class="editOrderModal__sectionTitle mb-4">Service Style</h6>
+            </div>
+
+            <div class="radiobox-details-wrap">
+              <!-- 01 -->
+              <div
+                *ngFor="let style of orderDetail?.serviceStyle;let s =index"
+                class="s-radiobox-bordered mb-3 d-flex align-items-center justify-content-between"
+              >
+                <div class="d-flex align-items-center">
+                  <label class="ch-radio fw500 pe-2">
+                    <!--[(ngModel)]="selectedServiceStyle"-->
+                    <input
+                      type="radio"
+                      name="serviceStyle"
+                      [value]="style.id"
+                      [checked]="id == style.id"
+                      (click)="calculateServiceStylePrice(style, false)"
+                      [id]="'service_Style_'+s"
+                    />
+                    <span></span>
+                  </label>
+
+                  <div class="ch-label">
+                    <p>
+                      <b [id]="'service_style_name_'+s">{{ style.name }}</b> <span class="middot mx-2"></span>
+                      <span class="ch-price" [id]="'service_style_price_'+s">{{
+                        style.perPortionPrice === 0
+                          ? 'Free'
+                          : '$' + style.perPortionPrice + '/person'
+                      }}</span>
+                    </p>
+                    <p class="text-muted" [id]="'service_style_description_'+s">{{ style.description }}</p>
+                    <div
+                      class="portionInput form-control-input d-inline-flex"
+                      *ngIf="id == style.id && style.perPortionPrice != 0"
+                    >
+                      <div class="input-box">
+                        <input
+                          type="text"
+                          class="form-control form-control-input"
+                          appNumeric
+                          maxlength="2"
+                          min="2"
+                          [disabled]="!editModeServiceStyle"
+                          [(ngModel)]="serviceStylePortion"
+                          [class.edit-mode]="editModeServiceStyle"
+                          [id]="'service_style_portion_'+s"
+                        />
+                        <a
+                          href="javascript:void(0);"
+                          *ngIf="!editModeServiceStyle"
+                          class="edit-control"
+                          (click)="editService(true)"
+                          [id]="'edit_service_style_portion_'+s"
+                        >
+                          <img
+                            src="./assets/images/icons/edit-pencil.svg"
+                            alt="edit"
+                            width="18"
+                          />
+                        </a>
+                        <a
+                          href="javascript:void(0);"
+                          *ngIf="editModeServiceStyle"
+                          class="edit-control"
+                        >
+                          <img
+                            style="position: relative; left: -20px"
+                            src="./assets/icons/save.svg"
+                            alt="edit"
+                            width="18"
+                            (click)="
+                              updateServicePortion(style, serviceStylePortion)
+                            "
+                            [id]="'update_service_style_portion_'+s"
+                          />
+                          <img
+                            style="position: relative; left: -13px"
+                            src="./assets/images/icons/cancel.svg"
+                            alt="edit"
+                            width="18"
+                            (click)="closeEditServicePortion(style)"
+                            [id]="'close_service_style_portion_'+s"
+                          />
+                        </a>
+                      </div>
+                      <div
+                        *ngIf="isServicePortionNotAdded"
+                        class="errorMsg text-danger"
+                      >
+                        <small>Field is required.</small>
+                      </div>
+                      <div
+                        *ngIf="isPortionNotInRange"
+                        class="errorMsg text-danger"
+                      >
+                        <small>Portion size should be between 2 to 50.</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="ch-price"
+                  *ngIf="
+                    id == style.id &&
+                    style.perPortionPrice != 0 &&
+                    !isServicePortionNotAdded &&
+                    !isPortionNotInRange &&
+                    !editModeServiceStyle
+                  "
+                >
+                  <b [id]="'service_style_total_'+s">{{ serviceStyleTotal | currency }}</b>
+                </div>
+                <div
+                  class="col-auto"
+                  *ngIf="
+                    id == style.id &&
+                    style.perPortionPrice != 0 &&
+                    editModeServiceStyle
+                  "
+                >
+                  <label class="_price mb-2"><b>--</b></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <section
+          class="editOrderModal__cardWrap"
+          *ngIf="hasPaymentOnCard"
+          [@slideUp]
+        >
+          <app-my-cards
+            (emitCardChange)="handleCardChange($event)"
+            (emitChangeButtonStatus)="handleButtonDisableStatus($event)"
+            (emitProceedToPay)="handleProceedToPay($event)"
+            (emitGoBack)="handleReturnToOrderFromPayment($event)"
+            [customerId]="orderDetail?.customerId"
+            [orderDetail]="orderDetail"
+            [_couponRedeemAmount]="_couponRedeemAmount"
+            [_giftRedeemAmount]="_giftRedeemAmount"
+            [_cgWalletRedeemAmount]="_cgWalletRedeemAmount"
+            [submitAddNewCardForm]="addNewCardFormSubmit"
+            [newCardFormSubmit]="isNewCardSubmit"
+            [tipAdded]="tipAdded"
+            [serviceFee]="modifiedServiceFee+orderDetail?.serviceFee"
+          ></app-my-cards>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="isMoreDishes">
+        <section
+          class="editOrderModal__menusWrap"
+          [ngClass]="{ 'editOrderModal__menusWrap--Modal': isMobileView }"
+          [@slideUp]
+          (scroll)="onElementScroll($event)"
+        >
+          <div class="editOrderModal__genieInfo" *ngIf="isMobileView">
+            <div class="row gutters-5 align-items-center">
+              <div class="col-auto">
+                <div class="editOrderModal__genieInfoImage text-center">
+                  <span class="mx-auto">
+                    <img
+                      [src]="
+                        orderDetail?.imagePath != null &&
+                        orderDetail?.imagePath != ''
+                          ? orderDetail?.imagePath
+                          : './assets/images/user_default.png'
+                      "
+                      class="img-fluid"
+                    />
+                  </span>
+                </div>
+              </div>
+              <div class="col">
+                <h3 id="edit-order-genie">{{ orderDetail?.chefName }}</h3>
+                <div class="tags">
+                  <ng-container
+                    *ngFor="let item of getCuisineNames | slice : 0 : 1"
+                  >
+                    <span>{{ item }}</span>
+                  </ng-container>
+                  <ng-container *ngIf="getCuisineNames?.length > 1">
+                    <span>+{{ getCuisineNames?.length - 1 }}</span>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+          <app-more-dishes-modal
+            [data]="orderDetail"
+            [detectScroll]="detectScroll"
+            (emitGoBack)="handleReturnToEditOrder($event)"
+            (hidengenieinfo)="hidegenieinfo()"
+            (showgenieinfo)="showgenieinfo()"
+          ></app-more-dishes-modal>
+        </section>
+        <span
+          class="modalOverlay"
+          [@slideUp]
+          *ngIf="isMoreDishes && isMobileView"
+          >&nbsp;</span
+        >
+      </ng-container>
+    </ng-container>
+    <ng-template #fakeLoaderTemp>
+      <div class="row mb-5 align-items-center">
+        <div class="col-auto">
+          <ngx-skeleton-loader
+            appearance="circle"
+            [theme]="{ width: '80px', height: '80px' }"
+          ></ngx-skeleton-loader>
+        </div>
+        <div class="col">
+          <div>
+            <ngx-skeleton-loader
+              [theme]="{
+                width: '200px',
+                'border-radius': '0',
+                height: '20px',
+                'margin-bottom': '10px'
+              }"
+            ></ngx-skeleton-loader>
+          </div>
+          <div>
+            <ngx-skeleton-loader
+              [theme]="{ width: '170px', 'border-radius': '0', height: '20px' }"
+            ></ngx-skeleton-loader>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="mb-5" *ngFor="let item of [].constructor(2)">
+            <div>
+              <ngx-skeleton-loader
+                [theme]="{
+                  width: '150px',
+                  'border-radius': '0',
+                  height: '20px',
+                  'margin-bottom': '10px'
+                }"
+              ></ngx-skeleton-loader>
+            </div>
+            <div class="row justify-content-between">
+              <div class="col-12 col-md">
+                <ngx-skeleton-loader
+                  [theme]="{
+                    width: '100%',
+                    'max-width': '300px',
+                    'border-radius': '0',
+                    height: '30px',
+                    'margin-bottom': '10px'
+                  }"
+                ></ngx-skeleton-loader>
+              </div>
+              <div class="col-12 col-md-auto">
+                <ngx-skeleton-loader
+                  [theme]="{
+                    width: '150px',
+                    'border-radius': '0',
+                    height: '20px',
+                    'margin-bottom': '10px'
+                  }"
+                ></ngx-skeleton-loader>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-container *ngFor="let item of [].constructor(15)">
+        <ngx-skeleton-loader></ngx-skeleton-loader>
+      </ng-container>
+    </ng-template>
+  </div>
+
+  <!--<div class="row gutters-5 justify-content-between mb-2">
+    <div class="col col-lg-3">
+      <h6 class="fw600">Order Total </h6>
+    </div>
+    <div class="col-auto col-lg-2 text-end">
+      <label class="editOrderModal__price fw600">
+        {{(totalBillAmount| currency}}
+      </label>
+    </div>
+  </div>-->
+
+  <ng-container *ngIf="orderDetail">
+    <div
+      class="editOrderModal__footer"
+      [ngClass]="{ 'px-0': isMobileView }"
+      *ngIf="!isMoreDishes || isMobileView"
+    >
+      <div class="d-block py-4 editOrderModal__sections">
+        <a
+          href="javascript:void(0);"
+          class="addCartLink fw600"
+          (click)="onAddMoreDishes()"
+          id="addMoreDishes"
+        >
+          <em class="icon-plus color-brown me-2"></em> Add more dishes
+        </a>
+      </div>
+      <div class="editOrderModal__priceWrap pt-4">
+        <div class="row gutters-5 justify-content-between mb-2" id="cartTotal">
+          <div class="col col-lg-3">
+            <h6 class="fw600" id="cart-total-title">Cart Total</h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="editOrderModal__price fw600 ">
+              <span id="initial-cart-total-price" [ngClass]="{ changedCartPrice: additionalCartVal!==0 }"> {{ orderDetail.actualAmount | currency }} </span>
+              <ng-container *ngIf="additionalCartVal!==0"><span id="updated-cart-total-price">{{(orderDetail.actualAmount+additionalCartVal) | currency}}</span></ng-container>
+            </label>
+          </div>
+        </div>
+
+        <div
+          class="row gutters-5 justify-content-between mb-2"
+          *ngIf="_cgWalletRedeemAmount > 0" id="walletDiscount"
+        >
+          <div class="col col-lg-3">
+            <h6 class="fw600" id="wallet-title">CG Wallet:</h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <ng-container
+              *ngIf="
+                orderDetail?.cgWallet - _cgWalletRedeemAmount != 0 &&
+                orderDetail?.cgWallet
+              "
+            >
+              <del class="editOrderModal__price--del fw600 me-2" id="wallet-amount">{{
+                orderDetail?.cgWallet | currency
+              }}</del>
+            </ng-container>
+
+            <label id="wallet-redeem-amount" class="editOrderModal__price fw600"
+              >&nbsp;-{{ _cgWalletRedeemAmount | currency }}</label
+            >
+          </div>
+        </div>
+        <div
+          class="row gutters-5 justify-content-between mb-2"
+          *ngIf="orderDetail?.giftCode != null && _giftRedeemAmount > 0" id="giftCardDiscount"
+        >
+          <div class="col col-lg-3">
+            <h6 class="fw600" id="gift-card-title">
+              Gift Card: <br />
+              ({{ orderDetail?.giftCode }})
+            </h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="editOrderModal__price fw600" id="gift-card-redeem-amount"
+              >-{{ _giftRedeemAmount | currency }}</label
+            >
+          </div>
+        </div>
+        <div
+          class="row gutters-5 justify-content-between mb-2"
+          *ngIf="orderDetail?.couponCode && _couponRedeemAmount > 0" id="couponDiscount"
+        >
+          <div class="col col-lg-3">
+            <h6 class="fw600" id="coupon-title">Discount <br /></h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="editOrderModal__price fw600" id="coupon-redeem-amount"
+              >-{{ _couponRedeemAmount | currency }}</label
+            >
+          </div>
+        </div>
+
+        <!--<ng-container *ngIf="orderDetail?.cardNumber && orderDetail?.cardPayment > 0">
+    <div class="row justify-content-between" *ngFor="let transaction of orderDetail?.transactionCards">
+      <div class="col col-lg-4">
+        <h6 class="fw600">
+        Paid Via Credit Card {{transaction?.cardNumber}} <img src="./assets/images/icons/cards/card-icon.svg" class="mb-2">
+        Item Total
+        </h6>
+      </div>
+      <div class="col-auto col-lg-2 text-end">
+        <label class="editOrderModal__price fw600">{{transaction?.cardPayment | currency}}</label>
+      </div>
+    </div>
+  </ng-container>-->
+
+        <div class="totalBilling mb-4">
+          <div
+            class="row gutters-5 justify-content-between mt-2 pt-4"
+            *ngIf="totalBillAmount != 0 && !payLater" id="additionalPay"
+          >
+            <div class="col col-lg-3">
+              <h6 class="color-orange fw700 mb-4" id="additional-pay-title">
+                {{
+                  totalBillAmount > 0
+                    ? orderDetail?.cardNumber && cardNumberExist
+                      ? 'Pay Extra' + ':'
+                      : 'Additional amount on card:'
+                    : 'Refund:'
+                }}
+              </h6>
+            </div>
+            <div class="col-auto col-lg-2 text-end">
+              <label class="editOrderModal__price fw700 color-orange" id="additional-pay-amount">
+                {{
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    orderDetail?.serviceFee +
+                    ComboPriceTotal +
+                    serviceStyleTotal -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount  +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) | currency
+                }}
+              </label>
+            </div>
+          </div>
+
+          <div class="row gutters-5 justify-content-between mb-2 mt-1" *ngIf="modifiedServiceFee !== 0" id="processingFee">
+            <div class="col col-lg-3">
+              <h6 class="fw600" id="processing-fee-title">Processing Fee <span>({{serviceFeePercent}}%)</span></h6>
+            </div>
+            <div class="col-auto col-lg-2 text-end">
+              <label class="editOrderModal__price fw600" id="processing-fee-amount">{{modifiedServiceFee | currency}}</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row gutters-5 justify-content-between mb-2">
+          <div class="col-auto" id="genieTip">
+            <h6 class="fw600" id="tip-title">
+              Tip
+              <label class="mb-0 promo" *ngIf="orderDetail?.tipForGenie"
+                >Not Charged Yet</label
+              >
+              <!--<label class="mb-0 promo" *ngIf="!orderDetail?.tipForGenie">Show some appreciation to genie</label>-->
+              <label class="mb-0 promo" *ngIf="!orderDetail?.tipForGenie"
+                >Not Charged Yet</label
+              >
+            </h6>
+          </div>
+          <div class="col-auto">
+            <div class="priceTipBlock">
+              <div
+                class="d-flex align-items-center"
+                *ngIf="!hasEditTip"
+                [@fadeIn]
+              >
+                <!--<a href="javascript:void(0);" class="me-3" (click)="editTip()">
+            <img src="./assets/images/icons/edit-pencil.svg" alt="edit-pencil">
+          </a>-->
+                <a
+                  href="javascript:void(0);"
+                  class="_changeTipButton"
+                  (click)="editTip()"
+                  id="editTip"
+                  >Edit</a
+                >
+                <span class="price fw600" id="tip-value">
+                  {{ tipValue }}%
+                  <!--<span *ngIf="tipValue > 0">({{tipValuePrice | currency}})</span>-->
+                </span>
+              </div>
+              <div class="editTipBlock" *ngIf="hasEditTip">
+                <div class="row gutters-5 align-items-center">
+                  <div class="col-auto" *ngIf="hasDeleteTip">
+                    <a href="javascript:void(0);" (click)="editTip()" id="cancel_edit_tip">
+                      <img
+                        src="./assets/images/icons/cancel.svg"
+                        alt="cancel"
+                      />
+                    </a>
+                  </div>
+                  <div class="col">
+                    <div class="tipWrap">
+                      <ng-container *ngFor="let item of tipCollection; let t=index">
+                        <label class="tipBox">
+                          <input
+                            type="checkbox"
+                            name="tip"
+                            [value]="item.price"
+                            (change)="onChangeTipValue($event)"
+                            [checked]="item?.price == tipValue"
+                            id="tip_{{t}}"
+                          />
+                          <!-- [(ngModel)]="checkedTipValue"  -->
+                          <span>{{ item?.price }}%</span>
+                        </label>
+                      </ng-container>
+                      <label class="tipBox">
+                        <input
+                          type="text"
+                          placeholder="Other"
+                          class="form-control"
+                          [(ngModel)]="otherTipValue"
+                          [checked]="otherTipValue == tipValue"
+                          (ngModelChange)="tipOtherValueUpdate.next($event)"
+                          [ngClass]="{ active: otherTipValue }"
+                          suffix="%"
+                          mask="separator.2"
+                          id="custom_tip_val"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-auto" *ngIf="hasDeleteTip">
+                    <a
+                      href="javascript:void(0);"
+                      class="deleteTip"
+                      (click)="openConfirmationModal(templateDeleteTipModal)"
+                      id="delete_tip"
+                    >
+                      <img
+                        src="./assets/images/icons/delete.svg"
+                        alt="delete"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--<div class="row gutters-5 justify-content-between mb-2" *ngIf="serviceStyleTotal > 0">
+          <div class="col col-lg-3">
+            <h6 class="fw600">Service Style</h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="editOrderModal__price fw600">{{serviceStyleTotal | currency}}</label>
+          </div>
+        </div>-->
+
+        <div class="row gutters-5 justify-content-between mb-2" id="orderTotal">
+          <div class="col col-lg-3">
+            <h6 class="fw600" id="order-total-title">Order Total</h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="editOrderModal__price fw600" id="order-total-amount">
+              {{
+                DishesPriceTotal +
+                  MealPrepPriceTotal +
+                  ComboDishesPriceTotal +
+                  GiftPriceTotal +
+                  orderDetail?.serviceFee +
+                  serviceStyleTotal +
+                  modifiedServiceFee-
+                  couponDiscount -
+                  giftCardDiscount -
+                  cgWalletDiscount | currency
+              }}
+            </label>
+          </div>
+        </div>
+
+        <ng-container
+          *ngIf="orderDetail?.cardNumber && orderDetail?.cardPayment > 0"
+        >
+          <div
+            class="row justify-content-between"
+            *ngFor="let transaction of orderDetail?.transactionCards"
+            id="cardPayment"
+          >
+            <div class="col col-lg-4">
+              <h6 class="fw600" id="card-payment-title">
+                <img
+                  src="./assets/images/icons/cards/card-icon.svg"
+                  class="mb-2"
+                />
+                **** **** **** {{ transaction?.cardNumber }}
+              </h6>
+            </div>
+            <div class="col-auto col-lg-2 text-end">
+              <label class="editOrderModal__price fw600" id="card-payment-amount">{{
+                transaction?.cardPayment | currency
+              }}</label>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="row justify-content-end gutters-10" *ngIf="!isMobileView">
+        <div
+          class="col"
+          *ngIf="totalBillAmount > 0 && !orderDetail?.cardNumber"
+        >
+          <div class="form-group mb-0 mt-3" *ngIf="!hasPaymentOnCard" id="payLater">
+            <label class="ch-checkbox">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [(ngModel)]="payLater"
+                [disabled]="hasPaymentOnCard"
+                id="pay_later"
+              />
+              <span class="pl30 fw600">Choose pay later</span>
+            </label>
+          </div>
+        </div>
+        <div class="col-auto">
+          <button
+          id="cancelEditOrder"
+            type="button"
+            class="button button-min-200 fw500"
+            (click)="closeComponent()"
+          >
+            Cancel
+          </button>
+        </div>
+        <div class="col-auto">
+          <button
+            type="button"
+            id="updateOrder-title"
+            class="button button-theme button-min-150 fw500 update"
+            (click)="updateOrder()"
+            [disabled]="isSubmitButtonDisabled"
+            [ngClass]="{ disable: !updatedisable }"
+          >
+            <ng-container
+              *ngIf="
+                DishesPriceTotal +
+                  MealPrepPriceTotal +
+                  GiftPriceTotal +
+                  ComboPriceTotal +
+                  orderDetail?.serviceFee +
+                  modifiedServiceFee+
+                  serviceStyleTotal -
+                  ((orderDetail?.cardPayment != null
+                    ? orderDetail?.cardPayment
+                    : 0) +
+                  (_giftRedeemAmount +
+                    _couponRedeemAmount +
+                    _cgWalletRedeemAmount)) ==
+                0
+              "
+            >
+              Update Order
+            </ng-container>
+            <ng-container
+              *ngIf="
+                DishesPriceTotal +
+                  MealPrepPriceTotal +
+                  GiftPriceTotal +
+                  ComboPriceTotal +
+                  orderDetail?.serviceFee +
+                  modifiedServiceFee +
+                  serviceStyleTotal -
+                  ((orderDetail?.cardPayment != null
+                    ? orderDetail?.cardPayment
+                    : 0) +
+                  (_giftRedeemAmount +
+                    _couponRedeemAmount +
+                    _cgWalletRedeemAmount)) <
+                0
+              "
+            >
+              Refund
+              <span id="refund-amount">
+              {{
+                DishesPriceTotal +
+                orderDetail?.serviceFee +
+                  MealPrepPriceTotal +
+                  GiftPriceTotal +
+                  ComboPriceTotal +
+                  serviceStyleTotal +
+                  modifiedServiceFee-
+                  ((orderDetail?.cardPayment != null
+                    ? orderDetail?.cardPayment
+                    : 0) +
+                  (_giftRedeemAmount +
+                    _couponRedeemAmount +
+                    _cgWalletRedeemAmount)) | currency
+              }}</span>
+            </ng-container>
+            <ng-container
+              *ngIf="
+                DishesPriceTotal +
+                  MealPrepPriceTotal +
+                  GiftPriceTotal +
+                  ComboPriceTotal +
+                  serviceStyleTotal +
+                  orderDetail?.serviceFee+
+                  modifiedServiceFee-
+                  ((orderDetail?.cardPayment != null
+                    ? orderDetail?.cardPayment
+                    : 0) +
+                  (_giftRedeemAmount +
+                    _couponRedeemAmount +
+                    _cgWalletRedeemAmount)) >
+                0
+              "
+            >
+              Pay <ng-container *ngIf="payLater">Later</ng-container>
+            <span id="toPay-amount">{{
+                DishesPriceTotal +
+                  MealPrepPriceTotal +
+                  GiftPriceTotal +
+                  ComboPriceTotal +
+                  serviceStyleTotal +
+                  orderDetail?.serviceFee+
+                  modifiedServiceFee-
+                  ((orderDetail?.cardPayment != null
+                    ? orderDetail?.cardPayment
+                    : 0) +
+                  (_giftRedeemAmount +
+                    _couponRedeemAmount +
+                    _cgWalletRedeemAmount)) | currency
+              }}</span>
+            </ng-container>
+          </button>
+        </div>
+      </div>
+      <div
+        class="editOrderModal__footerMobActions"
+        id="checkoutActionButtons"
+        *ngIf="isMobileView"
+      >
+        <div class="row justify-content-end gutters-5">
+          <div class="col-auto">
+            <button
+              type="button"
+              class="button button-base-grey button-pill button-circle fw600"
+              [routerLink]="['/user/my-order']"
+            >
+              <em class="icon-close-alt p-t2"></em>
+            </button>
+          </div>
+          <div class="col">
+            <button
+              type="button"
+              class="button button-orange button-block button-pill fw500"
+              (click)="updateOrder()"
+              [disabled]="isSubmitButtonDisabled"
+            >
+              <ng-container
+                *ngIf="
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    ComboPriceTotal +
+                    serviceStyleTotal+
+                    orderDetail?.serviceFee+
+                  modifiedServiceFee -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) ==
+                  0
+                "
+              >
+                Update Order
+              </ng-container>
+              <ng-container
+                *ngIf="
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    ComboPriceTotal +
+                    serviceStyleTotal+
+                    orderDetail?.serviceFee+
+                    modifiedServiceFee -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) <
+                  0
+                "
+              >
+                Refund
+                {{
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    serviceStyleTotal +
+                    orderDetail?.serviceFee+
+                    modifiedServiceFee+
+                    ComboPriceTotal -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) | currency
+                }}
+              </ng-container>
+              <ng-container
+                *ngIf="
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    ComboPriceTotal +
+                    orderDetail?.serviceFee+
+                    modifiedServiceFee+
+                    serviceStyleTotal -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) >
+                  0
+                "
+              >
+                Pay
+                {{
+                  DishesPriceTotal +
+                    MealPrepPriceTotal +
+                    GiftPriceTotal +
+                    orderDetail?.serviceFee+
+                    modifiedServiceFee+
+                    ComboPriceTotal +
+                    serviceStyleTotal -
+                    (orderDetail?.cardPayment != null
+                      ? orderDetail?.cardPayment
+                      : 0) -
+                    (_giftRedeemAmount +
+                      _couponRedeemAmount +
+                      _cgWalletRedeemAmount) | currency
+                }}
+              </ng-container>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>
+<ng-template #templateDeleteTipModal>
+  <div class="modal-body">
+    <a
+      href="javascript:void(0);"
+      class="closeButton"
+      (click)="bsModalRef.hide()"
+      id="hide_dialog"
+    >
+      <em class="icon-close"></em>
+    </a>
+    <div class="text-center">
+      
+      <img
+        src="./assets/images/icons/earn_cash.svg"
+        alt="tip"
+        class="img-fluid mx-auto d-block mb-4"
+      />
+      <h2 class="mb-3">Delete Tip?</h2>
+      <p>Please confirm you would like to delete the tip</p>
+    </div>
+    <div class="row gutters-10 justify-content-center">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-orange button-rounded fw600 button-min-150 mt-2"
+          (click)="bsModalRef.hide()"
+          id="cancel-delete-tip"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-block button-rounded fw600 button-min-150 mt-2"
+          (click)="deleteAddedTip()"
+          id="delete-tip"
+        >
+          Yes, delete
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

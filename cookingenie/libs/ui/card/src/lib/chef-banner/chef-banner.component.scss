@@ -1,0 +1,9 @@
+.chefCarousel{
+  @apply tw-relative tw-bg-primary-100;
+  &-item{
+    @apply tw-transition-all tw-duration-500 tw-opacity-0 tw-absolute tw-left-0 tw-top-0;
+    &.active{
+      @apply tw-opacity-100;
+    }
+  }
+}

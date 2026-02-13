@@ -1,0 +1,59 @@
+<cookingenie-steper
+  *ngIf="steps.length"
+  [steps]="steps"
+  [stepperOptions]="stepperOptions"
+  [disabled]="!cart"
+  [disabledButton]="disabledButton"
+  [disableBookChefButton] = "disableBookChefButton"
+  [finishActionBtnLabel]="isOnlyGiftCard ? 'Place Order' : 'Book Chef'"
+  (finished)="onFinish()"
+  (cancelled)="onCancel()"
+  >
+
+  <div class="tw-w-[354px]" summary>
+    <cg-order-summary
+      class=""
+      [hasCheckout]="true"
+      [cart]="cart"
+      [address]="cartAddress"
+      [arrivalDate]="cart?.availablityDate || ''"
+      [arrivalTime]="cart?.fromTime || ''"
+      [mealReadyTime]="cart?.toTime || ''"
+      [chefName]="cart?.genieName || ''"
+      [menuList]="cart?.basketDetails || []"
+      [comboList]="cart?.comboItemList || []"
+      [giftCardList]="cart?.basketGiftDetailModel || []"
+      [mealPrepList]="cart?.mealPrepCollection || []"
+      [price]="cart?.totalAmount || 0"
+      [serviceInfo]="serviceStyle"
+      [serviceFee]="cart?.serviceFee || 0"
+      [showPayment]="true"
+      [tipAmount]="paymentInfo?.tipAmount || 0"
+      [couponDiscount]="paymentInfo?.couponInfo?.couponDiscount || 0"
+      [giftCardDiscount]="paymentInfo?.giftInfo?.giftCardDiscount || 0"
+      [walletDiscount]="paymentInfo?.cGWalletInfo?.amount || 0"
+      [remainingAmount]="remainingAmount"
+      [isLoaded]="(isCartLoaded$ | async) || false"
+      [isEmpty]="isCartEmpty"
+      (cartChanges)="handleCartChanges($event)"
+  >
+  </cg-order-summary>
+  </div>
+</cookingenie-steper>
+
+<cg-dialog
+  [isOpen]="showAlertDialog"
+  size="md"
+  [dialogTitle]="alertTitle"
+>
+  <p>{{alertMsg}}</p>
+
+  <div class="tw-flex tw-gap-6" footer>
+    <button
+      cgButton="primary"
+      [block]="true"
+      (click)="setAlertDialog(false)">
+      Ok
+    </button>
+  </div>
+</cg-dialog>

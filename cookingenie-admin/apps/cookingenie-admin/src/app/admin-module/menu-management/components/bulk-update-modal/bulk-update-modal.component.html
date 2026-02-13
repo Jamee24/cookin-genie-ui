@@ -1,0 +1,260 @@
+<div class="bulkPriceWrapper">
+  <div class="bulkPriceWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_modal"
+      >
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      Update Price
+    </h2>
+  </div>
+
+  <div class="bulkPriceWrapper__body">
+    <form name="bulkUpdateForm" #f="ngForm" class="mb-4">
+      <div class="form-group mb-4">
+        <div class="row gutters-10">
+          <div class="col-auto col-md-3">
+            <label class="ch-radio fw500">
+              <input
+                type="radio"
+                name="fluctuation"
+                [value]="0"
+                [(ngModel)]="bulkUpdateModel.fluctuation"
+                (change)="onInputTypeChange()"
+                id="decrease_val"
+              />
+              <span>Decrease</span>
+            </label>
+          </div>
+          <div class="col-auto col-md-3">
+            <label class="ch-radio fw500">
+              <input
+                type="radio"
+                name="fluctuation"
+                [value]="1"
+                [(ngModel)]="bulkUpdateModel.fluctuation"
+                (change)="onInputTypeChange()"
+                id="increase_val"
+              />
+              <span>Increase</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group mb-4">
+        <div class="row gutters-10">
+          <!-- <div class="col-auto col-md-3">
+    <label class="ch-checkbox ch-checkbox-bordered fw500">
+      <input type="checkbox" name="priceType" [(ngModel)]="bulkUpdateModel.price4" #priceType="ngModel" (change)="onInputTypeChange();" required>
+      <span><strong class="ps-2 fw500">4 Portion Price</strong></span>
+    </label>
+  </div>
+  <div class="col-auto col-md-3">
+    <label class="ch-checkbox ch-checkbox-bordered fw500">
+      <input type="checkbox" name="priceType" [(ngModel)]="bulkUpdateModel.price8" #priceType="ngModel" (change)="onInputTypeChange();" required>
+      <span><strong class="ps-2 fw500">8 Portion Price</strong></span>
+    </label>
+  </div>-->
+          <label class="control-label">Portions</label>
+          <select class="form-select" id="select_portion">
+            <option [ngValue]="null">Select Portion</option>
+            <option [ngValue]="2">2 Portion</option>
+            <option [ngValue]="3">3 Portion</option>
+            <option [ngValue]="4">4 Portion</option>
+            <option [ngValue]="5">5 Portion</option>
+            <option [ngValue]="6">6 Portion</option>
+            <option [ngValue]="7">7 Portion</option>
+            <option [ngValue]="8">8 Portion</option>
+            <option [ngValue]="9">9 Portion</option>
+            <option [ngValue]="10">10 Portion</option>
+            <option [ngValue]="11">11 Portion</option>
+            <option [ngValue]="12">12 Portion</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group mb-4">
+        <div class="row align-items-center gutters-10">
+          <div class="col-auto col-md-3">
+            <label class="ch-radio fw500 my-1">
+              <input
+                type="radio"
+                name="fluctuationType"
+                [value]="1"
+                [(ngModel)]="bulkUpdateModel.discountType"
+                (change)="onDiscountTypeChange()"
+                id="discount_type_flat"
+              />
+              <span>Flat ($)</span>
+            </label>
+          </div>
+          <div class="col-auto col-md-3">
+            <label class="ch-radio fw500 my-1">
+              <input
+                type="radio"
+                name="fluctuationType"
+                [value]="2"
+                [(ngModel)]="bulkUpdateModel.discountType"
+                (change)="onDiscountTypeChange()"
+                id="discount_type_percent"
+              />
+              <span>Percentage (%)</span>
+            </label>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="input-group">
+              <ng-container *ngIf="bulkUpdateModel.discountType == 1">
+                <span class="input-group-text fw600">($)</span>
+                <input
+                  type="text"
+                  appNumeric
+                  decimals="2"
+                  maxlength="5"
+                  min="1"
+                  class="form-control"
+                  placeholder=""
+                  name="discountValue"
+                  [(ngModel)]="bulkUpdateModel.discountValue"
+                  (ngModelChange)="discountValueChange($event)"
+                  required
+                  id="discount_val_flat"
+                />
+              </ng-container>
+              <ng-container *ngIf="bulkUpdateModel.discountType == 2">
+                <input
+                  type="text"
+                  appNumeric
+                  decimals="2"
+                  maxlength="5"
+                  min="1"
+                  oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); if (this.value>100) this.value = 100;"
+                  class="form-control"
+                  placeholder=""
+                  name="discountValue"
+                  [(ngModel)]="bulkUpdateModel.discountValue"
+                  (ngModelChange)="discountValueChange($event)"
+                  required
+                  id="discount_val_percent"
+                />
+                <span class="input-group-text fw600">(%)</span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="bulkPriceWrapper__bulkListWrap pt-4">
+      <div class="row">
+        <div class="col">
+          <h6 class="subHead mb-2">{{ items?.length }} Selected</h6>
+        </div>
+        <div class="col-auto">
+          <h6 class="subHead noteText mb-2">
+            You can't update price highlighted on red color.
+          </h6>
+        </div>
+      </div>
+      <ng-container *ngFor="let item of items; let i = index">
+        <div class="bulkPriceWrapper__bulkItem py-3">
+          <div class="row align-items-center">
+            <div class="col-12 col-md">
+              <div class="bulkPriceWrapper__bulkItemInfo">
+                <span>
+                  <img
+                    [src]="item.filePath"
+                    alt="item.dishName"
+                    class="img-fluid"
+                  />
+                </span>
+                <div>
+                  <h5 class="mb-1 fw600" id="dish_name_{{i}}">{{ item.dishName }}</h5>
+                  <p id="cuisine_{{i}}">{{ item.cuisine }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <div
+                class="bulkPriceWrapper__bulkItemPrice fw500 py-1"
+                [ngClass]="{ highlight: item.updatePortion4 <= 0 }"
+              >
+                <span
+                  class="bulkPriceWrapper__bulkItemPricePortion d-flex justify-content-between align-items-center"
+                  ><em class="icon-people1"></em> 4</span
+                >
+                <span>{{
+                  item.archivePortion4 > 0
+                    ? item.updatePortion4 < 0
+                      ? (0 | currency)
+                      : (item.updatePortion4 | currency)
+                    : 'N/A'
+                }}</span>
+                <del *ngIf="item.updatePortion4 != item.archivePortion4"
+                  ><span>{{ item.archivePortion4 | currency }}</span></del
+                >
+              </div>
+              <div
+                class="bulkPriceWrapper__bulkItemPrice fw500 py-1"
+                [ngClass]="{ highlight: item.updatePortion8 <= 0 }"
+              >
+                <span
+                  class="bulkPriceWrapper__bulkItemPricePortion d-flex justify-content-between align-items-center"
+                  ><em class="icon-people2"></em> 8</span
+                >
+                <span>{{
+                  item.archivePortion8 > 0
+                    ? item.updatePortion8 < 0
+                      ? (0 | currency)
+                      : (item.updatePortion8 | currency)
+                    : 'N/A'
+                }}</span>
+                <del
+                  ><span *ngIf="item.updatePortion8 != item.archivePortion8">{{
+                    item.archivePortion8 | currency
+                  }}</span></del
+                >
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <a
+                href="javascript:void(0);"
+                class="bulkPriceWrapper__bulkItemRemove"
+                (click)="removeItem(item, i)"
+                id="remove_bulk_item_{{i}}"
+              >
+                <em class="icon-cancel me-2"></em> Remove
+              </a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="row justify-content-end align-items-center pt-2 gutters-5">
+      <div class="col-12 col-sm-auto">
+        <button
+          type="button"
+          (click)="closeComponent()"
+          class="button button-orange button-transparent button-sm button-text-sm fw500 mt-2"
+          id="close_form"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-12 col-sm-auto">
+        <button
+          type="button"
+          class="button button-orange button-sm button-min-150 button-text-sm fw500 mt-2 bulkPriceWrapper__bulkUpdateSubmit"
+          (click)="onChangePriceSubmit()"
+          [disabled]="isDisabled"
+          id="submit"
+        >
+          Change Price
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

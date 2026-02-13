@@ -1,0 +1,23 @@
+FROM node:18.10.0-alpine AS builder
+
+ARG npmscript
+WORKDIR /app
+
+COPY cookingenie-admin/package.json .
+COPY cookingenie-admin/package-lock.json .
+
+RUN npm install
+
+RUN npx nx reset
+
+COPY cookingenie-admin .
+
+RUN npm run $npmscript
+
+FROM nginx:alpine
+
+COPY ./cookingenie-admin/nginx_config /etc/nginx/conf.d/default.conf
+
+COPY --from=builder /app/dist/apps/cookingenie-admin/ /usr/share/nginx/html/
+
+

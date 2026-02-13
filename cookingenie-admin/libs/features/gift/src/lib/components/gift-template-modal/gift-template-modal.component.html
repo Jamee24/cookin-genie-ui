@@ -1,0 +1,220 @@
+<section class="giftTemplateWrapper">
+  <div class="giftTemplateWrapper__header">
+    <h2>
+      <a href="javascript:void(0);" class="closeButton me-3" (click)="closeComponent()" id="go_back">
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      Gift Card Template
+    </h2>
+  </div>
+  <div class="giftTemplateWrapper__body">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <ng-container *ngIf="!addNewTemplate">
+          <div class="giftCollection">
+            <div class="row gutters-5 align-items-center justify-content-between mb-4">
+              <div class="col-12 col-sm-auto">
+                <h3 class="giftCollection__title my-1">
+                  <a href="javascript:void(0);" (click)="goBackToCatList()" id="gift_card_style"><em class="icon-arrow-left p-t2 me-3"></em> Style of Gift
+                    Card</a>
+                </h3>
+              </div>
+              <div class="col-12 col-sm-auto">
+                <button class="button button-orange button-sm button-min-150 button-text-sm fw500" id="new_template_btn" (click)="handleTemplateClick()">
+                  <em class="icon-plus-rounded me-2 p-t2"></em> Add New Template
+                </button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12">
+                <div class="giftCollection__catSlider mb-4">
+                  <!-- <a href="javascript:void(0);" class="swipperArrows swiperPrev me-2" (click)="prevSlide()" *ngIf="swiperPrevButton">
+                    <em class="icon-arrow-prev"></em>
+                  </a>
+                  <a href="javascript:void(0);" class="swipperArrows swiperNext" (click)="nextSlide()" *ngIf="swiperNextButton">
+                    <em class="icon-arrow-next"></em>
+                  </a> -->
+                  <!-- <swiper
+                    [slidesPerView]="3"
+                    [spaceBetween]="15"
+                    [virtual]="true"
+                    (activeIndexChange)="onIndexChange($event)"
+                  >
+                    <ng-template
+                      swiperSlide
+                      *ngFor="let item of giftTemplateList; let i = index"
+                    >
+                      <div
+                        class="giftCollection__catSliderItem"
+                        [ngClass]="{ active: item.id == activeCategoryId }"
+                      >
+                        <a
+                          href="javascript:void(0);"
+                          (click)="goToIndex(item, i)"
+                          >{{ item.name }}</a
+                        >
+                      </div>
+                    </ng-template>
+                  </swiper> -->
+                  <ngx-slick-carousel class="giftTemplateNav" #slickNavModal="slick-carousel" [config]="slideNavConfig">
+                    <div ngxSlickItem *ngFor="let item of giftTemplateList; let i = index">
+                      <div class="giftCollection__catSliderItem" [ngClass]="{ active: item.id == activeCategoryId }">
+                        <a href="javascript:void(0);" [id]="'category_'+i" (click)="goToIndex(item, i)">{{ item.name }}</a>
+                      </div>
+                    </div>
+                  </ngx-slick-carousel>
+                </div>
+              </div>
+            </div>
+
+            <div class="giftCollection__item" *ngFor="let item of giftCategoryTemplateList;let i = index">
+              <div class="row gutters-5 align-item-center">
+                <div class="col d-flex align-items-center">
+                  <div class="giftCollection__itemImage me-3" [id]="'gift_img_'+i">
+                    <img src="{{ item.filePath }}" alt="" class="img-fluid" />
+                  </div>
+                  <h4 class="giftCollection__itemName" [id]="'gift_templateName_'+i">
+                    {{ item.templateName }}
+                  </h4>
+                </div>
+                <div class="col-auto d-flex align-items-center">
+                  <a *ngIf="item.relativeOrder != 9999 && item.relativeOrder != null" href="javascript:void(0);" class="giftRelativeOrder" tooltip="Relative order" [id]="'gift_relativeOrders_'+i">
+                    {{ item.relativeOrder == 9999 ? null : item.relativeOrder }}
+                  </a>
+                  <a href="javascript:void(0);" (click)="delete(item.id)" class="giftCollection__itemButton ms-3 giftCollection__itemButton--delete" [id]="'del_gift_'+i">
+                    <em class="icon-delete-alt"></em>
+                  </a>
+                  <a href="javascript:void(0);" (click)="update(item.id)" [id]="'update_gift_'+i" class="giftCollection__itemButton ms-3" tooltip="Edit Template">
+                    <em class="icon-edit-alt"></em>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="giftCollection__noResult text-center" *ngIf="giftCategoryTemplateList.length == 0">
+              <img src="./assets/images/no-gift.png" alt="" class="img-fluid mx-auto" />
+              <h5 class="mb-0 mt-4">No gift template found!</h5>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="addNewTemplate">
+          <form name="form" #f="ngForm" novalidate>
+            <div class="giftTemplateFormWrap">
+              <h3 class="giftTemplateFormWrap__title mb-4">
+                <a hreff="javascript:void(0);" (click)="handleTemplateClick()" id="add_new_temp">
+                  <em class="icon-arrow-left p-t2 me-3"></em>
+                  <ng-container *ngIf="editId != null">Edit</ng-container>
+                  <ng-container *ngIf="editId == null">Add</ng-container> New
+                  Template
+                </a>
+              </h3>
+
+              <div class="form-group mb-3 pb-3">
+                <label class="control-label">Category Name</label>
+                <select class="form-select" id="category" name="categoryId" (change)="categoryChange()" [(ngModel)]="giftCertificateModel.categoryId" #name="ngModel" required>
+                  <option value="{{ item.id }}" *ngFor="let item of categoryCollection">
+                    {{ item.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group mb-3 pb-3">
+                <label class="control-label">Template Name</label>
+                <input type="text" placeholder="" class="form-control" name="name" [(ngModel)]="giftCertificateModel.name" #name="ngModel" required id="template_name" />
+                <p class="text-danger errorMsg" *ngIf="
+                    (name.dirty || name.touched || f.submitted) &&
+                    name.errors?.required
+                  ">
+                  Template name is required.
+                </p>
+                <p class="text-danger errorMsg" *ngIf="
+                    (name.dirty || name.touched || f.submitted) &&
+                    name.invalid &&
+                    name.errors.minlength
+                  ">
+                  Template Name should be at least 2 characters long.
+                </p>
+              </div>
+
+              <div class="form-group mb-3 pb-3">
+                <label class="control-label">Relative Order</label>
+                <input type="text" appNumeric maxlength="3" placeholder="" class="form-control" name="relativeOrder" [(ngModel)]="giftCertificateModel.relativeOrder" id="relative_order"
+                  #name="ngModel" />
+              </div>
+              <div class="form-group mb-3 pb-3">
+                <label class="giftTemplateFormWrap__uploadFile text-center">
+                  <!--name="fileId" [(ngModel)]="giftCertificateModel.fileId" #fileId="ngModel"-->
+                  <input type="file" accept="image/*" required class="form-control" id="file" (change)="onFileChange($event)" />
+                  <span>
+                    <img [src]="imagePath" alt="upload_image" class="img-fluid mx-auto" />
+                    <h6>Drag and drop or click here</h6>
+                  </span>
+                  <div class="text-center giftTemplateFormWrap__uploadFileOverlay" *ngIf="spinnerVisible">
+                    <em class="fa fa-spinner fa-spin fa-5x"></em>
+                  </div>
+                </label>
+                <!--<p class="text-danger errorMsg" *ngIf="(fileId.dirty || fileId.touched || f.submitted) && fileId.errors?.required">Please upload template image.</p>
+    <p class="text-danger errorMsg" *ngIf="fileDemensionNotMatch">Image size should be 600x350</p>-->
+              </div>
+              <div class="row gutters-5 justify-content-end mt-4">
+                <div class="col-12 col-sm-auto">
+                  <button type="button" (click)="handleTemplateClick()" class="button button-orange button-transparent button-sm button-text-sm fw500" id="cancel_btn">
+                    Cancel
+                  </button>
+                </div>
+                <div class="col-12 col-sm-auto">
+                  <button type="button" [disabled]="f.invalid || isButtonDisabled" (click)="submit()" id="save_btn"
+                    class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </ng-container>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="templatePreview">
+          <h5 class="templatePreview__title mb-4">Preview</h5>
+
+          <ngx-slick-carousel class="templatePreview__slider slider-nav mb-4" #slickModal="slick-carousel" [config]="slideConfig">
+            <div ngxSlickItem *ngFor="let slide of giftCategoryTemplateList; let i = index" class="templatePreview__sliderItem">
+              <div class="templatePreview__sliderImage" (click)="slickModal.slickGoTo(i); currentSlide(slide)">
+                <img src="{{ slide.filePath }}" alt="" class="img-fluid" />
+              </div>
+            </div>
+          </ngx-slick-carousel>
+
+          <ngx-slick-carousel class="templatePreview__cardSlider slider-for mb-4" #slickCardModal="slick-carousel" [config]="slideCardConfig">
+            <ng-container *ngFor="let slide of giftCategoryTemplateList">
+              <div ngxSlickItem class="card">
+                <div class="cardImage">
+                  <img src="{{ slide.filePath }}" alt="" class="img-fluid" />
+                </div>
+                <div class="card-body">
+                  <h4 class="mb-4">
+                    Hope you enjoy this CookinGenie Gift Card!
+                  </h4>
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div class="cardContent">
+                      <h3>$_</h3>
+                      <h6>CookinGenie.com Gift Card</h6>
+                    </div>
+                    <span class="cardBrand">
+                      <img src="./assets/images/brand/cookingenie.svg" alt="cookingenie" class="img-fluid" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </ngx-slick-carousel>
+
+          <div class="templatePreview__noResult text-center" *ngIf="giftCategoryTemplateList.length == 0">
+            <img src="./assets/images/no-gift.png" alt="" class="img-fluid mx-auto" />
+            <h5 class="mb-0 mt-4">No gift template found!</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

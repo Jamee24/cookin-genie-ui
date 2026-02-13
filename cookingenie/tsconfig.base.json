@@ -1,0 +1,105 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@cookingenie/about-us": ["libs/public/about-us/src/index.ts"],
+      "@cookingenie/accordion": ["libs/ui/accordion/src/index.ts"],
+      "@cookingenie/add-address-form": [
+        "libs/shared/add-address-form/src/index.ts"
+      ],
+      "@cookingenie/add-card-form": ["libs/shared/add-card-form/src/index.ts"],
+      "@cookingenie/address": ["libs/features/address/src/index.ts"],
+      "@cookingenie/auth": ["libs/features/auth/src/index.ts"],
+      "@cookingenie/avatar": ["libs/ui/avatar/src/index.ts"],
+      "@cookingenie/badge": ["libs/ui/badge/src/index.ts"],
+      "@cookingenie/become-chef": ["libs/public/become-chef/src/index.ts"],
+      "@cookingenie/billing": ["libs/features/billing/src/index.ts"],
+      "@cookingenie/button": ["libs/ui/button/src/index.ts"],
+      "@cookingenie/calendar": ["libs/ui/calendar/src/index.ts"],
+      "@cookingenie/card": ["libs/ui/card/src/index.ts"],
+      "@cookingenie/chat": ["libs/features/chat/src/index.ts"],
+      "@cookingenie/checkout": ["libs/checkout/src/index.ts"],
+      "@cookingenie/contact-us": ["libs/contact-us/src/index.ts"],
+      "@cookingenie/counter": ["libs/ui/counter/src/index.ts"],
+      "@cookingenie/data-store": ["libs/data-store/src/index.ts"],
+      "@cookingenie/dialog": ["libs/ui/dialog/src/index.ts"],
+      "@cookingenie/dietary": ["libs/shared/dietary/src/index.ts"],
+      "@cookingenie/dropdown": ["libs/ui/dropdown/src/index.ts"],
+      "@cookingenie/error-404": ["libs/features/error-404/src/index.ts"],
+      "@cookingenie/exit-survey": ["libs/features/exit-survey/src/index.ts"],
+      "@cookingenie/explore": ["libs/explore/src/index.ts"],
+      "@cookingenie/favourite-chefs": [
+        "libs/features/favourite-chefs/src/index.ts"
+      ],
+      "@cookingenie/forms": ["libs/ui/forms/src/index.ts"],
+      "@cookingenie/genie": ["libs/features/genie/src/index.ts"],
+      "@cookingenie/gift-card": ["libs/gift-card/src/index.ts"],
+      "@cookingenie/guest-referral": ["libs/guest-referral/src/index.ts"],
+      "@cookingenie/home": ["libs/home/src/index.ts"],
+      "@cookingenie/how-it-works": ["libs/public/how-it-works/src/index.ts"],
+      "@cookingenie/icons": ["libs/ui/icons/src/index.ts"],
+      "@cookingenie/manage-address": [
+        "libs/shared/manage-address/src/index.ts"
+      ],
+      "@cookingenie/modify-experience": [
+        "libs/features/modify-experience/src/index.ts"
+      ],
+      "@cookingenie/modify-tip": ["libs/features/modify-tip/src/index.ts"],
+      "@cookingenie/my-cart": ["libs/ui/my-cart/src/index.ts"],
+      "@cookingenie/order-modify": ["libs/features/order-modify/src/index.ts"],
+      "@cookingenie/order-reschedule": [
+        "libs/features/order-reschedule/src/index.ts"
+      ],
+      "@cookingenie/orders": ["libs/features/orders/src/index.ts"],
+      "@cookingenie/pagination": ["libs/ui/pagination/src/index.ts"],
+      "@cookingenie/privacy-policy": [
+        "libs/public/privacy-policy/src/index.ts"
+      ],
+      "@cookingenie/profile": ["libs/features/profile/src/index.ts"],
+      "@cookingenie/safety": ["libs/public/safety/src/index.ts"],
+      "@cookingenie/search": ["libs/search/src/index.ts"],
+      "@cookingenie/skeleton-loader": ["libs/ui/skeleton-loader/src/index.ts"],
+      "@cookingenie/steper": ["libs/ui/steper/src/index.ts"],
+      "@cookingenie/storybook-host": ["libs/storybook-host/src/index.ts"],
+      "@cookingenie/tag": ["libs/ui/tag/src/index.ts"],
+      "@cookingenie/thank-you": ["libs/features/thank-you/src/index.ts"],
+      "@cookingenie/tip-form": ["libs/shared/tip-form/src/index.ts"],
+      "@cookingenie/toastr": ["libs/ui/toastr/src/index.ts"],
+      "@cookingenie/ui/drawer": ["libs/ui/drawer/src/index.ts"],
+      "@cookingenie/ui/misc": ["libs/ui/misc/src/index.ts"],
+      "@cookingenie/ui/spinner": ["libs/ui/spinner/src/index.ts"],
+      "@cookingenie/ui/star-rating": ["libs/ui/star-rating/src/index.ts"],
+      "@cookingenie/user": ["libs/features/user/src/index.ts"],
+      "@cookingenie/user-change-password": [
+        "libs/features/user-change-password/src/index.ts"
+      ],
+      "@cookingenie/user-dietary": ["libs/features/user-dietary/src/index.ts"],
+      "@cookingenie/user-feedback": [
+        "libs/features/user-feedback/src/index.ts"
+      ],
+      "@cookingenie/user-order-review": [
+        "libs/features/user-order-review/src/index.ts"
+      ],
+      "@cookingenie/user-referral": [
+        "libs/features/user-referral/src/index.ts"
+      ],
+      "@cookingenie/utility": ["libs/utility/src/index.ts"],
+      "@env/*": ["libs/utility/src/environments/*"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

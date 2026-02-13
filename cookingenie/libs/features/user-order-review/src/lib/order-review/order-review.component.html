@@ -1,0 +1,128 @@
+<section class="orderReviewWrapper" *ngIf="!isLoading; else loadingTemplate">
+  <div class="tw-flex-1 tw-py-8">
+    <div class="tw-container">
+      <div class="tw-mb-10 tw-flex tw-gap-3 tw-justify-between tw-items-center">
+        <h1 class="tw-text-stone-900 tw-text-lg md:tw-text-xl lg:tw-text-xl xl:tw-text-3xl 2xl:tw-text-4xl tw-font-semibold tw-leading-normal">{{stepperTitle}}</h1>
+        <p class="tw-text-sm 2xl:tw-text-base font-semibold leading-6 tw-mb-0" *ngIf="!reviewData.isPlatformReviewed">Step {{activeStep === platformType.Order ? '1' : '2'}} of 2</p>
+      </div>
+
+      <ng-container *ngIf="!isLoadingForm; else ratingFormTemplate">
+        <ng-container [ngSwitch]="activeStep">
+          <ng-container *ngSwitchCase="platformType.CookinGenie">
+            <form [formGroup]="platformReviewForm" *ngIf="reviewData.platformReview">
+              <cg-review-platform [form]="platformReviewForm" [reviewData]="reviewData"></cg-review-platform>
+            </form>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <form [formGroup]="orderReviewForm" *ngIf="reviewData.orderReview">
+              <cg-review-order [form]="orderReviewForm" [reviewData]="reviewData" [genieName]="orderItemData?.chefName"></cg-review-order>
+            </form>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+
+      <!-- <form [formGroup]="form" (ngSubmit)="onSubmit1()">
+        <div formArrayName="items">
+          <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+            <label>
+              Name:
+              <input formControlName="name" />
+            </label>
+            <label>
+              Quantity:
+              <input type="number" formControlName="quantity" />
+            </label>
+            <button type="button">Remove</button>
+          </div>
+        </div>
+        <button type="button" (click)="addItem()">Add Item</button>
+        <button type="submit">Submit</button>
+      </form> -->
+
+      <!-- <form autocomplete="off" [formGroup]="reviewForm">
+        <div class="tw-max-w-[1000px]">
+          <div class="tw-mb-6">
+            <label class="tw-text-stone-500 tw-text-base tw-font-normal tw-leading-normal tw-mb-2 tw-block">Please rate your CookinGenie experience.</label>
+            <div class="startRatingWrapper ">
+              <input id="starRating5" type="radio" name="orderRating" [value]="5" formControlName="orderRating" />
+              <label class="ratingLabel" for="starRating5" title="5 stars">
+                <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+              </label>
+              <input id="starRating4" type="radio" name="orderRating" [value]="4" formControlName="orderRating" />
+              <label class="ratingLabel" for="starRating4" title="4 stars">
+                <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+              </label>
+              <input id="starRating3" type="radio" name="orderRating" [value]="3" formControlName="orderRating" />
+              <label class="ratingLabel" for="starRating3" title="3 stars">
+                <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+              </label>
+              <input id="starRating2" type="radio" name="orderRating" [value]="2" formControlName="orderRating" />
+              <label class="ratingLabel" for="starRating2" title="2 stars">
+                <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+              </label>
+              <input id="starRating1" type="radio" name="orderRating" [value]="1" formControlName="orderRating" />
+              <label class="ratingLabel" for="starRating1" title="1 star">
+                <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+              </label>
+            </div>
+          </div>
+
+          <div class="cg-floating-group tw-mb-6">
+            <textarea class="cg-floating-control !tw-h-28 tw-resize-none" placeholder=" " id="reviewOrderDescription" formControlName="orderReview" maxlength="500"></textarea>
+            <label class="cg-floating-label" for="reviewOrderDescription">Review the order</label>
+          </div>
+
+          <div class="cg-floating-group tw-mb-6">
+            <textarea class="cg-floating-control !tw-h-28 tw-resize-none" placeholder=" " id="workDescription" formControlName="workDescription" maxlength="500"></textarea>
+            <label class="cg-floating-label" for="workDescription">What worked well?</label>
+          </div>
+
+          <div class="cg-floating-group tw-mb-6">
+            <textarea class="cg-floating-control !tw-h-28 tw-resize-none" placeholder=" " id="nextTimeDescription" formControlName="nextTimeDescription" maxlength="500"></textarea>
+            <label class="cg-floating-label" for="nextTimeDescription">What can be better next time?</label>
+          </div>
+        </div>
+      </form> -->
+    </div>
+  </div>
+  <div class="tw-sticky tw-bottom-0 tw-bg-white tw-py-5 tw-shadow-[2px_2px_50px_0px_rgba(46,46,46,0.08)] tw-z-10">
+    <div class="tw-container">
+      <div class="tw-flex tw-items-center tw-justify-between tw-gap-5">
+        <div class="tw-flex tw-items-center tw-gap-4">
+          <button type="button" cgButton="secondary" class="tw-min-w-[220px]" (click)="goBack()">Back</button>
+          <button type="button" cgButton="link" (click)="skip()" *ngIf="!reviewData.isPlatformReviewed">Skip for now</button>
+        </div>
+        <button type="button" cgButton="primary" class="tw-min-w-[220px]" (click)="onSubmit()">{{buttonText}}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<ng-template #loadingTemplate>
+  <div class="tw-container tw-py-8">
+    <div class="tw-flex tw-items-center tw-justify-between tw-gap-5 tw-mb-8">
+      <cg-skeleton-loader [height]="'40px'" [width]="'500px'"></cg-skeleton-loader>
+      <cg-skeleton-loader [width]="'80px'"></cg-skeleton-loader>
+    </div>
+    <ng-container *ngTemplateOutlet="ratingFormTemplate"></ng-container>
+  </div>
+</ng-template>
+
+<ng-template #ratingFormTemplate>
+  <ng-container *ngFor="let item of [].constructor(2)">
+    <div class="tw-mb-4">
+      <cg-skeleton-loader [width]="'40%'"></cg-skeleton-loader>
+      <div class="tw-flex tw-items-start tw-gap-4">
+        <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+        <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+        <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+        <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+        <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+      </div>
+    </div>
+  </ng-container>
+  <div class="tw-mb-4">
+    <cg-skeleton-loader [width]="'70%'" [height]="'140px'"></cg-skeleton-loader>
+  </div>
+</ng-template>

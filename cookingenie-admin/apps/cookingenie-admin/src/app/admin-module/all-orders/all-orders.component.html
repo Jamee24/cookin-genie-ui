@@ -1,0 +1,658 @@
+<div class="row align-items-center">
+  <div class="col">
+    <h2 class="admin_head mb-3" id="header_orders">Orders</h2>
+  </div>
+  <div class="col-auto">
+    <button type="button" class="button button-orange button-sm mb-3" routerLink="/create/order" id="create_new_order">Create New Order</button>
+  </div>
+</div>
+<div class="nAd_tblP">
+  <div class="ag_filterBlock">
+    <div class="ag_allOrders">
+      <p>
+        <span id="orders_total_record" class="me-1"><ng-container *ngIf="totalOrdersRecords > 0">{{totalOrdersRecords}}</ng-container>
+        <ng-container *ngIf="totalOrdersRecords == 0">No </ng-container> Record<ng-container *ngIf="totalOrdersRecords >= 2">s</ng-container>
+        Found</span>
+        <a href="javascript:void(0)" (click)="generateCSV()" id="download_csv">
+          <em *ngIf="ordersData.length > 0" title="Download CSV File" class="fa fa-download pointer"></em>
+        </a>
+      </p>
+    </div>
+    <div class="ag_filterIn">
+      <div>
+        <app-admin-search (orderSearch)="onSearch($event)" [orderNo]="OrderNumber"></app-admin-search>
+      </div>
+      <div>
+        <app-admin-filter-order (filterSearch)="onFilter($event)"></app-admin-filter-order>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="admin_BordTable" aria-describedby="table">
+      <thead>
+        <tr>
+          <th scope="col" class="w60">#</th>
+          <th scope="col">Customer Details</th>
+          <th scope="col">Genie Detail</th>
+          <th scope="col" style="width: 10%">Order Date</th>
+          <th scope="col" style="width: 7%">Order Amt.</th>
+          <th scope="col" style="width: 7%">Card Amt.</th>
+          <th scope="col" style="width: 10%">Schedule Date</th>
+          <th scope="col" style="text-align: center" class="w110">Status</th>
+          <th scope="col" style="text-align: center" class="w110">ACK status</th>
+          <th scope="col" class="w60">Action</th>
+          <th scope="col" class="ad_tw45 w60"></th>
+        </tr>
+      </thead>
+      <ng-container *ngIf="ordersData.length > 0">
+        <tbody *ngFor="let item of ordersData; let i = index" [ngClass]="{ trBodyActive: trFlag == i }">
+          <tr>
+            <td title="Click to view Order Detail">
+              <a href="javascript:void(0);" (click)="viewOrderDetail(item.orderCustomerInfo.customerId, item.orderInfo.orderId)" class="_columnLink" [id]="'order_'+i">
+                {{ item.orderInfo.orderNo }}</a>
+            </td>
+            <td>
+              <a href="javascript:void(0);" (click)="customerProfile(item.orderCustomerInfo.customerId)" class="_columnLink" [id]="'order_customer_'+i">
+                {{ item.orderCustomerInfo.customerName | titlecase }}</a><br />
+              <span [id]="'order_customer_address_'+i" [innerHTML]="item.orderCustomerInfo.customerAddress"></span><br />
+              {{ item.orderCustomerInfo.customerPhoneNumber | mask : '(000) 000-0000' }}<br />{{item.orderCustomerInfo.customerEmail}}
+            </td>
+            <td>
+              <a href="javascript:void(0);" (click)="genieProfile(item.orderGenieInfo.genieId)" [id]="'order_genie_'+i" class="_columnLink">{{
+                item.orderGenieInfo.genieName | titlecase }}</a>
+              <br />{{ item.orderGenieInfo.geniePhoneNumber | mask : '(000) 000-0000' }}<br />{{item.orderGenieInfo.genieEmail}}
+            </td>
+            <td [id]="'order_date_'+i">
+              {{item.orderInfo.orderDate | date : 'longDate' }} <br />
+              {{item.orderInfo.orderDate | date : 'shortTime' }}
+            </td>
+            <td [id]="'order_amount_'+i">{{ (item.orderInfo.actualAmount+item.orderInfo.serviceFee) | currency }}</td>
+            <td [id]="'card_amount_'+i">
+              <ng-container *ngIf="item.orderPaymentInfo.payLaterId != null && item.orderInfo.status == 'upcoming';else elseTemp">
+                <button class="button button-orange button-xs px-2 fw500" (click)="proceedToPay(item)" [id]="'order_accept_pay_'+i">
+                  Accept Payment
+                </button>
+              </ng-container>
+              <ng-template #elseTemp>
+                {{(item.orderInfo.actualAmount+item.orderInfo.serviceFee) - ((item.orderPaymentInfo.payLaterAmount == null ? 0 : item.orderPaymentInfo.payLaterAmount) +
+                (item.orderPaymentInfo.giftCardDiscount
+                == null ? 0 : item.orderPaymentInfo.giftCardDiscount) + (item.orderPaymentInfo.couponDiscount == null ? 0 : item.orderPaymentInfo.couponDiscount) +
+                (item.orderPaymentInfo.cgWallet == null ? 0 : item.orderPaymentInfo.cgWallet)) | currency }}
+              </ng-template>
+            </td>
+            <td *ngIf="item.orderInfo.scheduleDate != null" [id]="'order_schedule_'+i">
+              {{ item.orderInfo.scheduleDate | date : 'longDate' }} <br />
+              {{ item.orderInfo.fromTime}} - {{ item.orderInfo.toTime }}
+            </td>
+            <td *ngIf="item.orderInfo.scheduleDate == null">N/A</td>
+            <td>
+              <button class="order_btnA mt-2" [ngClass]="item.orderInfo.status" [id]="'order_status_'+i">
+                {{ item.orderInfo.status }}
+              </button>
+            </td>
+            <td style="text-align: center; line-height: 3.3;" [id]="'order_acknowledged_'+i"
+              [ngClass]="{'green-text': item.orderInfo.isAcknowledged === true, 'red-text': item.orderInfo.isAcknowledged === false}">
+              {{ item.orderInfo.isAcknowledged === true ? 'Yes' : (item.orderInfo.isAcknowledged === false ? 'No' : 'N/A') }}
+            </td>
+
+            <td>
+              <ng-container *ngIf="item.orderInfo.status === 'upcoming'">
+                <button mat-icon-button [matMenuTriggerFor]="menu" [id]="'order_options_'+i">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu" xPosition="before">
+                  <button mat-menu-item [id]="'order_options_cancel_'+i" (click)="cancel(item.orderInfo.orderId, item.orderCustomerInfo.customerId)">
+                    <mat-icon>highlight_off</mat-icon>
+                    <span>Cancel</span>
+                  </button>
+                  <button mat-menu-item (click)="editOrder(item)" [id]="'order_options_reschedule_'+i">
+                    <mat-icon>update</mat-icon>
+                    <span>Reschedule</span>
+                  </button>
+                  <button mat-menu-item (click)="changeGenie(item)" [id]="'order_options_change_genie_'+i">
+                    <mat-icon>update</mat-icon>
+                    <span>Change Genie</span>
+                  </button>
+                  <button mat-menu-item (click)="updateOrder(item)" [id]="'order_options_modify_'+i">
+                    <mat-icon>update</mat-icon>
+                    <span>Modify Order</span>
+                  </button>
+                  <button mat-menu-item (click)="openAddTipModal(item)" [id]="'order_options_tip_'+i">
+                    <mat-icon>paid</mat-icon>
+                    <span>
+                      <ng-container *ngIf="item?.tipForGenie == null && !item.isOnlyGiftCardOrder">Add Tip</ng-container>
+                      <ng-container *ngIf="item?.tipForGenie != null && item?.tipForGenie.status == 2">
+                        Update Tip
+                      </ng-container>
+                    </span>
+                  </button>
+                  <button mat-menu-item (click)="openViewChatModal(item)" *ngIf="item.orderInfo.chatInitiated" [id]="'order_options_chat_'+i">
+                    <img src="./assets/images/icons/chat.svg" alt="chat" class="iconChat" />
+                    <span>&nbsp;View Chat</span>
+                  </button>
+                </mat-menu>
+              </ng-container>
+              <ng-container
+                *ngIf="item.orderInfo.status === 'completed' && !item.isOnlyGiftCardOrder && ((item.tipForGenie?.status != 1 && item.orderInfo.allowToModifyTip) || item?.tipForGenie == null || item.orderInfo.chatInitiated)">
+                <button mat-icon-button [matMenuTriggerFor]="menu" [id]="'order_options_'+i">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu" xPosition="before">
+                  <button mat-menu-item (click)="openAddTipModal(item)" *ngIf="item.tipForGenie?.status != 1" [id]="'order_options_tip_'+i">
+                    <mat-icon>paid</mat-icon>
+                    <span>
+                      <ng-container *ngIf="item.tipForGenie == null">Add Tip</ng-container>
+                      <ng-container *ngIf="item?.tipForGenie && item?.tipForGenie?.status == 2 && item?.orderInfo?.allowToModifyTip">
+                        Update Tip
+                      </ng-container>
+                    </span>
+                  </button>
+                  <button mat-menu-item (click)="openViewChatModal(item)" *ngIf="item.orderInfo.chatInitiated" [id]="'order_options_chat_'+i">
+                    <img src="./assets/images/icons/chat.svg" alt="chat" class="iconChat" />
+                    <span>&nbsp;View Chat</span>
+                  </button>
+                </mat-menu>
+              </ng-container>
+              <ng-container *ngIf="item.orderInfo.status === 'cancelled' && item.orderInfo.chatInitiated">
+                <button mat-icon-button [matMenuTriggerFor]="menu" [id]="'order_options_'+i">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu" xPosition="before">
+                  <button mat-menu-item (click)="openViewChatModal(item)" *ngIf="item.orderInfo.chatInitiated" [id]="'order_options_chat_'+i">
+                    <img src="./assets/images/icons/chat.svg" alt="chat" class="iconChat" />
+                    <span>&nbsp;View Chat</span>
+                  </button>
+                </mat-menu>
+              </ng-container>
+            </td>
+            <td>
+              <button *ngIf="trFlag != i" (click)="toggleTrFun(i, item.orderInfo.orderId)" class="ad_colp_btn mt-2" [id]="'order_add_'+i">
+                <mat-icon>add</mat-icon>
+              </button>
+              <button *ngIf="trFlag == i" (click)="toggleTrFun(-1)" class="ad_colp_btn mt-2" [id]="'order_remove_'+i">
+                <mat-icon>remove</mat-icon>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="trFlag == i">
+            <td colspan="11" class="p-0">
+              <ng-container *ngIf="isLoaded; else loadingTemp">
+                <div class="adm_tbleCollaps adm_tableCollapsDetail">
+                  <div class="row">
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Actual Value :</span>
+                        <p [id]="'order-actualAmount-'+i">{{ orderList.actualAmount | currency }}</p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Processing Fee:</span>
+                        <p [id]="'order-serviceFee-'+i">
+                          {{
+                          orderList.serviceFee!==0
+                          ? (orderList.serviceFee | currency)
+                          : 'N/A'
+                          }}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Gift Value:</span>
+                        <p [id]="'order-giftCardDiscount-'+i">{{orderList.giftCardDiscount ? (orderList.giftCardDiscount | currency) : 'N/A'}}</p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Coupon Value:</span>
+                        <p [id]="'order-couponDiscount-'+i">{{orderList.couponDiscount ? (orderList.couponDiscount | currency) : 'N/A' }}</p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>CG Wallet:</span>
+                        <p [id]="'order-cgWallet-'+i">{{ orderList.cgWallet ? (orderList.cgWallet | currency) : 'N/A' }}</p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Tip:</span>
+                        <p [id]="'order-tipForGenie-'+i">{{orderList?.tipForGenie ? (orderList?.tipForGenie.price | currency) : 'N/A'}}</p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Pay Later:</span>
+                        <p [id]="'order-payLaterAmount-'+i">
+                          <ng-container *ngIf="orderList.payLaterAmount != null && orderList.payLaterAmount > 0">
+                            {{ orderList.payLaterAmount | currency }}
+                          </ng-container>
+                          <ng-container *ngIf="orderList.payLaterAmount === null">
+                            N/A
+                          </ng-container>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Customer Paid:</span>
+                        <ng-container *ngIf="orderList.payLaterAmount != null && orderList.payLaterAmount > 0">
+                          <p>N/A</p>
+                        </ng-container>
+                        <ng-container *ngIf="orderList.payLaterAmount === null">
+                          <p [id]="'order-customer-paid-'+i">
+                            {{(orderList.actualAmount+orderList.serviceFee) - ((orderList.cgWallet == null ? 0 : orderList.cgWallet) + (orderList.payLaterAmount == null ? 0 :
+                            orderList.payLaterAmount) +
+                            (orderList.giftCardDiscount == null ? 0 : orderList.giftCardDiscount) + (orderList.couponDiscount == null ? 0 : orderList.couponDiscount)) | currency}}
+                          </p>
+                        </ng-container>
+                      </div>
+                    </div>
+
+                    <div class="col-auto">
+                      <div class="form-group mb-3">
+                        <span>Service Style:</span>
+                        <p [id]="'order-serviceType-'+i">{{ orderList.serviceType }}</p>
+                      </div>
+                    </div>
+                    <div class="col" *ngIf="orderList.status == 'upcoming'">
+                      <div class="form-group mb-3">
+                        <div class="align-items-start">
+                          <span>Address Instruction :</span>
+                          <div>
+                            {{ orderList.addressInstruction }}
+                            <a href="javascript:void(0);" class="color-brown fw600 ms-1 p-1" container="body" containerClass="popOverWidthnew" [popover]="AddressinstructionPopover"
+                              #addressInstructionPop="bs-popover" [outsideClick]="true" (onShown)="onShownAddressInstruction(orderList.addressInstruction)"
+                              (onHidden)="onHideAddressInstruction(orderList)" [id]="'address_instruct'+i">
+                              <span [tooltip]="orderList?.addressInstruction ? 'Edit Instruction' : 'Add Instruction'">
+                                <em class="icon-edit-icon"></em>
+                              </span>
+                            </a>
+                          </div>
+                          <ng-template #AddressinstructionPopover>
+                            <div class="form-group mb-3">
+                              <textarea class="form-control instructiontext fontsize-14" name="instruction" maxlength="600" [(ngModel)]="tempAddressInstruction"
+                                [id]="'enter_address_instruction'+i" placeholder="Enter address instruction" rows="5" cols="100"></textarea>
+                            </div>
+                            <div class="row gutters-5 justify-content-end">
+                              <div class="col-auto">
+                                <button type="button" class="button button-danger button-border button-xs button-min-100 px-2 fw500" (click)="addressInstructionPop.hide()"
+                                  [id]="'cancel_address_instruction'+i">
+                                  Cancel
+                                </button>
+                              </div>
+                              <div class="col-auto">
+                                <button type="button" class="button button-orange button-xs button-min-100 px-2 fw500" (click)="updateAddressInstruction(orderList)"
+                                  [id]="'save_address_instruction'+i">
+                                  Save
+                                </button>
+                              </div>
+                            </div>
+                          </ng-template>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col" *ngIf="orderList.status != 'upcoming'">
+                      <div class="form-group mb-3">
+                        <div>
+                          <span>Address Instruction:</span>
+                          <p [id]="'order-addressInstruction-'+i">
+                            {{orderList?.addressInstruction ? orderList?.addressInstruction : 'N/A'}}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="adm_tbleCollapsIlist mb-0 pb-2">
+                  <h6 class="fw600 text-uppercase mb-3">
+                    Dietary Restrictions
+                  </h6>
+                  <div class="adminTableDietaryListBlock">
+                    <ul>
+                      <ng-container *ngFor="let item of orderList?.dietaryRestrictionCollection; let k = index">
+                        <li class="py-1" *ngIf="item.name != 'other' && item.isSelected == true" [id]="'order-dietary-name-'+k">
+                          {{ item.name | titlecase }}
+                        </li>
+                        <li class="py-1" *ngIf="item.name == 'other' && item.isSelected == true" [id]="'order-dietary-other-'+k">
+                          <strong class="fw600">{{ item.name | titlecase }}:
+                          </strong>
+                          <ng-container *ngIf="item.otherDescription.length > 150;else elseTemp">
+                            <ng-container *ngIf="!viewMore">{{ item.otherDescription | slice : 0 : 150 }}...
+                            </ng-container>
+                            <ng-container *ngIf="viewMore">{{ item.otherDescription }}
+                            </ng-container>
+                            <a href="javascript:void(0);" class="fw500 text-decoration-underline color-brown" (click)="viewMore = !viewMore" id="view_dietary">
+                              {{ !viewMore ? 'View More' : 'View Less' }}
+                            </a>
+                          </ng-container>
+                          <ng-template #elseTemp>
+                            {{ item.otherDescription }}
+                          </ng-template>
+                        </li>
+                      </ng-container>
+                    </ul>
+                  </div>
+                  <span *ngIf="orderList?.dietaryRestrictionCollection == null">N/A</span>
+                </div>
+                <ng-container *ngIf="orderList.comboItemList?.length > 0">
+                  <div class="adm_tbleCollapsIlist">
+                    <h6 class="fw600 text-uppercase mb-3">Chef Specials</h6>
+                    <table aria-describedby="Chef Specials Detail Listing">
+                      <thead>
+                        <tr>
+                          <th style="width: 15%">Name</th>
+                          <th style="width: 15%">Dishes</th>
+                          <th style="width: 15%">Cuisine</th>
+                          <th style="width: 10%">Category</th>
+                          <th style="width: 10%">Persons</th>
+                          <th style="width: 10%">Price</th>
+                          <th>Instruction</th>
+                        </tr>
+                      </thead>
+                      <tbody *ngFor="let list of orderList.comboItemList; let j = index">
+                        <tr>
+                          <td class="fw600" [id]="'order-combo-name-'+i+'-'+j">{{ list.comboName }}</td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <span class="me-2 fw600">{{list.collection.length}}</span>
+                              <a href="javascript:void(0);" class="button button-pill button-xs buttonViewPill fw600 d-flex align-items-center" (click)="viewAllCombo(i, j)"
+                                [id]="'order-view-combo-'+i+'-'+j" [ngClass]="{open: visibleComboDishIndex == 'elem_' + i + j}">View <em class="icon-angle-down ms-1"></em></a>
+                            </div>
+                          </td>
+                          <td>-</td>
+                          <td>-</td>
+                          <td [id]="'order-combo-portion-'+i+'-'+j">{{ list.portionSize }}</td>
+                          <td [id]="'order-combo-price-'+i+'-'+j">{{ list.price | currency }}</td>
+                          <td>-</td>
+                        </tr>
+                        <ng-container *ngIf="visibleComboDishIndex == 'elem_' + i + j">
+                          <tr class="comboDishRow" *ngFor="let dish of list.collection">
+                            <td>&nbsp;</td>
+                            <td>{{ dish.dishName }}</td>
+                            <td>-</td>
+                            <td>{{ dish.dishCategoryName }}</td>
+                            <td>-</td>
+                            <td>{{dish.isExtraDish ? (dish.price | currency) : '-'}}</td>
+                            <td>
+                              <ng-container *ngIf="dish.instruction == '' || dish.instruction == null">No Special Instructions</ng-container>
+                              <ng-container class="instruction" *ngIf="!(dish.instruction == '' || dish.instruction == null)">
+                                <ng-container *ngIf="dish.instruction?.length <= 200">
+                                  <span class="mb-0 ms-1">{{dish.instruction}}</span>
+                                </ng-container>
+                                <ng-container *ngIf="dish.instruction?.length > 200">
+                                  <span class="mb-0" container="body" containerClass="popOverWidthnew" [popover]="dishTooltipTemplate" #instructionPop="bs-popover"
+                                    [outsideClick]="true">
+                                    {{ dish.instruction | slice : 0 : 200}}
+                                    <span class="color-brown">... Read more</span>
+                                  </span>
+                                </ng-container>
+                                <ng-template #dishTooltipTemplate>
+                                  <ng-container>{{dish.instruction}}</ng-container>
+                                </ng-template>
+                              </ng-container>
+                            </td>
+                          </tr>
+                        </ng-container>
+                      </tbody>
+                    </table>
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="orderList.mealPrepItemList.length > 0">
+                  <div class="adm_tbleCollapsIlist">
+                    <h6 class="fw600 text-uppercase mb-3">Meal Prep</h6>
+                    <table aria-describedby="Meal Prep Detail Listing">
+                      <thead>
+                        <tr>
+                          <th scope="col" style="width: 20%">Item Name</th>
+                          <th scope="col" style="width: 15%">Portion</th>
+                          <th scope="col" style="width: 15%">Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let meal of orderList.mealPrepItemList; let index = index">
+                          <td [id]="'order-mealprep-name-'+i+'-'+index">{{ meal?.itemName }}</td>
+                          <td [id]="'order-mealprep-portion-'+i+'-'+index">{{ meal?.portionSize }}</td>
+                          <td [id]="'order-mealprep-price-'+i+'-'+index">{{ meal?.price | currency }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="orderList.itemList?.length > 0">
+                  <div class="adm_tbleCollapsIlist">
+                    <h6 class="fw600 text-uppercase mb-3">Dishes</h6>
+                    <table aria-describedby="Cusine Detail Listing">
+                      <thead>
+                        <tr>
+                          <th scope="col" style="width: 20%">Cusine</th>
+                          <th scope="col" style="width: 15%">Item Name</th>
+                          <th scope="col" style="width: 15%">Category</th>
+                          <th scope="col" style="width: 10%">Portion</th>
+                          <th scope="col" style="width: 10%">Price</th>
+                          <th scope="col">Instruction</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let list of orderList.itemList; let index = index">
+                          <td [id]="'order-dish-cuisine-'+i+'-'+index">{{ list?.cusineName }}</td>
+                          <td [id]="'order-dish-name-'+i+'-'+index">{{ list?.itemName }}</td>
+                          <td [id]="'order-dish-category-'+i+'-'+index">{{ list?.categoryName }}</td>
+                          <td [id]="'order-dish-portion-'+i+'-'+index">{{ list?.portion }}</td>
+                          <td [id]="'order-dish-price-'+i+'-'+index">{{ list?.price | currency }}</td>
+                          <td>
+                            <div>
+                              <span class="mb-0 ibv">{{list.instruction ? list.instruction : 'N/A'}}</span>
+                              <span class="color-brown editinstruction ms-2 p-1 ibv" *ngIf="orderList.status === 'upcoming'" container="body" containerClass="popOverWidthnew"
+                                [popover]="instructionTooltip" #instructionPop="bs-popover" [outsideClick]="true" (onShown)="onShownPopoverInstruction(list.instruction)"
+                                (onHidden)="onHideInstructionPopover(list)" [id]="'order-edit-instruction-'+i+'-'+j">
+                                <span [tooltip]="'Edit Instruction'">
+                                  <em class="icon-edit-icon"></em>
+                                </span>
+                              </span>
+                            </div>
+                            <ng-template #instructionTooltip>
+                              <div class="form-group mb-3">
+                                <textarea class="form-control instructiontext fontsize-14" name="instruction" maxlength="300" [(ngModel)]="tempInstruction"
+                                [id]="'order-ddit-instruction-textbox-'+i+'-'+j" placeholder="Add Special Instructions" rows="5" cols="100"></textarea>
+                              </div>
+                              <div class="row gutters-5 justify-content-end">
+                                <div class="col-auto">
+                                  <button type="button" class="button button-danger button-border button-xs button-min-100 px-2 fw500" (click)="hideAllPopover()"
+                                    [id]="'order-edit-instruction-cancel-'+i+'-'+j">
+                                    Cancel
+                                  </button>
+                                </div>
+                                <div class="col-auto">
+                                  <button type="button" class="button button-orange button-xs button-min-100 px-2 fw500" (click)="saveInstruction(list)"
+                                  [id]="'order-edit-instruction-save-'+i+'-'+j">
+                                    Save
+                                  </button>
+                                </div>
+                              </div>
+                            </ng-template>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="orderList.giftItemList.length > 0">
+                  <div class="adm_tbleCollapsIlist">
+                    <h6 class="fw600 text-uppercase mb-3">Gift Card</h6>
+                    <table aria-describedby="Gift Detail Listing">
+                      <thead>
+                        <tr>
+                          <th scope="col" class="noWrap">Gift Code</th>
+                          <th scope="col" class="noWrap">Gift Name</th>
+                          <th scope="col">Price</th>
+                          <th scope="col" class="noWrap">Recipient Name</th>
+                          <th scope="col" class="noWrap">Send Via</th>
+                          <th scope="col">Communication</th>
+                          <th scope="col">Message</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let list of orderList.giftItemList;let index = index">
+                          <td [id]="'order-giftcode-'+i+'-'+index">{{ list?.giftCode }}</td>
+                          <td [id]="'order-giftname-'+i+'-'+index">{{ list?.giftName }}</td>
+                          <td [id]="'order-giftprice-'+i+'-'+index">{{ list?.price | currency }}</td>
+                          <td [id]="'order-giftrecipient-'+i+'-'+index">{{ list?.recipientName }}</td>
+                          <td [id]="'order-giftsendVia-'+i+'-'+index">{{ list.sendVia }}</td>
+                          <td [id]="'order-giftcommunication-'+i+'-'+index">{{ list?.recipientCommunication }}</td>
+                          <td [id]="'order-giftmessage-'+i+'-'+index">{{ list?.recipientMessage }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </ng-container>
+              </ng-container>
+              <ng-template #loadingTemp>
+                <div class="d-flex align-items-center m-4">
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                  <div class="me-4">
+                    <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                    <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                  </div>
+                </div>
+                <div class="m-4 d-flex flex-column">
+                  <div class="mb-2">
+                    <app-skeleton-loader [width]="'250px'" [height]="'20px'"></app-skeleton-loader>
+                  </div>
+                  <div>
+                    <app-skeleton-loader [width]="'100px'" [height]="'20px'"></app-skeleton-loader>
+                  </div>
+                  <div>
+                    <app-skeleton-loader [width]="'120px'" [height]="'20px'"></app-skeleton-loader>
+                  </div>
+                </div>
+                <div class="m-4 d-flex flex-column">
+                  <div class="mb-2">
+                    <app-skeleton-loader [width]="'120px'" [height]="'20px'"></app-skeleton-loader>
+                  </div>
+                  <div class="d-flex">
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                    <div class="me-4 d-flex flex-column">
+                      <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+                      <app-skeleton-loader [width]="'60px'" [height]="'15px'"></app-skeleton-loader>
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </ng-container>
+      <ng-container *ngIf="ordersData.length == 0">
+        <tbody>
+          <tr>
+            <td colspan="10" id="orders_no_record">No Record</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+  </div>
+  <div class="row">
+    <div class="col-12 mb-2">
+      <div *ngIf="ordersData.length > 0" class="d-flex justify-content-end align-items-center mt-4">
+        <app-total-records-display [pagingModel]="orderPaging" [prefix]="'orders-'"></app-total-records-display>
+        <div class="d-flex ms-3">
+          <pagination [totalItems]="totalOrdersRecords" [(ngModel)]="orderPaging.currentPage" [maxSize]="5" [boundaryLinks]="true" previousText="&lsaquo;" nextText="&rsaquo;" id="orders-pagination"
+            firstText="&laquo;" lastText="&raquo;" [rotate]="true" (pageChanged)="loadPage($event.page)" [disabled]="pagingDisabled" class="ms-auto">
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>
+<section class="asideLayoutWrapper" *ngIf="hasRescheduleModalVisible" [@slideInOut] [ngClass]="{ open: hasRescheduleModalVisible }">
+  <div class="asideLayoutWrap">
+    <app-reschedule-dialog [orderData]="rescheduleOrderData" (emitCloseEvent)="closeAsideComponent($event)"></app-reschedule-dialog>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasOrderModalVisible" [@slideInOut] [ngClass]="{ open: hasOrderModalVisible }">
+  <div class="asideLayoutWrap size-lg p-0" id="editOrderAsideLayoutWrap">
+    <app-edit-order [InputOrderData]="orderData" (emitCloseEvent)="closeAsideComponent($event)"></app-edit-order>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasChangeModalVisible" [@slideInOut] [ngClass]="{ open: hasChangeModalVisible }">
+  <div class="asideLayoutWrap">
+    <app-change-genie [orderData]="changeGenieOrderData" (emitCloseEvent)="closeAsideComponent($event)"></app-change-genie>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasProceedToPay" [@slideInOut] [ngClass]="{ open: hasProceedToPay }">
+  <div class="asideLayoutWrap">
+    <app-payment-receive-modal (emitCloseEvent)="closeProceedToPayComponent($event)" [orderModel]="orderModel"></app-payment-receive-modal>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasTipComponentVisible" [@slideInOut] [ngClass]="{ open: hasTipComponentVisible }">
+  <div class="asideLayoutWrap p-md-30">
+    <app-tip-dialog [title]="orderTipDetail.tipForGenie === null ? 'Add Tip' : 'Update Tip'" (emitCallOrderList)="getOrders()" [orderDetail]="orderTipDetail" [userId]="customerId"
+      [orderTipAmout]="orderTipAmout" [tipDetail]="tipDetail" (emitCloseEvent)="closeTipModalComponent($event)"></app-tip-dialog>
+  </div>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasViewChatSidebarVisible" [@slideInOut] [ngClass]="{ open: hasViewChatSidebarVisible }">
+  <div class="asideLayoutWrap size-lg p-0">
+    <app-view-chat-modal [order]="chatOrder" [chatSessionId]="chatSessionId" (emitCloseComponent)="closeViewChatModal($event)"></app-view-chat-modal>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<div class="rescheduleModalWrapper">
+  <div class="rescheduleModalWrapper__header">
+    <h5>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_genie_dialog"
+      >
+        <em class="icon-x-mark p-t2"></em>
+      </a>
+      <b>Change Genie</b>
+    </h5>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="form-group mb-0"></div>
+  </div>
+  <div class="rescheduleModalWrapper__footer" style="padding-top: 4em">
+    <div class="row justify-content-end">
+      <div class="col-lg-6">
+        <div class="form-group mb-0">
+          <ng-select
+            [(ngModel)]="customer"
+            [items]="genieCollection"
+            bindLabel="text"
+            [trackByFn]="trackByFn"
+            [clearable]="false"
+            class="ngSelectDefaultLg"
+            id="select_genie"
+          >
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value" *ngFor="let item of items | slice : 0 : 1">
+                <span class="ng-value-label">{{ item.text }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+        </div>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          (click)="closeComponent()"
+          class="button button-orange button-transparent button-sm button-text-sm fw500"
+          id="cancel_genie_dialog"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          [disabled]="orderData.orderGenieInfo.genieId == customer.value"
+          (click)="submit()"
+          class="button button-theme button-sm button-min-150 button-text-sm fw500 submitButton"
+          id="save_genie_dialog"
+        >
+          Change
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

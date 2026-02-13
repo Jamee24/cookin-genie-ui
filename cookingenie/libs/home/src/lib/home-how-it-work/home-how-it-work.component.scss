@@ -1,0 +1,11 @@
+.tw-chip-floating-item {
+  @apply tw-w-40 tw-h-12 tw-py-2 tw-px-3 tw-bg-white tw-rounded-xl tw-shadow tw-items-center tw-inline-flex tw-gap-2 tw-absolute;
+
+  &>img {
+    @apply tw-w-12 tw-h-8 tw-rounded-md;
+  }
+
+  h6{
+    @apply tw-text-stone-500 tw-text-xs tw-font-semibold tw-leading-none;
+  }
+}

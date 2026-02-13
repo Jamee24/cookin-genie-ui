@@ -1,0 +1,8 @@
+<div class="rating">
+  <ng-container *ngFor="let star of stars; let index = index">
+    <span [ngClass]="{'full': index < fullStars, 'half': index === fullStars && isHalfStar, 'empty': index > fullStars || (index === fullStars && !isHalfStar)}" class="star">
+      <i-icon [name]="'star-filled'" [height]="'tw-h-5'" [width]="'tw-w-5'" class="icon icon-star" (click)="!readyOnly ? rate(index + 1) : false"></i-icon>
+      <i-icon [name]="'star-filled-half'" [height]="'tw-h-5'" [width]="'tw-w-2.5'" class="icon icon-star-half" (click)="!readyOnly ? rate(index + 0.5) : false"></i-icon>
+    </span>
+  </ng-container>
+</div>

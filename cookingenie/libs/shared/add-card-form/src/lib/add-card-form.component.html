@@ -1,0 +1,75 @@
+<div class="tw-relative" [@fadeIn]>
+  <div class="tw-flex tw-justify-between">
+    <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-lg tw-font-bold tw-leading-tight tw-mb-4" id="add-card-form-title"
+      *ngIf="formTitle">
+      {{formTitle}}
+    </h5>
+  </div>
+  <form [formGroup]="addCardform" (ngSubmit)="addCardSubmit()">
+    <div class="tw-grid tw-grid-cols-3 max-md:tw-grid-cols-1 tw-gap-5">
+      <div class="cg-floating-group" id="add-card-form-group">
+        <input type="text" class="cg-floating-control"
+               [ngClass]="{'is-invalid': control['name'].errors && (control['name'].touched || control['name'].dirty)}"
+               placeholder="" id="name" formControlName="name" autocomplete="off"  />
+        <label class="cg-floating-label" for="name">Name<sup>*</sup></label>
+        <div class="cg-floating-invalid"
+             *ngIf="(control['name']?.touched || control['name'].errors?.['pattern'] || control['name']?.dirty) && control['name']?.errors">
+          <i-icon name="info-filled"></i-icon>
+          <ng-container *ngIf="control['name']?.errors?.['required']">Enter your name.</ng-container>
+          <ng-container *ngIf="control['name']?.errors?.['pattern']">Name should only contain alphabets.</ng-container>
+        </div>
+      </div>
+      <div class="cg-floating-group" *ngIf="!isEditCard">
+        <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['cardNumber'].errors && (control['cardNumber'].touched || control['cardNumber'].dirty)}"
+               mask="0000 0000 0000 0000||0000 000000 00000" placeholder="" id="cardNumber" formControlName="cardNumber" autocomplete="off" />
+        <label class="cg-floating-label" for="cardNumber">Card number<sup>*</sup></label>
+        <div class="cg-floating-invalid" *ngIf="(control['cardNumber']?.touched || control['cardNumber']?.dirty) && control['cardNumber']?.errors">
+          <i-icon name="info-filled"></i-icon>
+          <ng-container *ngIf="control['cardNumber']?.errors?.['required']">Enter your card number.</ng-container>
+        </div>
+      </div>
+      <div class="cg-floating-group" *ngIf="isEditCard">
+        <input type="text" class="cg-floating-control" disabled id="cardNumber" name="card" [(ngModel)]="cardMaskedNumber" [ngModelOptions]="{standalone: true}" [hiddenInput]="true" mask="XXXX XXXX XXXX 0000" placeholder="" />
+        <label class="cg-floating-label" for="cardNumberReadyOnly">Card number<sup>*</sup></label>
+      </div>
+      <div class="cg-floating-group">
+        <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['expiry'].errors && (control['expiry'].touched || control['expiry'].dirty)}"
+               formControlName="expiry" autocomplete="off" mask="00/00" placeholder="MM/YY" id="expiry" />
+        <label class="cg-floating-label" for="expiry">Expiration<sup>*</sup></label>
+        <div class="cg-floating-invalid" *ngIf="(control['expiry']?.touched || control['expiry']?.dirty) && control['expiry']?.errors">
+          <i-icon name="info-filled"></i-icon>
+          <ng-container *ngIf="addCardform.get('expiry')?.hasError('required')">Enter expiry.</ng-container>
+          <ng-container *ngIf="addCardform.get('expiry')?.hasError('invalidExpiryDatePattern')">
+            Invalid expiry date
+            format. Use MM/YY format.
+          </ng-container>
+          <ng-container *ngIf="addCardform.get('expiry')?.hasError('invalidExpiryDate')">
+            Invalid month or
+            year
+          </ng-container>
+        </div>
+      </div>
+      <div class="cg-floating-group">
+        <input type="password" class="cg-floating-control" [readonly]="isEditCard" [ngClass]="{'is-invalid': control['cvv'].errors?.['required'] && (control['cvv'].touched || control['cvv'].dirty)}" cgInputNumber maxlength="4" placeholder="****" id="cvv" formControlName="cvv" autocomplete="off" />
+        <label class="cg-floating-label" for="cvv">CVV<sup>*</sup></label>
+        <div class="cg-floating-invalid" *ngIf="(control['cvv']?.touched || control['cvv']?.dirty) && control['cvv']?.errors?.['required']">
+          <i-icon name="info-filled"></i-icon>
+          <ng-container *ngIf="control['cvv']?.errors?.['required']">Enter your cvv.</ng-container>
+          <!--<ng-container *ngIf="control['cvv']?.errors?.['pattern']">Please enter valid number.</ng-container>-->
+        </div>
+      </div>
+      <div class="cg-floating-group">
+        <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['addressZipCode'].errors && (control['addressZipCode'].touched || control['addressZipCode'].dirty)}" placeholder="" id="addressZipCode" formControlName="addressZipCode" autocomplete="off" maxlength=5>
+        <label class="cg-floating-label" for="addressZipCode">Billing zip code</label>
+        <div class="cg-floating-invalid" *ngIf="(control['addressZipCode']?.touched || control['addressZipCode'].errors?.['pattern'] || control['addressZipCode']?.dirty) && control['addressZipCode']?.errors">
+          <i-icon name="info-filled"></i-icon>
+          <ng-container *ngIf="control['addressZipCode']?.errors?.['pattern']">Enter a valid zip code.</ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="tw-flex tw-items-center tw-justify-end tw-gap-3 tw-mt-6" *ngIf="!hideSubmitButton">
+      <button type="button" cgButton="secondary" class="tw-min-w-[170px]" (click)="cardVisible()" id="add-card-form-cancel-button">Cancel</button>
+      <button type="submit" cgButton="success" class="tw-min-w-[170px]" id="add-card-form-save-button">{{isEditCard ? 'Update' : 'Add'}} card</button>
+    </div>
+  </form>
+</div>

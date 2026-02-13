@@ -1,0 +1,52 @@
+<ng-container *ngIf="isLoaded; else loadingCard">
+    <div class="tw-container tw-mx-auto tw-px-3 xl:tw-px-5 2xl:tw-px-3 tw-pt-[clamp(3rem,6vw,3rem)]">
+        <a class="tw-inline-flex tw-items-center tw-gap-2" [routerLink]="['/gift-experience']" id="gift-experience-back-link">
+            <i-icon class="tw-cursor-pointer" [name]="'arrow-left'" [height]="'tw-h-6'" [width]="'tw-w-6'"></i-icon>
+            <span class="tw-text-[16px] tw-text-stone-900 tw-font-semibold" >Back</span>
+        </a>
+        <section class="tw-pb-[clamp(3rem,6vw,3rem)]" *ngFor="let category of giftCategory">
+          <div class="">
+              <div class="tw-text-center tw-mb-8">
+                  <h2
+                      class="tw-text-start tw-text-stone-900 tw-text-[clamp(1.5rem,4vw,2rem)] tw-font-bold">
+                      {{category.name}}</h2>
+              </div>
+              <div class="tw-grid tw-grid-cols-12 max-lg:tw-grid-cols-2 max-[767px]:tw-grid-cols-1 tw-justify-start tw-gap-6">
+                  <ng-container *ngFor="let card of category.gifTemplateViewModel; let first = first">
+                      <div class="lg:tw-col-span-6 xl:tw-col-span-4" [ngClass]="{'tw-col-start-1': first}">
+                            <cg-gift-card
+                                [title]="card.templateName"
+                                [imagePath]="card.filePath"
+                                (cardAction)="btnGiftPurchase(category.name,card.id)">
+                            </cg-gift-card>
+                      </div>
+                  </ng-container>
+              </div>
+          </div>
+        </section>
+    </div>
+</ng-container>
+
+
+<ng-template #loadingCard>
+  <section class="tw-pb-[clamp(3rem,6vw,3rem)] first:tw-pt-[clamp(3rem,6vw,3rem)]" >
+    <div class="tw-container tw-mx-auto tw-px-3 xl:tw-px-5 2xl:tw-px-3">
+        <div class="tw-mb-5">
+          <cg-skeleton-loader class="!tw-h-4 !tw-w-[100px] tw-leading-tight tw-mb-3"></cg-skeleton-loader>
+        </div>
+        <div class="tw-grid tw-grid-cols-12 max-lg:tw-grid-cols-2 max-[767px]:tw-grid-cols-1 tw-justify-start tw-gap-6 tw-mt-10">
+            <ng-container *ngFor="let item of [].constructor(6);">
+                <div class="lg:tw-col-span-6 xl:tw-col-span-4" >
+                  <cg-skeleton-loader class="!tw-h-[249px] !tw-w-[486px]"></cg-skeleton-loader>
+                  <div class="">
+                    <div class="tw-flex tw-py-4 tw-justify-between">
+                        <cg-skeleton-loader class="!tw-h-4 !tw-w-[100px] !tw-rounded-full"></cg-skeleton-loader>
+                        <cg-skeleton-loader class="!tw-h-4 !tw-w-[50px] !tw-rounded-full"></cg-skeleton-loader>
+                    </div>
+                </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+  </section>
+  </ng-template>

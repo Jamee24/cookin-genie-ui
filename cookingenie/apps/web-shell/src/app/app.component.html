@@ -1,0 +1,8 @@
+<router-outlet></router-outlet>
+<cg-toastr [maxItems]="3" [isGlobal]="true" [queueAlerts]="true"></cg-toastr>
+
+<cg-dialog #ExitSuveryTemplateRef [dialogTitle]="''" [size]="'lg'" [hideHeader]="true">
+  <cg-exit-survey (emitCloseModal)="closeExitSurveryModal()" *ngIf="showExitSurvey"></cg-exit-survey>
+</cg-dialog>
+
+<cg-spinner *ngIf="showSpinner"></cg-spinner>

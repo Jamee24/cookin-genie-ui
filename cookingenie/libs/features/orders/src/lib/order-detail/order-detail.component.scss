@@ -1,0 +1,52 @@
+.orderDetailWrapper {
+  .orderCart {
+    .orderCartCategory {
+      @apply tw-border-b tw-border-stone-75 tw-py-3;
+    }
+    .orderItem {
+      @apply tw-grid tw-grid-cols-12 tw-gap-3 tw-py-1.5;
+      &--name {
+        @apply tw-col-start-1 tw-col-span-7 tw-text-sm tw-font-normal;
+      }
+      &--portion {
+        @apply tw-col-span-2 tw-text-sm tw-font-normal;
+      }
+      &--price {
+        @apply tw-col-span-3 tw-text-sm tw-font-normal tw-text-right;
+      }
+    }
+  }
+
+  .orderPriceBreakup {
+    @apply tw-border-b tw-border-stone-200 tw-py-3;
+    &--item {
+      @apply tw-flex tw-items-center tw-justify-between tw-gap-5 tw-py-2;
+      label,
+      h6 {
+        @apply tw-text-sm tw-font-normal;
+      }
+    }
+  }
+
+  .orderCardPayment {
+    @apply tw-flex tw-items-center tw-justify-between tw-gap-5 tw-py-5;
+    &--card {
+      @apply tw-inline-flex tw-items-center tw-text-sm tw-font-normal;
+    }
+    h5 {
+      @apply tw-text-base tw-font-semibold;
+    }
+  }
+
+  .illustration{
+    @apply lg:tw-flex lg:tw-justify-end lg:-tw-mr-[8%] max-lg:tw-absolute max-lg:tw-bottom-0 max-lg:tw-right-0 max-lg:tw-left-0 max-lg:tw-z-[-1] max-lg:tw-opacity-10;
+  }
+}
+
+
+.orderDetailAction {
+  @apply  tw-py-5 tw-flex tw-items-center tw-justify-between tw-sticky tw-bottom-8 tw-translate-y-8;
+  &:before {
+    @apply tw-content-[''] tw-absolute -tw-left-[9999px] -tw-right-[9999px] tw-h-full tw-bg-white tw-shadow -tw-z-[1];
+  }
+}

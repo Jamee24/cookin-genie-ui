@@ -1,0 +1,316 @@
+@import './base';
+
+.createComboWrapper {
+  font-family: $fontSpaceGrotesk;
+
+  h1 {
+    @include fontsize(24);
+    font-weight: 600;
+  }
+
+  .card {
+    @include radius(8px);
+
+    .card-body {
+      .stepCount {
+        @include square(32px);
+        @include radius(50%);
+        display: inline-block;
+        border: 1px solid $theme-gray;
+        color: $theme-gray;
+        text-align: center;
+        line-height: 30px;
+      }
+
+      h2 {
+        @include fontsize(18);
+        font-weight: 600;
+      }
+
+      p {
+        color: $theme-gray;
+        font-weight: 500;
+        @include fontsize(12);
+      }
+
+      .formWrap {
+        .form-group {
+          .control-label {
+            font-weight: 500;
+          }
+
+          .tPrice {
+            @include pos(r, null);
+
+            .form-control {
+              @include padding-right(90);
+            }
+
+            & > span {
+              @include pos(ab, 15px 5px null null);
+              @include fontsize(12);
+              color: $theme-gray;
+              font-weight: 500;
+            }
+          }
+        }
+
+        .portionSelectionBlock {
+          @include display-flex;
+          @include align-items(center);
+          @include justify-content(space-between);
+          @include radius(8px);
+          @include padding(10 20);
+          border: 1px solid $theme-platinum;
+
+          @include media('<=1599px') {
+            @include padding(10);
+          }
+
+          .button {
+            flex: 0 0 24px;
+            line-height: 22px;
+            @include square(24px);
+            @include radius(50%);
+            @include padding(0);
+          }
+
+          .ppContent {
+            text-align: center;
+            line-height: 1.2;
+            @include padding(0 5);
+
+            & > * {
+              display: inline-block;
+              vertical-align: middle;
+            }
+
+            strong {
+              font-weight: 600;
+            }
+          }
+        }
+
+        .bannerImageWrap{
+          display: flex;
+          align-items: flex-start;
+          margin-left: -5px;
+          margin-right: -5px;
+          .bannerImageCol1{
+            flex: 0 0 auto;
+            width: 72%;
+            padding-left: 5px;
+            padding-right: 5px;
+          }
+          .bannerImageCol2{
+            flex: 0 0 auto;
+            width: 28%;
+            padding-left: 5px;
+            padding-right: 5px;
+          }
+        }
+      }
+
+      .courses {
+        border: 1px solid $theme-platinum;
+        position: relative;
+        @include radius(8px);
+        @include padding(16);
+        border-bottom: 1px solid $theme-platinum;
+        @include margin-bottom(15);
+
+        .menuGroupBlock {
+          background: $theme-tint-grey;
+          border: 1px solid $theme-platinum;
+          @include radius(8px);
+          @include padding(18 20);
+
+          .course_cateory {
+            font-size: 12px;
+            color: $theme-gray;
+          }
+
+          .course_description {
+            color: $theme-dark-grey;
+            font-size: 12px;
+          }
+        }
+
+        .menuItemsBlock {
+          @include display-grid;
+          @include grid-template-columns(30px 1fr auto);
+          @include align-items(flex-start);
+          @include padding(15);
+          gap: 5px;
+
+          &:not(:last-child) {
+            @include margin-bottom(15);
+            @include padding-bottom(15);
+            border-bottom: 1px solid $theme-tint-grey;
+          }
+
+          .itemImage {
+            @include pos(r, null);
+            @include square(24px);
+            @include radius(4px);
+            overflow: hidden;
+
+            & > img {
+              height: 24px;
+              width: 100%;
+              object-fit: cover;
+            }
+          }
+
+          h5 {
+            font-size: 14px;
+          }
+        }
+
+        .relativeOrderAction {
+          @include pos(ab, 50% null null 0);
+          @include translate(-50%, -50%);
+
+          .icon_span {
+            width: 20px;
+            height: 20px;
+            border: 1px solid $theme-platinum;
+            border-radius: 50%;
+            line-height: 20px;
+            transform: rotate(90deg);
+            background-color: white;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .icon {
+              font-size: 10px;
+              color: $theme-gray;
+            }
+
+            &:hover {
+              background-color: $base-orange;
+
+              .icon {
+                color: $white;
+              }
+            }
+          }
+        }
+
+        .edit_menu {
+          min-width: 190px;
+          background: $white;
+          box-shadow: 0px 2px 40px rgba(64, 64, 64, 0.08);
+          border-radius: 8px;
+        }
+      }
+
+      .rangeSelectionBlock {
+        border: 1px solid $theme-light-grey;
+
+        .col_head {
+          background-color: $theme-light-grey;
+          @include padding(10 15);
+        }
+
+        .portionButtons {
+          width: 30px;
+          height: 30px;
+          line-height: 28px;
+        }
+
+        ._actions {
+          // min-width: 68px;
+          display: flex;
+          align-items: center;
+          text-align: right;
+        }
+      }
+    }
+  }
+
+  .addcombo {
+    .toggleicon {
+      font-size: 10px;
+    }
+
+    .dropdown-menu {
+      min-width: 250px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      box-shadow: 0px 10px 40px rgba(64, 64, 64, 0.05);
+
+      li {
+        &:not(:last-child) {
+          border-bottom: 1px solid $theme-tint-grey;
+        }
+
+        padding: 5px 0px;
+
+        .dropdown-item {
+          &:active,
+          &:hover {
+            background-color: transparent;
+          }
+        }
+
+        &:hover {
+          background-color: $theme-tint-grey;
+        }
+      }
+    }
+  }
+
+  .dishes_details {
+    max-height: calc(100vh - 50px);
+    min-height: 100%;
+    overflow: auto;
+  }
+}
+
+::ng-deep {
+  .modal-dialog {
+    &.modal-dialog-560 {
+      max-width: 560px;
+
+      .modal-content {
+        @include radius(12px);
+      }
+    }
+  }
+
+  .quickViewModalDialog {
+    &.modal-dialog {
+      @include media('<=575px') {
+        @include margin(0);
+        @include padding-top(50);
+        @include align-items(flex-end);
+        min-height: 100%;
+
+        .modal-dialog-560 {
+          max-width: 100%;
+        }
+      }
+
+      .modal-content {
+        color: $theme-gray;
+        font-size: 16px;
+
+        @include media('<=575px') {
+          @include radius(12px 12px 0 0);
+          @include experimental-value(max-height, calc(100% - 50px));
+        }
+      }
+
+      .button-min-170 {
+        min-width: 170px;
+      }
+    }
+  }
+
+  .disable {
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,18 @@
+.chatWindowWrapper {
+  // @apply tw-min-h-[75vh] tw-w-full tw-border-t tw-border-stone-100 tw-bg-no-repeat tw-bg-center tw-bg-cover;
+  @apply tw-flex tw-flex-col tw-h-full tw-relative;
+  &__header {
+    @apply tw-bg-white tw-border-b tw-border-stone-100;
+  }
+
+  &__body {
+    @apply tw-flex-auto;
+  }
+
+  &__footer {
+    @apply tw-absolute tw-bottom-0 tw-left-0 tw-right-0;
+    .inputBox {
+      @apply tw-w-full tw-border tw-text-sm tw-border-primary-200 tw-bg-white tw-py-2 tw-pl-12 tw-pr-10 tw-rounded-xl focus:tw-outline-none focus:tw-placeholder-gray-400 tw-text-gray-600 tw-placeholder-gray-600 tw-shadow-lg tw-shadow-[0_0_15px_rgba(239,97,37,0.3)] placeholder:tw-leading-8;
+    }
+  }
+}

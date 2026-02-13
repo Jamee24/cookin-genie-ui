@@ -1,0 +1,213 @@
+<section class="genieProfileWrapper d-flex flex-column">
+  <div class="genieProfileWrapper__body flex-fill">
+    <h1 class="pageTitle mb-4" (click)="backtolist()" id="back_to_genies">
+      <a href="javascript:void(0);" class="me-2"><em class="icon-arrow-left"></em></a>
+      Genie info
+    </h1>
+
+    <div class="row">
+      <div class="col-12 mb-4">
+        <app-candidate-header-info (emitGenieData)="getEmittedGenieData($event)" (emitconditionalData)="disableButton($event, manageGenieTabId)"
+          (emitOpenNotifyGenieModal)="openNotifyModal($event)" (emitConfigurationUpdate)="updateConfigurations($event)" [InputmanageGenieTabId]="manageGenieTabId"
+          [InputGenieId]="genieId"></app-candidate-header-info>
+      </div>
+    </div>
+
+    <ng-container *ngIf="manageGenieTabId === 2">
+      <div class="row">
+        <div class="col-12 mb-4">
+          <app-candidate-information-card [InputGenieId]="genieId" [hasCulinaryCard]="true" [cardTitle]="'Culinary experience'" [culinaryDetails]="culinaryDetails"
+            (emitOpenCulinaryModal)="openCandidateInfoUpdateModal($event)"></app-candidate-information-card>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 mb-4 pb-3">
+          <app-candidate-menus [genieId]="genieId"></app-candidate-menus>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 mb-4">
+          <h2 class="mb-3 cardHeading">Availability</h2>
+          <app-manage-genie-availabilities [genieId]="genieId" [availabilityView]="2" [isNav]="false"></app-manage-genie-availabilities>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-xl-6">
+          <div class="mb-4">
+            <app-genie-bank-details [InputGenieId]="genieId" [layoutType]="2"></app-genie-bank-details>
+          </div>
+          <div class="mb-4">
+            <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasTaxInformationCard]="true" [taxInformation]="taxInformation"
+              [cardTitle]="'Tax information'"></app-candidate-information-card>
+          </div>
+        </div>
+        <div class="col-12 col-xl-6">
+          <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasCertificationCard]="true" [certificateDetails]="certificateDetails"
+            [cardTitle]="'Certification'" (emitOpenCertificationModal)="openCandidateInfoUpdateModal($event)"></app-candidate-information-card>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="row" *ngIf="manageGenieTabId === 4">
+      <div class="col-12">
+        <nav class="genieProfileWrapper__tabNav mb-4" #navTargetTemp>
+          <ul>
+            <li>
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 1 }" (click)="navTabChange(1); scrollToTopRef(navTargetTemp)" id="genie_menu">Menu</a>
+            </li>
+            <li>
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 2 }" (click)="navTabChange(2); scrollToTopRef(navTargetTemp)" id="genie_availability">Availability</a>
+            </li>
+            <li *ngIf="!hasOrdersTabHide">
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 3 }" (click)="navTabChange(3); scrollToTopRef(navTargetTemp)" id="genie_orders">Orders</a>
+            </li>
+            <li>
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 4 }" (click)="navTabChange(4); scrollToTopRef(navTargetTemp)" id="genie_reviewa">Reviews</a>
+            </li>
+            <li>
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 5 }" (click)="navTabChange(5); scrollToTopRef(navTargetTemp)" id="genie_payment">Payment</a>
+            </li>
+            <li>
+              <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex === 6 }" (click)="navTabChange(6); scrollToTopRef(navTargetTemp)" id="genie_details">Details</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="genieProfileWrapper__tabContent">
+          <ng-container *ngIf="hasActiveTabIndex === 1">
+            <app-profile-menu #appProfileMenuComponent [genieId]="genieId" [manageGenieTabId]="manageGenieTabId"></app-profile-menu>
+          </ng-container>
+
+          <ng-container *ngIf="hasActiveTabIndex === 2">
+            <app-manage-genie-availabilities [genieId]="genieId"></app-manage-genie-availabilities>
+          </ng-container>
+
+          <ng-container *ngIf="hasActiveTabIndex === 3">
+            <app-profile-order [InputGenieId]="genieId" [manageGenieTabId]="manageGenieTabId"></app-profile-order>
+          </ng-container>
+
+          <ng-container *ngIf="hasActiveTabIndex === 4">
+            {{this.genieData.fullName | json}}
+            <app-profile-review [genieId]="genieId" [manageGenieTabId]="manageGenieTabId"></app-profile-review>
+          </ng-container>
+
+          <ng-container *ngIf="hasActiveTabIndex === 5">
+            <app-genie-bank-details [InputGenieId]="genieId" [manageGenieTabId]="manageGenieTabId"></app-genie-bank-details>
+          </ng-container>
+
+          <ng-container *ngIf="hasActiveTabIndex === 6">
+            <div class="row gutters-10">
+              <div class="col-12 mb-4">
+                <app-candidate-information-card [InputGenieId]="genieId" [hasCulinaryCard]="true" [cardTitle]="'Culinary experience'" [culinaryDetails]="culinaryDetails"
+                  [genieTypeId]="manageGenieTabId" (emitOpenCulinaryModal)="openCandidateInfoUpdateModal($event)"></app-candidate-information-card>
+              </div>
+              <div class="col-12 col-lg-6 mb-4">
+                <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasTaxInformationCard]="true" [taxInformation]="taxInformation"
+                  [cardTitle]="'Tax information'" [genieTypeId]="manageGenieTabId"></app-candidate-information-card>
+              </div>
+              <div class="col-12 col-lg-6 mb-4">
+                <div class="row gutters-10">
+                  <div class="col-6">
+                    <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasIntroVideoCard]="true"
+                      [IntroVideoData]="genieIntroVideoData" [CoverImageData]="genieCoverImageList" (emiOpenAddIntroVideoModal)="openAddGenieInfoVideo()"
+                      (emiOpenCoverImageModal)="openGenieCoverImage()" [cardTitle]="'Intro video'" [genieTypeId]="manageGenieTabId"></app-candidate-information-card>
+                  </div>
+                  <div class="col-6">
+                    <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasCoverImageCard]="true"
+                      [IntroVideoData]="genieIntroVideoData" [CoverImageData]="genieCoverImageList" (emiOpenAddIntroVideoModal)="openAddGenieInfoVideo()"
+                      (emiOpenCoverImageModal)="openGenieCoverImage()" [cardTitle]="'Cover image'" [genieTypeId]="manageGenieTabId"></app-candidate-information-card>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6 mb-4">
+                <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasConfigurationCard]="true" [configuration]="configuration"
+                  (emiOpenConfigurationModal)="openConfigurationModal($event)" [cardTitle]="'Configuration'" [genieTypeId]="manageGenieTabId"></app-candidate-information-card>
+              </div>
+              <div class="col-12 col-lg-6 mb-4">
+                <app-candidate-information-card [InputGenieId]="genieId" [applicationDetails]="applicationDetails" [hasCertificationCard]="true"
+                  [certificateDetails]="certificateDetails" [cardTitle]="'Certification'" [genieTypeId]="manageGenieTabId" (emitOpenCertificationModal)="
+                    openCandidateInfoUpdateModal($event)
+                  "></app-candidate-information-card>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="genieProfileWrapper__footer" *ngIf="manageGenieTabId === 2 && genieData?.statusId && !genieData?.isApproved">
+    <div class="row gutters-5 justify-content-between">
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-border button-sm button-min-200 px-2 fontsize-14 fw600" (click)="openNotifyModal('deny')" id="deny_application">
+          Deny Application
+        </button>
+      </div>
+
+      <div class="col-auto">
+        <button type="button" [disabled]="!disableInterviewAllowButton" class="button button-theme button-sm button-min-200 px-2 fontsize-14 fw600"
+          (click)="openApproveGenieProfileModal()" id="approve_application">
+          Approve Application
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasUpdateDocumentVisible" [@slideInOut] [ngClass]="{ open: hasUpdateDocumentVisible }">
+  <div class="asideLayoutWrap p-0">
+    <template #updateDocumentContainer></template>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="candidateInfoModalVisible" [@slideInOut] [ngClass]="{ open: candidateInfoModalVisible }">
+  <div class="asideLayoutWrap p-0">
+    <template #informationTempContainer></template>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasConfigurationModalVisible" [@slideInOut] [ngClass]="{ open: hasConfigurationModalVisible }">
+  <div class="asideLayoutWrap p-0">
+    <template #configurationTempContainer> </template>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasGenieIntroVideosVisible" [@slideInOut] [ngClass]="{ open: hasGenieIntroVideosVisible }">
+  <div class="asideLayoutWrap p-0">
+    <app-add-genie-introduction-video (emitCloseEvent)="closeAsideComponentIntroVideo($event)" [genieId]="genieData?.genieId"
+      [genieTypeId]="manageGenieTabId"></app-add-genie-introduction-video>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasGenieCoverImageVisible" [@slideInOut] [ngClass]="{ open: hasGenieCoverImageVisible }">
+  <div class="asideLayoutWrap p-0">
+    <app-add-genie-cover-image (emitCloseEvent)="closeAsideComponentCoverImage($event)" [genieId]="genieData?.genieId" [genieTypeId]="manageGenieTabId"></app-add-genie-cover-image>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<ng-template #calendarSkeletonTemplate>
+  <div class="calendarSkeletonTemplate">
+    <div class="row justify-content-between">
+      <div class="col-auto">
+        <app-skeleton-loader [height]="'20px'" [width]="'200px'"></app-skeleton-loader>
+      </div>
+      <div class="col-auto d-flex align-items-center">
+        <app-skeleton-loader [height]="'20px'" [width]="'60px'"></app-skeleton-loader>
+        <app-skeleton-loader [height]="'20px'" [width]="'60px'"></app-skeleton-loader>
+      </div>
+    </div>
+    <ng-container *ngFor="let item of [].constructor(5)">
+      <div class="row gutters-3">
+        <ng-container *ngFor="let item of [].constructor(7)">
+          <div class="col">
+            <app-skeleton-loader [height]="'140px'" [width]="'100%'"></app-skeleton-loader>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>

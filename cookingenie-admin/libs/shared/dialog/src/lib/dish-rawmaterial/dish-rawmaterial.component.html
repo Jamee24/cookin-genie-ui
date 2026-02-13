@@ -1,0 +1,127 @@
+<section class="menuRawMaterialWrapper h-100">
+  <form class="h-100" autocomplete="off" [formGroup]="formGroup">
+    <div class="adm_sidebCont">
+      <div class="adsid_top">
+        <h4 class="ad_sheadingClose">
+          <span> Add/Edit Menu Raw Material </span>
+          <a href="javascript:void(0);" (click)="closeComponent()" id="close_dialog">
+            <img src="./assets/images/cancel.svg" alt="" class="img-fluid" />
+          </a>
+        </h4>
+        <div class="table-responsive">
+          <table class="admin_BordTableSmall" aria-describedby="table list">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 25%">Name</th>
+                <th scope="col" style="width: 25%">Portion 4 Qty</th>
+                <th scope="col" style="width: 25%">Portion 8 Qty</th>
+                <th scope="col" style="width: 20%">Measurement</th>
+                <th scope="col" style="width: 5%">Action</th>
+              </tr>
+            </thead>
+
+            <tbody formArrayName="RawMaterials" class="mt-3">
+              <tr
+                *ngFor="
+                  let material of DynamicRawMaterials.controls;
+                  let last = last;
+                  let first = first;
+                  let i = index
+                "
+                [formGroupName]="i"
+              >
+                <td>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Name</mat-label>
+                    <input
+                      matInput
+                      formControlName="RawMaterialName"
+                      autofocus
+                      autocomplete="off"
+                      id="name_{{i}}"
+                    />
+                  </mat-form-field>
+                </td>
+                <input type="hidden" formControlName="Id" />
+                <input type="hidden" formControlName="ItemId" />
+                <td>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Portion4Quantity</mat-label>
+                    <input
+                      matInput
+                      formControlName="Portion4Quantity"
+                      autocomplete="off"
+                      (keypress)="numberOnly($event)"
+                      id="quantity4_{{i}}"
+                    />
+                  </mat-form-field>
+                </td>
+                <td>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Portion8Quantity</mat-label>
+                    <input
+                      matInput
+                      formControlName="Portion8Quantity"
+                      autocomplete="off"
+                      (keypress)="numberOnly($event)"
+                      id="quantity8_{{i}}"
+                    />
+                  </mat-form-field>
+                </td>
+                <td>
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Measurement</mat-label>
+                    <mat-select formControlName="Measurement" id="measurement">
+                      <mat-option
+                        *ngFor="let measurement of measurements"
+                        [value]="measurement.value"
+                      >
+                        {{ measurement.text }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+                <td>
+                  <button
+                    *ngIf="!first || i === 0"
+                    class="btn p-0"
+                    style="color: #dc3545"
+                    (click)="
+                      removeUserGroup(
+                        i,
+                        DynamicRawMaterials.controls[i].get('Id').value
+                      )
+                    "
+                    id="raw_materials_btn_{{i}}"
+                  >
+                    <i class="fa fa-times" aria-hidden="true"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-end">
+          <button
+            type="button"
+            (click)="addRawMaterials()"
+            class="adm_save_btn mt-3"
+            id="add_raw_material"
+          >
+            Add New Raw Material
+          </button>
+        </div>
+      </div>
+      <div class="adsid_bot">
+        <div class="admin_SB_bottom pt-3">
+          <button type="button" class="back-button" (click)="closeComponent()" id="back_btn">
+            <img src="./assets/images/back-icon.svg" alt="back" /> Back
+          </button>
+          <button type="submit" (click)="submit()" class="adm_save_btn" id="submit_btn">
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,41 @@
+<div class="tw-container tw-p-0">
+  <div class="tw-p-6 tw-bg-surface-200 tw-rounded-3xl tw-mb-3">
+    <cg-billing #billingComponentRef [isDisabled]="null" [isEditable]="false" [sectionTitle]="''" [paymentMethodTitle]="'Payment Method'" [isCheckoutFlow]="true" [orderDate]="orderDate" [orderStatus]="22" [tipAdded]="tipAdded" (cardSeleted)="onCardSelection($event)">
+    </cg-billing>
+
+    <div *ngIf="cgWallet > 0" class="tw-select-container tw-grid tw-my-4">
+      <div class="tw-grid tw-grid-cols-2 max-md:tw-grid-cols-1 tw-gap-5">
+        <div class="">
+          <div class="tw-mt-5 tw-flex tw-justify-between tw-rounded-xl tw-border tw-border-solid tw-p-[18px] focus:tw-border focus:tw-border-solid focus:tw-bg-white tw-bg-white">
+            <div>
+              <p class="tw-text-base tw-text-slate-800 tw-font-medium">
+                Pay {{ getReedeemableWalletAmount() | currency:'USD':'symbol':'1.2-2'}} from CG wallet
+              </p>
+              <p class="tw-text-xs tw-text-slate-800 tw-font-normal">
+                CG wallet balance {{ cgWallet | currency:'USD':'symbol':'1.2-2' }}
+              </p>
+            </div>
+            <div>
+              <cg-toggle [size]="'xsmall'" [label]="'Use'" (toggleChange)="onWalletChange($event)"></cg-toggle>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw-p-6 tw-bg-surface-200 tw-rounded-3xl tw-mb-3">
+    <cg-apply-coupan [showSection]="expendPromoSection" [isOnlyGiftCard]="isOnlyGiftCard" [isCouponApplied]="isCouponApplied" [isGiftCardApplied]="isGiftCardApplied"
+      [isInvalidCoupon]="isInvalidCoupon" [isInvalidGiftCard]="isInvalidGiftCard" [couponDiscount]="couponDiscount" [giftCardDiscount]="giftCardDiscount"
+      [giftCardRemaining]="giftCardRemaining" (couponChanges)="onCouponChanges($event)" #couponComponentRef>
+    </cg-apply-coupan>
+  </div>
+  <ng-container *ngIf="!isOnlyGiftCard">
+    <div class="tw-p-6 tw-bg-surface-200 tw-rounded-3xl tw-mb-3">
+      <cg-tip-form (emitTipValue)="onTipChange($event)" [tipAmount]="getTipAmount"></cg-tip-form>
+    </div>
+    <div class="tw-p-6 tw-bg-surface-200 tw-rounded-3xl tw-mb-3">
+      <cg-cancellation-policy></cg-cancellation-policy>
+    </div>
+  </ng-container>
+</div>

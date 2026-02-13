@@ -1,0 +1,14 @@
+<section class="tw-container tw-mx-auto tw-px-4 xl:tw-px-5 2xl:tw-px-6">
+  <div class="tw-max-w-[1160px] tw-w-full tw-mx-auto tw-py-[clamp(3rem,6vw,6rem)] tw-text-center">
+    <h1 class="tw-text-[clamp(1.75rem,4vw,3.75rem)] tw-font-semibold tw-text-stone-900 tw-mb-6" id="home-hero-title">A personal chef is just clicks away</h1>
+    <h5 class="tw-text-[clamp(1.25rem,3vw,2rem)] tw-font-normal tw-text-stone-500" id="home-hero-sub-title">For special occasions or everyday occasions</h5>
+    <div class="tw-flex-1 tw-flex tw-justify-center tw-mt-8">
+      <div class="searchCompact tw-w-full tw-max-w-[350px] tw-mx-auto" #searchContainerCompact id="homeSearchContainer">
+        <cg-header-search [searchType]="'compact'" [alwaysVisible]="true"></cg-header-search>
+      </div>
+    </div>
+    <div class="tw-mt-8">
+      <button type="button" cgButton="primary" class="tw-min-w-[215px]" id="home-explore-chef-button" (click)="clearSearchFilters()">Explore all chefs</button>
+    </div>
+  </div>
+</section>

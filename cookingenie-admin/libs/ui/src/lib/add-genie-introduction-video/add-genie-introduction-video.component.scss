@@ -1,0 +1,86 @@
+@import './base';
+
+.gProfileModal {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+
+      .form-group {
+        .itemActions {
+          min-width: 65px;
+
+          a {
+            @include fontsize(20);
+            @include padding(5);
+            color: $theme;
+
+            &.delete {
+              color: $base-orange;
+            }
+          }
+        }
+
+        .control-label {
+          font-size: 12px;
+          font-weight: 600;
+          font-family: $fontSpaceGrotesk;
+        }
+
+        .inputBlock {
+          @include pos(r, null);
+
+          .form-control {
+            font-size: 14px;
+            font-family: $fontSpaceGrotesk;
+            @include padding-right(50);
+          }
+
+          .deleteLinkButton {
+            @include pos(ab, 0 0 null null);
+            @include square(46px);
+            line-height: 46px;
+            text-align: center;
+            color: $theme;
+            font-size: 18px;
+
+            &:hover {
+              color: $theme-danger;
+            }
+          }
+        }
+      }
+
+      .addLinkButton {
+        font-family: $fontSpaceGrotesk;
+
+        &:hover {
+          color: $base-orange;
+        }
+      }
+    }
+
+    &secHeading {
+      @include fontsize(14);
+      font-weight: 500;
+      color: $base-orange;
+    }
+  }
+}

@@ -1,0 +1,130 @@
+<div class="rescheduleModalWrapper">
+  <div class="rescheduleModalWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_reschedule_dialog"
+      >
+        <em class="icon-x-mark p-t2"></em>
+      </a>
+      Reschedule Order
+    </h2>
+  </div>
+
+  <div class="rescheduleModalWrapper__body flex-fill">
+    <div class="rescheduleModalWrapper__dateTimeWrap">
+      <ng-container *ngIf="dateCollection?.length > 0">
+        <ngx-slick-carousel
+          #slickModalDateSlotSlider="slick-carousel"
+          [config]="sliderDateSlotConfig"
+          class="rescheduleModalWrapper__slider slickNavVerticalMiddle mb-4"
+        >
+          <div
+            ngxSlickItem
+            *ngFor="let item of dateCollection; let i = index"
+            class="rescheduleModalWrapper__sliderItem text-center"
+          >
+            <label class="mb-0">
+              <input
+                type="radio"
+                name="cookingDate"
+                (change)="handleDateChange(item, i)"
+                id="date_{{item.month}}_{{item.day}}"
+                
+              />
+              <div class="labelItem" [ngClass]="{ 'higlighted': i === dateSlotIndex }">
+                <p class="mb-2">{{ item.weekDayName }}</p>
+                <h6 class="mb-3">{{ item.month + ' ' + item.day }}</h6>
+              </div>
+            </label>
+          </div>
+        </ngx-slick-carousel>
+
+        <div class="timePickerBlock mt-2">
+          <h6 class="mb-3 fw600">
+            What time are you planning to have this meal?
+          </h6>
+
+          <div
+            class="btn-group w-100"
+            dropdown
+            #timePickerDropdown="bs-dropdown"
+            [insideClick]="true"
+          >
+            <button dropdownToggle type="button" class="toggleButton" id="select_time">
+              {{ selectedTimeSlot }} <em class="icon-angle-down"></em>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu">
+              <div class="timeGrid">
+                <div class="hoursBlock">
+                  <ng-container
+                    *ngFor="let item of scheduleTimeSlot; let i = index"
+                  >
+                    <label class="listItem">
+                      <input
+                        type="radio"
+                        name="hours"
+                        [value]="item.id"
+                        (change)="HourhandleChange($event.target.value)"
+                        [checked]="convertDateFormat(orderData.orderInfo.scheduleDate) == selectedDate && orderData.orderInfo.selectedHour == item.value"
+                        id="hours_{{i}}"
+                      />
+                      <span>{{ item.id }}</span>
+                    </label>
+                  </ng-container>
+                </div>
+                <!-- <div class="minutesBlock" style="display: none">
+                  <ng-container
+                    *ngFor="let item of scheduleTimeSlotMin; let i = index"
+                  >
+                    <label class="listItem">
+                      <input
+                        type="radio"
+                        name="minutes"
+                        [value]="item.id"
+                        (change)="MinhandleChange($event.target.value)"
+                        [checked]="convertDateFormat(orderData.orderInfo.scheduleDate) == selectedDate && orderData.orderInfo.selectedMin == item.label"
+                      />
+                      <span>{{ item.value }}</span>
+                    </label>
+                  </ng-container>
+                </div> -->
+              </div>
+            </ul>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div
+    class="rescheduleModalWrapper__footer pt-3"
+    *ngIf="dateCollection?.length > 0"
+  >
+    <div class="row gutters-5 justify-content-end">
+      <div class="col-auto">
+        <button
+          type="button"
+          (click)="closeComponent()"
+          class="button button-orange button-transparent button-sm button-text-sm fw500"
+          id="cancel_reschedule_dialog"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          [disabled]="disableRescheduleButton"
+          (click)="handleTimeChange(true)"
+          class="button button-theme button-sm button-min-150 button-text-sm fw500 submitButton"
+          id="reschedule_btn"
+        >
+          Reschedule
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

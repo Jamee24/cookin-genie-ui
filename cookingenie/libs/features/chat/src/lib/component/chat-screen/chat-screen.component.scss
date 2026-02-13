@@ -1,0 +1,60 @@
+.chatPageWrapper {
+  @apply tw-pt-5 tw-relative;
+  .chatPageInner {
+    @apply tw-flex tw-flex-row tw-border tw-rounded-tl-2xl tw-rounded-tr-2xl tw-border-stone-100 tw-overflow-hidden tw-min-h-[calc(100vh-120px)];
+  }
+
+  .ngxUILoaderTemplate {
+    @apply tw-relative tw-h-32 tw-w-32;
+    perspective: 200px;
+
+    img {
+      @apply tw-absolute tw-inset-0 tw-m-auto tw-w-20 tw-animate-[flip_2s_ease-in-out_infinite] tw-transition-all tw-duration-700;
+      transform-style: preserve-3d;
+    }
+
+    .loader-circle {
+      @apply tw-absolute tw-top-1/2 tw-left-1/2 tw-rounded-full tw-w-32 tw-h-32 -tw-ml-16 -tw-mt-16;
+    }
+
+    .loader-line-mask {
+      @apply tw-absolute tw-left-1/2 tw-top-1/2 tw-w-16 tw-h-32 -tw-ml-16 -tw-mt-16 tw-overflow-hidden tw-origin-[64px_64px] tw-animate-[rotate_1.2s_linear_infinite];
+      -webkit-mask-image: -webkit-linear-gradient(
+        top,
+        #000000,
+        rgba(0, 0, 0, 0)
+      );
+    }
+
+    .loader-line-mask .loader-line {
+      @apply tw-w-32 tw-h-32 tw-rounded-full tw-shadow-[inset_0_0_0_4px_#EF6125];
+    }
+  }
+
+  ngx-spinner {
+    .loading-text {
+      top: 50% !important;
+      margin-top: 80px;
+    }
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flip {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-360deg);
+  }
+}

@@ -1,0 +1,54 @@
+<div class="tw-flex tw-items-center tw-justify-between">
+  <h5 class="tw-text-stone-900 tw-text-lg tw-font-bold tw-leading-tight tw-mb-0  tw-cursor-pointer" id="discountbox-title" (click)="toggleSection()">
+    {{ isOnlyGiftCard ? 'Apply promo code' : 'Apply promo code/gift card' }}
+  </h5>
+
+  <a href="javascript:void(0);" class="tw-block" (click)="toggleSection()" id="discountbox-toggle-button">
+    <i-icon name="angle-down" class="!tw-block tw-transition-all" [ngClass]="{'tw-rotate-180': showSection}"></i-icon>
+  </a>
+</div>
+<div class="tw-grid tw-grid-cols-2 tw-gap-5 max-md:tw-grid-cols-1 tw-mt-5" [@slideUpDown] *ngIf="showSection">
+  <div class="cg-floating-group">
+    <div class="tw-relative">
+      <input type="text" maxlength="30" #coupon [formControl]="couponCtrl" placeholder="Enter coupon" [readonly]="isCouponApplied"
+        class="cg-floating-control tw-border tw-bg-white tw-h-14 tw-w-full tw-px-3 tw-rounded-xl focus:tw-outline-none disabled:tw-bg-stone-100 disabled:tw-border-stone-200"
+        name="coupon" id="discountbox-coupon-textbox" [ngClass]="{'is-invalid': couponCtrl.errors && (couponCtrl.dirty || couponCtrl.touched)}" />
+      <button *ngIf="!isCouponApplied" cgButton="link-alt" (click)="applyCoupon(coupon.value)" [disabled]="!(coupon.value && couponCtrl.valid)" id="applyCoupon"
+        class="tw-absolute tw-top-4 tw-right-5 tw-flex tw-items-center tw-text-green-700 tw-text-sm tw-font-semibold tw-leading-6">
+        Apply
+      </button>
+      <button *ngIf="isCouponApplied" (click)="clearCoupon()" id="removeCoupon"
+        class="tw-absolute tw-h-6 tw-w-6 tw-top-0 tw-bottom-0 tw-my-auto tw-right-5 tw-flex tw-items-center">
+        <i-icon name="delete"></i-icon>
+      </button>
+    </div>
+    <div *ngIf="isInvalidCoupon || isCouponApplied || (couponCtrl.errors && (couponCtrl.dirty || couponCtrl.touched))"
+      [class.cg-floating-invalid]="isInvalidCoupon || (couponCtrl.errors && (couponCtrl.dirty || couponCtrl.touched))" [class.cg-floating-success]="isCouponApplied">
+      <ng-container *ngIf="isCouponApplied">Promo code applied you saved <span id="discountbox-coupon-amount">{{couponDiscount | currency:'USD':'symbol':'1.2-2'}}</span> on this order</ng-container>
+      <ng-container *ngIf="isInvalidCoupon || couponCtrl.errors?.['maxlength'] || couponCtrl.errors?.['pattern']">Please enter valid Coupon</ng-container>
+    </div>
+  </div>
+  <div *ngIf="!isOnlyGiftCard" class="cg-floating-group">
+    <div class="tw-relative">
+      <input type="text" #giftCard [formControl]="giftCardCtrl" placeholder="Enter gift card" [readonly]="isGiftCardApplied"
+        class="cg-floating-control tw-border tw-bg-white tw-h-14 tw-w-full tw-px-3 tw-rounded-xl focus:tw-outline-none disabled:tw-bg-stone-100 disabled:tw-border-stone-200"
+        name="giftCard" mask="0000-0000-0000" id="discountbox-gift-textbox" />
+      <button *ngIf="!isGiftCardApplied" [disabled]="!giftCard.value" (click)="applyGiftCard(giftCard.value)" id="applyGiftCard"
+        class="tw-absolute tw-top-4 tw-right-5 tw-flex tw-items-center tw-text-green-700 tw-text-sm tw-font-semibold tw-leading-5">
+        Apply
+      </button>
+      <button *ngIf="isGiftCardApplied" (click)="clearGiftCard()" class="tw-absolute tw-h-6 tw-w-6 tw-top-0 tw-bottom-0 tw-my-auto tw-right-5 tw-flex tw-items-center"
+        id="removeGiftCard">
+        <i-icon name="delete"></i-icon>
+      </button>
+    </div>
+    <div *ngIf="isInvalidGiftCard || isGiftCardApplied" [class.cg-floating-invalid]="isInvalidGiftCard" [class.cg-floating-success]="isGiftCardApplied">
+      <ng-container *ngIf="isGiftCardApplied">
+        Gift card applied you used
+        <span id="discountbox-gift-amount">{{giftCardDiscount | currency:'USD':'symbol':'1.2-2'}}</span>, remaining balance
+        <span id="discountbox-gift-remaining-amount">{{giftCardRemaining | currency:'USD':'symbol':'1.2-2'}}</span>
+      </ng-container>
+      <ng-container *ngIf="isInvalidGiftCard">Please enter valid Gift card </ng-container>
+    </div>
+  </div>
+</div>

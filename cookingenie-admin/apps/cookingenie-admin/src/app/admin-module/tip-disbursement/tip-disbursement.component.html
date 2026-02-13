@@ -1,0 +1,47 @@
+<div class="ag_filterBlock">
+  <h2 class="admin_head mb-3">Order Tip Disbursement</h2>
+</div>
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <section class="dibursementDetailWrapper">
+        <div class="row">
+          <div class="col-12">
+            <nav class="dibursementDetailWrapper__tabNav">
+              <ul>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    [ngClass]="{ active: hasActiveTabIndex == 1 }"
+                    (click)="navTabChange(1)"
+                    >Pending</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    [ngClass]="{ active: hasActiveTabIndex == 2 }"
+                    (click)="navTabChange(2)"
+                    >Completed</a
+                  >
+                </li>
+              </ul>
+            </nav>
+            <div class="dibursementDetailWrapper__tabContent">
+              <ng-container *ngIf="hasActiveTabIndex == 1">
+                <app-pending-tip></app-pending-tip>
+              </ng-container>
+
+              <ng-container *ngIf="hasActiveTabIndex == 2">
+                <app-completed-tip></app-completed-tip>
+              </ng-container>
+              <!-- <ng-container *ngIf="hasActiveTabIndex == 3">
+              <app-rejected-disbursement [dataList] = "dataList"></app-rejected-disbursement>
+            </ng-container> -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

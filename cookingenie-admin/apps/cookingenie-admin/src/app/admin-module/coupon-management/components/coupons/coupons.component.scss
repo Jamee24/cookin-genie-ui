@@ -1,0 +1,586 @@
+@import './base';
+
+.couponsWrapper {
+  & > h2 {
+    @include fontsize(18);
+    @include margin-bottom(20);
+    font-weight: 600;
+  }
+
+  &__ {
+    &header {
+      @include display-grid;
+      @include grid-template-columns(430px 1fr);
+      gap: 10px;
+
+      ._searchBlock {
+        @include pos(r, null);
+
+        .form-control {
+          @include padding-left(35);
+        }
+
+        em {
+          @include pos(ab, 15px null null 10px);
+        }
+      }
+
+      ._filterDropdown {
+        display: $ib;
+        @include pos(r, null);
+
+        & > a {
+          display: $b;
+          border: 1px solid darken($white, 20%);
+          line-height: 44px;
+          background-color: $white;
+          @include padding(0 10);
+          @include radius(5px);
+        }
+
+        .dropdown-menu {
+          // min-width: 400px;
+          @include experimental-value(min-width, calc(100vw - (230px + 430px)));
+
+          // @include media('<=1700px') {
+          //   @include experimental-value(min-width, calc(60vw));
+          // }
+
+          // @include media('<=1500px') {
+          //   @include experimental-value(min-width, calc(55vw));
+          // }
+
+          // @include media('<=1350px') {
+          //   @include experimental-value(min-width, calc(50vw));
+          // }
+
+          .form-group {
+            @include margin-bottom(25);
+
+            .control-label {
+              display: $b;
+              font-weight: 500;
+              @include margin-bottom(5);
+              @include fontsize(13);
+            }
+
+            .form-control {
+              height: 55px;
+              background-color: darken($white, 5%);
+              border-color: darken($white, 5%);
+
+              &:focus {
+                border-color: $theme;
+                background-color: $white;
+                @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+              }
+            }
+
+            ._dataPick {
+              @include pos(r, null);
+
+              .form-control {
+                @include padding-right(40);
+              }
+
+              em {
+                @include pos(ab, 15px 8px null null);
+                @include fontsize(24);
+                cursor: pointer;
+              }
+
+              .bsDrpContainer {
+                transform: translateX(0);
+                left: auto;
+                right: 0;
+              }
+            }
+          }
+
+          .filterButton {
+            height: 55px;
+            line-height: 53px;
+          }
+        }
+      }
+
+      ._appliedFilter {
+        h6 {
+          @include fontsize(12);
+          text-transform: uppercase;
+          font-weight: 500;
+        }
+
+        span {
+          color: $base-orange;
+          font-weight: 500;
+          display: $ib;
+          background-color: darken($white, 7%);
+          @include fontsize(11);
+          @include padding(4 7);
+          @include margin(5 5 5 0);
+          @include radius(2px);
+          @include display-flex(inline-flex);
+          @include align-items(center);
+
+          a {
+            color: darken($theme-grey, 10%);
+            @include fontsize(10);
+          }
+        }
+
+        .clearFilterButton {
+          color: $theme;
+          font-weight: 600;
+          display: $ib;
+          @include fontsize(15);
+
+          &:hover {
+            color: $base-danger;
+          }
+
+          em {
+            color: $base-danger;
+          }
+        }
+      }
+
+      ._totalCoupons {
+        @include fontsize(10);
+
+        span {
+          @include fontsize(20);
+        }
+      }
+    }
+
+    &main {
+      @include display-grid;
+      @include grid-template-columns(430px 1fr);
+      background-color: $white;
+
+      @include media('<=1599px') {
+        @include grid-template-columns(335px 1fr);
+      }
+    }
+  }
+
+  .couponsListWrap {
+    border: 1px solid rgba($black, 0.2);
+
+    &__ {
+      &listItem {
+        @include padding(15 15 15 20);
+        @include pos(r, null);
+        border-bottom: 1px solid rgba($black, 0.2);
+        // border-left: 5px solid transparent;
+        cursor: pointer;
+
+        @include media('<1500px') {
+          @include padding(10 10 10 15);
+        }
+
+        &:before {
+          content: '';
+          @include pos(ab, 0 null 0 0);
+          width: 4px;
+          background-color: transparent;
+        }
+
+        &:hover {
+          background-color: darken($white, 5%);
+        }
+
+        &.active {
+          background-color: darken($white, 5%);
+
+          &:before {
+            background-color: $theme;
+          }
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        h3 {
+          @include fontsize(16);
+          @include margin-bottom(7);
+          font-weight: 600;
+
+          ._off {
+            @include padding(4 5);
+            @include fontsize(13);
+            @include radius(3px);
+            font-weight: 400;
+            display: $ib;
+            color: $white;
+            line-height: 1;
+            vertical-align: middle;
+
+            &._percent {
+              background-color: $base-danger-light;
+            }
+
+            &._price {
+              background-color: $base-orange;
+            }
+          }
+        }
+
+        ._item {
+          @include fontsize(12);
+          color: $theme;
+          line-height: 1.3;
+
+          & > span {
+            display: $ib;
+            vertical-align: middle;
+            @include margin(5 10 5 0);
+            @include padding-right(10);
+
+            &:first-child {
+              border-right: 1px solid $theme-dark-grey;
+            }
+
+            & > em {
+              @include fontsize(16);
+            }
+
+            strong {
+              font-weight: 600;
+            }
+
+            &.text-green {
+              color: $theme-success;
+            }
+
+            &.text-orange {
+              color: $base-orange;
+            }
+          }
+
+          ._status {
+            @include fontsize(13);
+            @include padding(3 5);
+            @include margin(5 0);
+            line-height: 1;
+            display: $ib;
+            vertical-align: middle;
+            font-weight: 500;
+            text-transform: uppercase;
+
+            &.active {
+              background-color: lighten($theme-success, 55%);
+              color: $theme-success;
+            }
+
+            &.inactive {
+              background-color: lighten($base-orange, 55%);
+              color: $base-orange;
+            }
+          }
+        }
+      }
+
+      &paginationBlock {
+        .totalRecord {
+          @include fontsize(12);
+        }
+      }
+    }
+  }
+
+  .couponsMainWrap {
+    border: 1px solid rgba($black, 0.2);
+    border-left: $n;
+
+    &__ {
+      &header {
+        @include padding(20 30);
+
+        @include media('<1500px') {
+          @include padding(10 15);
+        }
+
+        h3 {
+          @include fontsize(16);
+          font-weight: 600;
+        }
+
+        p {
+          @include fontsize(12);
+
+          .icon-calendar {
+            font-size: 16px;
+          }
+
+          strong {
+            font-weight: 600;
+          }
+
+          &.url {
+            a {
+              color: $theme-primary;
+            }
+          }
+        }
+
+        .dropdown {
+          @include fontsize(13);
+          @include pos(r, null);
+
+          a {
+            color: $theme-dark-grey;
+          }
+
+          .dropdown-menu {
+            min-width: 200px;
+
+            li {
+              @include display-flex;
+              @include align-items(center);
+              @include padding(8 15);
+
+              ._imgBlock {
+                @include square(35px);
+                @include radius(50%);
+                @include flex(0 0 35px);
+                @include margin-right(10);
+                background-color: darken($white, 10%);
+                overflow: hidden;
+
+                & > img {
+                  min-height: 35px;
+                }
+              }
+
+              h6 {
+                @include fontsize(13);
+                @include margin(0);
+                font-weight: 500;
+              }
+            }
+          }
+        }
+
+        .qrCodeButton {
+          display: $ib;
+          max-width: 40px;
+          cursor: pointer;
+        }
+      }
+
+      &actions {
+        text-align: center;
+
+        @include media('>=1500px') {
+          @include display-grid;
+          @include grid-template-columns(auto auto auto);
+          @include align-items(center);
+          gap: 15px;
+        }
+
+        ._status {
+          @include margin-bottom(10);
+          @include fontsize(12);
+          line-height: 1;
+
+          @include media('>=1500px') {
+            @include display-flex;
+            @include align-items(center);
+            @include margin-bottom(0);
+
+            .ch-switch {
+              margin-left: 10px;
+              margin-top: 0;
+            }
+          }
+
+          .ch-switch {
+            margin-top: 5px;
+          }
+        }
+
+        .iconButton {
+          @include square(24px);
+          @include fontsize(20);
+          @include margin(0 5);
+          @include box-shadow-none;
+          @include padding(2);
+          line-height: 24px;
+          text-align: center;
+          display: $ib;
+          background-color: transparent;
+          border: none;
+
+          @include media('>=1500px') {
+            @include margin(0);
+          }
+
+          &:disabled,
+          &.disabled {
+            @include opacity(0.6);
+            cursor: not-allowed;
+          }
+
+          &._edit {
+            color: $theme;
+          }
+
+          &._trash {
+            color: $base-danger-light;
+          }
+        }
+      }
+
+      &widget {
+        @include padding(20 30);
+        background-color: darken($white, 7%);
+        border-top: 1px solid rgba($black, 0.2);
+        border-bottom: 1px solid rgba($black, 0.2);
+
+        @include media('<1500px') {
+          @include padding(10 15);
+        }
+
+        .widgetBlock {
+          @include display-flex;
+          @include align-items(flex-start);
+
+          .widgetIcon {
+            @include fontsize(22);
+            @include square(52px);
+            @include radius(50%);
+            @include flex(0 0 52px);
+            @include margin-right(15);
+            line-height: 52px;
+            text-align: center;
+            color: $white;
+            background-color: $theme-dark-grey;
+
+            &.g1 {
+              @include gradient-vertical(#8abff6, #64a1e7);
+            }
+
+            &.g2 {
+              @include gradient-vertical(#5ad9da, #25bed9);
+            }
+
+            &.g3 {
+              @include gradient-vertical(#81e2ba, #21dc94);
+              @include fontsize(30);
+            }
+          }
+
+          .widgetBlock_content {
+            p {
+              @include fontsize(13);
+              @include margin(0);
+            }
+
+            h6 {
+              @include fontsize(20);
+              @include margin(10 0 0);
+              font-weight: 600;
+            }
+          }
+        }
+      }
+
+      &tableWrap {
+        @include padding(20 30);
+
+        @include media('<1500px') {
+          @include padding(10 15);
+        }
+      }
+
+      &tableItem {
+        & > h4 {
+          @include fontsize(15);
+          @include margin-bottom(15);
+          font-weight: 600;
+        }
+
+        .table {
+          // border: 1px solid $theme-grey;
+
+          thead {
+            th {
+              // background-color: darken($white, 4%);
+              font-weight: 500;
+              // border-bottom-width: 1px;
+              // border-color: $theme-grey;
+              border: none;
+              @include fontsize(14);
+              @include padding(10 15);
+            }
+          }
+
+          tbody {
+            & > tr {
+              &:nth-child(odd) {
+                td {
+                  background-color: darken($white, 4%);
+                }
+              }
+
+              &:nth-child(even) {
+                td {
+                  .userInfo {
+                    .initials {
+                      background-color: rgba(105, 176, 231, 0.2);
+                    }
+                  }
+                }
+              }
+
+              & > td {
+                @include fontsize(13);
+                vertical-align: middle;
+                border: none;
+                // border-bottom: 1px solid $theme-grey;
+
+                .userInfo {
+                  @include display-grid;
+                  @include grid-template-columns(35px 1fr);
+                  @include align-items(center);
+                  gap: 5px;
+
+                  .initials {
+                    @include square(35px);
+                    @include fontsize(14);
+                    @include radius(50%);
+                    font-weight: 500;
+                    line-height: 35px;
+                    text-align: center;
+                    text-transform: uppercase;
+                    background-color: rgba(255, 160, 97, 0.2);
+                  }
+                }
+
+                h6 {
+                  @include fontsize(13);
+                  font-weight: 500;
+                }
+
+                p {
+                  @include margin-bottom(0);
+
+                  &.small {
+                    @include fontsize(12);
+                  }
+
+                  a {
+                    color: lighten($theme-primary, 20%);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

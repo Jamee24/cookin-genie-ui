@@ -1,0 +1,43 @@
+<div class="dietaryWrapper">
+  <h3 class="tw-text-stone-900 tw-text-lg tw-font-semibold tw-leading-relaxed" *ngIf="title" [id]="'dietary-title'">{{title}}</h3>
+
+  <form [formGroup]="dietaryForm" *ngIf="!showSkeletonLoaderInIt" [@fadeInDelay]="{value: '', params: { delay: 700}}">
+    <div class="dietaryBlock tw-mt-3" *ngIf="!isDietary" formArrayName="dietaries">
+
+      <ng-container *ngFor="let item of getControls; let i = index">
+        <div class="tw-py-1.5 tw-flex tw-font-medium" [formGroupName]="i">
+          <label class="checkbox-label" [id]="'dietary-label-'+i">
+            <input type="checkbox" class="peer" name="dietary_{{i}}" formControlName="isSelected" [id]="'dietary-input-'+i" (change)="onDietaryCheckboxChange(item.value, i);">
+            <span [id]="'dietary-value-'+i">
+              <span class="checkbox-icon">
+                <i-icon name="checkbox-empty" height="tw-h-5" width="tw-w-5"></i-icon>
+                <i-icon class="tw-text-secondary-900" name="checkbox-checked" height="tw-h-5" width="tw-w-5"></i-icon>
+              </span>
+              {{item.value.name | titlecase}}
+            </span>
+          </label>
+        </div>
+        <div class="cg-floating-group tw-mt-2" *ngIf="item.value.name === 'other' && item.value.isSelected" [formGroupName]="i">
+          <textarea rows="2" class="cg-floating-control tw-text-sm field-sizing-content" id="otherDescription" placeholder="Please write down your dietary restrictions"
+            maxlength="500" formControlName="otherDescription" [id]="'dietary-textbox-field'"
+            [ngClass]="{'is-invalid': (item.get('otherDescription')?.touched || item.get('otherDescription')?.dirty) && item.get('otherDescription')?.errors}"></textarea>
+          <p class="tw-text-xs tw-text-stone-300 tw-flex tw-justify-between tw-item-center"><span>Max 500 characters</span>
+            <span [id]="'dietary-textbox-character-length'">{{item.get('otherDescription')?.value?.length || 0}}/500</span>
+          </p>
+          <div *ngIf="(item.get('otherDescription')?.touched || item.get('otherDescription')?.dirty) && item.get('otherDescription')?.errors" class="tw-text-xs tw-text-alert-700">
+            <div class="error_c" *ngIf="item.get('otherDescription')?.errors?.['required']">
+              Dietary restriction is required.
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </form>
+
+  <div class="tw-mt-5" *ngIf="showSkeletonLoaderInIt">
+    <ng-container *ngFor="let item of [].constructor(7)">
+      <cg-skeleton-loader></cg-skeleton-loader>
+    </ng-container>
+  </div>
+
+</div>

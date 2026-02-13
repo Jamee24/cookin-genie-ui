@@ -1,0 +1,42 @@
+.startRatingWrapper {
+  @apply tw-relative tw-inline-flex tw-flex-wrap tw-content-around tw-flex-row-reverse tw-gap-1;
+  & > input[type='radio'] {
+    @apply tw-absolute tw-invisible tw-opacity-0;
+    &:disabled {
+      &:not(:checked) {
+        & ~ .ratingLabel {
+          @apply tw-cursor-not-allowed;
+          &:hover {
+            @apply tw-text-stone-200;
+            & ~ .ratingLabel {
+              @apply tw-text-stone-200;
+            }
+          }
+        }
+      }
+    }
+    &:checked {
+      &:disabled {
+        & ~ .ratingLabel {
+          &:hover {
+            @apply tw-text-stone-900 #{!important};
+          }
+        }
+      }
+      & ~ .ratingLabel {
+        @apply tw-text-stone-900 #{!important};
+      }
+    }
+  }
+
+  .ratingLabel {
+    @apply tw-text-stone-200 tw-transition-all tw-cursor-pointer;
+    &:hover,
+    &:hover ~ .ratingLabel {
+      @apply tw-text-stone-400 tw-scale-105;
+    }
+    &:hover {
+      @apply tw-text-stone-400;
+    }
+  }
+}

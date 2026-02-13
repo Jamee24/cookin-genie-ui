@@ -1,0 +1,469 @@
+.fontSize15 {
+  font-size: 15px;
+}
+
+.templatePreview {
+  &__ {
+    &slider {
+      .slickCircularArrow {
+        @include square(35px);
+        @include radius(50%);
+        @include box-shadow(0 0 5px rgba($black, 0.2));
+        @include pos(ab, 50% null null);
+        @include translateY(-50%);
+        @include fontsize(12);
+        background-color: $white;
+        z-index: 10;
+        line-height: 35px;
+        text-align: center;
+
+        &.slickNavPrev {
+          left: 0;
+        }
+
+        &.slickNavNext {
+          right: 0;
+        }
+      }
+    }
+  }
+}
+
+.giftCollection__catSlider {
+  .giftTemplateNav {
+    .slickCircularArrow {
+      @include square(22px);
+      @include radius(50%);
+      @include box-shadow(0 0 5px rgba($black, 0.2));
+      @include pos(ab, 50% null null);
+      @include translateY(-50%);
+      @include fontsize(9);
+      background-color: $white;
+      z-index: 10;
+      line-height: 23px;
+      text-align: center;
+
+      &.slickNavPrev {
+        left: 0;
+      }
+
+      &.slickNavNext {
+        right: 0;
+      }
+
+      &.slick-disabled {
+        display: none !important;
+      }
+    }
+  }
+}
+
+$step: 10;
+
+.mainTableWrapper {
+  thead {
+    background: darken($white, 5%);
+
+    tr {
+      th {
+        border: $n;
+        font-weight: 500;
+        background: darken($white, 5%);
+        @include fontsize(13);
+        @include padding(15 5);
+
+        &:first-child {
+          @include border-radius(5px 0 0 5px);
+          padding-left: 10px;
+        }
+
+        &:last-child {
+          @include border-radius(0 5px 5px 0);
+          padding-right: 10px;
+        }
+
+        @for $j from 1 to 50 {
+          $k: $j * $step;
+
+          &.w#{$k} {
+            width: $k + 0px;
+          }
+        }
+
+        @for $j from 1 to 50 {
+          $k: $j * $step;
+
+          &.minW#{$k} {
+            min-width: $k + 0px;
+          }
+        }
+        // &.w40 {
+        //   width: 40px;
+        // }
+        // &.w50 {
+        //   width: 50px;
+        // }
+        // &.w60 {
+        //   width: 60px;
+        // }
+        // &.w70 {
+        //   width: 70px;
+        // }
+        // &.w80 {
+        //   width: 80px;
+        // }
+        // &.w90 {
+        //   width: 90px;
+        // }
+        // &.w100 {
+        //   width: 100px;
+        // }
+        // &.w120 {
+        //   width: 120px;
+        // }
+        // &.w130 {
+        //   width: 130px;
+        // }
+        // &.w140 {
+        //   width: 140px;
+        // }
+        // &.w150 {
+        //   width: 150px;
+        // }
+        // &.w1160 {
+        //   width: 1160px;
+        // }
+        // &.w170 {
+        //   width: 170px;
+        // }
+        // &.w180 {
+        //   width: 180px;
+        // }
+        // &.w190 {
+        //   width: 190px;
+        // }
+        // &.w200 {
+        //   width: 200px;
+        // }
+        // &.minW150 {
+        //   min-width: 150px;
+        // }
+        // &.minW200 {
+        //   min-width: 200px;
+        // }
+        // &.minW250 {
+        //   min-width: 250px;
+        // }
+      }
+    }
+  }
+
+  tbody {
+    & > tr {
+      & > td {
+        border-top: $n;
+        border-bottom: 1px solid darken($white, 7%);
+        word-break: break-word;
+        @include fontsize(13);
+        @include padding(15 5);
+
+        &:first-child {
+          padding-left: 15px;
+        }
+
+        &:last-child {
+          padding-right: 15px;
+        }
+
+        &.noWrap {
+          white-space: nowrap;
+        }
+
+        .userInfo {
+          @include display-grid;
+          @include grid-template-columns(50px 1fr);
+          gap: 10px;
+
+          @include media('<=1599px') {
+            @include grid-template-columns(35px 1fr);
+            gap: 5px;
+          }
+
+          &.userInfo-sm {
+            @include grid-template-columns(35px 1fr);
+            gap: 7px;
+
+            .initialsBlock {
+              @include square(35px);
+            }
+
+            .initials {
+              @include square(35px);
+              line-height: 35px;
+            }
+          }
+
+          .initialsBlock {
+            @include pos(r, null);
+            @include square(50px);
+            line-height: 50px;
+            text-align: center;
+
+            @include media('<=1599px') {
+              @include square(35px);
+              line-height: 35px;
+            }
+
+            .status {
+              @include square(12px);
+              @include radius(50%);
+              @include pos(ab, null 4px 0 null);
+              background-color: $theme-gray;
+              border: 1px solid $white;
+              z-index: 1;
+
+              &.active {
+                background-color: $status-success;
+              }
+
+              &.evaluated {
+                background-color: $status-evaluation;
+              }
+            }
+          }
+
+          .initials {
+            @include square(50px);
+            @include fontsize(18);
+            @include radius(50%);
+            font-weight: 500;
+            line-height: 50px;
+            text-align: center;
+            text-transform: uppercase;
+            // background-color: rgba(255, 160, 97, 0.2);
+            overflow: hidden;
+            display: inline-block;
+            background-color: lighten($base-danger-light, 30%);
+            color: $white;
+
+            @include media('<=1599px') {
+              @include square(35px);
+              line-height: 35px;
+              @include fontsize(14);
+            }
+
+            &.roundedCorners {
+              @include radius(3px);
+            }
+
+            & > img {
+              @include square(100%);
+              object-fit: cover;
+              display: block;
+            }
+          }
+        }
+
+        .actions {
+          & > .actionsButtons {
+            @include square(24px);
+            @include fontsize(20);
+            line-height: 26px;
+            color: $theme;
+            text-align: center;
+
+            &.deleteButton {
+              color: $base-orange;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.mainTableLayout {
+  .table {
+    thead {
+      th {
+        font-weight: 500;
+        border: none;
+        @include fontsize(14);
+        @include padding(15 10);
+      }
+    }
+
+    tbody {
+      & > tr {
+        &:nth-child(odd) {
+          td {
+            background-color: darken($white, 4%);
+          }
+        }
+
+        &:nth-child(even) {
+          td {
+            .userInfo {
+              // .initials {
+              //   background-color: rgba(105, 176, 231, 0.2);
+              // }
+            }
+          }
+        }
+
+        & > td {
+          @include fontsize(13);
+          vertical-align: middle;
+          border: none;
+
+          .userInfo {
+            @include display-grid;
+            @include grid-template-columns(35px 1fr);
+            @include align-items(center);
+            gap: 5px;
+
+            .initialsBlock {
+              @include pos(r, null);
+              @include square(35px);
+
+              .status {
+                @include square(12px);
+                @include radius(50%);
+                @include pos(ab, null 4px 0 null);
+                border: 1px solid $white;
+                background-color: $theme-gray;
+                z-index: 1;
+
+                &.active {
+                  background-color: $status-success;
+                }
+              }
+            }
+
+            .initials {
+              @include square(35px);
+              @include fontsize(18);
+              @include radius(50%);
+              font-weight: 600;
+              line-height: 35px;
+              text-align: center;
+              text-transform: uppercase;
+              overflow: hidden;
+              display: inline-block;
+              background-color: lighten($base-danger-light, 30%);
+              color: $white;
+
+              & > img {
+                @include square(100%);
+                object-fit: cover;
+              }
+            }
+          }
+
+          h6 {
+            @include fontsize(13);
+          }
+
+          p {
+            @include margin-bottom(0);
+
+            &.small {
+              @include fontsize(12);
+            }
+
+            a {
+              color: lighten($theme-primary, 20%);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.tablePaginationBlock {
+  background-color: $theme-tint-grey;
+  color: $theme-dark-grey;
+  @include radius(0 0 10px 10px);
+  @include padding(10);
+
+  h6 {
+    font-size: 12px;
+    font-weight: 600;
+    color: $theme-dark-grey;
+  }
+
+  .form-control-select {
+    .form-control {
+      background-color: transparent;
+      border: none;
+      height: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: $theme-dark-grey;
+      background-position: right center;
+      @include box-shadow-none;
+      @include padding(0 15 0 5);
+    }
+  }
+}
+
+.priceHistoryDropdown {
+  min-width: 200px;
+  max-height: 210px;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  & > li {
+    @include display-flex;
+    @include align-items(center);
+    @include padding(7 10);
+    @include pos(r, null);
+
+    &:before,
+    &:after {
+      content: '';
+      @include pos(ab, 0 null 0 50%);
+    }
+
+    &:before {
+      border-left: 1px solid darken($white, 15%);
+    }
+
+    &:after {
+      @include square(7px);
+      @include radius(50%);
+      @include translateX(-50%);
+      background-color: $base-orange;
+      margin: $auto;
+    }
+
+    &.itemHeading {
+      @include fontsize(10);
+      color: darken($white, 20%);
+
+      &:before,
+      &:after {
+        display: $n;
+      }
+    }
+
+    .itemDate {
+      @include fontsize(10);
+      @include flex(1);
+    }
+
+    .itemPrice {
+      @include fontsize(14);
+      @include flex(1);
+      font-weight: 600;
+      color: $theme;
+
+      del {
+        color: darken($white, 30%);
+        font-weight: 400;
+        @include fontsize(12);
+      }
+    }
+  }
+}

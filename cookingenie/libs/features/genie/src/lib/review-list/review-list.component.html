@@ -1,0 +1,41 @@
+<div *ngIf="isLoaded; else loadingReviews">
+  <h3 class="tw-text-[26px] tw-leading-[42px] tw-font-bold tw-mb-3">Reviews (<span id="reviews-total">{{totalRecords}}</span>)</h3>
+  <div>
+    <div *ngFor="let review of reviews; let i = index;" class="tw-flex tw-gap-6 tw-mb-6">
+      <ng-container *ngIf="review.customerImage; else nameAvatar">
+        <cg-avatar class="tw-flex-shrink-0" size="lg" [imagePath]="review.customerImage"></cg-avatar>
+      </ng-container>
+      <ng-template #nameAvatar>
+        <div class="tw-h-[80px] tw-w-[80px] tw-inline-flex tw-items-center tw-justify-center tw-font-bold tw-text-2xl tw-text-white tw-rounded-full" id="reviews-customer-name-initial-{{i}}"  style="background-color: {{ getRandomBackgroundColor() }}">
+          {{ getInitials(review.customerName) }}
+        </div>
+      </ng-template>
+      <div class="tw-py-3 tw-w-[90%]">
+        <div class="tw-inline-flex tw-flex-wrap tw-items-center tw-gap-2 tw-mb-4">
+          <div class="tw-text-[16px] tw-leading-[20px] tw-mb-0 tw-font-semibold" id="reviews-customer-name-{{i}}">{{ review.customerName | initials | titlecase}}</div>
+          <div class="tw-inline-flex tw-gap-1 tw-font-bold">
+            <i-icon width="tw-w-2.5" height="tw-h-2.5" name="star"></i-icon>
+            <span class="tw-text-[10px] tw-leading-[12px]" id="reviews-rating-{{i}}">{{ review.rating }}</span>
+          </div>
+        </div>
+        <cg-read-more [text]="review.review" [clipLength]="240" [clipMaxLimit]="300" id="reviews-about-{{i}}"></cg-read-more>
+      </div>
+    </div>
+
+    <div class="mt-4" *ngIf="reviews && reviews.length > 0">
+      <cg-pagination [totalRecords]="totalRecords" [pageSize]="pagingModel?.pageSize || 5" [currentPage]="pagingModel?.currentPage || 1" (pageChanged)="onPageChanged($event)">
+      </cg-pagination>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingReviews>
+  <div class="tw-flex tw-gap-5">
+    <cg-skeleton-loader class="!tw-h-12 tw-w-12 !tw-rounded-full"></cg-skeleton-loader>
+    <div class="tw-flex tw-w-full tw-flex-col tw-gap-4 tw-justify-between">
+      <cg-skeleton-loader class="!tw-h-4 tw-w-1/4 !tw-rounded-full"></cg-skeleton-loader>
+      <cg-skeleton-loader class="!tw-h-4 tw-w-1/10 !tw-rounded-full"></cg-skeleton-loader>
+      <cg-skeleton-loader class="!tw-h-4 tw-w-1/2 !tw-rounded-full"></cg-skeleton-loader>
+    </div>
+  </div>
+</ng-template>

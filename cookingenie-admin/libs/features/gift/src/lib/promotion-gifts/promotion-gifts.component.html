@@ -1,0 +1,631 @@
+<section class="freeGiftWrapper">
+  <div class="freeGiftWrapper__header mb-4">
+    <div class="freeGiftWrapper__headerLeftColumn">
+      <div class="row gutters-10">
+        <div class="col-12 col-md">
+          <div class="freeGiftWrapper__searchWrap">
+            <input
+              type="text"
+              [(ngModel)]="searchCode"
+              placeholder="Search by name or code"
+              class="form-control"
+              (ngModelChange)="searchByCode($event)"
+              id="search_promotional_gift"
+            />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div
+            class="freeGiftWrapper__filterDropdown position-relative"
+            dropdown
+            [insideClick]="true"
+            [autoClose]="false"
+            #dropdown="bs-dropdown"
+          >
+            <a href="javascript:void(0);" dropdownToggle id="promotional_gift_filter">
+              Filter <em class="icon-settings-slide ms-3 p-t2"></em>
+            </a>
+            <div *dropdownMenu class="dropdown-menu px-3 py-4">
+              <div class="row">
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label"
+                      >Certificate allocation type</label
+                    >
+                    <select
+                      class="form-select"
+                      [(ngModel)]="filters.AllocationType"
+                      id="allocation_type_filter"
+                    >
+                      <option [ngValue]="null">Select Allocation Type</option>
+                      <option
+                        *ngFor="let item of ['Through Printout', 'Manual']"
+                      >
+                        {{ item }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Certificate Amount</label>
+                    <div class="input-group mb-0">
+                      <span class="input-group-text fw600">($)</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        min="1"
+                        [(ngModel)]="filters.CertificateAmount"
+                        id="certificate_amt_filter"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Creation Date</label>
+                    <div
+                      class="_dataPick drpContainerWrap bsDrpContainer1 bsDrpClearButtonContainer"
+                    >
+                      <input
+                        class="form-control"
+                        placeholder="Pick Date"
+                        #dp1="bsDaterangepicker"
+                        bsDaterangepicker
+                        [container]="'.bsDrpContainer1'"
+                        [bsConfig]="bsConfig"
+                        [(ngModel)]="creationDate"
+                        id="creation_date_filter"
+                      />
+                      <em class="icon-calendar" id="cal_icon_creation_date" (click)="dp1.show()"></em>
+                      <a
+                        href="javascript:void(0);"
+                        class="button button-orange button-xs clearDateButton"
+                        *ngIf="dp1.isOpen"
+                        (click)="clearDateFilter(1)"
+                        id="clear_creation_date"
+                        >Clear</a
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Utilization Dates</label>
+                    <div
+                      class="_dataPick drpContainerWrap bsDrpContainer2 bsDrpClearButtonContainer"
+                    >
+                      <input
+                        class="form-control"
+                        placeholder="Pick Date"
+                        #dp2="bsDaterangepicker"
+                        bsDaterangepicker
+                        [container]="'.bsDrpContainer2'"
+                        [bsConfig]="bsConfig"
+                        [(ngModel)]="utilizationDate"
+                        id="utilization_date_filter"
+                      />
+                      <em class="icon-calendar" id="cal_icon_utilization_date" (click)="dp2.show()"></em>
+                      <a
+                        href="javascript:void(0);"
+                        class="button button-orange button-xs clearDateButton"
+                        *ngIf="dp2.isOpen"
+                        (click)="clearDateFilter(2)" id="clear_utilization_date"
+                        >Clear</a
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                  <div class="form-group mb-0">
+                    <ng-select
+                      [(ngModel)]="customer"
+                      [trackByFn]="trackByFn"
+                      class="ngSelectDefaultLg"
+                      [items]="people$ | async"
+                      [multiple]="true"
+                      bindLabel="text"
+                      placeholder="Search by customer name…"
+                      [minTermLength]="2"
+                      [typeahead]="peopleInput$"
+                      [hideSelected]="false"
+                      id="customer_name"
+                    >
+                      <ng-template
+                        ng-multi-label-tmp
+                        let-items="items"
+                        let-clear="clear"
+                      >
+                        <div
+                          class="ng-value"
+                          *ngFor="let item of items | slice : 0 : 2"
+                        >
+                          <span class="ng-value-label">{{ item.text }}</span>
+                          <span
+                            class="ng-value-icon right ms-1"
+                            (click)="clear(item); $event.stopPropagation()"
+                            aria-hidden="true"
+                            >×</span
+                          >
+                        </div>
+                        <div class="ng-value" *ngIf="items.length > 2">
+                          <span class="ng-value-label"
+                            >{{ items.length - 2 }} more...</span
+                          >
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="row gutters-5 justify-content-end">
+                    <div class="col-auto">
+                      <button
+                        type="reset"
+                        class="button button-orange button-transparent fw600 filterButton"
+                        (click)="clearFilter(); dropdown.hide()" id="clear_filter"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <div class="col-auto">
+                      <button
+                        type="button"
+                        class="button button-orange button-min-175 fw600 filterButton"
+                        (click)="searchParam(); dropdown.hide()" id="apply_filter"
+                      >
+                        Apply Filter
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="freeGiftWrapper__headerRightColumn">
+      <div class="row justify-content-end gutters-10">
+        <div
+          class="col"
+          *ngIf="
+            filters?.AllocationType != null ||
+            filters.CertificateAmount != null ||
+            filters.CreationToDate != null ||
+            filters.UtilizationFromDate != null ||
+            filters.PersonId.length > 0
+          "
+        >
+          <div class="freeGiftWrapper__appliedFilter">
+            <h6 class="mb-0">Filters Applied</h6>
+            <div class="ibv me-2">
+              <span *ngIf="filters?.AllocationType != null" id="applied_filter_gift_allocation">
+                <ng-container>{{ filters?.AllocationType }}</ng-container>
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeGiftAllocation()"
+                  class="ms-2" id="remove_gift_allocation"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filters.CertificateAmount != null" id="applied_filter_gift_amount">
+                <ng-container>{{
+                  filters?.CertificateAmount | currency
+                }}</ng-container>
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeGiftPrice()"
+                  class="ms-2" id="remove_gift_amount"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filters.CreationToDate != null" id="applied_filter_creation_date">
+                <ng-container>
+                  {{ creationDate[0] | date }} -
+                  {{ creationDate[1] | date }}</ng-container
+                >
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeGiftCreationDateFilter()"
+                  class="ms-2" id="remove_creation_date"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filters.UtilizationFromDate != null" id="applied_filter_utilization_date">
+                {{ utilizationDate[0] | date }} -
+                {{ utilizationDate[1] | date }}
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeGiftUtilizationDateFilter()"
+                  class="ms-2" id="remove_utilization_date"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <ng-container *ngIf="filters.PersonId.length > 0">
+                <span *ngFor="let cus of customer;let index=index" id="applied_filter_customer_{{index}}">
+                  {{ cus.text }}
+                  <a
+                    href="javascript:void(0);"
+                    class="ms-2"
+                    (click)="removeCustomerFilter(cus.value)" id="remove_customer_filter_{{index}}"
+                    ><em class="icon-close"></em
+                  ></a>
+                </span>
+              </ng-container>
+            </div>
+            <a
+              href="javascript:void(0);"
+              (click)="clearFilter()"
+              class="clearFilterButton" id="remove_all_filter"
+              ><em class="icon-cancel p-t2 me-2"></em> Clear Filter</a
+            >
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="freeGiftWrapper__totalCoupons text-end">
+            Total gift found
+            <span class="br fw600" id="total_gift_card">{{ totalRecords }}</span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-orange"
+            (click)="openGiftCertificateModal(null)" id="add_new_gift"
+          >
+            <em class="icon-plus-rounded me-2 p-t2"></em> Add New Gift
+            Certificate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="freeGiftList.length == 0">
+    <div class="col-12">
+      <div
+        class="noRecordFoundWrapper text-center"
+        [hidden]="!hasNoGiftCertificateFound"
+      >
+        <img
+          src="./assets/images/no-data-found.png"
+          alt=""
+          class="img-fluid mx-auto max220"
+        />
+        <h5 class="mb-0 mt-4" id="no_gift_card">No Gift Certificate Found.</h5>
+      </div>
+    </div>
+  </div>
+
+  <div class="freeGiftWrapper__main" *ngIf="freeGiftList.length > 0">
+    <div class="giftListWrap freeGiftWrapper__ColumnLeft">
+      <ng-container *ngFor="let gift of freeGiftList; let i =index">
+        <div
+        [id]="'promotional_gift_'+i"
+          (click)="
+            getGiftDetail(gift?.giftCertificateDetailId);
+            $event.stopPropagation()
+          "
+          [ngClass]="{ active: gift?.giftCertificateDetailId == GiftDetailId }"
+          class="giftListWrap__listItem"
+        >
+          <div class="d-flex justify-content-between flex-wrap">
+            <h3 [id]="'promotional_giftCode_'+i">{{ gift?.giftCode | mask : '0000-0000-0000' }}</h3>
+            <label class="_label mb-0" [id]="'promotional_giftName_'+i">{{ gift?.name }}</label>
+          </div>
+          <div class="_item mb-1">
+            <span
+              ><em class="icon-calendar p-t2 me-2"></em>
+              <strong [id]="'promotional_gift_dateValidity_'+i"
+                >{{ gift?.validFrom | date }} -
+                {{ gift?.validTill | date }}</strong
+              >
+            </span>
+            <span
+              >Order Count: <strong [id]="'promotional_gift_orderCount_'+i">{{ gift?.orderCount }}</strong></span
+            >
+          </div>
+          <div class="_item">
+            <span
+              >Amount:
+              <strong [id]="'promotional_gift_amount_'+i">{{
+                gift?.giftPrice != 'Infinity'
+                  ? (gift?.giftPrice | currency)
+                  : gift?.giftPrice
+              }}</strong></span
+            >
+            <label
+              [ngClass]="{
+                active: gift?.recipientName != '',
+                inactive: gift?.recipientName == ''
+              }"
+              class="_status"
+              [id]="'promotional_gift_status_'+i"
+            >
+              <ng-container *ngIf="gift?.recipientName == ''">NOT-</ng-container
+              >ASSIGNED
+            </label>
+          </div>
+        </div>
+      </ng-container>
+
+      <div
+        *ngIf="totalRecords > 10"
+        class="d-flex justify-content-between flex-wrap align-items-center p-3 giftListWrap__paginationBlock"
+      >
+        <app-total-records-display
+        [prefix]="'promotional-gift-'"
+          [pagingModel]="pagingModel"
+          class="totalRecord py-1"
+        ></app-total-records-display>
+        <div class="d-flex py-1">
+          <pagination
+            [totalItems]="totalRecords"
+            [maxSize]="5"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+            [disabled]="pagingDisabled"
+            [boundaryLinks]="true"
+            [rotate]="true"
+            [(ngModel)]="pagingModel.currentPage"
+            (pageChanged)="loadPage($event.page)"
+            class="ms-auto"
+            *ngIf="freeGiftList.length > 0"
+            id="promotional-gift-pagination"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+
+    <div class="giftMainWrap freeGiftWrapper__ColumnRight">
+      <div class="giftMainWrap__header">
+        <div class="row gutters-10">
+          <div class="col-12 col-xl">
+            <div class="row gutters-5">
+              <div class="col-12 col-md-4 col-xl-3">
+                <h3 class="mb-2">
+                  <a
+                    href="javascript:void(0);"
+                    class="_edit me-2"
+                    (click)="
+                      openGiftCertificateModal(
+                        freeGiftHeader?.giftCertificateId
+                      )
+                    "
+                    
+                    id="edit_giftCard"
+                    ><em class="icon-edit-alt"></em></a
+                  >{{ freeGiftHeader?.name }}
+                </h3>
+                <p class="mb-0">
+                  <em class="icon-calendar p-t2 me-2"></em>
+                  <strong id="giftCard_validity"
+                    >{{ freeGiftHeader?.validFrom | date }} -
+                    {{ freeGiftHeader?.validTill | date }}</strong
+                  >
+                </p>
+              </div>
+              <div class="col-12 col-md-4 col-xl-3">
+                <p class="mb-2">
+                  Assigned To:
+                  <strong id="giftCard_recipientName">{{ freeGiftHeader?.recipientName }}</strong>
+                </p>
+                <p class="mb-0">
+                  Amount:
+                  <strong id="giftCard_price">{{
+                    freeGiftHeader?.giftPrice != 'Infinity'
+                      ? (freeGiftHeader?.giftPrice | currency)
+                      : freeGiftHeader?.giftPrice
+                  }}</strong>
+                </p>
+              </div>
+              <div class="col-12 col-md-4 col-xl-3">
+                <p class="mb-2" id="giftCard_utilizedBy">
+                  Utilized By:
+                  <ng-container *ngIf="!freeGiftHeader?.utilizedByName"
+                    >N/A</ng-container
+                  >
+                </p>
+                <div class="userInfo" *ngIf="freeGiftHeader?.utilizedByName">
+                  <span class="initials" id="giftCard_utilizedBy_initials">
+                    {{ getShortName(freeGiftHeader?.utilizedByName) }}
+                  </span>
+                  <div class="userInfoContent" >
+                    <h6 class="mb-0" id="giftCard_utilizedBy_name">{{ freeGiftHeader?.utilizedByName }}</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 col-xl-3">
+                <p *ngIf="freeGiftHeader?.utilizedByEmail != null" class="mb-2">
+                  Email: <strong id="giftCard_utilizedBy_email">{{ freeGiftHeader?.utilizedByEmail }}</strong>
+                </p>
+                <p *ngIf="freeGiftHeader?.utilizedByEmail == null" class="mb-2">
+                  Email: <strong>N/A</strong>
+                </p>
+                <p *ngIf="freeGiftHeader?.utilizedByPhone != null" class="mb-0">
+                  Phone:
+                  <strong id="giftCard_utilizedBy_phone">+1{{ freeGiftHeader?.utilizedByPhone }}</strong>
+                </p>
+                <p *ngIf="freeGiftHeader?.utilizedByPhone == null" class="mb-0">
+                  Phone: <strong>N/A</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-auto">
+            <div class="giftMainWrap__actions">
+              <ng-container>
+                <button
+                  type="button"
+                  class="iconButton"
+                  (click)="openTogglePrintCertificate(freeGiftHeader)"
+                  [ngClass]="{
+                    active:
+                      freeGiftHeader?.assignedStatus == 'Through Printout',
+                    disabled: freeGiftHeader?.assignedStatus != ''
+                  }"
+                  [disabled]="freeGiftHeader?.assignedStatus != ''"
+                  id="giftCard_print"
+                >
+                  <em class="icon-print"></em>
+                </button>
+
+                <button
+                  type="button"
+                  class="iconButton"
+                  (click)="
+                    openAssignGiftCertificateModal(
+                      freeGiftHeader?.giftCertificateId
+                    )
+                  "
+                  [ngClass]="{
+                    active: freeGiftHeader?.assignedStatus == 'Manual',
+                    disabled: freeGiftHeader?.assignedStatus != ''
+                  }"
+                  [disabled]="freeGiftHeader?.assignedStatus != ''"
+                  id="giftCard_assign"
+                >
+                  <em class="icon-user-alt"></em>
+                </button>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="giftMainWrap__widget">
+        <div class="row gutters-5">
+          <div class="col-12 col-md-4">
+            <div class="widgetBlock">
+              <span class="widgetIcon g1">
+                <em class="icon-amount-1 p-t2"></em>
+              </span>
+              <div class="widgetBlock_content">
+                <p>Overall Utilization Amount</p>
+                <h6 id="giftCard_overallUtilizationAmount"> {{ overallUtilizationAmount | currency }}</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="widgetBlock">
+              <span class="widgetIcon g2">
+                <em class="icon-amount-2 p-t2"></em>
+              </span>
+              <div class="widgetBlock_content">
+                <p>Remaining Amount</p>
+                <h6 id="giftCard_remainingAmount">{{ totalRemainingAmount | currency }}</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="widgetBlock">
+              <span class="widgetIcon g3">
+                <em class="icon-order p-t2"></em>
+              </span>
+              <div class="widgetBlock_content">
+                <p>Total Orders</p>
+                <h6 id="giftCard_totalOrders">{{ totalOrdersAmount }}</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="giftMainWrap__tableWrap">
+        <div class="giftMainWrap__tableItem">
+          <div class="table-responsive">
+            <table class="table" aria-describedby="table list">
+              <thead>
+                <tr>
+                  <th scope="col">Orders No</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Utilized Amount</th>
+                  <th scope="col">Remaining Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let order of GiftDetailList; let index=index">
+                  <td>
+                    <p
+                      class="small"
+                      (click)="viewOrderDetail(order?.personId, order?.orderId)" id="gift_order_{{index}}"
+                    >
+                      <a href="javascript:void(0);" class="fw500">{{
+                        order?.orderNo
+                      }}</a>
+                    </p>
+                  </td>
+                  <td>
+                    <h6 class="mb-0"  id="gift_order_createdOn_{{index}}">{{ order?.createdOn | date }}</h6>
+                  </td>
+                  <td  id="gift_order_consumedAmount_{{index}}">{{ order?.consumedAmount | currency }}</td>
+                  <td  id="gift_order_remainingAmount_{{index}}">{{ order?.remainingAmount | currency }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row">
+              <div class="col-12">
+                <div
+                  class="alert alert-warning text-center"
+                  *ngIf="GiftDetailList.length == 0"
+                >
+                  No Order Found.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasAddGiftCertificateVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasAddGiftCertificateVisible }"
+>
+  <div class="asideLayoutWrap">
+    <app-add-gift-certificate
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [giftDetail]="freeGiftHeader"
+      [giftId]="giftCertificateId"
+    ></app-add-gift-certificate>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasAssignGiftCertificateVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasAssignGiftCertificateVisible }"
+>
+  <div class="asideLayoutWrap size-lg">
+    <app-assign-gift-certificate
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [giftDetail]="freeGiftHeader"
+      [gifDetailtId]="giftCertificateDetailId"
+      [giftId]="giftCertificateId"
+    ></app-assign-gift-certificate>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: printBar == true }">
+  <div class="sideBar__Admin_gift_block">
+    <app-print-gift-certification
+      (emitClosePrintEvent)="closeAsideComponent($event)"
+      *ngIf="printBar"
+    ></app-print-gift-certification>
+  </div>
+</div>

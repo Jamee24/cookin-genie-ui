@@ -1,0 +1,240 @@
+@import './base';
+
+.dishReqWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &heading {
+      @include fontsize(22);
+      font-weight: 700;
+      color: $theme;
+    }
+
+    &searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+
+    &filterDropdown {
+      display: $ib;
+      @include pos(r, null);
+
+      & > a {
+        display: $b;
+        border: 1px solid darken($white, 20%);
+        line-height: 44px;
+        background-color: $white;
+        @include padding(0 10);
+        @include radius(5px);
+      }
+
+      .dropdown-menu {
+        min-width: 350px;
+
+        .form-group {
+          @include margin-bottom(25);
+
+          .control-label {
+            display: $b;
+            font-weight: 500;
+            @include margin-bottom(5);
+            @include fontsize(13);
+          }
+
+          .form-control {
+            height: 55px;
+            background-color: darken($white, 5%);
+            border-color: darken($white, 5%);
+
+            &:focus {
+              border-color: $theme;
+              background-color: $white;
+              @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+            }
+          }
+
+          ._dataPick {
+            @include pos(r, null);
+
+            .form-control {
+              @include padding-right(40);
+            }
+
+            em {
+              @include pos(ab, 15px 8px null null);
+              @include fontsize(24);
+              cursor: pointer;
+            }
+
+            .bsDrpContainer {
+              transform: translateX(0);
+              left: auto;
+              right: 0;
+            }
+          }
+        }
+
+        .filterButton {
+          height: 55px;
+          line-height: 53px;
+        }
+      }
+    }
+
+    &pageAppliedFilter {
+      h6 {
+        @include fontsize(12);
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .filterBlockWrap {
+        gap: 5px;
+        @include display-flex(inline-flex);
+        @include align-items(center);
+        @include flex-wrap(wrap);
+
+        span {
+          color: $base-orange;
+          font-weight: 500;
+          display: $ib;
+          background-color: darken($white, 7%);
+          @include fontsize(11);
+          @include padding(4 7);
+          @include margin(5 5 5 0);
+          @include radius(2px);
+          @include display-flex(inline-flex);
+          @include align-items(center);
+
+          a {
+            color: darken($theme-grey, 10%);
+            @include fontsize(10);
+          }
+        }
+      }
+
+      .clearFilter {
+        color: $theme;
+        font-weight: 600;
+        display: $ib;
+        @include fontsize(15);
+
+        &:hover {
+          color: $base-danger;
+        }
+
+        em {
+          color: $base-danger;
+        }
+      }
+    }
+
+    &tableWrap {
+      @include pos(r, null);
+
+      .table {
+        thead {
+          th {
+            font-weight: 500;
+            border: none;
+            @include fontsize(14);
+            @include padding(10 15);
+          }
+        }
+
+        tbody {
+          & > tr {
+            &:nth-child(odd) {
+              td {
+                background-color: darken($white, 4%);
+              }
+            }
+
+            &:nth-child(even) {
+              td {
+                .userInfo {
+                  .initials {
+                    background-color: rgba(105, 176, 231, 0.2);
+                  }
+                }
+              }
+            }
+
+            & > td {
+              @include fontsize(13);
+              @include padding(10 15);
+              vertical-align: middle;
+              border: none;
+
+              .userInfo {
+                @include display-grid;
+                @include grid-template-columns(35px 1fr);
+                @include align-items(center);
+                gap: 5px;
+
+                .initials {
+                  @include square(35px);
+                  @include fontsize(14);
+                  @include radius(50%);
+                  font-weight: 500;
+                  line-height: 35px;
+                  text-align: center;
+                  text-transform: uppercase;
+                  background-color: rgba(255, 160, 97, 0.2);
+                }
+              }
+
+              h6 {
+                @include fontsize(13);
+                font-weight: 500;
+              }
+
+              p {
+                @include margin-bottom(0);
+
+                &.small {
+                  @include fontsize(12);
+                }
+
+                a {
+                  color: lighten($theme-primary, 20%);
+                }
+              }
+
+              .success {
+                color: $theme-success;
+              }
+
+              .warning {
+                color: $theme-warning;
+              }
+
+              .assignButton {
+                @include fontsize(20);
+
+                &:hover {
+                  color: $base-orange;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

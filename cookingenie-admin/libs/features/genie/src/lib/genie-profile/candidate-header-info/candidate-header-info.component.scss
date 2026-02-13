@@ -1,0 +1,189 @@
+@import './base';
+
+.profile {
+  &__ {
+    &card {
+      @include pos(r, null);
+      @include padding(20 25);
+      @include radius(8px);
+      min-height: 100%;
+      background-color: $theme-tint-grey;
+      font-family: $fontSpaceGrotesk;
+
+      &--infoTopBlock {
+        border-bottom: 1px solid darken($theme-platinum, 5%);
+        @include padding-bottom(15);
+      }
+
+      &--infoBottomBlock {
+        @include padding-top(15);
+
+        p {
+          font-size: 15px;
+          font-weight: 500;
+        }
+      }
+    }
+
+    &metaBlock {
+      @include display-grid;
+      @include grid-template-columns(60px 1fr);
+      @include align-items(flex-start);
+      gap: 5px;
+    }
+
+    &userImage {
+      @include pos(r, null);
+      display: inline-block;
+
+      & > span {
+        @include square(60px);
+        @include radius(50%);
+        display: block;
+        overflow: hidden;
+        background-color: lighten($base-danger-light, 30%);
+        text-align: center;
+        line-height: 60px;
+        font-size: 20px;
+        font-weight: 600;
+        color: $white;
+
+        & > img {
+          @include square(100%);
+          object-fit: cover;
+        }
+      }
+
+      .status {
+        @include square(12px);
+        @include radius(50%);
+        @include pos(ab, null 5px 0 null);
+        background-color: $theme-gray;
+        border: 1px solid $white;
+        z-index: 1;
+
+        &.active {
+          background-color: $status-success;
+        }
+
+        &.evaluated {
+          background-color: $status-evaluation;
+        }
+      }
+    }
+
+    &metaBlockContent {
+      p {
+        font-size: 14px;
+        font-weight: 400;
+      }
+    }
+
+    &name {
+      @include fontsize(16);
+      font-weight: 600;
+    }
+
+    &badge {
+      @include padding(3 10);
+      @include radius(8px);
+      font-family: $fontSpaceGrotesk;
+      font-size: 12px;
+      font-weight: 500;
+      color: $base-green;
+      background-color: lighten($base-green, 58.5%);
+
+      &--error {
+        background-color: lighten($theme-danger, 46%);
+        color: darken($theme-danger, 5%);
+      }
+
+      &--lg {
+        font-size: 13px;
+        @include padding(12 15);
+      }
+    }
+
+    &rating {
+      & > span {
+        color: $theme;
+
+        &.tReviews {
+          color: $theme-primary;
+        }
+      }
+    }
+
+    &selectBox {
+      min-width: 200px;
+
+      .form-control {
+        height: 44px;
+        font-weight: 500;
+
+        &:disabled {
+          cursor: not-allowed;
+          @include opacity(0.7);
+        }
+      }
+    }
+
+    &dropdown {
+      & > a {
+        @include square(35px);
+        @include radius(50%);
+        display: block;
+        background-color: transparent;
+        text-align: center;
+        line-height: 35px;
+        font-size: 16px;
+      }
+
+      .dropdown-menu {
+        border: none;
+        box-shadow: 0px 2px 40px rgba(64, 64, 64, 0.08);
+
+        .dropdown-item {
+          font-size: 14px;
+          font-weight: 500;
+          @include padding(7 20);
+        }
+      }
+    }
+    // &metaActions {
+    //   .button-notify {
+    //     border-radius: 2px;
+    //     border-color: $theme;
+    //     color: $theme;
+    //     font-size: 13px;
+    //     font-weight: 500;
+    //     &:hover {
+    //       color: $white;
+    //       background-color: $theme;
+    //     }
+    //     .material-symbols-outlined {
+    //       vertical-align: middle
+    //     }
+    //   }
+    // }
+    // &heading {
+    //   @include fontsize(14);
+    //   font-weight: 600;
+    // }
+    // &gallaryVideos {
+    //   @include display-grid;
+    //   @include grid-template-columns(1fr 1fr);
+    //   gap: 10px;
+    // }
+    // &gallaryVideoItem {
+    //   @include pos(r, null);
+    //   @include radius(10px);
+    //   @include fluid-ratio(16 9, iframe);
+    //   overflow: hidden;
+    //   &>iframe {
+    //     @include square(100%);
+    //     object-fit: cover;
+    //   }
+    // }
+  }
+}

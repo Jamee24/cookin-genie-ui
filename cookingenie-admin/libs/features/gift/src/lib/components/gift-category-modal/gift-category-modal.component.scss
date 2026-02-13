@@ -1,0 +1,112 @@
+@import './base';
+
+.giftCategoryWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &subTitle {
+      @include fontsize(16);
+      font-weight: 600;
+      color: $base-orange;
+
+      a {
+        color: inherit;
+      }
+    }
+
+    &block {
+      @include pos(r, null);
+      @include box-shadow(0 0 25px rgba(0, 0, 0, 0.1));
+      @include padding(10 10 20);
+      @include radius(5px);
+      overflow: hidden;
+      cursor: pointer;
+      word-break: break-word;
+
+      .imgBlock {
+        @include square(50px);
+        display: $b;
+        overflow: hidden;
+
+        & > img {
+          height: 50px;
+          object-fit: cover;
+        }
+      }
+
+      h5 {
+        @include fontsize(16);
+      }
+
+      h6 {
+        @include fontsize(12);
+        font-weight: 400;
+        color: $base-orange;
+      }
+
+      p {
+        @include fontsize(12);
+
+        a {
+          color: $base-orange;
+          font-weight: 600;
+        }
+      }
+
+      .actions {
+        a {
+          @include fontsize(22);
+          @include padding(5);
+          color: $theme;
+
+          &._delete {
+            color: $base-orange;
+          }
+        }
+      }
+
+      .relativeOrder {
+        @include pos(ab, null 0 0 null);
+        @include fontsize(12);
+        @include padding(2 5);
+        @include margin(0);
+        display: block;
+        background-color: $base-orange;
+        color: $white;
+        line-height: 1;
+        min-width: 40px;
+        text-align: center;
+      }
+    }
+
+    &formWrap {
+      .control-label {
+        @include fontsize(14);
+        @include margin-bottom(7);
+        font-weight: 500;
+        display: $b;
+
+        &.small {
+          @include fontsize(12);
+        }
+      }
+    }
+  }
+
+  /*  .giftRelativeOrder {
+    position: absolute;
+    right: -15px;
+    bottom: -15px;
+    font-size: 13px;
+    padding: 3px 8px;
+    display: block;
+    background-color: #AB4D21;
+    color: #fff;
+    line-height: 1;
+    height: auto;
+    width: auto;
+    border-radius: 0 0 4px 0;
+    min-width: 40px;
+    text-align: center;
+  }*/
+}

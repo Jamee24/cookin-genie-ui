@@ -1,0 +1,135 @@
+<section class="profileReviewWrapper">
+  <div class="row">
+    <div class="col-12">
+      <app-review-graph [InputGenieId]="genieId" [updateData]="hasGraphUpdate"></app-review-graph>
+    </div>
+  </div>
+  <div class="row mt-1">
+    <div class="col-12 mainTableWrapper">
+      <div class="table-responsive">
+        <table class="table adminRatingTable" aria-describedby="review table">
+          <thead>
+            <tr>
+              <th scope="col" class="w150">Order No.</th>
+              <th scope="col" class="minW250">Customer Feedback</th>
+              <th scope="col" class="minW250">Genie Feedback</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let reviewl of dataList?.collection; let i = index">
+              <tr [ngClass]="{ trBodyActive: trFlag == i }">
+                <td>
+                  <a href="javascript:void(0);" [id]="'order_review_'+i" (click)="viewOrderDetail(reviewl?.customerId, reviewl?.orderId)" class="_columnLink">{{ reviewl?.orderNo }}</a>
+                </td>
+                <td class="wordWrap">
+                  <div class="d-flex flex-row align-items-center">
+                    <div class="me-3 rateVal" [id]="'customer_review_'+i">
+                      {{ reviewl?.averageCustomerFeedback }}.0
+                    </div>
+                    <ng-container *ngIf="reviewl?.averageCustomerFeedback !== null">
+                      <app-admin-star-rating class="pb-2" [prefix]="'customer-'+i+'-'" [ratingStar]="reviewl?.averageCustomerFeedback" [readyOnly]="true"></app-admin-star-rating>
+                    </ng-container>
+                  </div>
+                </td>
+                <td class="wordWrap">
+                  <div class="">
+                    <div class="d-flex flex-row align-items-center">
+                      <div class="me-3 rateVal" [id]="'genie_review_'+i">
+                        {{ reviewl?.averageGenieFeedback }}.0
+                      </div>
+                      <ng-container *ngIf="reviewl?.averageGenieFeedback !== null">
+                        <app-admin-star-rating class="pb-2" [prefix]="'genie-'+i+'-'" [ratingStar]="reviewl?.averageGenieFeedback" [readyOnly]="true"></app-admin-star-rating>
+                      </ng-container>
+                    </div>
+                  </div>
+                </td>
+                
+                <td >
+                  <div class="action_sec">
+                    <a class="toggleViewBtn " (click)="openAddEditReviewSidebar(reviewl, review_type.View)" [id]="'view_review_'+i">
+                      <input type="image" src="./assets/images/eye-outline.svg" alt="show" />
+                    </a>
+                    
+                    <ng-container *ngIf="(reviewl?.averageCustomerFeedback !== 0) || (reviewl?.averageGenieFeedback !== 0)  ;else noEditTemp">
+                      <a class="toggleViewBtn" [id]="'edit_review_'+i" (click)="openAddEditReviewSidebar(reviewl, review_type.Edit)" *ngIf="manageGenieTabId !== 3">
+                        <input type="image" src="./assets/images/edit-outline.svg" alt="edit" />
+                      </a>
+                    </ng-container>
+                    <ng-template #noEditTemp>
+                      <span class="noEditBtn">&nbsp;</span>
+                    </ng-template>
+                   
+                    <ng-container *ngIf="
+                        reviewl?.averageCustomerFeedback !== 0 ">
+                      <button class="w105 publishButton px-2" *ngIf="!reviewl?.isPublished && manageGenieTabId !== 3" (click)="publish(reviewl?.orderId, !reviewl?.isPublished, i)" [id]="'publish_review_'+i"
+                        [disabled]="isInProcess[i]">
+                        <ng-container *ngIf="isInProcess[i]">
+                          <span class="spinner-border" role="status" aria-hidden="true"></span>
+                          Please Wait
+                        </ng-container>
+                        <ng-container *ngIf="!isInProcess[i]"><span>Publish Review</span></ng-container>
+                      </button>
+                      <button class="w105 px-2 unPublishButton" *ngIf="reviewl?.isPublished" (click)="publish(reviewl?.orderId, !reviewl?.isPublished, i)" [id]="'unpublish_review_'+i"
+                        [disabled]="isInProcess[i]">
+                        <ng-container *ngIf="isInProcess[i]">
+                          <span class="spinner-border" role="status" aria-hidden="true"></span>
+                          Please Wait
+                        </ng-container>
+                        <ng-container *ngIf="!isInProcess[i]"><span>Unpublish Review</span></ng-container>
+                      </button>
+                    </ng-container>
+                    <ng-container *ngIf="
+                        reviewl?.averageCustomerFeedback === 0 ">
+                      <button [id]="'add_review_'+i" class="w105 px-2 addReviewButton" (click)="openAddEditReviewSidebar(reviewl, review_type.Add)">
+                        <span>Add Review</span>
+                      </button>
+                    </ng-container>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="dataList?.collection.length === 0">
+              <tr>
+                <td colspan="4">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                    <h5 class="mb-0 mt-4">No Review Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+      <div class="row">
+        <div class="col-12 mb-2">
+          <div *ngIf="dataList?.collection.length > 0" class="d-flex justify-content-end align-items-center mt-3">
+            <app-total-records-display [pagingModel]="dataList?.pagingModel" *ngIf="dataList?.totalRecords" [prefix]="'genie-review-'">
+            </app-total-records-display>
+            <div class="d-flex ms-3">
+              <pagination [totalItems]="dataList?.totalRecords" [maxSize]="5" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;" id="pagination-genie-review"
+                [disabled]="pagingDisabled" [boundaryLinks]="true" [(ngModel)]="dataList?.pagingModel.currentPage" (pageChanged)="loadPage($event)" class="ms-auto"
+                *ngIf="dataList?.collection.length">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>
+
+<section class="asideLayoutWrapper" *ngIf="isOrderReviewSidebar" [@slideInOut] [ngClass]="{ open: isOrderReviewSidebar }">
+  <div class="asideLayoutWrap p-0">
+    <app-admin-manage-review [reviewType]="reviewType" [genieName]="reviewData.genieName" [genieId]="reviewData.genieId" [orderNo]="reviewData.orderNo" [customerName]="reviewData.customerName"
+      [orderId]="reviewData.orderId" (emitReviewSubmit)="handleSaveReview($event)" (emitCloseEvent)="closeReviewSidebar($event)"></app-admin-manage-review>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

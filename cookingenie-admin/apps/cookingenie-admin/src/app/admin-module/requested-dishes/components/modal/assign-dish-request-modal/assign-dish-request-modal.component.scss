@@ -1,0 +1,164 @@
+@import './base';
+
+.addReqDishModal {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          @include rotate(45deg);
+
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+
+      .portionPriceBlock {
+        border: 1px solid $theme-light-grey;
+
+        .col_head {
+          background-color: $theme-light-grey;
+          @include padding(10 15);
+        }
+
+        .portionButtons {
+          width: 30px;
+          height: 30px;
+          line-height: 28px;
+        }
+      }
+
+      .input-group {
+        .input-group-text {
+          background-color: $theme-grey;
+          border: none;
+        }
+      }
+    }
+  }
+
+  .formWrap {
+    &__ {
+      &controlLabel {
+        @include fontsize(14);
+        font-weight: 500;
+      }
+
+      &userImg {
+        @include square(55px);
+        @include radius(50%);
+        overflow: hidden;
+
+        img {
+          min-height: 55px;
+          object-fit: cover;
+        }
+      }
+
+      &inputGroup {
+        .input-group-text {
+          @include fontsize(18);
+          padding: 0.375rem 1rem;
+          background-color: lighten($theme-grey, 7%);
+        }
+      }
+
+      &uploadFile {
+        display: $b;
+        background-color: darken($white, 5%);
+        overflow: hidden;
+        cursor: pointer;
+        @include radius(10px);
+        @include pos(r, null);
+        @include padding(20 15);
+
+        &:before {
+          content: '';
+          border: 6px dashed darken($white, 20%);
+          @include radius(14px);
+          @include pos(ab, -4px);
+        }
+
+        input[type='file'] {
+          @include opacity(0);
+          @include pos(ab, null);
+        }
+
+        & > span {
+          display: $b;
+        }
+
+        h6 {
+          @include fontsize(18);
+          font-weight: 700;
+          color: $theme-dark-grey;
+        }
+      }
+
+      &uploadFileOverlay {
+        @include pos(ab, 0);
+        @include display-flex;
+        @include align-items(center);
+        @include justify-content(center);
+        background-color: rgba($white, 0.4);
+        color: $theme;
+        z-index: 2;
+      }
+
+      &uploadedFilePreview {
+        @include display-flex;
+        @include padding(10);
+        @include align-items(flex-start);
+        background-color: $base-green-light;
+        gap: 10px;
+        min-width: 300px;
+
+        .imgBlock {
+          @include flex(0 0 35px);
+          @include square(35px);
+          @include radius(3px);
+          overflow: hidden;
+
+          & > img {
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        h6 {
+          @include fontsize(12);
+        }
+
+        p {
+          @include fontsize(10);
+        }
+
+        .actionButton {
+          @include square(20px);
+          text-align: center;
+          line-height: 20px;
+
+          &:hover {
+            color: $base-orange;
+          }
+
+          &.removeButton {
+            @include fontsize(11);
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "collection": [
+    {
+      "genieId": "99e68824-e1c4-457b-9794-96985300d41b",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/13ae1b7d-43aa-4c83-8fdb-971df3f2b3f1.jpeg",
+      "fullName": "Alicia  Alleyne ",
+      "isSelected": false
+    },
+    {
+      "genieId": "5977cb08-ad82-4d81-83a6-11d9aa9b9ddf",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/13ae1b7d-43aa-4c83-8fdb-971df3f2b3f1.jpeg",
+      "fullName": "Aman taazaa",
+      "isSelected": false
+    },
+    {
+      "genieId": "6ed724d3-242e-459f-b6b5-e1693dfc2e2b",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/5a58b55f-ad84-403a-bfdf-871545e7c410.jpg",
+      "fullName": "Andrew Smith",
+      "isSelected": false
+    },
+    {
+      "genieId": "c08079bb-f0ec-47f0-a086-03257178fecf",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/47b5334d-a277-4c98-939b-a4d50112ccab.png",
+      "fullName": "Angela Russ",
+      "isSelected": false
+    },
+    {
+      "genieId": "f6b09659-9690-11eb-bc89-0242ac120006",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/693abbb1-4402-458b-a959-ba20d95f1cfa.jpg",
+      "fullName": "Anna Baldridge",
+      "isSelected": false
+    },
+    {
+      "genieId": "d4125893-07b7-4567-813f-b6c4c0afb920",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/693abbb1-4402-458b-a959-ba20d95f1cfa.jpg",
+      "fullName": "Antonio Veira",
+      "isSelected": false
+    },
+    {
+      "genieId": "817a284c-818a-413c-8fd4-562d6be9f77f",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/42fdd1cd-42c7-41e3-b0e6-b74ab0e2b61f.jpg",
+      "fullName": "Asha McFarlane",
+      "isSelected": false
+    },
+    {
+      "genieId": "f6afde58-9690-11eb-bc89-0242ac120006",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/9bf1db83-47be-4ad6-984a-06fe5f7316a5.jpg",
+      "fullName": "Asia Potter",
+      "isSelected": false
+    },
+    {
+      "genieId": "d86a0754-ccd5-46bb-b56a-0f9217b65fa2",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/9bf1db83-47be-4ad6-984a-06fe5f7316a5.jpg",
+      "fullName": "Braden Doyle",
+      "isSelected": false
+    },
+    {
+      "genieId": "f6adcc92-9690-11eb-bc89-0242ac120006",
+      "filePath": "https://dev.cookingenie.com/media/GenieImage/4b1c70db-c225-4580-88ee-886bfc64a35e.jpg",
+      "fullName": "Brande  Colston",
+      "isSelected": false
+    }
+  ]
+}

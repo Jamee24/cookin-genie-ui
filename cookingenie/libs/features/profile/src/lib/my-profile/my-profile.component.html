@@ -1,0 +1,163 @@
+<section class="myProfileWrapper">
+  <h1 class="tw-text-stone-900 tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-3xl tw-font-semibold tw-leading-relaxed tw-mb-6">Profile</h1>
+
+  <form autocomplete="off" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <div class="profileBlock tw-mb-[29px] tw-pt-1">
+      <h5 class="tw-text-stone-900 tw-text-sm lg:tw-text-lg tw-font-semibold tw-leading-relaxed tw-mb-4">Profile Picture</h5>
+      <div class="tw-justify-start tw-items-center tw-gap-5 tw-inline-flex tw-flex-wrap">
+        <div class="tw-w-20 tw-h-20 tw-justify-center tw-items-center tw-flex tw-rounded-full tw-shadow tw-border-2 tw-border-white tw-overflow-hidden">
+          <img class="tw-w-full tw-h-full tw-object-cover" [src]="userImage || userDetail.filePath" alt="user" id="userImage"/>
+        </div>
+        <div class="tw-justify-center tw-items-center tw-gap-2 tw-flex tw-mt-0.5">
+          <input type="file" #fileInput accept="image/*" class="form-control" multiple="false" hidden id="user-image-input" (change)="onFileChange($event)" (click)="profileImageCropModal">
+          <button type="button" cgButton="secondary" size="md" (click)="fileInput.click()" id="changeUserImg">Change image</button>
+          <button *ngIf="userDetail?.filePath" type="button" class="hover:tw-text-alert-700" id="removeUserImg" (click)="removeUploadedFile()">
+            <i-icon name="delete" class="!tw-block"></i-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="profileBlock tw-mb-8">
+      <h5 class="tw-text-stone-900 tw-text-sm lg:tw-text-lg tw-font-semibold tw-leading-relaxed tw-mb-5">Basic Information</h5>
+      <div class="tw-grid tw-grid-cols-12 tw-gap-5">
+        <ng-container formGroupName="name">
+          <div class="tw-col-start-1 tw-col-span-6 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control" placeholder=" " id="firstName" formControlName="firstName" autocomplete="off" maxlength="20"
+                [ngClass]="{'is-invalid': namecontrol['firstName'].errors && (namecontrol['firstName'].touched || namecontrol['firstName'].dirty)}">
+              <label class="cg-floating-label" for="firstName">First name<sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="(namecontrol['firstName']?.touched || namecontrol['firstName']?.dirty)  && namecontrol['firstName']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="namecontrol['firstName']?.errors?.['required']">First name is required.</ng-container>
+                <ng-container *ngIf="namecontrol['firstName']?.errors?.['pattern']">Please enter valid name</ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="tw-col-span-6 max-md:tw-col-span-12">
+            <div class="cg-floating-group">
+              <input type="text" class="cg-floating-control" placeholder=" " id="lastName" formControlName="lastName" autocomplete="off" maxlength="20">
+              <label class="cg-floating-label" for="lastName">Last name</label>
+            </div>
+          </div>
+        </ng-container>
+        <div class="tw-col-span-6 max-md:tw-col-span-12">
+          <div class="cg-floating-group">
+            <input type="text" class="cg-floating-control" placeholder=" " id="mobileNumber" formControlName="phoneNumber" mask="(000) 000-0000"
+              [ngClass]="{'is-invalid': control['phoneNumber'].errors && (control['phoneNumber'].touched || control['phoneNumber'].dirty)}">
+            <label class="cg-floating-label" for="phoneNumber">Phone number<sup>*</sup></label>
+            <div class="cg-floating-invalid" *ngIf="(control['phoneNumber']?.touched || control['phoneNumber']?.dirty)  && control['phoneNumber']?.errors">
+              <i-icon name="info-filled"></i-icon>
+              <ng-container *ngIf="control['phoneNumber']?.errors?.['required']">Phone number is required.</ng-container>
+              <ng-container *ngIf="control['phoneNumber']?.errors?.['minlength']">Please enter valid phone number.</ng-container>
+              <ng-container *ngIf="control['phoneNumber']?.errors?.['notAllowed']">VoIP number is not allowed.</ng-container>
+              <ng-container *ngIf="control['phoneNumber']?.errors?.['alreadyExist']">Phone number is already exist.</ng-container>
+            </div>
+          </div>
+        </div>
+
+        <div class="tw-col-span-6 max-md:tw-col-span-12">
+          <div class="cg-floating-group">
+            <input type="text" class="cg-floating-control" placeholder=" " id="email" formControlName="email"
+              [ngClass]="{'is-invalid': control['email'].errors && (control['email'].touched || control['email'].dirty)}">
+            <label class="cg-floating-label" for="email">Email<sup>*</sup></label>
+            <div class="cg-floating-invalid" *ngIf="(control['email']?.touched || control['email']?.dirty)  && control['email']?.errors">
+              <i-icon name="info-filled"></i-icon>
+              <ng-container *ngIf="control['email']?.errors?.['required']">Email is required.</ng-container>
+              <ng-container *ngIf="control['email']?.errors?.['pattern']">Please enter valid email address.</ng-container>
+              <ng-container *ngIf="control['email']?.errors?.['alreadyExist']">Email already exists.</ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="tw-col-span-6 max-md:tw-col-span-12" (cgClickOutside)="onCalendarDropdownClose(1)">
+          <div class="cg-floating-group" id="user-cal-dob" (click)="onCalendarDropdownOpen(1)">
+            <i-icon name="calendar-outline" class="tw-absolute tw-top-[14px] tw-right-2 tw-text-stone-400 tw-cursor-pointer"></i-icon>
+            <input type="text" class="cg-floating-control" placeholder=" " id="dateOfBirth" formControlName="dateOfBirth"
+              [ngClass]="{'is-invalid': control['dateOfBirth'].errors && (control['dateOfBirth'].touched || control['dateOfBirth'].dirty)}" readonly>
+            <label class="cg-floating-label" for="dateOfBirth">Date of birth </label>
+            <ng-container *ngIf="isDOBCalendarDropdownVisible">
+              <div class="tw-absolute tw-z-10 tw-bg-white tw-flex tw-flex-col tw-items-start tw-py-2 tw-px-2 tw-border tw-border-stone-300 tw-rounded-2xl tw-max-w-[355px] ">
+                <cg-calendar class="tw-w-full" [startYearLimit]="125" [showYearPicker]="true" [selectedDate]="selectedDOB" [allowPreviousData]="true" [isAvailabilityCheck]="false" [showDateDiff]="false"
+                  [allowFutureDates]="false" (emitSelectDateEvent)="onSelectDateofBirth($event)"></cg-calendar>
+                <div class="tw-flex tw-justify-end tw-mt-1 tw-w-full" *ngIf="control['dateOfBirth'].value!==null">
+                  <button (click)="clearDate(1)" cgButton="primary" [size]="'sm'">Clear</button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="tw-col-span-6 max-md:tw-col-span-12" (cgClickOutside)="onCalendarDropdownClose(2)">
+          <div class="cg-floating-group" id="user-cal-anniversary" (click)="onCalendarDropdownOpen(2)">
+            <ng-container *ngIf="control['anniversaryDate'].value!==null">
+            </ng-container>
+            <i-icon name="calendar-outline" class="tw-absolute tw-top-[14px] tw-right-2 tw-text-stone-400 tw-cursor-pointer"></i-icon>
+            <input type="text" class="cg-floating-control" placeholder=" " id="anniversaryDate" formControlName="anniversaryDate"
+              [ngClass]="{'is-invalid': control['anniversaryDate'].errors && (control['anniversaryDate'].touched || control['anniversaryDate'].dirty)}" readonly>
+            <label class="cg-floating-label" for="anniversaryDate">Anniversary date</label>
+            <ng-container *ngIf="isADCalendarDropdownVisible">
+              <div class="tw-absolute tw-z-10 tw-bg-white tw-flex tw-flex-col tw-items-start tw-py-2 tw-px-2 tw-border tw-border-stone-300 tw-rounded-2xl tw-max-w-[355px] ">
+                <cg-calendar class="tw-w-full" [selectedDate]="selectedAD" [allowPreviousData]="true" [isAvailabilityCheck]="false" [showDateDiff]="false" [startYearLimit]="125" [showYearPicker]="true"
+                  [allowFutureDates]="false" (emitSelectDateEvent)="onSelectAnniversaryDate($event)"></cg-calendar>
+                <div class="tw-flex tw-justify-end tw-mt-1 tw-w-full" *ngIf="control['anniversaryDate'].value!==null">
+                  <button (click)="clearDate(2)" cgButton="primary" [size]="'sm'">Clear</button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="tw-col-span-12 tw-mt-4">
+          <div class="tw-bg-white tw-border tw-border-stone-200 tw-rounded-xl tw-mb-3">
+            <button type="button" class="tw-flex tw-w-full tw-justify-between tw-items-center tw-cursor-pointer tw-p-4" (click)="showTransactionalSMS = !showTransactionalSMS" id="transactionalSMS">
+              <h4 class="tw-text-lg !tw-leading-[26px] tw-font-semibold">
+                Transactional SMS
+              </h4>
+              <i-icon [@rotatedState]="showTransactionalSMS ? 'up' : 'down'" [name]="'angle-up'" height="tw-h-[18px]" width="tw-w-[18px]"></i-icon>
+            </button>
+            <div class="tw-p-4" [@fadeIn] *ngIf="showTransactionalSMS">
+              <div class="tw-flex tw-mb-5">
+                <label class=" radio-circle radio-circle--Outline radio-circle--size-xs tw-mt-1">
+                  <input type="radio" class=" tw-absolute tw-invisible tw-opacity-0" formControlName="isOptedForTextMessages" id="optForTextMessages" [value]="true">
+                  <span class="tw-cursor-pointer">&nbsp;</span>
+                </label>
+                <div class="tw-ml-2">
+                  <div class="tw-flex tw-items-center tw-text-gray-900 tw-text-base tw-font-semibold tw-leading-normal ">Opt-In Transactional SMS
+                    <span class="tw-rounded-xl tw-py-1 tw-px-2 tw-bg-secondary-900 tw-bg-opacity-5 tw-text-secondary-900 tw-text-[10px] tw-font-medium tw-ml-2 ">Highly
+                      encouraged</span>
+                  </div>
+                  <p class="tw-text-sm tw-font-normal tw-leading-normal tw-text-stone-400 tw-mt-2">You will receive transactional information only related to your account only, no
+                    marketing messages.</p>
+                </div>
+              </div>
+              <div class="tw-flex">
+                <label class=" radio-circle radio-circle--Outline radio-circle--size-xs tw-mt-1">
+                  <input type="radio" class="tw-absolute tw-invisible tw-opacity-0" formControlName="isOptedForTextMessages" id="optForTextMessages" [value]="false">
+                  <span class="tw-cursor-pointer">&nbsp;</span>
+                </label>
+                <div class="tw-ml-2">
+                  <div class="tw-flex tw-items-center tw-text-stone-400 tw-text-base tw-font-semibold tw-leading-normal ">Opt-Out Transactional SMS
+                    <span class="tw-rounded-xl tw-py-1 tw-px-2 tw-bg-stone-300 tw-bg-opacity-5 tw-text-stone-300 tw-text-[10px] tw-font-medium tw-ml-2 ">Discouraged</span>
+                  </div>
+                  <p class="tw-text-sm tw-font-normal tw-leading-normal tw-text-stone-400 tw-mt-2">You may miss important updates on your orders including chats with your chef,
+                    cancellations, refunds, etc.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tw-flex tw-items-center tw-justify-end tw-gap-4">
+      <button type="submit" cgButton="primary" class="tw-min-w-[170px]" id="saveProfileData" [disabled]="profileForm.invalid" (click)="submitProfile()">Save changes</button>
+    </div>
+  </form>
+</section>
+
+<cg-dialog #profileImageCropModal [dialogTitle]="'Crop Image'">
+  <image-cropper class="imageCropper" [imageChangedEvent]="orignalImage" [maintainAspectRatio]="true" [aspectRatio]="1 / 1" format="jpeg" [cropperMinWidth]="100"
+    [resizeToWidth]="100" [imageQuality]="70" [output]="'base64'" (imageCropped)="imageCropped($event)"></image-cropper>
+  <ng-container footer>
+    <div class="tw-text-center ">
+      <button type="button" cgButton class="tw-w-44" id="confirmImageCropped" (click)="confirmImageCropped()">Confirm</button>
+    </div>
+  </ng-container>
+</cg-dialog>

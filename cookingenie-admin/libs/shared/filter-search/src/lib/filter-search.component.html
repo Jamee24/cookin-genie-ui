@@ -1,0 +1,9 @@
+<div class="filterSearchWrap">
+  <label for="sf_search">
+    <em class="icon-search"></em>
+  </label>
+  <input id="sf_search" type="text" [placeholder]="placeholder" [class]="class" [name]="name" [(ngModel)]="value" (ngModelChange)="handleSearch($event)">
+  <a href="javascript:void(0);" class="clearSearch" id="clear_search_btn" *ngIf="value && isClearable" (click)="clear()">
+    <em class="icon-close"></em>
+  </a>
+</div>

@@ -1,0 +1,26 @@
+<div
+    class="floating-cart"
+    #floatingCart
+    (mousedown)="onMouseDown($event)"
+    [style]="floatingCartStyle"
+>
+    <cg-avatar [imagePath]="thumbnailPath" class="tw-w-10 tw-h-10"></cg-avatar>
+    <div class="tw-inline-flex tw-flex-col tw-text-stone-900 tw-grow">
+        <div class="tw-text-[14px] tw-leading-[22px] tw-font-semibold">{{title}}</div>
+        <div class="tw-inline-flex tw-gap-2 tw-text-[12px] tw-leading-[18px] tw-font-medium">
+            <span>{{items}} item{{items > 1 ? 's':''}}</span>
+            <ng-container *ngIf="showViewMenu">
+                <span> | </span>
+                <span class="tw-underline tw-cursor-pointer" (click)="viewMenuClicked()">
+                    View Menu
+                </span>
+            </ng-container>
+        </div>
+    </div>
+    <button class="tw-w-[176px]" cgButton="primary" size="md" (click)="checkoutClicked()">
+        <div class="tw-inline-flex tw-w-full tw-justify-between">
+            <span>Checkout</span>
+            <span>{{ value | currency:'USD':'symbol':'1.2-2' }} </span>
+        </div>
+    </button>
+</div>

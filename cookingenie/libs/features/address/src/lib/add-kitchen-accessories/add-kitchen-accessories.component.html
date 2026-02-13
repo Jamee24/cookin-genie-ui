@@ -1,0 +1,97 @@
+<h2 class="tw-text-stone-900 tw-text-4xl tw-font-semibold max-xl:tw-text-2xl max-lg:tw-text-xl tw-mb-8">Update your kitchen accessories</h2>
+
+<form autocomplete="off" #form="ngForm" (submit)="handleSubmit()">
+  <div class="tw-grid tw-grid-cols-12 tw-gap-5" *ngIf="!isLoading; else loadingTemplate">
+    <ng-container *ngFor="let item of kitchenAdditionalInfoCollection; let i = index; let first = first; let last = last;">
+      <div class="tw-col-span-12" [ngClass]="{'md:tw-col-span-6': item.alias !== 'Other'}">
+
+        <div class="cg-floating-group" *ngIf="item.alias !== 'Other'">
+          <label class="tw-text-sm tw-font-semibold" [for]="item.alias.toLowerCase()">{{item.name}}</label>
+          <select class="cg-floating-control tw-mt-1" [id]="item.alias.toLowerCase()" [name]="item.alias.toLowerCase()" [(ngModel)]="item.value"
+            (change)="handleOptionChange(item, $event)">
+            <option [value]="''" selected disabled hidden>Select you answer</option>
+            <option *ngFor="let op of item.options; let i = index;" [value]="op.value" [id]="item.alias.toLowerCase()+'-option-'+i">{{op.value}}</option>
+          </select>
+        </div>
+
+        <div class="cg-floating-group" *ngIf="item.alias === 'Other'">
+          <label class="tw-text-sm tw-font-semibold" for="others">{{item.name}}</label>
+          <ng-container *ngFor="let op of item.options; let j = index; let lst = last;">
+            <ng-container *ngIf="op.value !== 'Other' || !lst">
+              <div class="tw-py-2 tw-flex tw-font-medium">
+                <label class="checkbox-label">
+                  <input type="checkbox" class="peer" [id]="'otherKitchenEquip_'+j" [name]="'otherKitchenEquip_'+j" [(ngModel)]="op.isSelected"
+                    [ngModelOptions]="{standalone: true}">
+                  <span>
+                    <span class="checkbox-icon">
+                      <i-icon name="checkbox-empty" height="tw-h-5" width="tw-w-5"></i-icon>
+                      <i-icon class="tw-text-secondary-900" name="checkbox-checked" height="tw-h-5" width="tw-w-5"></i-icon>
+                    </span>
+                    {{op.value | titlecase}}
+                  </span>
+                </label>
+              </div>
+              <div class="cg-floating-group tw-mt-2" *ngIf="op.value === 'Other' && op.isSelected">
+                <textarea rows="3" class="cg-floating-control tw-text-sm tw-resize-none !tw-h-16" id="otherDescription" placeholder="" [name]="'otherDescription'"
+                  #otherDescription="ngModel" [(ngModel)]="op.otherDescription" [ngModelOptions]="{standalone: true}" maxlength="300" [required]="true"
+                  [ngClass]="{'is-invalid': hasOtherDescriptionError}" (keydown)="handleInput($event, op.otherDescription)"></textarea>
+                <p class="tw-text-xs tw-text-stone-300 tw-flex tw-justify-between tw-item-center"><span>Max 300 characters</span>
+                  <span>{{op.otherDescription?.length || 0}}/300</span>
+                </p>
+                <p *ngIf="hasOtherDescriptionError" class="tw-text-xs tw-text-alert-700">
+                  Kitchen other description is required.
+                </p>
+              </div>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</form>
+
+<form class="tw-mt-4" #kitchenAccssForm="ngForm" (ngSubmit)="addAccessOnSubmit(); kitchenAccssForm.reset();">
+  <div class="tw-mb-3 tw-max-w-[720px] tw-relative">
+    <div class="cg-floating-group tw-mb-0">
+      <input type="text" name="kitchenAccssName" class="cg-floating-control" id="kitchenAccssName" placeholder="Enter kitchen accessories name" maxlength="40"
+        [(ngModel)]="kitchenAccesNameModel" (keyup)="getValAddNewKitchen()" #kitchenAccessories required>
+      <button type="submit" id="kitchenAccssName-add" cgButton="primary" [iconButton]="true" rounded="full" [disabled]="kitchenAccssForm.invalid || addMore === false"
+        class="tw-absolute tw-right-2 tw-top-2">
+        <i-icon name="plus" class="!tw-block" height="tw-h-5" width="tw-w-5"></i-icon>
+      </button>
+    </div>
+    <p class="tw-text-xs tw-mt-1 tw-text-stone-300 tw-flex tw-justify-between tw-item-center"><span>Max 40 characters</span> <span>{{kitchenAccessories.value.length ||
+        0}}/40</span></p>
+  </div>
+</form>
+
+<div class="tw-mb-3 tw-max-w-[720px] tw-flex tw-items-center tw-gap-3 tw-flex-wrap ">
+  <ng-container *ngFor="let item of kitchenAccessCollection; let i = index;">
+    <span
+      class="tw-px-3 tw-py-2 tw-bg-secondary-600 tw-bg-opacity-5 tw-rounded-lg tw-border tw-border-teal-600 tw-text-stone-900 tw-text-sm tw-font-medium tw-leading-snug tw-justify-start tw-items-center tw-gap-3 tw-inline-flex">
+      <span>{{item}}</span>
+      <a href="javascript:void(0);" class="tw-w-4 tw-h-4 tw-relative" id="kitchenAccssName-remove-{{i}}" (click)="removeTag(i);">
+        <i-icon name="close" class="!tw-block" height="tw-h-4" width="tw-w-4"></i-icon>
+      </a>
+    </span>
+  </ng-container>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="tw-grid tw-grid-cols-12 tw-gap-5">
+    <ng-container *ngFor="let item of [].constructor(5)">
+      <div class="tw-col-span-12 md:tw-col-span-6">
+        <cg-skeleton-loader [width]="'100px'" [height]="'15px'"></cg-skeleton-loader>
+        <cg-skeleton-loader [height]="'50px'"></cg-skeleton-loader>
+      </div>
+    </ng-container>
+    <div class="tw-col-span-12">
+      <cg-skeleton-loader [width]="'100px'" [height]="'15px'"></cg-skeleton-loader><br />
+      <ng-container *ngFor="let item of [].constructor(8)">
+        <div>
+          <cg-skeleton-loader [height]="'20px'" [width]="'140px'"></cg-skeleton-loader>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

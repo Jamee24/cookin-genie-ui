@@ -1,0 +1,52 @@
+.ad_filter_order {
+  background: #fff;
+  border: 1px solid #ebebeb;
+  padding: 0.3rem 1rem 0.3rem 1rem;
+  border-radius: 50px;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  grid-template-rows: 35px;
+  grid-column-gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  .fa {
+    color: #868686;
+    font-size: 16px;
+  }
+}
+
+.a_filter_option_block {
+  width: 100%;
+  position: relative;
+  z-index: 99;
+}
+
+.a_filter_option {
+  position: absolute;
+  right: 0px;
+  top: 10px;
+  width: 620px;
+  background: #fff;
+  padding: 1.5rem 1rem;
+}
+
+.afilt_head {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input_ic_date > div input {
+  background: transparent;
+  border: 0px;
+  width: 100%;
+}
+
+.input_ic_date {
+  border: 1px solid #bababa;
+  padding: 0px 5px 0px 0px;
+  border-radius: 5px;
+}
+
+.input_ic_date > span img {
+  width: 16px;
+}

@@ -1,0 +1,211 @@
+<div class="addGiftWrapper">
+  <div class="addGiftWrapper__header">
+    <h2>
+      <a href="javascript:void(0);" class="closeButton me-3" (click)="cancel()" id="close_gift_form">
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      <span id="header_new_gift">{{ giftId != null ? 'Edit' : 'Add' }} New Gift</span>
+    </h2>
+  </div>
+  <div class="addGiftWrapper__body">
+    <form name="form" #f="ngForm" novalidate>
+      <div class="formWrap">
+        <input
+          type="hidden"
+          name="id"
+          [(ngModel)]="giftCertificateModel.id"
+          #id="ngModel"
+        />
+        <div class="form-group mb-3 pb-2">
+          <label class="control-label">Gift Name</label>
+          <input
+            type="text"
+            placeholder="Gift Name"
+            name="name"
+            [(ngModel)]="giftCertificateModel.name"
+            #name="ngModel"
+            required
+            class="form-control"
+            minlength="2"
+            maxlength="20"
+            id="gift_name"
+          />
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (name.dirty || name.touched || f.submitted) &&
+              name.errors?.required
+            "
+          >
+            Gift name is required.
+          </p>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (name.dirty || name.touched || f.submitted) &&
+              name.invalid &&
+              name.errors.minlength
+            "
+          >
+            Gift name should be at least 2 characters long.
+          </p>
+        </div>
+        <div class="form-group mb-3 pb-2">
+          <label class="control-label">Amount</label>
+          <div class="input-group mb-0">
+            <span class="input-group-text fw600">($)</span>
+            <input
+              type="text"
+              placeholder=""
+              name="giftPrice"
+              [(ngModel)]="giftCertificateModel.giftPrice"
+              #giftPrice="ngModel"
+              class="form-control"
+              pattern="^\d{0,}(\.\d{1,2})?$"
+              appNumeric
+              [decimals]="2"
+              required
+              id="gift_amount"
+            />
+          </div>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (giftPrice.dirty || giftPrice.touched || f.submitted) &&
+              giftPrice.errors?.required
+            "
+          >
+            Amount is required.
+          </p>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (giftPrice.dirty || giftPrice.touched || f.submitted) &&
+              giftPrice.errors?.pattern
+            "
+          >
+            Invalid amount
+          </p>
+        </div>
+        <div class="form-group mb-3 pb-2">
+          <label class="control-label">No. of Count</label>
+          <input
+            type="number"
+            placeholder=""
+            name="qty"
+            [(ngModel)]="giftCertificateModel.qty"
+            #qty="ngModel"
+            min="1"
+            class="form-control"
+            appNumeric
+            required
+            id="gift_count"
+          />
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (qty.dirty || qty.touched || f.submitted) && qty.errors?.required
+            "
+          >
+            Count is required.
+          </p>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (qty.dirty || qty.touched || f.submitted) &&
+              qty.invalid &&
+              qty.errors.min
+            "
+          >
+            No. of Count must be greater or equal to {{ minQty }}
+          </p>
+        </div>
+        <div class="form-group mb-3 pb-2">
+          <label class="control-label">Valid From</label>
+          <div class="formWrap__dateField">
+            <input
+              type="text"
+              placeholder=""
+              [minDate]="minDate"
+              [(ngModel)]="
+                giftCertificateModel.giftCertificateValidity.validFrom
+              "
+              #validFrom="ngModel"
+              name="validFrom"
+              [bsConfig]="config"
+              class="form-control"
+              #dp1="bsDatepicker"
+              bsDatepicker
+              required
+              readonly
+              id="gift_start_date"
+            />
+            <em class="icon-calendar" id="cal_icon_start_date" (click)="dp1.show()"></em>
+          </div>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (validFrom.dirty || validFrom.touched || f.submitted) &&
+              validFrom.errors?.required
+            "
+          >
+            Valid from is required.
+          </p>
+        </div>
+        <div class="form-group mb-3 pb-2">
+          <label class="control-label">Valid Till</label>
+          <div class="formWrap__dateField">
+            <input
+              type="text"
+              placeholder=""
+              [minDate]="minDateSecond"
+              (onShown)="handler()"
+              [(ngModel)]="giftCertificateModel.giftCertificateValidity.validTo"
+              #validTo="ngModel"
+              name="validTo"
+              [bsConfig]="config"
+              class="form-control"
+              #dp2="bsDatepicker"
+              bsDatepicker
+              required
+              readonly
+              id="gift_end_date"
+            />
+            <em class="icon-calendar" id="cal_icon_end_date" (click)="dp2.show()"></em>
+          </div>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (validTo.dirty || validTo.touched || f.submitted) &&
+              validTo.errors?.required
+            "
+          >
+            Valid till is required.
+          </p>
+        </div>
+        <div class="row gutters-5 justify-content-end">
+          <div class="col-12 col-sm-auto">
+            <button
+              type="button"
+              (click)="closeComponent()"
+              class="button button-orange button-transparent button-sm button-text-sm fw500"
+              id="cancel_gift_form"
+            >
+              Cancel
+            </button>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button
+              type="button"
+              (click)="submit()"
+              class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+              [disabled]="f.invalid || isButtonDisabled" id="add_gift_form"
+            >
+              Add Gift
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

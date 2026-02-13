@@ -1,0 +1,97 @@
+<h2 class="admin_head" id="header_landing_page_dishes">Landing Page Dishes</h2>
+<div class="nAd_tblP">
+  <div class="row">
+    <div class="col-12">
+      <div class="row justify-content-between mb-3">
+        <div class="col-12 col-md-5 col-xl-4">
+          <div class="cuisineWrapper__searchBlock mb-3">
+            <input
+              type="text"
+              placeholder="Search by dish or cuisine or genie name..."
+              class="form-control"
+              [(ngModel)]="filter.searchText"
+              (ngModelChange)="searchByName($event)"
+              id="search_dish"
+            />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="cuisineWrapper__totalRecords text-md-end">
+            Total selected dishes
+            <span class="br fw600" id="landing_page_dishes_total_selected">{{ dataList?.totalSelectedCount }}</span>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="cuisineWrapper__totalRecords text-md-end">
+            Total dishes
+            <span class="br fw600" id="landing_page_dishes_total_record">{{ dataList?.totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="homepage_item_lists">
+    <div
+      class="homepage_food_item"
+      *ngFor="let food of dataList?.collection;let i = index"
+      [ngClass]="{ fActive: food.isSelected == true }"
+    >
+      <div class="gfbb_0 cursor">
+        <img [src]="food.imagePath" alt="" *ngIf="food.isSelected" />
+        <img
+          [src]="food.imagePath"
+          alt=""
+          *ngIf="!food.isSelected"
+          (click)="add(food.menuItemId)"
+          [id]="'select_dish_'+i"
+        />
+        <span class="cusine_red_img" [id]="'dish_cuisine_'+i">{{ food.cuisine }}</span>
+      </div>
+      <div class="gfbb_1">
+        <div class="gfbb_10">
+          <p [id]="'dish_name_'+i">{{ food.menuItemName }}</p>
+        </div>
+      </div>
+      <button
+        [id]="food.menuItemId"
+        class="f_checked"
+        (click)="remove(food.menuItemId); food.isSelected = false"
+        [id]="'remove_dish_'+i"
+      ></button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 mb-2">
+      <div
+        *ngIf="dataList?.collection.length > 0"
+        class="d-flex mt-2 justify-content-end align-items-center"
+      >
+        <app-total-records-display
+          [pagingModel]="dataList?.pagingModel"
+          *ngIf="dataList?.totalRecords != undefined"
+          [prefix]="'landing-page-dishes-'"
+        >
+        </app-total-records-display>
+        <div class="d-flex ms-3">
+          <pagination
+            [totalItems]="dataList?.totalRecords"
+            [maxSize]="5"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+            [disabled]="pagingDisabled"
+            [boundaryLinks]="true"
+            [rotate]="true"
+            [(ngModel)]="dataList?.pagingModel.currentPage"
+            (pageChanged)="loadPage($event.page)"
+            class="ms-auto"
+            *ngIf="dataList?.collection.length"
+            id="landing-page-dishes-pagination"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

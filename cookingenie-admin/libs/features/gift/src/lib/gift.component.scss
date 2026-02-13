@@ -1,0 +1,15 @@
+@import './base';
+
+.giftWrapper {
+  &__ {
+    &title {
+      @include fontsize(22);
+      font-weight: 700;
+    }
+
+    &navButtonActive {
+      background-color: darken($base-green-light, 15%);
+      color: $theme;
+    }
+  }
+}

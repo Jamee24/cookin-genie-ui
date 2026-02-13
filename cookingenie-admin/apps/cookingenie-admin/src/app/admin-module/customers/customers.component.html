@@ -1,0 +1,390 @@
+<section class="customerWrapper">
+  <h1 class="pageTitle mb-4" id="header_customer">Customer</h1>
+
+  <div class="row mb-4">
+    <div class="col-12 col-md-5 col-lg-4">
+      <div class="row gutters-10">
+        <div class="col-12 col-md">
+          <app-filter-search #filterSearchComponent (emitSearchValue)="onSearch($event)" [placeholder]="'Search by name or email or phone'"></app-filter-search>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div
+            class="_filterDropdown position-relative"
+            dropdown
+            [insideClick]="true"
+            [autoClose]="false"
+            #dropdown="bs-dropdown"
+          >
+            <a href="javascript:void(0);" dropdownToggle id="customer-filter">
+              Filter <em class="icon-settings-slide ms-3 p-t2"></em>
+            </a>
+            <div *dropdownMenu class="dropdown-menu px-3 py-4">
+              <div class="row">
+                <div class="col-12 col-lg-6 col-xxl-6">
+                  <div class="form-group">
+                    <label class="control-label">City</label>
+                    <input type="text" placeholder="Search by city" class="form-control" id="filter_city" [(ngModel)]="city">
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-6">
+                  <div class="form-group">
+                    <label class="control-label">Order Count</label>
+                    <input type="text" placeholder="Search by order count" class="form-control" id="filter_order_count" [(ngModel)]="orderCount" appNumeric>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-6">
+                  <div class="form-group">
+                    <label class="control-label">Order No</label>
+                    <input type="text" placeholder="Search by order no" class="form-control" id="filter_order_no" [(ngModel)]="orderNo" appNumeric>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-6">
+                  <div class="form-group">
+                    <label class="control-label">Last login</label>
+                    <div class="_dataPick drpContainerWrap bsDrpContainer2 bsDrpClearButtonContainer">
+                      <input
+                        class="form-control"
+                        placeholder="Pick Date"
+                        [(ngModel)]="lastLogin"
+                        #dp2="bsDatepicker"
+                        bsDatepicker
+                        [container]="'.bsDrpContainer2'"
+                        [bsConfig]="bsConfig"
+                        id="filter_date"
+                      />
+                      <em class="icon-calendar" (click)="dp2.show()"></em>
+                      <a
+                        href="javascript:void(0);"
+                        class="button button-orange button-xs clearDateButton"
+                        *ngIf="dp2.isOpen"
+                        (click)="clearDateFilter()"
+                        id="clear_date"
+                        >Clear</a
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-12">
+                  <div class="row gutters-5 justify-content-end">
+                    <div class="col-auto">
+                      <button
+                        type="reset"
+                        class="button button-orange button-transparent fw600 filterButton"
+                        (click)="clearFilter(); dropdown.hide()"
+                        id="reset_filter"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                    <div class="col-auto">
+                      <button
+                        type="button"
+                        class="button button-orange button-min-175 fw600 filterButton"
+                        (click)="searchParam(); dropdown.hide()"
+                        id="apply_filter"
+                      >
+                        Apply Filter
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="col-12 col-md-auto">
+          <button (click)="addcustomer()">Add New Customer</button>
+        </div> -->
+      </div>
+    </div>
+    <div class="col-12 col-md-7 col-lg-8">
+      <div class="row justify-content-end gutters-10">
+        <div
+          class="col"
+          *ngIf="
+            filter.city.length > 0 ||
+            filter.lastLoginDate.length > 0 ||
+            filter.orderCount !== null ||
+            filter.lastOrderNo !== null
+          "
+        >
+          <div class="_appliedFilter">
+            <h6 class="mb-0">Filters Applied</h6>
+            <div class="ibv me-2">
+              <span *ngIf="filter.city.length > 0" id="applied_filter_city">
+                {{ filter.city }}
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeCity()"
+                  class="ms-2"
+                  id="remove_city"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filter.orderCount != null" id="applied_filter_order_count">
+                {{ filter.orderCount }}
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeOrderCount()"
+                  class="ms-2"
+                  id="remove_order_count"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filter.lastOrderNo != null" id="applied_filter_order_num">
+                {{ filter.lastOrderNo }}
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeOrderNo()"
+                  class="ms-2"
+                  id="remove_order_no"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+              <span *ngIf="filter.lastLoginDate.length > 0" id="applied_filter_date">
+                {{ filter.lastLoginDate }}
+                <a
+                  href="javascript:void(0);"
+                  (click)="removeLastLoginDate()"
+                  class="ms-2"
+                  id="remove_date"
+                  ><em class="icon-close"></em
+                ></a>
+              </span>
+            </div>
+            <a
+              (click)="clearFilter()"
+              href="javascript:void(0);"
+              class="clearFilterButton"
+              id="clear_all_filter"
+              ><em class="icon-cancel p-t2 me-2"></em> Clear Filter</a
+            >
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="_totalCoupons text-end">
+            Total customer found
+            <span class="br fw600" id="total_customer_record">{{ dataList?.totalRecords }}</span>
+            <!-- <i style="cursor:pointer" *ngIf="dataList?.collection.length > 0" title="Download CSV File" (click)="generateCSV();" class="fa fa-download" aria-hidden="true"></i> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="menusWrapper__tableWrap mainTableWrapper">
+        <div class="table-responsive pb-4 px-1">
+          <table class="table" aria-describedby="Customer Table Listing">
+            <thead>
+              <tr>
+                <th scope="col" id="customer_table_name">Name</th>
+                <th scope="col" id="customer_table_host">Host Customer</th>
+                <th scope="col" id="customer_table_email">Email</th>
+                <th scope="col" id="customer_table_phone">Phone</th>
+                <th scope="col" id="customer_table_orderCount">Order Count</th>
+                <th scope="col" id="customer_table_registeredOn">Registered On</th>
+                <th scope="col" id="customer_table_lastLogin">Last Login</th>
+                <th scope="col" id="customer_table_lastOrder">Last Order No</th>
+                <th scope="col" id="customer_table_action">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container
+                *ngIf="dataList?.collection?.length > 0; else noRecordFound"
+              >
+                <tr
+                  *ngFor="let customer of dataList?.collection; let i = index"
+                  [ngClass]="{ trBodyActive: trFlag == i }"
+                >
+                  <td>
+                    <a
+                      href="javascript:void(0);"
+                      (click)="customerProfile(customer.userId)"
+                      class="_columnLink"
+                      id="customer_profile_{{i}}"
+                      >{{ customer.customerName | titlecase }}</a
+                    >
+                  </td>
+                  <td>
+                    <span class="color-theme" id="customer_isHost_{{i}}">{{
+                      customer.isHost ? 'Yes' : 'No'
+                    }}</span>
+                  </td>
+                  <td id="customer_email_{{i}}">{{ customer.email }}</td>
+                  <td id="customer_phone_{{i}}">{{ customer.phone | mask : '(000) 000-0000' }}</td>
+                  <td id="order_count_{{i}}">{{ customer.orderCount }}</td>
+                  <td id="registered_date_{{i}}">{{ customer.registeredOn | date : 'longDate' }}</td>
+                  <td id="last_login_date_{{i}}">{{ customer.lastLogin | date : 'longDate' }}</td>
+                  <td>
+                    <ng-container
+                      *ngIf="customer.lastOrderNo; else temp"
+                      
+                    >
+                      <span id="last_order_num_{{i}}">{{ customer.lastOrderNo }}</span><br />
+                      <!-- <a
+                        href="javascript:void(0);"
+                        (click)="
+                          viewOrderDetail(
+                            customer.userId,
+                            customer.orderModel.orderId
+                          )
+                        "
+                        class="_columnLink"
+                      >
+                        {{ customer.orderModel.orderNo }}</a
+                      > -->
+                    </ng-container>
+                    <ng-template #temp> N/A </ng-template>
+                  </td>
+                  <td>
+                    <ng-container>
+                      <button mat-icon-button [matMenuTriggerFor]="menu"  id="options_{{i}}">
+                        <mat-icon>more_vert</mat-icon>
+                      </button>
+                      <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="edit(customer)"  id="edit_customer_{{i}}">
+                          <mat-icon>edit</mat-icon>
+                          <span>Edit</span>
+                        </button>
+                        <!--<button mat-menu-item (click)="addKitchen(customer.userId)">
+                          <mat-icon>cloud_upload</mat-icon>
+                          <span>Add Kitchen Images</span>
+                        </button>-->
+                        <button
+                          (click)="
+                            sendAutoGeneratedPassword(
+                              customer.userId,
+                              customer.email
+                            )
+                          "
+                          mat-menu-item
+                          readonly
+                          id="customer_password_{{i}}"
+                        >
+                          <mat-icon>password</mat-icon>
+                          <span>Reset Password</span>
+                        </button>
+                      </mat-menu>
+                    </ng-container>
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-template #noRecordFound>
+                <tr *ngIf="dataList?.collection?.length == 0">
+                  <td colspan="9" class="px-0">
+                    <div class="noRecordFoundWrapper text-center">
+                      <img
+                        src="./assets/images/no-data-found.png"
+                        alt=""
+                        class="img-fluid mx-auto max220"
+                      />
+                      <h5 class="mb-0 mt-4" id="no_data_found">No Data Found</h5>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row">
+          <div class="col-12 mb-2 mt-2">
+            <div
+              *ngIf="dataList?.collection?.length > 0"
+              class="d-flex justify-content-end align-items-center"
+            >
+              <app-total-records-display
+                [pagingModel]="dataList?.pagingModel"
+                *ngIf="dataList?.totalRecords != undefined"
+                [prefix]="'customer-data-'"
+              >
+              </app-total-records-display>
+              <div class="d-flex ms-3">
+                <pagination
+                  [totalItems]="dataList?.totalRecords"
+                  [maxSize]="5"
+                  [boundaryLinks]="true"
+                  [rotate]="true"
+                  [(ngModel)]="dataList?.pagingModel.currentPage"
+                  (pageChanged)="loadPage($event.page)"
+                  class="ms-auto"
+                  [disabled]="pagingDisabled"
+                  previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+                  *ngIf="dataList?.collection?.length"
+                >
+                </pagination>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--<div class="sideBar__Admin" [ngClass]="{'ad_bar_open': flagBar == true}">
+  <div class="sideBar__Admin_block">
+    <app-edit-profile *ngIf="flagBar"></app-edit-profile>
+  </div>
+</div>-->
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>
+
+<!--<div class="sideBar__Admin" [ngClass]="{'ad_bar_open': editCustomerBar == true}">
+  <div class="sideBar__Admin_block">
+    <app-edit-customer *ngIf="editCustomerBar"></app-edit-customer>
+  </div>
+</div>-->
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasEditCustomerVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasEditCustomerVisible }"
+>
+  <div class="asideLayoutWrap size-lg">
+    <!-- <app-edit-customer
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [customerData]="customerEditData"
+    ></app-edit-customer> -->
+    <app-edit-customer-dialog
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [customerData]="customerEditData"
+    ></app-edit-customer-dialog>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasCreateCustomerVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasCreateCustomerVisible }"
+>
+  <div class="asideLayoutWrap size-lg">
+    <app-create-customer
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [openFrom]="'customerListing'"
+    ></app-create-customer>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="addKitchenBar"
+  [@slideInOut]
+  [ngClass]="{ open: addKitchenBar }"
+>
+  <div class="asideLayoutWrap p-0">
+    <app-add-customer-kitchen-info
+      (emitListRefresh)="recallapi()"
+    ></app-add-customer-kitchen-info>
+  </div>
+</section>

@@ -1,0 +1,148 @@
+<section class="exitSurveyWrapper">
+  <h1 class="pageTitle mb-4" id="header_exit_survey">Exit survey report</h1>
+
+  <div class="row mb-4">
+    <div class="col-12 col-lg-7 col-xxl-8">
+      <div class="row gutters-10 justify-content-between">
+        <div class="col-12 col-md-7 col-xl-6">
+          <div class="d-flex align-items-center">
+            <div class="exitSurveyWrapper__pageSearch me-2">
+              <input
+                type="text"
+                [(ngModel)]="date"
+                [bsConfig]="bsConfig"
+                (bsValueChange)="datepick()"
+                class="form-control"
+                placeholder="Search by date range"
+                autocomplete="off"
+                readonly="readonly"
+                id="toDate"
+                bsDaterangepicker
+                #dpto="bsDaterangepicker"
+                #dateValue
+              />
+              <em class="icon-calendar" (click)="dpto.toggle()"></em>
+            </div>
+            <button
+              type="button"
+              class="button button-orange"
+              (click)="reset()"
+              id="reset_date"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="pageTotalResultCountWrap text-end">
+            Total survey found
+            <span class="br fw600" id="exit_survey_total_record">{{ dataList?.totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-lg-7 col-xxl-8">
+      <div class="exitSurveyWrapper__tableWrap mainTableWrapper">
+        <div class="table-responsive pb-4 px-1">
+          <table class="table" aria-describedby="Exit Survey Listing">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Page Name</th>
+                <th scope="col">Browser</th>
+                <th scope="col">IP Address</th>
+                <th scope="col">Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container
+                *ngIf="dataList?.collection.length > 0; else noRecordTemplate"
+              >
+                <ng-container
+                  *ngFor="let survey of dataList?.collection; let i = index"
+                >
+                  <tr
+                    [ngClass]="{ active: selectedRow == i }"
+                    (click)="getAnswerData(survey, i)"
+                  >
+                    <td [id]="'survey_date_'+i">{{ survey.surveyDate | date : 'longDate' }}</td>
+                    <td [id]="'survey_page_'+i">{{ survey.exitPage }}</td>
+                    <td [id]="'survey_browser_'+i">{{ survey.broswer }}</td>
+                    <td [id]="'survey_ipaddress_'+i">{{ survey.ipAddress }}</td>
+                    <td [id]="'survey_userEmail_'+i">{{ survey.userEmail }}</td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+              <ng-template #noRecordTemplate>
+                <tr *ngIf="dataList?.collection.length == 0">
+                  <td colspan="4" class="border-0">
+                    <div class="noRecordFoundWrapper text-center">
+                      <img
+                        src="./assets/images/no-data-found.png"
+                        alt=""
+                        class="img-fluid mx-auto max220"
+                      />
+                      <h5 class="mb-0 mt-4" id="exit_survey_no_record">No Data Found!</h5>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+          </table>
+        </div>
+        <div
+          *ngIf="dataList?.collection.length > 0 && dataList?.totalRecords > 10"
+          class="d-flex justify-content-between align-items-center"
+        >
+          <app-total-records-display
+            [pagingModel]="dataList?.pagingModel"
+            *ngIf="dataList?.totalRecords != undefined"
+            [prefix]="'exit-survey-'"
+          >
+          </app-total-records-display>
+          <div class="d-flex">
+            <pagination
+            id="exit-survey-pagination"
+              [totalItems]="dataList?.totalRecords"
+              [maxSize]="5"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+              [disabled]="pagingDisabled"
+              [boundaryLinks]="true"
+              [rotate]="true"
+              [(ngModel)]="dataList?.pagingModel.currentPage"
+              (pageChanged)="loadPage($event.page)"
+              class="ms-auto"
+              *ngIf="dataList?.collection.length"
+            >
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5 col-xxl-4">
+      <div
+        class="exitSurveyWrapper__answersBlock"
+        *ngIf="surveyResponse.length > 0"
+      >
+        <h2>Answer</h2>
+        <ul>
+          <li *ngFor="let item of surveyResponse">
+            {{ item.question }}
+            <ng-container *ngIf="item.children.length > 0">
+              <span
+                class="_textBlock mt-2"
+                *ngFor="let others of item.children"
+              >
+                {{ others.value }}
+              </span>
+            </ng-container>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

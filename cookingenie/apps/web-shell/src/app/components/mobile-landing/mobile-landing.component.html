@@ -1,0 +1,68 @@
+<!-- <div class="tw-container">
+  <div class="tw-h-[100vh] tw-flex tw-justify-center tw-items-center tw-relative tw-max-w-[570px] tw-w-full tw-mx-auto tw-px-4">
+    <a href="javascript:void(0);" class="tw-text-secondary-500 tw-text-sm tw-font-semibold hover:tw-text-secondary-700 tw-absolute tw-top-3 tw-right-4"
+    (click)="goToFlutterWebApp('#/dashboard')">
+      Continue as a Guest
+    </a>
+    <section class="tw-flex tw-flex-col tw-gap-5 tw-justify-center tw-items-center">
+      <header class="tw-inline-flex tw-items-center tw-gap-1.5">
+        <span>
+          <img src="./assets/images/brand/cookingenie_logo.svg" width="43" height="37" alt="CG">
+        </span>
+        <span>
+          <img src="./assets/images/brand/cg_name.svg" width="133" height="17" alt="cookingenie">
+        </span>
+      </header>
+      <p class="tw-mt-3 tw-mb-1 tw-text-[18px] tw-leading-[26px] tw-font-medium tw-text-stone-900 tw-text-center">
+        Download app now to discover the perfect chef for your party!
+      </p>
+      <button cgButton="primary" [block]="true" (click)="goToAppStore()">
+        Get the app now
+      </button>
+      <div class="tw-inline-flex tw-gap-1 tw-justify-center tw-items-center tw-text-[18px] tw-leading-[26px] tw-font-semibold tw-text-primary-900">
+        <a href="javascript:void(0)" (click)="goToFlutterWebApp('#/login')">Log in</a>
+        <span class="tw-text-stone-900">or</span>
+        <a href="javascript:void(0)" (click)="goToFlutterWebApp('#/create-account')">Sign up</a>
+      </div>
+      <div>
+
+      </div>
+    </section>
+  </div>
+</div> -->
+
+
+<div class="tw-container">
+  <div class="tw-h-[100vh] tw-flex tw-justify-center tw-items-center tw-relative tw-max-w-[570px] tw-w-full tw-mx-auto tw-px-4">
+    <section class="tw-flex tw-flex-col tw-gap-5 tw-justify-center tw-items-center">
+      <div>
+        <img src="./assets/images/components/home-screen.jpg" alt="">
+      </div>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slides" [ngStyle]="{ 'transform': 'translateX(-' + (slideIndex * 100) + '%)' }">
+            <ng-container *ngFor="let item of items">
+              <div class="slide">{{item}}</div>
+            </ng-container>
+          </div>
+          <!-- <div class="dots tw-mt-3">
+            <span class="dot" *ngFor="let dot of items; let i = index" [class.active]="i === slideIndex">&nbsp;</span>
+          </div> -->
+        </div>
+      </div>
+      <div class="tw-w-full tw-flex tw-justify-between tw-gap-3">
+        <button cgButton="secondary" [block]="true" class="login-btn" (click)="goToFlutterWebApp('login')">
+          Log in
+        </button>
+        <button cgButton="secondary" [block]="true" class="create-account-btn" (click)="goToFlutterWebApp('create-account')">
+          Create account
+        </button>
+      </div>
+      <div class="tw-w-full">
+        <button cgButton="secondary" [block]="true" (click)="goToFlutterWebApp('dashboard')">
+          Continue as Guest
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

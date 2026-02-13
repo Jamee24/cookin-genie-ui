@@ -1,0 +1,32 @@
+.back-button {
+  background: transparent;
+  border: 0px;
+  float: left;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--bluey-grey);
+
+  img {
+    margin-right: 7px;
+  }
+}
+
+.menuRawMaterialWrapper {
+  .adm_sidebCont {
+    .adsid_bot {
+      .admin_SB_bottom {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+      }
+    }
+  }
+
+  .admin_BordTableSmall {
+    td {
+    }
+  }
+}

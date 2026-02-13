@@ -1,0 +1,47 @@
+<div *ngIf="isLoaded; else loadingDish">
+  <nav class="tw-flex tw-flex-wrap tw-gap-1.5 tw-sticky tw-top-[155px] tw-py-1.5 tw-bg-white tw-z-[19] after:tw-content-[''] after:tw-bg-white after:tw-absolute after:tw-top-0 after:tw-bottom-0 after:tw-left-full after:tw-w-full" id="alaCarteSubNav">
+    <ng-container *ngFor="let category of menu; trackBy: trackByCategoryId; let i = index;">
+      <button type="button" [cgButton]="'default-alt'" class="!tw-text-xs !tw-font-medium" [ngClass]="{'active': i === selectedTabIndex}" [id]="'elemSelector_'+i" (click)="scrollToId('elem_'+i, i); $event.stopPropagation();">{{category.name}}</button>
+    </ng-container>
+  </nav>
+
+  <ng-container *ngFor="let category of menu; trackBy: trackByCategoryId; let i = index;">
+    <div *ngIf="category.count" class="tw-border-b-2 last:tw-border-b-0 tw-border-stone-300 tw-border-dashed tw-pt-7 first:tw-pt-0 tw-pb-3" [id]="'elem_'+i" #sectionTarget>
+      <h3 class="tw-text-[24px] tw-font-semibold tw-leading-[40px]" [id]="'dish-list-category-title-'+i"> {{category.name}}(s) </h3>
+      <h5 class="tw-text-stone-500 tw-text-base tw-font-normal"> You can choose <span [id]="'dish-list-category-dishallowed-'+i">{{category.dishAllowed}}</span> {{category.name}} for one order </h5>
+      <div class="">
+        <ng-container *ngFor="let dish of category.collection; trackBy: trackByDishId;let j=index">
+          <cg-dish-card [title]="dish.dishName" [description]="dish.description" [subDescription]="getIngredients(dish.ingredients)"
+            [ingredientsCollection]="getIngredientsArrary(dish.ingredients)" [priceOptions]="dish.portionPriceJson" [showChefInfo]="showChefInfo"
+            [isAddedToCart]="getIsAddedToCart(dish)" [instructionNote]="dish.cartInstruction || ''" [dishCount]="dish.dishCount" [chef]="dish.genieName" [chefRating]="dish.rating"
+            [chefImagePath]="dish.genieImagePath" [chefNextAvailability]="dish.nextSchedule" (addToCart)="onDishAdd($event, dish)"
+            (avatarClicked)="handleAvatarClick(dish.genieId, dish.genieName)" [id]="'dish-card-'+i+'-'+j">
+          </cg-dish-card>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<ng-template #loadingDish>
+  <div class="tw-flex tw-flex-col tw-gap-2">
+    <ng-container *ngFor="let item of [].constructor(4);">
+      <div class="tw-h-[162px] tw-w-full tw-flex tw-justify-between tw-gap-8 tw-py-6">
+        <div class="tw-flex tw-gap-3 tw-flex-col tw-w-2/3">
+          <cg-skeleton-loader class="!tw-h-4 tw-w-3/5 !tw-rounded-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-h-4 tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-h-4 tw-w-3/4 !tw-rounded-full"></cg-skeleton-loader>
+
+          <div class="tw-flex tw-gap-8">
+            <cg-skeleton-loader class="!tw-h-4 tw-w-1/4 !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 tw-w-1/3 !tw-rounded-full"></cg-skeleton-loader>
+          </div>
+        </div>
+        <div class="tw-flex tw-flex-col tw-gap-5 tw-w-1/6">
+          <cg-skeleton-loader class="!tw-h-4 tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-h-4 tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /content/wp-admin/admin-ajax.php
+Disallow: /content/wp-admin
+Disallow: /c/
+Disallow: /content/blog/category/
+Disallow: /user/orders
+Disallow: /user/referrals
+Disallow: /auth/login
+Disallow: /user/address
+Disallow: /logout
+Disallow: /user/my-profile
+Disallow: /chat
+Disallow: /auth/register
+Disallow: /user/billing
+Disallow: /user/feedback
+Disallow: /user/food-preference
+
+
+Sitemap: https://cookingenie.com/sitemap.xml
+Sitemap: https://cookingenie.com/content/sitemap_index.xml

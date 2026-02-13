@@ -1,0 +1,138 @@
+@import './base';
+
+.comboListWrapper {
+  font-family: $fontSpaceGrotesk;
+
+  h1 {
+    @include fontsize(24);
+    font-weight: 600;
+  }
+
+  .comboListWrap {
+    & > nav {
+      @include display-flex;
+      border-bottom: 1px solid $theme-tint-grey;
+
+      a {
+        color: $theme-gray;
+        font-weight: 500;
+        border-bottom: 3px solid transparent;
+        @include fontsize(16);
+        @include padding(15 0);
+
+        &:not(:last-child) {
+          @include margin-right(20);
+        }
+
+        &.active {
+          color: $base-orange;
+          border-color: $base-orange;
+          font-weight: 600;
+
+          span {
+            background-color: $base-orange;
+          }
+        }
+
+        span {
+          @include square(20px);
+          @include radius(50%);
+          @include fontsize(12);
+          line-height: 20px;
+          text-align: center;
+          display: inline-block;
+          color: $white;
+          background-color: $theme-gray;
+        }
+      }
+    }
+
+    .filterWrap {
+      .btn-group {
+        .dropdown-toggle {
+          @include radius(8px);
+          @include padding(6 10);
+          @include fontsize(14);
+          font-weight: 500;
+          border: 1px solid $theme-platinum;
+          background-color: $white;
+
+          span {
+            color: $theme-gray;
+          }
+
+          &:after {
+            display: none;
+          }
+
+          .action {
+            color: $base-orange;
+
+            a {
+              color: inherit;
+              font-size: 12px;
+            }
+          }
+        }
+
+        .dropdown-menu {
+          min-width: 250px;
+          max-height: 300px;
+          overflow-x: hidden;
+          overflow-y: auto;
+
+          li {
+            @include padding(7 15);
+
+            a {
+              color: $theme-dark-grey;
+
+              &:hover {
+                color: $base-orange;
+              }
+            }
+
+            .applyButton {
+              color: $base-orange;
+              font-weight: 600;
+              background-color: transparent;
+              border: none;
+              outline: none;
+              @include box-shadow-none;
+              @include fontsize(14);
+              @include padding(0);
+            }
+
+            .userCheckbox {
+              span {
+                &:before {
+                  top: 8px;
+                }
+
+                &:after {
+                  top: 13px;
+                }
+              }
+
+              .userImage {
+                @include square(32px);
+                @include radius(50%);
+                overflow: hidden;
+
+                & > img {
+                  height: 32px;
+                  object-fit: cover;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .clearAllButton {
+        color: $theme-gray;
+        text-decoration: underline;
+      }
+    }
+  }
+}

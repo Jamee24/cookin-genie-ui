@@ -1,0 +1,63 @@
+<form class="mb-2" [formGroup]="dFilter">
+  <div class="dFilter_block">
+    <div class="dfRadio">
+      <p>
+        <input
+          type="radio"
+          id="dayF"
+          value="0"
+          name="day"
+          formControlName="day"
+        />
+        <label for="dayF">Today</label>
+      </p>
+      <p>
+        <input
+          type="radio"
+          id="weekF"
+          value="7"
+          name="day"
+          formControlName="day"
+        />
+        <label for="weekF">This Week</label>
+      </p>
+      <p>
+        <input
+          type="radio"
+          id="monthF"
+          value="30"
+          name="day"
+          formControlName="day"
+        />
+        <label for="monthF">This Month</label>
+      </p>
+    </div>
+    <div class="dRange">
+      <div class="input_ic_date">
+        <div class="dRange1" id="drpBottomRightContainer">
+          <input
+            type="text"
+            placement="bottom"
+            [bsConfig]="bsConfig"
+            class="form-control form-control-sm"
+            placeholder="Search by date range"
+            autocomplete="off"
+            readonly="readonly"
+            id="toDate"
+            [container]="'#drpBottomRightContainer'"
+            bsDaterangepicker
+            #dpto="bsDaterangepicker"
+            formControlName="date"
+            #dateValue
+          />
+        </div>
+        <span (click)="dpto.show()" id="select_date">
+          <img src="./assets/images/date-calendar.png" alt="date"
+        /></span>
+      </div>
+    </div>
+    <div>
+      <button class="fBtn" (click)="resetForm()" id="reset_dashboard_filter">Reset</button>
+    </div>
+  </div>
+</form>

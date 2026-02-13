@@ -1,0 +1,46 @@
+<div [formGroup]="checkboxGroupFrom">
+  <div
+    class="d-flex gap-3"
+    [ngClass]="direction === 'vertical' ? 'flex-column' : ''"
+    formArrayName="list"
+  >
+    <ng-container *ngIf="optionSelectAll">
+      <label
+        class="d-flex gap-1.5 position-relative align-items-center {{
+          spaceBetween ? 'justify-content-between' : ''
+        }} {{ checkboxPositionClass }}"
+      >
+        <span class="text-sm text-stone-500 font-normal">{{
+          optionSelectAll
+        }}</span>
+        <input
+          type="checkbox"
+          [id]="namePrefix + 'all'"
+          [name]="namePrefix + 'all'"
+          [checked]="setAllStateChecked"
+          [indeterminate]="setAllStateIndeterminate"
+          (change)="getSelecteAll($event)"
+        />
+      </label>
+    </ng-container>
+
+    <ng-container *ngFor="let option of controls.controls; let i = index">
+      <label
+        class="d-flex gap-1.5 position-relative align-items-center {{
+          spaceBetween ? 'justify-content-between' : ''
+        }} {{ checkboxPositionClass }}"
+      >
+        <span class="text-sm text-stone-500 font-normal">{{
+          options[i].label
+        }}</span>
+        <input
+          type="checkbox"
+          [id]="'namePrefix_' + i"
+          [name]="namePrefix + options[i].label.toLowerCase()"
+          [formControlName]="i"
+          (change)="getSelectedValues(option, options[i].value)"
+        />
+      </label>
+    </ng-container>
+  </div>
+</div>

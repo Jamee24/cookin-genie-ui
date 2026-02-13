@@ -1,0 +1,132 @@
+<div class="table-responsive _mealPrepList px-1">
+  <table class="table mb-0" aria-describedby="Genies Listing">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col" class="w300">Description</th>
+        <th scope="col" class="text-nowrap">Price per person</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="w50">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngIf="
+          mealPrepCollection && mealPrepCollection.length > 0;
+          else notDataFoundTemp
+        ">
+        <ng-container *ngFor="let item of mealPrepCollection; let i = index">
+          <tr>
+            <td>
+              <a href="javascript:void(0)" target="_self" routerLink="/meal-prep/detail/{{ item.itemId }}" routerLinkActive="active" [id]="'meal_prep_'+i">
+                <div class="userInfo userInfo-sm pointer align-items-center mb-0">
+                  <span class="initials roundedCorners">
+                    <img [id]="'meal_prep_img_'+i" class="img-fluid" [src]="
+                        item?.bannerImage
+                          ? item?.bannerImage
+                          : './assets/default/dish_default.png'
+                      " alt="" />
+                  </span>
+                  <div class="userInfoContent">
+                    <h6 class="mb-0" [id]="'meal_prep_name_'+i">{{ item.itemName }}</h6>
+                  </div>
+                </div>
+              </a>
+            </td>
+            <td>
+              <ng-container *ngIf="item.description; else nullDescription">
+                <p class="mb-0 color-grey" [title]="item.description" [id]="'meal_prep_description_'+i">
+                  {{ item.description | slice : 0 : 70 }}
+                  <a href="javascript:void(0);" class="color-orange fw500 d-inline-block" *ngIf="item.description.length > 70" [popover]="item.description" triggers="focus" [id]="'meal_prep_description_viewMore_'+i">...View
+                    More</a>
+                </p>
+              </ng-container>
+              <ng-template #nullDescription>
+                <span>N/A</span>
+              </ng-template>
+            </td>
+            <td>
+              <ng-container *ngIf="item.mealPrepPortionPriceJson && item.mealPrepPortionPriceJson?.length > 0">
+                <a class="viewPriceRange text-nowrap color-orange fw500" container="body" [popover]="mealPrepPriceRangePopTemplate" #instructionPop="bs-popover" [id]="'meal_prep_priceRange_'+i"
+                  [outsideClick]="true" [adaptivePosition]="true" placement="left" containerClass="rangePricePopover">
+                  View Price
+                </a>
+                <ng-template #mealPrepPriceRangePopTemplate>
+                  <table class="table _portionPriceList mb-0">
+                    <thead>
+                      <tr>
+                        <th>Person</th>
+                        <th>Price</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let r of item.mealPrepPortionPriceJson;let index=index">
+                        <td [id]="'meal_prep_'+i+'_portion_'+index">{{ r.portion }}</td>
+                        <td [id]="'meal_prep_'+i+'_price_'+index">{{ r.price | currency }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </ng-template>
+              </ng-container>
+            </td>
+            <td>
+              <span [id]="'meal_prep_status_'+i" class="status" [ngClass]="{
+                  'text-success':
+                    item.statusId ===
+                    (MEAL_PREP_STATUS?.Online || MEAL_PREP_STATUS?.Approved),
+                  'text-danger': item.statusId === MEAL_PREP_STATUS?.Offline
+                }">
+                {{
+                item.statusId === MEAL_PREP_STATUS?.Online
+                ? 'Online'
+                : item.statusId === MEAL_PREP_STATUS?.Offline
+                ? 'Offline'
+                : 'In Review'
+                }}
+              </span>
+            </td>
+            <td>
+              <div class="d-flex align-items-center actionsButtons">
+                <button mat-icon-button [matMenuTriggerFor]="menu" [id]="'meal_prep_options_'+i">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <a href="javascript:void(0)" mat-menu-item target="_self" routerLink="/meal-prep/update/{{ item.itemId }}" routerLinkActive="active" [id]="'meal_prep_edit_'+i">
+                    <mat-icon>edit</mat-icon>
+                    <span>Edit</span>
+                  </a>
+                  <button mat-menu-item (click)="deleteMealPrep(item)" [id]="'meal_prep_delete_'+i">
+                    <mat-icon>delete</mat-icon>
+                    <span>Delete</span>
+                  </button>
+                  <button [id]="'meal_prep_offline_'+i" mat-menu-item (click)="
+                      changeStatus(item.itemId, MEAL_PREP_STATUS.Offline)
+                    " *ngIf="item.statusId !== MEAL_PREP_STATUS?.Offline">
+                    <mat-icon>highlight_off</mat-icon>
+                    <span>Keep Offline</span>
+                  </button>
+                  <button [id]="'meal_prep_online_'+i" mat-menu-item (click)="
+                      changeStatus(item.itemId, MEAL_PREP_STATUS.Online)
+                    " *ngIf="item.statusId !== MEAL_PREP_STATUS?.Online">
+                    <mat-icon>check_circle_outline</mat-icon>
+                    <span>Keep Online</span>
+                  </button>
+                </mat-menu>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #notDataFoundTemp>
+  <tr>
+    <td class="p-0" colspan="9">
+      <div class="noRecordFoundWrapper text-center">
+        <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+        <h5 class="mb-0 mt-4">No Meal Prep Found!</h5>
+      </div>
+    </td>
+  </tr>
+</ng-template>

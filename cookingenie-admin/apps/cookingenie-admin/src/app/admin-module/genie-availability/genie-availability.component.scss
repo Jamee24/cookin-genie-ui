@@ -1,0 +1,184 @@
+@import './base';
+
+.tagsWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &heading {
+      @include fontsize(24);
+      font-weight: 600;
+      color: #404040;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-radius: 6px;
+    thead {
+      tr {
+        th {
+          vertical-align: middle;
+          font-weight: 600;
+          line-height: 1.2;
+          color: #404040;
+          font-size: 12px;
+          border: solid #b6b4b3 1px;
+
+          &:first-child {
+            @include radius(10px 0 0 0);
+          }
+
+          &:last-child {
+            @include radius(0 10px 0 0);
+          }
+          .day {
+            font-weight: 400;
+            font-size: 10px;
+            margin-bottom: 2px;
+          }
+        }
+      }
+    }
+    tbody {
+      background-color: white;
+      td {
+        border: solid #b6b4b3 1px;
+        font-size: 12px;
+        &.unavailable {
+          background-color: #d8d5d3;
+          text-align: center;
+          vertical-align: middle;
+        }
+
+        .genieDetails {
+          display: flex;
+          gap: 8px;
+          .userImage {
+            @include pos(r, null);
+            @include square(32px);
+            display: inline-block;
+            line-height: 32px;
+
+            & > span {
+              @include square(32px);
+              @include radius(50%);
+              display: block;
+              overflow: hidden;
+              line-height: 32px;
+
+              & > img {
+                @include square(100%);
+                object-fit: cover;
+              }
+            }
+
+            .status {
+              @include square(10px);
+              @include radius(50%);
+              @include pos(ab, null 5px 4px null);
+              background-color: $theme-gray;
+              border: 1px solid $white;
+              z-index: 1;
+              background-color: $status-success;
+            }
+          }
+        }
+
+        .interval {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+          &_ {
+            &day {
+              font-size: 12px;
+              border-radius: 4px;
+              background-color: #f4f2f0;
+              color: #404040;
+              font-weight: 400;
+              padding: 4px;
+            }
+            &more {
+              font-size: 12px;
+              color: #df4c0e;
+              font-weight: 500;
+              padding: 4px;
+              cursor: pointer;
+            }
+          }
+
+          .dropdown-container {
+            position: relative;
+            display: inline-block;
+
+            .dropdown-menu {
+              display: block;
+              padding: 1px;
+              max-height: 300px;
+              border-radius: 0.75rem;
+              width: 180px;
+              display: block;
+              position: absolute;
+              font-weight: 500;
+              border: 1px solid #ccc;
+              z-index: 1;
+              right: 1px;
+            }
+
+            .menu-item {
+              display: flex;
+              justify-content: space-between;
+            }
+          }
+        }
+      }
+
+      .noRecord {
+        text-align: center;
+      }
+    }
+  }
+
+  .filterSearchWrap {
+    @include pos(r, null);
+    & > label {
+      @include pos(ab, 0 null 0 10px);
+      @include opacity(0.2);
+      @include square(25px);
+      line-height: 25px;
+      font-size: 14px;
+      color: $black;
+      margin: auto;
+    }
+    & > .form-control {
+      padding-left: 35px;
+    }
+
+    .clearSearch {
+      @include pos(ab, 0 5px 0 null);
+      @include square(25px);
+      line-height: 25px;
+      text-align: center;
+      z-index: 1;
+      margin: auto;
+      opacity: 0.6;
+      font-size: 12px;
+      &:hover {
+        color: $theme-danger;
+      }
+    }
+  }
+
+  .custom-datepicker-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #ddd;
+  }
+
+  .custom-datepicker-footer button {
+    min-width: 80px;
+  }
+}

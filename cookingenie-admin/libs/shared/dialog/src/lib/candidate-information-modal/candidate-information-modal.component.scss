@@ -1,0 +1,35 @@
+@import './base';
+
+.candidateInfoModal {
+  ._resume {
+    height: 48px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding: 12px 15px;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  .servSafeImage {
+    @include pos(r, null);
+    @include radius(8px);
+    background-color: $theme-tint-fawn;
+    overflow: hidden;
+
+    & > .servSafeImg {
+      max-height: 380px;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .form-group {
+    & > label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+}

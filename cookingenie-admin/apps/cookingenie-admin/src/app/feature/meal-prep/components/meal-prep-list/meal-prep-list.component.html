@@ -1,0 +1,210 @@
+<div class="mealPrepListWrapper">
+  <div class="row align-items-center mb-4">
+    <div class="col">
+      <h1 class="mb-0" id="header_meal_prep">Meal Prep</h1>
+    </div>
+    <div class="col-auto">
+      <button
+        type="button"
+        class="button button-theme button-sm button-text-sm fw500"
+        [routerLink]="['../create']"
+        id="new_meal_prep"
+      >
+        Add New
+      </button>
+    </div>
+  </div>
+  <div class="mealPrepListWrap">
+    <nav class="mb-4">
+      <a
+        href="javascript:void(0);"
+        [ngClass]="{ active: activeTabStatus === mealPrepStatus.Approved }"
+        (click)="onChangeTab(mealPrepStatus.Approved)"
+        id="meal_prep_approved"
+      >
+        Approved <span class="ms-2">{{ approvedCount }}</span>
+      </a>
+      <a
+        href="javascript:void(0);"
+        [ngClass]="{ active: activeTabStatus === mealPrepStatus.Draft }"
+        (click)="onChangeTab(mealPrepStatus.Draft)"
+        id="meal_prep_drafts"
+      >
+        Draft Meal Preps <span class="ms-2">{{ draftCount }}</span>
+      </a>
+    </nav>
+    <div class="filterWrap mb-4">
+      <div class="row gutters-7 align-items-center">
+        <div class="col-auto">
+          <div
+            class="btn-group position-relative"
+            dropdown
+            #genieDropdown="bs-dropdown"
+            [insideClick]="true"
+            (onHidden)="applyGenieFilter()"
+            id="filter_genie"
+          >
+            <button dropdownToggle type="button" class="dropdown-toggle" id="filter_genie_dropdown">
+              Genie:
+              <ng-container
+                *ngIf="genieAppliedFilter && genieAppliedFilter.length > 0"
+              >
+                <ng-container
+                  *ngFor="
+                    let item of genieAppliedFilter;
+                    let first = first;
+                    let last = last;
+                    let count = count
+                  "
+                >
+                  <span *ngIf="first">{{ item.name }}</span
+                  ><span *ngIf="count > 1 && last">, +{{ count - 1 }}</span>
+                </ng-container>
+              </ng-container>
+              <span *ngIf="genieAppliedFilter.length == 0">All</span>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu">
+              <li class="form-inline">
+                <div class="form-group mb-3">
+                  <input
+                    style="width: 240px !important"
+                    #searchBox
+                    placeholder="Search by Name "
+                    type="text"
+                    class="form-control search-field"
+                    [(ngModel)]="searchText"
+                    id="search_name"
+                  />
+                  <ng-template #rt let-r="result" let-t="term">
+                    <img
+                      src="./assets/images/avatar.png"
+                      width="24"
+                      class="rounded"
+                    />{{ r.name }}
+                  </ng-template>
+                </div>
+              </li>
+              <li
+                role="menuitem"
+                *ngFor="
+                  let item of geniePipeFilter
+                    | genieSearchFilter : searchText : 'name';let i = index
+                "
+              >
+                <label
+                  class="ch-checkbox ch-checkbox-bordered userCheckbox mb-0"
+                >
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="item.isSelected"
+                    (change)="selectGenieFilter(item)"
+                    [id]="'genie_'+i"
+                  />
+                  <span class="pl30 d-flex align-items-center">
+                    <div class="userImage me-3">
+                      <img
+                        [src]="item?.imagePath"
+                        alt=""
+                        class="img-fluid"
+                        [attr.alt]="item?.imagePath"
+                      />
+                    </div>
+                    {{ item.name }}
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-auto">
+          <a
+            href="javascript:void(0);"
+            class="clearAllButton fw500"
+            (click)="clearAllFilters()"
+            id="clear_All_filter"
+            >Clear All</a
+          >
+        </div>
+        <div class="col-auto">
+          <label class="ch-checkbox ch-checkbox-bordered mb-0 p-t2">
+            <input type="checkbox" (change)="handleFilterGroupBy($event)" id="group_by_genie" />
+            <span class="pl25">Group by Genie</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="activeTabStatus === mealPrepStatus.Approved">
+      <app-list-view
+        [activeTab]="activeTabStatus"
+        *ngIf="!groupView"
+        [mealPrepData]="mealPrepCollection"
+        [pagination]="paginationModel"
+        (emitOutput)="updatecount($event)"
+      ></app-list-view>
+      <app-group-view
+        [activeTab]="activeTabStatus"
+        *ngIf="groupView"
+        [mealPrepData]="mealPrepCollection"
+        [pagination]="paginationModel"
+        (emitOutput)="updatecount($event)"
+      ></app-group-view>
+    </ng-container>
+
+    <ng-container *ngIf="activeTabStatus === mealPrepStatus.Draft">
+      <app-list-view
+        [activeTab]="activeTabStatus"
+        *ngIf="!groupView"
+        [mealPrepData]="mealPrepCollection"
+        [pagination]="paginationModel"
+        (emitOutput)="updatecount($event)"
+      ></app-list-view>
+      <app-group-view
+        [activeTab]="activeTabStatus"
+        *ngIf="groupView"
+        [mealPrepData]="mealPrepCollection"
+        [pagination]="paginationModel"
+        (emitOutput)="updatecount($event)"
+      ></app-group-view>
+    </ng-container>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12 mb-2">
+    <div
+      *ngIf="
+        groupView == false
+          ? genieGroupByCollection?.collection?.length > 0
+          : genieCollection.length > 0
+      "
+      class="d-flex justify-content-end align-items-center mt-4"
+    >
+      <app-total-records-display
+      [prefix]="'meal-prep-'"
+        [pagingModel]="genieGroupByCollection?.pagingModel"
+        *ngIf="genieGroupByCollection?.pagingModel?.totalRecords != undefined"
+      >
+      </app-total-records-display>
+      <div class="d-flex ms-3">
+        <pagination
+        id="meal-prep-pagination"
+          [totalItems]="genieGroupByCollection?.pagingModel?.totalRecords"
+          [(ngModel)]="paginationPageNo"
+          (pageChanged)="loadPage($event.page)"
+          [maxSize]="5"
+          previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;" 
+          [disabled]="pagingDisabled"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          class="ms-auto"
+          *ngIf="
+            groupView == false
+              ? genieGroupByCollection?.collection.length > 0
+              : genieCollection.length > 0
+          "
+        >
+        </pagination>
+      </div>
+    </div>
+  </div>
+</div>

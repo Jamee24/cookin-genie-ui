@@ -1,0 +1,134 @@
+<section class="pageWrapper">
+  <h1 class="pageWrapper__heading mb-5" id="header_dietary_restrictions">Dietary Restrictions</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="row justify-content-between mb-3">
+        <div class="col-12 col-md-5 col-xl-4">
+          <div class="pageWrapper__searchBlock mb-3">
+            <input
+              type="text"
+              placeholder="Search by name..."
+              class="form-control"
+              [(ngModel)]="filterModel.name"
+              (ngModelChange)="searchByName($event)"
+              id="search_dietary"
+            />
+            <!-- [(ngModel)]="filterModel.name" (ngModelChange)="searchByName($event)" -->
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="pageWrapper__totalRecords text-md-end">
+            <p class="mb-0 fontsize-13 fw500">
+              Total dietary restriction found
+            </p>
+            <span class="br fw600" id="dietary_restrictions_total_record">{{ totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col">Dietary Restriction Name</th>
+              <th scope="col" class="w100">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container
+              *ngIf="dietaryCollection.length > 0; else noRecordFound"
+            >
+              <tr *ngFor="let item of dietaryCollection;let i = index">
+                <td>
+                  <span class="fw500" [id]="'dietary_name'+i"     >{{ item.name }}</span>
+                </td>
+                <td>
+                  <div class="actions d-flex justify-content-end">
+                    <a
+                      href="javascript:void(0);"
+                      class="actionsButtons editButton"
+                      (click)="updateDietary(item)"
+                      tooltip="Edit Dietary"
+                      [id]="'edit_dietary_'+i"                      
+                    >
+                      <em class="icon-edit-alt"></em>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+
+            <ng-template #noRecordFound>
+              <tr [hidden]="!hasNoDataFound">
+                <td colspan="2" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img
+                      src="./assets/images/no-data-found.png"
+                      alt=""
+                      class="img-fluid mx-auto max220"
+                    />
+                    <h5 class="mb-0 mt-4"  id="dietary_restrictions_no_record">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="pageWrapper__headingSub mb-4">Edit Dietary Restrictions</h2>
+      <form
+        name="form"
+        #f="ngForm"
+        (ngSubmit)="f.form.valid && onSubmit()"
+        novalidate
+      >
+        <div class="pageWrapper__formWrap">
+          <div class="form-group mb-4">
+            <label class="pageWrapper__controlLabel">Dietary Restriction</label>
+            <input
+              type="text"
+              placeholder=""
+              class="form-control"
+              [(ngModel)]="model.name"
+              [readonly]="isTextBoxDisable"
+              name="categoryName"
+              #categoryName="ngModel"
+              required
+              id="input_dietary"
+            />
+          </div>
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button
+                type="reset"
+                class="button button-orange button-transparent button-sm button-text-sm fw500"
+                (click)="resetForm()"
+                id="cancel_dietary"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button
+                type="submit"
+                [disabled]="f.invalid"
+                class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+                id="save_dietary"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

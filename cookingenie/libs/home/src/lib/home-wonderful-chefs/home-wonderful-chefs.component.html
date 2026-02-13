@@ -1,0 +1,21 @@
+<section class="tw-bg-surface-100 tw-py-24" *ngIf="chefs.length > 0">
+  <div class="tw-container">
+    <div class="tw-text-center">
+      <h2 class="tw-text-center tw-text-stone-900 tw-text-4xl tw-font-bold tw-leading-tight tw-mb-3" [id]="'wonderful-chef-card-title'">Meet our chefs</h2>
+      <p class="tw-text-stone-500 tw-text-xl tw-leading-normal" [id]="'wonderful-chef-card-sub-title'">Get great food served at home without using up your precious time or effort.</p>
+    </div>
+    <div class="tw-flex tw-justify-center tw-gap-6 tw-mt-10">
+      <ng-container *ngFor="let item of chefs; let i = index; let first = first;">
+        <div class="tw-w-[350px] tw-basis-[350px] tw-grow-0 tw-shrink-0" [id]="'wonderful-chef-card'+i" [ngClass]="{'tw-col-start-1': first}">
+          <cg-chef-card-home class="tw-cursor-pointer" [IconName]="'star'" [ChefName]="item.genieName"
+            [ChefImage]="item.genieImagePath ? item.genieImagePath : './assets/images/default/placeholder2.jpg'" [ChefJobsDone]="item.completedOrders" [ChefRating]="item.rating"
+            (click)="goToChefDetail(item.genieId, item.genieName)" [Index]="i">
+          </cg-chef-card-home>
+        </div>
+      </ng-container>
+    </div>
+    <div class="tw-text-center tw-mt-10">
+      <button type="button" cgButton="primary" class="tw-min-w-[215px]" id="explore-all-chef-button" (click)="clearSearchFilters()">Explore all chefs</button>
+    </div>
+  </div>
+</section>

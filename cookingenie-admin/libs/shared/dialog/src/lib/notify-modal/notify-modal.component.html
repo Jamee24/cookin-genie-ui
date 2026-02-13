@@ -1,0 +1,50 @@
+<div class="modal-body">
+  <form [formGroup]="contactForm" (ngSubmit)="onSubmitResponse()">
+    <div class="row gutters-5 align-items-center mb-4">
+      <div class="col">
+        <h4 class="modal-title" [innerHTML]="modalTitle"></h4>
+      </div>
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="closeButton"
+          (click)="bsModalRef.hide()"
+        >
+          <em class="icon-close-alt p-t1"></em>
+        </a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="mb-3">
+          <textarea
+            class="form-control"
+            name="reason"
+            formControlName="reason"
+            rows="6"
+            placeholder="Write the reason"
+            maxlength="500"
+          ></textarea>
+          <div
+            *ngIf="
+              contactForm.get('reason')?.touched &&
+              contactForm.get('reason')?.errors
+            "
+            class="text-danger"
+          >
+            Reason is required.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="button button-theme button-sm button-block px-2 fw600 fontsize-14 mt-4"
+      (click)="onSubmitResponse()"
+    >
+      {{ submitButtonText }}
+    </button>
+  </form>
+</div>

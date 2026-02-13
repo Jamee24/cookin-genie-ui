@@ -1,0 +1,78 @@
+<ng-container *ngIf="isLoaded; else loadingCard">
+  <ng-container *ngIf="chefList?.length">
+
+    <ng-container *ngIf="!newExplorChefUI">
+      <h2 class="tw-text-stone-900 tw-text-[32px] tw-font-semibold tw-leading-[50px] tw-mb-5">
+        Explore our chefs ({{ chefList?.length || 0 }})
+      </h2>
+      <div class="tw-flex tw-flex-wrap tw-gap-5">
+        <ng-container *ngFor="let chef of chefList">
+          <cg-chef-card class="tw-cursor-pointer" [name]="chef.genieName" [rating]="chef.rating" [nextAvailability]="chef.nextAvailability" [cuisine]="chef.cuisine"
+            [imagePath]="chef.genieImagePath" [minimumOrderValue]="chef.minimumOrderValue" (click)="onChefSelection(chef)" [newExplorChefUI]="newExplorChefUI">
+          </cg-chef-card>
+        </ng-container>
+      </div>
+    </ng-container>
+
+
+    <!-- New Explore Chef UI -->
+    <div class="tw-grid tw-grid-cols-12 tw-gap-6" *ngIf="newExplorChefUI">
+      <ng-container *ngFor="let chef of chefList; let first = first; let i = index">
+        <div class="tw-col-span-12 lg:tw-col-span-6" [id]="'chef-card-'+i" [ngClass]="{'tw-col-start-1': first}">
+          <cg-chef-card class="tw-cursor-pointer" id="chef-card-selector-{{i}}" [name]="chef.genieName" [aliasName]="chef.genieAliasName || ''" [rating]="chef.rating" [reviewCount]="chef.reviewCount" [nextAvailability]="chef.nextAvailability"
+            [cuisine]="chef.cuisine" chefLocation="{{chef.city ? chef.city + ', ' : ''}} {{chef.state}}" [imagePath]="chef.genieImagePath"
+            [minimumOrderValue]="chef.minimumOrderValue"
+            [coverImage]="chef.coverImages.length ? chef.coverImages[0].coverImage : 'https://minio-la.taazaa.cloud/cookingenie-stage-pub/GenieCoverImage/defaultImage.png'"
+            [newExplorChefUI]="newExplorChefUI" [isChefFav]="chef.isFav" [showFavourite]="userId ? true : false" [index]="i" (click)="onChefSelection(chef)" (emitViewMenu)="onChefSelection(chef)" (emitHandleFavourite)="handleChefFavourite(chef)">
+          </cg-chef-card>
+        </div>
+      </ng-container>
+    </div>
+
+  </ng-container>
+</ng-container>
+
+<ng-template #loadingCard>
+  <div class="tw-flex tw-flex-wrap tw-gap-5" *ngIf="!newExplorChefUI">
+    <ng-container *ngFor="let item of [].constructor(6);">
+      <div class="tw-h-[374px] tw-w-[354px] tw-flex tw-flex-col tw-gap-6 tw-rounded-2xl">
+        <cg-skeleton-loader class="!tw-h-[180px] !tw-w-[352px]"></cg-skeleton-loader>
+        <div class="tw-p-6">
+          <div class="tw-flex tw-p-4 tw-justify-between">
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[100px] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[50px] !tw-rounded-full"></cg-skeleton-loader>
+          </div>
+          <div class="tw-flex tw-p-4 tw-justify-between">
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[60px] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[60px] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[60px] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[60px] !tw-rounded-full"></cg-skeleton-loader>
+          </div>
+          <cg-skeleton-loader class="!tw-h-4 !tw-w-[352px] !tw-rounded-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-h-4 !tw-w-[352px] !tw-rounded-full"></cg-skeleton-loader>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- New Explore Chef Design Loader -->
+  <div class="tw-grid tw-grid-cols-12 tw-gap-6" *ngIf="newExplorChefUI">
+    <ng-container *ngFor="let item of [].constructor(6);">
+      <div class="tw-col-span-12 sm:tw-col-span-6 tw-min-h-[260px] tw-bg-white tw-rounded-3xl tw-p-6 tw-shadow-sm tw-border tw-border-stone-100 tw-flex tw-items-start tw-gap-6">
+        <cg-skeleton-loader class="!tw-h-[220px] !tw-w-[220px] !tw-mb-0 !tw-block" [radius]="'24px'"></cg-skeleton-loader>
+        <div class="tw-flex-1">
+          <cg-skeleton-loader class="!tw-block !tw-mb-0" [width]="'145px'"></cg-skeleton-loader> <br>
+          <cg-skeleton-loader [height]="'35px'" [width]="'70%'"></cg-skeleton-loader>
+          <div class="tw-flex tw-mb-2 tw-gap-1.5 tw-justify-between">
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[100%] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[100%] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[100%] !tw-rounded-full"></cg-skeleton-loader>
+            <cg-skeleton-loader class="!tw-h-4 !tw-w-[100%] !tw-rounded-full"></cg-skeleton-loader>
+          </div>
+          <cg-skeleton-loader [height]="'16px'" [width]="'150px'" [class]="'!tw-mb-3'"></cg-skeleton-loader> <br>
+          <cg-skeleton-loader [height]="'40px'" [width]="'125px'" [class]="'!tw-mb-0'"></cg-skeleton-loader>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>

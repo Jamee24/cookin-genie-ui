@@ -1,0 +1,15 @@
+<ng-container *ngIf="text">
+  <ng-container *ngIf="!showFullText; else fullText">
+    <!-- {{text | slice:0:clipLength}} -->
+    {{text.length>clipMaxLimit ? (text | slice:0:clipLength)+'... ':(text) }}
+  </ng-container>
+</ng-container>
+
+<button *ngIf="text && text.length > clipMaxLimit" href="javascript:void(0);" cgButton="link-alt" class="!tw-p-0 !tw-h-auto !tw-text-stone-900 hover:!tw-text-secondary-900" id="read-more-button"
+  (click)="showFullText = !showFullText; $event.stopPropagation()">
+  {{showFullText ? ' Read Less' : 'Read More'}}
+</button>
+
+<ng-template #fullText>
+  {{text}}
+</ng-template>

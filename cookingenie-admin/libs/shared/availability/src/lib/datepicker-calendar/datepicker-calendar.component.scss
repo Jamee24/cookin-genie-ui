@@ -1,0 +1,110 @@
+.cgDatePickerCalendar {
+  position: relative;
+
+  &__ {
+    &header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1e0f09;
+        margin: 0;
+      }
+      &--actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        & > button {
+          height: 28px;
+          width: 28px;
+          border-radius: 50%;
+          border: none;
+          background-color: #1e0f09;
+          color: #fff;
+          outline: none;
+          box-shadow: 0 0 5px rgba(#000, 0.05);
+          padding: 0;
+          line-height: 1;
+          font-size: 14px;
+          &:disabled {
+            background-color: #f4f2f0;
+            color: #a6a5a4;
+          }
+          & > svg {
+            height: 16px;
+            width: 16px;
+          }
+        }
+      }
+    }
+
+    &body {
+      .cgMonthCalendar {
+        width: 100%;
+        background-color: #fff;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        &-header {
+        }
+        &-weekName {
+          font-size: 16px;
+          text-align: center;
+          padding: 10px 0;
+          font-weight: 500;
+          color: #1e0f09;
+          & > abbr[title] {
+            text-decoration: none;
+            border: none;
+          }
+        }
+        &-body {
+          border-spacing: 0 10px;
+        }
+        &-dayCell {
+          font-size: 14px;
+          font-weight: 400;
+        }
+        &-day {
+          height: 44px;
+          width: 44px;
+          padding: 5px 0;
+          background-color: #fff;
+          border-radius: 50%;
+          color: #1e0f09;
+          border: 1px solid transparent;
+          display: block;
+          margin: 0 auto;
+          transition: all 0.4s;
+          &:disabled {
+            cursor: not-allowed;
+            color: #cccccc;
+            text-decoration: line-through;
+          }
+          &.activeMonth {
+            background-color: rgba(#10a37f, 0.08);
+            color: #10a37f;
+            font-weight: 600;
+            &:disabled {
+              color: #bbbbbb;
+              background-color: #fff;
+              text-decoration: none;
+            }
+          }
+          &.today {
+            border-color: #10a37f;
+          }
+          &.selected {
+            background-color: #10a37f;
+            color: #fff;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}

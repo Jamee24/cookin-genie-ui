@@ -1,0 +1,54 @@
+<section class="myProfileWrapper">
+  <h1 class="tw-text-stone-900 tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-3xl tw-font-semibold tw-leading-loose tw-mb-7">Address and kitchen</h1>
+
+  <div class="tw-grid tw-grid-cols-12 tw-gap-5">
+    <ng-container *ngIf="!showSkeletonLoaderOnInIt">
+      <ng-container *ngIf="addressList.length > 0; else noDataFoundTemp;">
+        <ng-container *ngFor="let item of addressList; let i = index; let first = first;">
+          <div class="tw-col-span-12 sm:tw-col-span-6" [ngClass]="{'tw-col-start-1': first}">
+            <cg-address-kitchen-card [data]="item" [index]="i" (changeAddressCard$)="onChangeAddress($event)"></cg-address-kitchen-card>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="showSkeletonLoaderOnInIt">
+      <ng-container *ngFor="let item of [].constructor(6); let first = first;">
+        <div class="tw-col-span-12 sm:tw-col-span-6" [ngClass]="{'tw-col-start-1': first}">
+          <cg-skeleton-loader [class]="'!tw-h-40 tw-rounded-2xl !tw-mb-0'"></cg-skeleton-loader>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <div class="tw-flex tw-justify-end tw-mt-5" *ngIf="!showSkeletonLoaderOnInIt && addressList.length > 0">
+    <button type="button" id="addNewAddress" cgButton="success" (click)="onAddAddress()" [link]="true"><i-icon name="plus"></i-icon> Add new address</button>
+  </div>
+</section>
+
+<cg-dialog #DeleteConfirmationModal [dialogTitle]="''">
+  <div class="tw-text-center">
+    <h2 class="tw-text-2xl tw-text-stone-950 tw-mb-4 tw-font-bold">Delete Address?</h2>
+    <p class="tw-text-base tw-text-stone-400">Are you sure you want to delete this address? This action cannot be undone.</p>
+  </div>
+  <ng-container footer>
+    <div class="tw-flex tw-gap-3 tw-justify-center tw-items-center tw-mt-4">
+      <button type="button" cgButton class="tw-min-w-[150px]" (click)="onConfirmDelete()" id="deleteAddress">Ok, Delete</button>
+      <button type="button" cgButton="secondary" class="tw-min-w-[150px]" (click)="DeleteConfirmationModal.closeModal()" id="cancelDeleteAddress">Not now</button>
+    </div>
+  </ng-container>
+</cg-dialog>
+
+
+<ng-template #noDataFoundTemp>
+  <div class="tw-flex tw-flex-col tw-gap-8 tw-items-center tw-my-10 tw-col-span-12 tw-text-center">
+    <div class="tw-w-[310px]">
+      <img src="./assets/images/illustrations/address.webp" alt="address" class="tw-max-w-full tw-h-auto tw-block" />
+    </div>
+    <button type="button" cgButton="success" class="tw-min-w-[210px]" (click)="onAddAddress()"><i-icon name="plus"></i-icon> Add  address</button>
+  </div>
+  <!-- <div class="noRecordFoundWrapper tw-col-span-12 tw-text-center">
+    <img src="./assets/images/illustrations/no_chefs.png" alt="no-data-found_cookingenie" class="tw-mx-auto tw-max-w-[100px]">
+    <h5 class="tw-mb-0 tw-mt-5 tw-text-base tw-font-bold">No Address and kitchen Found!</h5>
+  </div> -->
+</ng-template>

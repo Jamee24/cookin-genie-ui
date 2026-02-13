@@ -1,0 +1,790 @@
+@import './base';
+
+.editOrderModal {
+  @include display-flex;
+  @include flex-direction(column);
+  min-height: 100%;
+  position: relative;
+
+  &__ {
+    &header {
+      @include padding(15 30);
+      background-color: $base-green-light;
+      color: $theme;
+
+      .closeButton {
+        @include fontsize(16);
+      }
+
+      h2 {
+        @include fontsize(18);
+      }
+    }
+
+    &body {
+      @include padding(30);
+    }
+
+    &footer {
+      @include padding(0 30 20);
+      @include pos(st, null null 0);
+      background-color: $white;
+    }
+
+    &sections {
+      border-top: 1px solid darken($white, 10%);
+      border-bottom: 1px solid darken($white, 10%);
+      @include padding(20 0);
+
+      & + .editOrderModal__sections {
+        border-top: none;
+      }
+    }
+
+    &dishItem {
+      @include padding(15 0);
+
+      h4 {
+        @include fontsize(16);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      p {
+        @include fontsize(14);
+        color: lighten($base-blue-light, 15%);
+
+        &.small {
+          @include fontsize(12);
+          color: $theme;
+        }
+      }
+
+      .moreDishesLink {
+        &.opened {
+          & > em {
+            @include rotate(180deg);
+            @include transition(all 0.4s);
+          }
+        }
+      }
+
+      .comboDishItemSection {
+        @include padding-left(75);
+
+        .color-gray {
+          color: $theme-gray;
+        }
+
+        .orderImage {
+          @include square(40px);
+        }
+
+        label {
+          color: $theme-gray;
+          font-size: 14px;
+        }
+      }
+    }
+
+    &footerMobActions {
+      @include pos(f, null null 0 0);
+      @include padding(10 15);
+      @include gradient-vertical(transparent, rgba($white, 0.8), 0%, 100%);
+      width: 100%;
+      z-index: 100;
+    }
+
+    &sectionTitle {
+      @include fontsize(15);
+      color: $base-orange;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    &genieInfoImage {
+      @include pos(r, null);
+
+      &:after {
+        content: '';
+        display: $ib;
+        height: 7px;
+        background-color: $black;
+        width: 60px;
+        @include radius(50%);
+        @include filter(blur(2px));
+        @include opacity(0.1);
+        @include margin-top(10);
+
+        @include media('>=992px') {
+          display: $n;
+        }
+      }
+
+      & > span {
+        @include square(58px);
+        @include radius(50%);
+        overflow: hidden;
+        display: $b;
+
+        & > img {
+          min-height: 58px;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &genieInfo {
+      h3 {
+        @include fontsize(16);
+      }
+
+      .tags {
+        span {
+          display: $ib;
+          background-color: $base-orange;
+          color: $white;
+          @include padding(5 10);
+          @include fontsize(12);
+          @include radius(30px);
+
+          &:not(:last-child) {
+            @include margin-right(10);
+          }
+        }
+      }
+    }
+
+    &borderBottom {
+      border-bottom: 1px solid darken($base-green-light, 4%);
+    }
+
+    &borderTop {
+      border-top: 1px solid darken($base-green-light, 4%);
+    }
+
+    &floatingLabel {
+      @include pos(r, null);
+
+      label {
+        @include pos(ab, -13px null null -10px);
+        @include fontsize(14);
+        @include scale(0.7);
+        @include padding(3 5);
+        background-color: $white;
+      }
+
+      .toggleInstructionButton {
+        & > a {
+          @include fontsize(12);
+          @include margin-left(-20);
+          font-weight: 500;
+          color: $base-green-medium;
+        }
+      }
+    }
+
+    &price {
+      @include fontsize(15);
+
+      // min-width: 75px;
+      del {
+        color: $theme;
+      }
+    }
+
+    &price--del {
+      @include fontsize(12);
+      color: darken($theme-grey, 15%);
+    }
+
+    &dietaryWrap {
+      h5 {
+        font-size: 14px;
+        font-weight: 400;
+        font-family: $font;
+      }
+
+      .dietaryList {
+        label {
+          display: $ib;
+          background-color: $base-green-light;
+          border: 1px solid $theme;
+          font-weight: 500;
+          word-break: break-word;
+          @include fontsize(12);
+          @include padding(10 20);
+          @include pos(r, null);
+          @include margin(0 10 10 0);
+        }
+      }
+
+      .dietaryForm {
+        ul {
+          @include display-flex;
+          @include margin(0 -10);
+          @include flex-wrap(wrap);
+
+          & > li {
+            @include flex(0 0 50%);
+            @include padding(5 10);
+            max-width: 50%;
+
+            .ch-checkbox {
+              margin: 0;
+            }
+
+            &.lastList {
+              @include flex(0 0 100%);
+              max-width: 100%;
+            }
+          }
+        }
+      }
+    }
+
+    &orderList {
+      .orderImage {
+        @include square(55px);
+        @include radius(3px);
+        display: $b;
+        overflow: hidden;
+
+        & > img {
+          min-height: 55px;
+          object-fit: cover;
+        }
+      }
+
+      h3 {
+        @include fontsize(15);
+        font-weight: 600;
+      }
+
+      .portions {
+        .button {
+          height: 28px;
+          line-height: 26px;
+          font-weight: 600;
+          min-width: 64px;
+          @include fontsize(12);
+          @include padding(0 10);
+          @include radius(3px);
+
+          &.active {
+            background-color: $theme;
+            border-color: $theme;
+            color: $white;
+          }
+        }
+      }
+
+      .removeButton {
+        @include fontsize(20);
+        display: $ib;
+        line-height: 1;
+        color: $base-orange;
+      }
+    }
+
+    &listItem {
+      @include display-grid;
+      @include pos(r, null);
+      @include margin-bottom(30);
+
+      &.gridList {
+        @include grid-template-columns(auto 1fr auto auto);
+        @include align-items(center);
+        grid-gap: 5px 15px;
+        gap: 5px 15px;
+
+        .gridImage {
+          @include grid-row(1, 3);
+          @include align-self(flex-start);
+        }
+
+        .gridTitle {
+          @include grid-row(1, 2);
+          @include grid-column(2, 3);
+        }
+
+        .gridPortion,
+        .gridPrice {
+          // .gridAction
+          @include grid-row(1, 3);
+        }
+
+        // .gridPortion{
+        //   min-width: 120px;
+        // }
+
+        .gridAction {
+          // @include pos(ab, -8px 0 null null);
+          @include grid-row(1, 3);
+          @include grid-column(4, 5);
+        }
+
+        .gridPrice {
+          min-width: 130px;
+          text-align: right;
+        }
+
+        .gridForm {
+          @include grid-column(2, 3);
+        }
+      }
+
+      &.gridListMob {
+        @include grid-template-columns(auto 1fr auto);
+        grid-gap: 5px 10px;
+        gap: 5px 10px;
+
+        .gridImage {
+          @include grid-row(1, 3);
+        }
+
+        .gridPortion {
+          @include grid-column(2, 3);
+        }
+
+        .gridAction {
+          @include grid-row(1, 2);
+          @include grid-column(3, 4);
+        }
+
+        .gridForm {
+          @include grid-column(1, 4);
+        }
+      }
+    }
+
+    &priceWrap {
+      .totalBilling {
+        border-top: 2px solid $theme;
+      }
+
+      .cardDetails {
+        width: 41%;
+        text-align: right;
+        margin-left: auto;
+
+        @include media('<=992px') {
+          width: 100%;
+        }
+      }
+    }
+
+    &menusWrap {
+      @include pos(r, null);
+
+      &--Modal {
+        @include pos(f, null 0 0);
+        @include experimental-value(height, calc(100% - 90px));
+        @include radius(15px 15px 0 0);
+        @include padding(20 15);
+        overflow-x: hidden;
+        overflow-y: auto;
+        background-color: $white;
+        width: 100%;
+        z-index: 200;
+      }
+    }
+  }
+
+  .noteText {
+    @include fontsize(12);
+    color: $base-orange;
+  }
+
+  .modalOverlay {
+    @include pos(f, 0);
+    @include square(100%);
+    z-index: 199;
+    background-color: rgba($black, 0.5);
+  }
+
+  .color-orange {
+    color: $base-orange;
+  }
+}
+
+.portionInput {
+  min-width: 85px;
+  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .input-box {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  &.form-control-input {
+    .form-control {
+      /*background-image: url('#{$url}icons/icon-user.png');
+      background-position: left 8px;
+      background-repeat: no-repeat, no-repeat;
+      background-size: 12px;
+      border: 1px solid #cecece;
+      height: 26px;
+      width: 60px;
+      font-size: 12px;
+      padding-left: 24px;
+
+      @include radius(8px);
+
+      @include padding-right(25);*/
+      background-image: url('/assets/images/icons/avatar.svg');
+      background-position: 8px center;
+      background-repeat: no-repeat;
+      background-size: 18px;
+      background-color: $theme-tint-grey;
+      border: none;
+      height: 30px;
+      width: 90px;
+      font-weight: 600;
+      text-indent: 30px;
+      line-height: 1;
+      font-size: 14px;
+      padding: 10px 8px;
+
+      @include radius(30px);
+      @include padding-right(20);
+
+      option {
+        font-weight: 600;
+      }
+
+      &.edit-mode {
+        width: 150px;
+        background-position: 8px center;
+        background-repeat: no-repeat;
+        background-color: white;
+        background-size: 18px;
+        border: 1px solid #ab4d21;
+        height: 30px;
+        font-size: 14px;
+        padding: 5px 8px;
+
+        @include radius(8px);
+
+        @include padding-right(25);
+      }
+    }
+
+    .edit-control {
+      position: relative;
+      left: -30px;
+    }
+  }
+}
+
+// MOBILE SCSS
+.editOrderModalMobile {
+  .editOrderModal__price {
+    @include fontsize(12);
+    text-align: right;
+    color: $base-orange;
+
+  }
+
+  .editOrderModal__orderList {
+    .orderImage {
+      @include square(45px);
+
+      & > img {
+        min-height: 45px;
+      }
+    }
+
+    h3 {
+      @include fontsize(12);
+    }
+
+    .portions {
+      .button {
+        height: 22px;
+        line-height: 20px;
+        min-width: 55px;
+        @include fontsize(11);
+        @include padding(0 5);
+      }
+    }
+
+    .removeButton {
+      @include fontsize(14);
+    }
+
+    .editOrderModal__floatingLabel {
+      @include padding-left(20);
+    }
+  }
+}
+
+.color-brown {
+  color: brown;
+}
+
+.fixedheight {
+  // max-height: calc(100vh - 442px);
+  // min-height: calc(100vh - 377px);
+  // overflow: auto;
+}
+
+.editOrderModal__body {
+  .combofloatinglabel {
+    margin-left: 45px;
+  }
+
+  .itemPortion {
+    @include padding(10 8);
+    background-color: $theme-tint-grey;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-right: 25px;
+  }
+
+  .avataar_img {
+    vertical-align: bottom;
+  }
+}
+
+.editOrderModal__footer {
+  .editOrderModal__sections {
+    background-color: white;
+  }
+
+  .editOrderModal__price,
+  h6 {
+    color: $theme-dark-grey;
+    font-size: 15px;
+  }
+
+  .changedCartPrice{
+    text-decoration: line-through;
+    color: #6c8aab;
+  }
+  .addCartLink {
+    color: $theme-dark-grey;
+    font-size: 16px;
+  }
+}
+
+.personselect {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.middot {
+  @include square(5px);
+  @include radius(50%);
+  background-color: $theme-light-grey;
+}
+
+.priceTipBlock {
+  ._changeTipButton {
+    font-size: 12px;
+    margin-right: 7px;
+    color: $base-orange;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .deleteTip {
+    border: 1px solid $theme-light-grey;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include square(22px);
+
+    &:hover {
+      border-color: $base-orange;
+    }
+
+    img {
+      width: 15px;
+    }
+  }
+
+  .tipWrap {
+    .tipBox {
+      @include pos(r, null);
+      display: inline-block;
+      cursor: pointer;
+      margin-top: 5px;
+      margin-bottom: 5px;
+
+      &:not(:last-child) {
+        margin-right: 10px;
+      }
+
+      & > input[type='radio'],
+      & > input[type='checkbox'] {
+        @include pos(ab, null);
+        @include opacity(0);
+
+        &:checked {
+          & + span,
+          & ~ span {
+            background-color: $theme-tint-fawn;
+            border-color: $base-orange;
+            color: $base-orange;
+            font-weight: 600;
+          }
+        }
+      }
+
+      & > span {
+        display: block;
+        min-width: 50px;
+        background-color: $white;
+        border: 1px solid $theme-light-grey;
+        font-weight: 600;
+        text-align: center;
+        @include fontsize(12);
+        @include radius(4px);
+        @include padding(3);
+        line-height: 14px;
+      }
+
+      & > .form-control {
+        @include fontsize(12);
+        @include radius(4px);
+        @include padding(3);
+        width: 50px;
+        background-color: $white;
+        border: 1px solid $theme-light-grey;
+        text-align: center;
+        font-weight: 600;
+        height: 22px;
+
+        &:focus,
+        &.active {
+          border-color: $base-orange;
+          background-color: $theme-tint-fawn;
+          color: $base-orange;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .editTipModal {
+    &.modal-dialog {
+      max-width: 560px;
+
+      .modal-content {
+        @include radius(12px);
+      }
+    }
+
+    .modal-body {
+      @include padding(40 20);
+
+      .closeButton {
+        height: 32px;
+        width: 32px;
+        @include fontsize(12);
+        @include pos(ab, 10px 10px null null);
+        text-align: center;
+        line-height: 34px;
+        background-color: $theme-tint-grey;
+
+        &:hover {
+          background-color: $base-orange;
+          color: $white;
+        }
+      }
+
+      h2 {
+        @include fontsize(22);
+        font-weight: 700;
+      }
+
+      p {
+        color: $theme-grey;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .tipWrap {
+        .tipBox {
+          @include pos(r, null);
+          display: inline-block;
+          cursor: pointer;
+          @include margin-top(10);
+
+          &:not(:last-child) {
+            @include margin-right(10);
+          }
+
+          & > input[type='radio'],
+          & > input[type='checkbox'] {
+            @include pos(ab, null);
+            @include opacity(0);
+
+            &:checked {
+              & + span,
+              & ~ span {
+                background-color: $theme-tint-fawn;
+                border-color: $base-orange;
+                color: $base-orange;
+                font-weight: 600;
+              }
+            }
+          }
+
+          & > span {
+            display: block;
+            min-width: 85px;
+            background-color: $white;
+            border: 1px solid $theme-light-grey;
+            font-weight: 500;
+            text-align: center;
+            @include fontsize(14);
+            @include radius(8px);
+            @include padding(10);
+
+            @include media('<=767px') {
+              min-width: 70px;
+            }
+          }
+
+          & > .form-control {
+            @include fontsize(14);
+            @include radius(8px);
+            @include padding(10 5);
+            width: 85px;
+            background-color: $white;
+            border: 1px solid $theme-light-grey;
+            text-align: center;
+            font-weight: 600;
+
+            &:focus,
+            &.active {
+              border-color: $base-orange;
+              background-color: $theme-tint-fawn;
+              color: $base-orange;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+h6 {
+  .promo {
+    @include padding(5);
+    @include radius(4px);
+    line-height: 1;
+    font-size: 10px;
+    color: $base-orange;
+    background-color: $theme-tint-fawn;
+  }
+}

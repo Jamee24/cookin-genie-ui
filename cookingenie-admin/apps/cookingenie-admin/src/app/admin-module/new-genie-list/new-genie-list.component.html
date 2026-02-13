@@ -1,0 +1,47 @@
+<div class="admin_body">
+  <div class="ag_filterBlock">
+    <div class="ag_allOrders">
+      <h2 class="admin_head">New Genie List</h2>
+      <p *ngIf="genieList?.length > 0">{{ genieList?.length }} Genie Found</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12">
+      <div class="shadow-sm rounded-sm newGlist p-1">
+        <table class="newGenieListTbl">
+          <thead>
+            <tr>
+              <th></th>
+
+              <th>Name</th>
+              <th>Address</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Action</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of genieList">
+              <td><img [src]="item.imageUrl" alt="" class="gla_img" /></td>
+              <td>{{ item.name.fullName }}</td>
+              <td>{{ item.address | address }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.phoneNo | mask : '(000) 000-0000' }}</td>
+              <td>
+                <button (click)="approve(item.id)" class="a_reject">
+                  Approve
+                </button>
+              </td>
+              <td>
+                <button (click)="deny(item.id)" class="a_approve">
+                  Rejected
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

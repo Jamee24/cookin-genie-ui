@@ -1,0 +1,357 @@
+@import './base';
+
+.gProfileMenuWrapper {
+  .cardBlk {
+    border: 1px solid darken($theme-light-grey, 5%);
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    min-height: 100%;
+    @include align-items(flex-start);
+
+    @media only screen and (max-width: 767px) {
+      align-items: center;
+      padding: 10px;
+    }
+
+    .billingBlock {
+      border: 1px solid $theme-grey;
+      background-color: $white;
+      @include radius(12px);
+      @include padding(15);
+      @include margin-bottom(20);
+
+      & > h6 {
+        @include media('<=1100px') {
+          @include fontsize(13);
+        }
+      }
+
+      .card {
+        border-color: $theme-grey;
+        background-color: $theme-grey;
+        @include radius(12px);
+
+        .card-body {
+          @include padding(20);
+
+          @include media('<=1199px') {
+            @include padding(15 10);
+          }
+
+          .cardInfo {
+            .cardImage {
+              @include flex(0 0 55px);
+              max-width: 55px;
+
+              @include media('<=1100px') {
+                @include flex(0 0 45px);
+                max-width: 45px;
+              }
+            }
+
+            h5 {
+              @include fontsize(18);
+            }
+          }
+
+          p {
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+          }
+
+          .status {
+            @include padding(5 7);
+            @include radius(4px);
+            background-color: #00a460;
+            color: $white;
+            line-height: 1;
+          }
+        }
+      }
+
+      .action {
+        .col {
+          &:first-child {
+            border-right: 1px solid $theme-grey;
+          }
+        }
+
+        a {
+          font-weight: 600;
+
+          &:hover {
+            color: #83212a;
+          }
+        }
+      }
+
+      .addNewButton {
+        text-align: center;
+        font-weight: 600;
+        border: 1px solid $theme-grey;
+        background-color: $theme-grey;
+        width: 100%;
+        min-height: 180px;
+        @include padding(15);
+        @include display-flex;
+        @include align-items(center);
+        @include justify-content(center);
+        @include radius(12px);
+      }
+    }
+
+    ._cardImg {
+      max-width: 50px;
+      width: 100%;
+      margin-right: 15px;
+
+      @media only screen and (max-width: 767px) {
+        margin-right: 10px;
+      }
+
+      @media only screen and (max-width: 350px) {
+        max-width: 30px;
+        max-height: 22px;
+      }
+    }
+
+    ._content {
+      flex: 1;
+
+      @media only screen and (max-width: 767px) {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+
+      p {
+        font-size: 16px;
+        color: var(--dark-grey-blue);
+
+        @media only screen and (max-width: 767px) {
+          font-size: 14px;
+        }
+      }
+
+      ._cardExp {
+        font-size: 14px;
+        color: #9db4ce;
+        text-transform: uppercase;
+
+        @media only screen and (max-width: 767px) {
+          font-size: 12px;
+        }
+      }
+
+      ._deleteBtn {
+        font-weight: 500;
+        font-size: 16px;
+        color: $theme-danger;
+        display: inline-block;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  &__ {
+    &pageSearch {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &pageFilter {
+      display: $ib;
+      @include pos(r, null);
+
+      & > a {
+        display: $b;
+        border: 1px solid darken($white, 20%);
+        line-height: 44px;
+        background-color: $white;
+        @include padding(0 10);
+        @include radius(5px);
+      }
+    }
+
+    &cardItemBox {
+      border: 1px solid $theme-grey;
+      background-color: $white;
+      cursor: pointer;
+      @include padding(8 8);
+      @include radius(5px);
+
+      .imgBlock {
+        width: 26px;
+        @include flex(0 0 26px);
+      }
+
+      p {
+        @include fontsize(15);
+        color: $theme;
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+
+    &tableWrap {
+      .table {
+        tr {
+          &.active {
+            background-color: #f9f9f9;
+          }
+
+          td {
+            word-break: break-word;
+            @include fontsize(12);
+          }
+        }
+      }
+
+      ._category {
+        color: $base-orange;
+      }
+
+      .tags {
+        @include display-flex;
+        @include align-items(center);
+        @include flex-wrap(wrap);
+        gap: 7px;
+        min-width: 130px;
+
+        & > span {
+          width: 24px;
+        }
+      }
+
+      .status {
+        color: $base-orange;
+
+        &.active {
+          color: $theme-success;
+        }
+      }
+
+      .actionsButtons {
+        gap: 5px;
+      }
+
+      .itemOtherInfo {
+        label {
+          @include fontsize(13);
+          font-weight: 600;
+        }
+
+        p {
+          @include fontsize(12);
+        }
+      }
+    }
+  }
+}
+
+.geniePayment {
+  @include pos(r, null);
+  font-family: $fontSpaceGrotesk;
+
+  &__ {
+    &title {
+      font-size: 22px;
+      font-weight: 500;
+      font-family: $fontSpaceGrotesk;
+      @include margin-bottom(20);
+    }
+
+    &card {
+      @include pos(r, null);
+      @include padding(20 25);
+      @include radius(8px);
+      min-height: 100%;
+      border: 1px solid $theme-platinum;
+
+      .ccBlock {
+        @include pos(r, null);
+        display: block;
+
+        input[type='radio'] {
+          @include pos(ab, null);
+          @include opacity(0);
+
+          &:checked {
+            & ~ span,
+            & + span {
+              background-color: lighten($base-green, 58.5%);
+              border-color: lighten($base-green, 58.5%);
+
+              &:before {
+                background-color: $theme;
+                border-color: $theme;
+              }
+            }
+          }
+        }
+
+        & > span {
+          display: block;
+          border: 1px solid $theme-platinum;
+          background-color: $white;
+          cursor: pointer;
+          @include padding(15 35 15 50);
+          @include radius(8px);
+
+          @include media('<=1599px') {
+            @include padding(15 35 15 40);
+          }
+
+          & > img {
+            @include pos(ab, 0 null 0 15px);
+            margin: auto auto;
+
+            @include media('<=1599px') {
+              left: 7px;
+            }
+          }
+
+          &:after,
+          &:before {
+            content: '';
+            @include pos(ab, 0 15px 0 null);
+            margin: auto auto;
+
+            @include media('<=1599px') {
+              right: 10px;
+            }
+          }
+
+          &:before {
+            @include square(16px);
+            @include radius(5px);
+            border: 1px solid $theme-platinum;
+          }
+
+          &:after {
+            border-left: 2px solid $white;
+            border-bottom: 2px solid $white;
+            height: 5px;
+            width: 10px;
+            @include transform(rotate(-45deg) translate(0px, -4px));
+          }
+        }
+      }
+    }
+  }
+}

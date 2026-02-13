@@ -1,0 +1,11 @@
+.userManagementWrapper{
+  // @apply tw-m-h-[calc(100vh-415px)];
+  // @apply tw-overflow-hidden;
+  .userNavigation{
+    @apply lg:tw-basis-64 xl:tw-basis-80 2xl:tw-basis-[355px] tw-grow-0 tw-shrink-0;
+  }
+  .userOutletSection{
+    @apply tw-flex-1 tw-w-full tw-transition-all;
+    @apply lg:tw-max-w-[calc(100%-320px)] xl:tw-max-w-[calc(100%-350px)] 2xl:tw-max-w-[calc(100%-388px)] 
+  }
+}

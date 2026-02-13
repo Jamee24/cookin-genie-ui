@@ -1,0 +1,492 @@
+<section class="profile">
+  <!-- {{GenieTabId}} === {{genieManageTab}} -->
+  <div class="row gutters-10">
+    <div class="col-12">
+      <ng-container *ngIf="!showSkeletonLoader">
+        <div class="profile__card">
+          <div class="profile__card--infoTopBlock">
+            <div class="row gutters-10 align-items-center">
+              <div class="col">
+                <div class="profile__metaBlock">
+                  <div class="profile__userImage">
+                    <span class="initials">
+                      <ng-container *ngIf="genieData?.filePath ; else initialsBlock">
+                        <img
+                          [src]="genieData?.filePath"
+                          [alt]="genieData?.genieUserDetailModel?.fullName"
+                          class="img-fluid d-block"
+                          id="genie_img"
+                        />
+                      </ng-container>
+
+                      <ng-template #initialsBlock>
+                       {{getInitials(genieData?.genieUserDetailModel?.fullName)}}
+                      </ng-template>
+
+                    </span>
+                    <ng-container *ngIf="GenieTabId == 4">
+                      <label
+                        class="status mb-0"
+                        [ngClass]="{ active: genieData?.isActive }"
+                        [tooltip]="genieData?.isActive ? 'Online' : 'Offline'"
+                        id="genie_status"
+                        >&nbsp;</label
+                      >
+                    </ng-container>
+                    <ng-container
+                      *ngIf="GenieTabId == 4 && genieData?.isEvaluated"
+                    >
+                      <label
+                        class="status mb-0"
+                        [ngClass]="{ evaluated: genieData?.isEvaluated }"
+                        [tooltip]="'Evaluation'"
+                        id="genie_evaluation"
+                        >&nbsp;</label
+                      >
+                    </ng-container>
+                  </div>
+                  <div class="profile__metaBlockContent">
+                    <div class="row gutters-5 align-items-center">
+                      <div class="col-auto">
+                        <h2 class="profile__name text-capitalize mb-1" id="genie_name">
+                          {{ genieData?.genieUserDetailModel?.fullName }}
+                        </h2>
+                      </div>
+                      <div class="col-auto" *ngIf="GenieTabId == 2">
+                        <label
+                          class="mb-1 profile__badge profile__badge--success"
+                          *ngIf="
+                            genieData?.interviewStepStatus == 1 &&
+                            profileStatus.interviewStatus != 1
+                          "
+                          id="genie_interview_scheduled"
+                          >Interview scheduled</label
+                        >
+                        <label
+                          class="mb-1 profile__badge profile__badge--error"
+                          *ngIf="genieData?.interviewStepStatus != 1" id="genie_notInterview_scheduled"
+                          >Interview not scheduled</label
+                        >
+                      </div>
+                    </div>
+                    <div class="row gutters-5">
+                      <div class="col-auto">
+                        <p class="mb-1 d-flex align-items-center">
+                          <em class="icon-phone-o me-2"></em>
+                          <span id="genie_phone_no">{{
+                            genieData?.genieUserDetailModel?.phoneNumber
+                              | mask : '(000) 000-0000'
+                          }}</span>
+                        </p>
+                      </div>
+                      <div class="col-auto">
+                        <p class="mb-1 d-flex align-items-center">
+                          <em class="icon-message me-2"></em>
+                          <span id="genie_email">{{
+                            genieData?.genieUserDetailModel?.email
+                          }}</span>
+                        </p>
+                      </div>
+                    </div>
+                    <!-- <div class="profile__rating d-flex flex-wrap align-items-center justify-content-center mb-1" *ngIf="hasActiveGenie">
+                    <span class="me-2">
+                      {{genieData?.rating ? genieData?.rating : 0}}<em class="icon-star-fill ms-1 fontsize-11"></em>
+                    </span>
+                    <span class="tReviews">({{genieData?.reviewCount != null ? genieData?.reviewCount : 0}} Reviews)</span>
+                  </div> -->
+                    <div class="profile__agreementFlag fontsize-12">
+                      <label
+                        class="mb-0 d-flex align-items-center text-danger"
+                        *ngIf="genieData?.agreementPath == null"
+                      >
+                        <em class="material-icons me-1 fontsize-18">flag</em>
+                        <span>Agreement not signed.</span>
+                      </label>
+                      <label
+                        class="mb-0 d-flex align-items-center text-success"
+                        *ngIf="genieData?.agreementPath != null"
+                      >
+                        <em class="material-icons me-1 fontsize-18">flag</em>
+                        <span>Agreement signed. </span>
+                        <a
+                          href="javascript:void(0);"
+                          [tooltip]="'Download Agreement'"
+                          (click)="downloadAgreement(genieData)"
+                          id="download_agreement"
+                        >
+                          <em class="material-icons ms-1 fontsize-18 p-t2"
+                            >download</em
+                          >
+                        </a>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-auto">
+                <div class="row gutters-5 align-items-center">
+                  <ng-container *ngIf="GenieTabId == 2 && genieData?.statusId">
+                    <div class="col-auto">
+                      <label
+                        class="profile__badge profile__badge--lg mb-0"
+                        *ngIf="profileStatus?.interviewStatus == 1"
+                      >
+                        Interview Pass
+                      </label>
+                      <!-- <label class="profile__badge profile__badge--error profile__badge--lg mb-0" *ngIf="genieData?.interviewStepStatus == 0">
+        Interview not scheduled
+      </label> -->
+                      <div
+                        class="profile__selectBox"
+                        *ngIf="profileStatus?.interviewStatus != 1"
+                      >
+                        <select
+                          class="form-select form-control-select"
+                          [(ngModel)]="profileInterviewStatus"
+                          (change)="
+                            onChangeInterviewStatus($event.target.value)
+                          "
+                          id="genie_interviewStatus"
+                        >
+                          <option [value]="null" hidden selected>
+                            Interview status
+                          </option>
+                          <option [value]="1">Pass</option>
+                          <option [value]="2">Fail</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-auto">
+                      <label
+                        class="profile__badge profile__badge--lg mb-0"
+                        *ngIf="profileStatus?.backgroundVerified == 2"
+                      >
+                        Background Verified
+                      </label>
+                      <div
+                        class="profile__selectBox"
+                        *ngIf="profileStatus?.backgroundVerified != 2"
+                      >
+                        <select
+                          class="form-select form-control-select"
+                          [(ngModel)]="profileBackgroundStatus"
+                          (change)="
+                            onChangeBackgroundStatus($event.target.value)
+                          "
+                          id="genie_backgroundStatus"
+                        >
+                          <option [value]="null" hidden selected>
+                            Background verification
+                          </option>
+                          <option [value]="1">Verified</option>
+                          <option [value]="2">Not Verified</option>
+                        </select>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-container *ngIf="GenieTabId == 4 && genieData?.statusId">
+                    <div class="col-auto">
+                      <button
+                        type="button"
+                        class="button button-theme button-border button-min-130 px-2 fw600"
+                        (click)="
+                          editProfile(genieData?.statusId, genieData?.genieId)
+                        "
+                        id="edit_profile"
+                      >
+                        Edit Profile
+                      </button>
+                    </div>
+                    <!-- <div class="col-auto">
+      <button type="button" class="button button-theme button-border button-min-130 px-2 fw600">Create order</button>
+    </div> -->
+                  </ng-container>
+                  <div
+                    class="col-auto"
+                    *ngIf="GenieTabId == 2 && genieData?.statusId"
+                  >
+                    <div
+                      class="profile__dropdown position-relative"
+                      dropdown
+                      placement="bottom right"
+                    >
+                      <a
+                        href="javascript:void(0);"
+                        dropdownToggle
+                        (click)="(false)"
+                        id="status_options"
+                      >
+                        <em class="icon-ellipsis-v-2"></em>
+                      </a>
+                      <ul
+                        *dropdownMenu
+                        class="dropdown-menu dropdown-menu-right"
+                      >
+                        <ng-container *ngIf="GenieTabId == 2">
+                          <li>
+                            <a
+                              class="dropdown-item"
+                              href="javascript:void(0);"
+                              (click)="
+                                editProfile(
+                                  genieData?.statusId,
+                                  genieData?.genieId
+                                )
+                              "
+                              id="edit_genie"
+                              >Edit genie</a
+                            >
+                          </li>
+                          <li>
+                            <a
+                              class="dropdown-item"
+                              href="javascript:void(0);"
+                              (click)="openNotifyGenieModal('notify')"
+                              id="notify_genie"
+                              >Notify genie</a
+                            >
+                          </li>
+                        </ng-container>
+                        <!--<ng-container *ngIf="GenieTabId == 3">
+                        <li>
+                          <a class="dropdown-item" href="javascript:void(0);">Send to review</a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="javascript:void(0);">Send to active</a>
+                        </li>
+                      </ng-container>-->
+                      </ul>
+                    </div>
+                  </div>
+                  <!-- <div
+                    class="col-auto"
+                    *ngIf="
+                      GenieTabId == 4 && !isGenieFailed && !genieData?.statusId
+                    "
+                  >
+                    <button
+                      type="button"
+                      class="button button-theme button-rounded fw600"
+                      (click)="openSendToActiveConfirmationModal()"
+                    >
+                      Send To Active
+                    </button>
+                  </div>
+                  <div
+                    class="col-auto"
+                    *ngIf="
+                      GenieTabId == 2 && !isGenieFailed && !genieData?.statusId
+                    "
+                  >
+                    <button
+                      type="button"
+                      class="button button-theme button-rounded fw600"
+                      (click)="openSendToReviewConfirmationModal()"
+                    >
+                      Send To Be Reviewed
+                    </button>
+                  </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="profile__card--infoBottomBlock">
+            <div class="row gutters-10">
+              <div class="col">
+                <div class="mb-3">
+                  <div class="mb-3">
+                    <h6 class="fontsize-13 fw400 color-999">Date of Birth</h6>
+                    <p class="" id="genie_dob">
+                      {{
+                        genieData?.dateOfBirth != null
+                          ? (genieData?.dateOfBirth | date : 'mediumDate')
+                          : 'N/A'
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="mb-3">
+                  <h6 class="fontsize-13 fw400 color-999">Service area</h6>
+                  <p class="" id="genie_service_area">{{ genieData?.serviceArea }} Miles</p>
+                </div>
+              </div>
+              <div class="col">
+                <div class="mb-3">
+                  <h6 class="fontsize-13 fw400 color-999">Service Style</h6>
+                  <p class="" id="genie_service_type">{{ genieData?.serviceTypes }}</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="mb-3">
+                  <h6 class="fontsize-13 fw400 color-999" >Address</h6>
+                  <p
+                  id="genie_address"
+                    class=""
+                    *ngIf="
+                      genieData?.genieUserDetailModel?.addressId !== guidEmtpy
+                    "
+                  >
+                    {{ genieData?.genieUserDetailModel | address }}
+                  </p>
+                  <p
+                    class=""
+                    *ngIf="
+                      genieData?.genieUserDetailModel?.addressId === guidEmtpy
+                    "
+                  >
+                    N/A
+                  </p>
+                </div>
+              </div>
+              <div class="col-12">
+                <h6 class="fontsize-13 fw400 color-999">About Genie</h6>
+                <ng-container *ngIf="genieData?.story != null">
+                  <p
+                    class="mb-0 fontsize-13 fw500"
+                    *ngIf="genieData?.story.length > 200"
+                    id="about_genie"
+                  >
+                    {{ genieData?.story | slice : 0 : sliceLimit
+                    }}<a
+                      href="javascript:void(0);"
+                      class="color-orange"
+                      (click)="viewFullStory()"
+                      id="about_view_more"
+                    >
+                      {{ sliceLimit > 200 ? ' View Less' : '... View More' }}
+                    </a>
+                  </p>
+                  <p
+                    class="mb-0 fontsize-13 fw500"
+                    *ngIf="genieData?.story.length <= 200"
+                  >
+                    {{ genieData?.story }}
+                  </p>
+                </ng-container>
+                <ng-container *ngIf="genieData?.story == null">
+                  <p class="mb-0 fontsize-13 fw500">N/A</p>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="showSkeletonLoader">
+        <div class="profile__card">
+          <div class="row">
+            <div class="col-auto">
+              <app-skeleton-loader
+                [height]="'60px'"
+                [width]="'60px'"
+                [radius]="'50%'"
+              ></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader
+                [width]="'150px'"
+                [height]="'20px'"
+              ></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader
+                [width]="'300px'"
+                [height]="'10px'"
+              ></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader
+                [width]="'100px'"
+                [height]="'10px'"
+              ></app-skeleton-loader>
+            </div>
+            <div class="col-auto">
+              <app-skeleton-loader [width]="'100px'"></app-skeleton-loader>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <app-skeleton-loader
+                [width]="'100px'"
+                [height]="'15px'"
+              ></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'200px'"></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader
+                [width]="'100px'"
+                [height]="'15px'"
+              ></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'200px'"></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader
+                [width]="'100px'"
+                [height]="'15px'"
+              ></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'200px'"></app-skeleton-loader>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <!-- <div class="col-12" *ngIf="hasActiveGenie" [ngClass]="hasActiveGenie ? 'col-lg-3' : ''">
+      <div class="profile__card d-flex flex-column px-4">
+        <div class="flex-fill">
+          <div class="row gutters-5 mb-3">
+            <div class="col">
+              <h2 class="cardHeading mb-0">Intro gallery</h2>
+            </div>
+            <div class="col-auto">
+              <a href="javascript:void(0);" class="edit-button-icon" (click)="openAddGenieInfoVideo();">
+                <em class="icon-edit-icon d-block"></em>
+              </a>
+            </div>
+          </div>
+          <div class="row gutters-3">
+            <div class="col-12">
+              <h6 class="profile__mdTitle">Intro Videos</h6>
+              <div class="profile__gallaryVideos">
+                <ng-container *ngFor="let item of genieIntroVideoData | slice:0:2;">
+                  <div class="profile__gallaryVideoItem">
+                    <iframe width="560" height="315" [src]="item.iframeEmbedLink" frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="" allowfullscreen></iframe>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="coverVideoButton pt-3 text-center">
+          <button type="button" class="button button-theme button-sm" (click)="openGenieCoverImage()">Genie Cover Image</button>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasEditProfileVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasEditProfileVisible }"
+>
+  <div class="asideLayoutWrap p-0" [ngClass]="asideLayoutClassName">
+    <ng-template #profileModalContainer> </ng-template>
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasInactiveProfileModalVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasInactiveProfileModalVisible }"
+>
+  <div class="asideLayoutWrap p-0">
+    <ng-template #InActiveModalContainer> </ng-template>
+  </div>
+</section>
+
+<ng-template #confirmationModalTemplateRef> </ng-template>

@@ -1,0 +1,95 @@
+.spinnerWrapper{
+  @apply tw-fixed tw-left-0 tw-top-0 tw-h-full tw-w-full tw-z-[1000] tw-bg-white tw-bg-opacity-70 tw-p-5 tw-flex tw-items-center tw-justify-center tw-backdrop-blur;
+}
+
+.ngxUILoaderTemplate {
+  @apply tw-relative tw-h-32 tw-w-32;
+  perspective: 200px;
+
+  img {
+    @apply tw-absolute tw-inset-0 tw-m-auto tw-w-20 tw-animate-[flip_2s_ease-in-out_infinite] tw-transition-all tw-duration-700;
+    // position: absolute;
+    // top: 0;
+    // left: 0;
+    // right: 0;
+    // bottom: 0;
+    // margin: auto auto;
+    // width: 70px;
+    // animation: flip 2s infinite;
+    transform-style: preserve-3d;
+    // transition: all 0.6s;
+  }
+
+  .loader-circle {
+    @apply tw-absolute tw-top-1/2 tw-left-1/2 tw-rounded-full tw-w-32 tw-h-32 -tw-ml-16 -tw-mt-16;
+    // position: absolute;
+    // left: 50%;
+    // top: 50%;
+    // width: 120px;
+    // height: 120px;
+    // border-radius: 50%;
+    // box-shadow: inset 0 0 0 3px rgba(#EF6125, 0.2);
+    // margin-left: -60px;
+    // margin-top: -60px;
+  }
+
+  .loader-line-mask {
+    @apply tw-absolute tw-left-1/2 tw-top-1/2 tw-w-16 tw-h-32 -tw-ml-16 -tw-mt-16 tw-overflow-hidden tw-origin-[64px_64px] tw-animate-[rotate_1.2s_linear_infinite];
+    // position: absolute;
+    // left: 50%;
+    // top: 50%;
+    // width: 60px;
+    // height: 120px;
+    // margin-left: -60px;
+    // margin-top: -60px;
+    // overflow: hidden;
+    // -webkit-transform-origin: 60px 60px;
+    // -moz-transform-origin: 60px 60px;
+    // -ms-transform-origin: 60px 60px;
+    // -o-transform-origin: 60px 60px;
+    // transform-origin: 60px 60px;
+    -webkit-mask-image: -webkit-linear-gradient(top, #000000, rgba(0, 0, 0, 0));
+    // -webkit-animation: rotate 1.2s infinite linear;
+    // -moz-animation: rotate 1.2s infinite linear;
+    // -o-animation: rotate 1.2s infinite linear;
+    // animation: rotate 1.2s infinite linear;
+  }
+
+  .loader-line-mask .loader-line {
+    @apply tw-w-32 tw-h-32 tw-rounded-full tw-shadow-[inset_0_0_0_4px_#EF6125];
+    // width: 120px;
+    // height: 120px;
+    // border-radius: 50%;
+    // box-shadow: inset 0 0 0 3px #EF6125;
+  }
+
+
+}
+
+ngx-spinner{
+  .loading-text{
+    top: 50% !important;
+    margin-top: 80px;
+  }
+}
+
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flip {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-360deg);
+  }
+}

@@ -1,0 +1,107 @@
+@import './base';
+
+.cuisineWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &heading {
+      @include fontsize(22);
+      font-weight: 700;
+      color: $theme;
+    }
+
+    &headingSub {
+      color: $base-orange;
+      font-weight: 600;
+      @include fontsize(18);
+    }
+
+    &searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+
+    &uploadFile {
+      display: $b;
+      // border: 2px dashed darken($white, 20%);
+      background-color: darken($white, 5%);
+      overflow: hidden;
+      cursor: pointer;
+      @include radius(10px);
+      @include pos(r, null);
+      @include padding(20 15);
+
+      &:before {
+        content: '';
+        border: 6px dashed darken($white, 20%);
+        @include radius(14px);
+        @include pos(ab, -4px);
+      }
+
+      input[type='file'] {
+        @include opacity(0);
+        @include pos(ab, null);
+        @include square(100%);
+      }
+
+      & > span {
+        display: $b;
+      }
+
+      h6 {
+        @include fontsize(18);
+        @include margin(30 0 0);
+        font-weight: 700;
+        color: $theme;
+      }
+
+      p {
+        @include fontsize(12);
+        font-style: italic;
+      }
+    }
+
+    &uploadFileOverlay {
+      @include pos(ab, 0);
+      @include display-flex;
+      @include align-items(center);
+      @include justify-content(center);
+      background-color: rgba($white, 0.4);
+      color: $theme;
+      z-index: 2;
+    }
+
+    &controlLabel {
+      font-weight: 500;
+    }
+
+    // &circle {
+    //   display: inline-block;
+    //   font-size: 1em;
+    //   width: 2em;
+    //   height: 2em;
+    //   line-height: 2em;
+    //   text-align: center;
+    //   border-radius: 50%;
+    //   background: #F6E8D1;
+    //   vertical-align: middle;
+    //   margin-right: 0.5em;
+    //   color: #707070;
+    // }
+  }
+}

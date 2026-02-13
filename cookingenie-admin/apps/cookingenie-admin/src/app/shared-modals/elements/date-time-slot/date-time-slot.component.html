@@ -1,0 +1,236 @@
+<section class="slotsWrapper" [ngClass]="{ slotsMobileWrapper: isMobileView }">
+  <ng-container *ngIf="!isDateTimeSlotUpdate">
+    <h6 class="mb-3 fw600">Selected Date & Time</h6>
+    <div class="row gutters-5 align-items-center">
+      <div class="col-12 col-md">
+        <div class="slotsWrapper__selection" id="order-schedule-date">
+          {{ data?.scheduleDate | date : 'EEE, d MMM' }} &nbsp;|&nbsp;
+          <!--<span>{{data?.fromTime | slice:0: data?.fromTime?.length-2}}<sub>{{data?.fromTime | slice:-2}}</sub></span>
+          <em class="icon-arrow-next mx-2"></em>-->
+          <span
+            >{{ data?.fromTime | slice : 0 : data?.fromTime?.length - 2
+            }}{{ data?.fromTime | slice : -2 }} -
+            {{ data?.toTime | slice : 0 : data?.toTime?.length - 2
+            }}{{ data?.toTime | slice : -2 }}</span
+          >
+        </div>
+      </div>
+      <!--<div class="col-12 col-md-auto" *ngIf="!isMobileView">
+        <a href="javascript:void(0);" class="slotsWrapper__changeSelectionLink my-3" (click)="toggleChangeSlot()">Change Date & Time</a>
+      </div>
+      <div class="col-12 text-center" *ngIf="isMobileView">
+        <button type="button" class="button button-grey-light button-sm fw600 mt-4" (click)="toggleChangeSlot()">
+          <em class="icon-plus-circle-o me-2 p-t2"></em> Change Date & Time
+        </button>
+      </div>-->
+    </div>
+  </ng-container>
+
+  <section
+    class="slotsWrapper__slotFormWrap"
+    [ngClass]="{ 'd-flex flex-column': isMobileView }"
+    *ngIf="isDateTimeSlotUpdate"
+    [@slideUp]
+    [@.disabled]="!isMobileView"
+  >
+    <div class="slotsWrapper__slotFormWrapHeader">
+      <h2 class="slotsWrapper__title mb-4 text-uppercase" *ngIf="isMobileView">
+        Change Slot
+      </h2>
+      <h6 class="mb-3 fw600">Select Cooking Date</h6>
+    </div>
+
+    <div class="slotsWrapper__slotFormWrapBody flex-fill">
+      <ng-container *ngIf="hideLoader">
+        <div class="slotsWrapper__sliderWrap">
+          <ngx-slick-carousel
+            class="slickNavVerticalMiddle slickListSpaceX-3"
+            [config]="slickDateConfig"
+            #slickModalDateSlotSlider="slick-carousel"
+          >
+            <ng-container *ngFor="let item of dateCollection; let i = index">
+              <div ngxSlickItem class="item text-center">
+                <label class="mb-0">
+                  <input
+                    type="radio"
+                    name="slotDate"
+                    (change)="
+                      handleDateChange(item, i); timePickerDropdown.show()
+                    "
+                    [checked]="selectedDate == item.date"
+                    id="slot_date_{{i}}"
+                  />
+                  <div class="labelItem">
+                    <p class="mb-2">{{ item.weekDayName }}</p>
+                    <h6 class="mb-0">
+                      <span>{{ item.month }}</span>
+                      <span> {{ item.day }} </span>
+                    </h6>
+                  </div>
+                </label>
+              </div>
+            </ng-container>
+          </ngx-slick-carousel>
+          <ng-container
+            *ngIf="
+              groupByWeekCollection.currentWeek.length > 0 ||
+                groupByWeekCollection.nextWeek.length > 0 ||
+                groupByWeekCollection.otherWeek.length > 0;
+              else noDataTemp
+            "
+          >
+            <ng-container
+              *ngIf="dateCollection.length == 0 && hasWeekActive === 1"
+            >
+              <p class="text-center text-danger mt-4 mb-1">
+                No slots are available in this week
+              </p>
+            </ng-container>
+            <ng-container
+              *ngIf="dateCollection.length == 0 && hasWeekActive === 2"
+            >
+              <p class="text-center text-danger mt-4 mb-1">
+                No slots are available in next week
+              </p>
+            </ng-container>
+            <ng-container
+              *ngIf="dateCollection.length == 0 && hasWeekActive === 3"
+            >
+              <p class="text-center text-danger mt-4 mb-1">
+                No slots are available in other week
+              </p>
+            </ng-container>
+          </ng-container>
+          <ng-template #noDataTemp>
+            <ng-container *ngIf="dateCollection.length == 0">
+              <p class="text-center text-danger mt-4 mb-1">
+                No slots are available
+              </p>
+            </ng-container>
+          </ng-template>
+        </div>
+
+        <div class="timePickerBlock mt-2">
+          <h6 class="mb-3 fw600">
+            What time would you like to start our genie cooking
+          </h6>
+          <div
+            class="btn-group position-relative w-100"
+            dropdown
+            #timePickerDropdown="bs-dropdown"
+            [insideClick]="true"
+          >
+            <button dropdownToggle type="button" class="toggleButton" id="slot_btn">
+              {{ selectedTimeSlot }} <em class="icon-angle-down"></em>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu">
+              <div class="timeGrid">
+                <div class="hoursBlock">
+                  <ng-container
+                    *ngFor="let item of scheduleTimeSlot; let i = index"
+                  >
+                    <label class="listItem">
+                      <input
+                        type="radio"
+                        name="hours"
+                        [value]="item.id"
+                        (change)="HourhandleChange($event.target.value)"
+                        [checked]="
+                          data?.scheduleDateSMSFormat == selectedDate &&
+                          data.selectedHour == item.value
+                        "
+                        id="hours_{{i}}"
+                      />
+                      <span>{{ item.id }}</span>
+                    </label>
+                  </ng-container>
+                </div>
+                <div class="minutesBlock" style="display: none">
+                  <ng-container
+                    *ngFor="let item of scheduleTimeSlotMin; let i = index"
+                  >
+                    <label class="listItem">
+                      <input
+                        type="radio"
+                        name="minutes"
+                        [value]="item.id"
+                        (change)="MinhandleChange($event.target.value)"
+                        [checked]="
+                          data?.scheduleDateSMSFormat == selectedDate &&
+                          data.selectedMin == item.label
+                        "
+                        id="minutes_{{i}}"
+                      />
+                      <span>{{ item.value }}</span>
+                    </label>
+                  </ng-container>
+                </div>
+              </div>
+              <div
+                class="d-flex justify-content-center py-2 px-3 applyButtonGroup"
+              >
+                <!--<button type="button" class="button button-theme button-xs fw600" (click)="toggleChangeSlot();timePickerDropdown.hide()">Cancel</button>&nbsp;&nbsp;-->
+                <button
+                  type="button"
+                  class="button button-theme button-xs fw600"
+                  (click)="updateDateTime(); timePickerDropdown.hide()"
+                  id="update_time"
+                >
+                  Apply
+                </button>
+              </div>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center moreSlotsButton pt-3" *ngIf="isMobileView">
+          <a href="javascript:void(0);" (click)="loadMoreSlots()" id="load_more_slots">
+            <span class="br">{{
+              sliceEndLimit == 4 ? 'More Slots' : 'Less Slots'
+            }}</span>
+            <em
+              class=""
+              [ngClass]="
+                sliceEndLimit == 4 ? 'icon-angle-down' : 'icon-angle-up'
+              "
+            ></em>
+          </a>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="!hideLoader">
+        <div class="row mb-5 gutters-3 align-items-center">
+          <div class="col" *ngFor="let item of [].constructor(7)">
+            <ngx-skeleton-loader
+              [theme]="{ width: '100%', height: '100px' }"
+            ></ngx-skeleton-loader>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!--<div class="slotsWrapper__slotFormWrapFooter">
+      <div class="row gutters-5 pt-3">
+        <div class="col-auto">
+          <ng-container *ngIf="!isMobileView">
+            <button type="button" class="button button-grey-light button-min-150 fw500 mt-0 mt-md-4" (click)="toggleChangeSlot()">Cancel</button>
+          </ng-container>
+          <ng-container *ngIf="isMobileView">
+            <button type="button" class="button button-base-grey button-pill button-circle fw600" (click)="toggleChangeSlot()">
+              <em class="icon-arrow-left p-t2"></em>
+            </button>
+          </ng-container>-->
+    <!-- <button type="button" class="button button-grey-light fw500 mt-0 mt-md-4" (click)="toggleChangeSlot()" [ngClass]="{'button-min-150': !isMobileView, 'button-pill': isMobileView}">Cancel</button> -->
+    <!--</div>
+        <div class="col col-md-auto">
+          <button type="button" class="button button-orange button-block fw500 mt-0 mt-md-4" [disabled]="isDisabled" (click)="updateDateTime()" [ngClass]="{'button-min-150': !isMobileView, 'button-pill': isMobileView}">Save Changes</button>
+        </div>
+      </div>
+    </div>-->
+  </section>
+  <span
+    class="formMobOverlay"
+    *ngIf="isDateTimeSlotUpdate && isMobileView"
+    [@slideUp]
+    >&nbsp;</span
+  >
+</section>

@@ -1,0 +1,5 @@
+@import './base';
+
+.enquiryWrapper {
+  @include pos(r, null);
+}

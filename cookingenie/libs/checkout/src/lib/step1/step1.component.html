@@ -1,0 +1,23 @@
+<cg-manage-address 
+  #manageAddress
+  [selectedAddressId]="addressId"
+  (emitSelectedAddress)="onAddressSelection($event.value)"
+>
+</cg-manage-address>
+
+<cg-dialog
+  [isOpen]="showAddressDialog"
+  size="md"
+  dialogTitle="Oops!"
+>
+  <p>Please select an address to proceed.</p>
+
+  <div class="tw-flex tw-gap-6" footer>
+    <button
+      cgButton="primary"
+      [block]="true"
+      (click)="setAddressDialog(false)">
+      Ok
+    </button>
+  </div>
+</cg-dialog>

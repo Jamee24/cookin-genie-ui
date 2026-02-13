@@ -1,0 +1,337 @@
+<div class="gProfileModal">
+  <div class="gProfileModal__header">
+    <div class="row">
+      <div class="col">
+        <h2>
+          <a
+            href="javascript:void(0);"
+            class="closeButton me-3"
+            (click)="closeComponent()"
+            id="close_dialog"
+          >
+            <em class="icon-x-mark p-t2"></em>
+          </a>
+          <span id="header_update_info">
+          Update Information </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="gProfileModal__body">
+    <form autocomplete="off" [formGroup]="dynamicForm">
+      <div class="form-group mb-4" formGroupName="name">
+        <label class="gProfileModal__label mb-1 fw500"
+          >First Name<sup class="text-danger">*</sup></label
+        >
+        <input
+          type="text"
+          class="form-control form-control-filled"
+          formControlName="firstName"
+          id="first_name"
+        />
+        <div
+          *ngIf="
+            (submitted ||
+              dynamicForm.get('name.firstName').touched ||
+              dynamicForm.get('name.firstName').dirty) &&
+            dynamicForm.get('name.firstName').errors
+          "
+          class="errorMsg text-danger"
+        >
+          <div
+            class="error_c"
+            *ngIf="dynamicForm.get('name.firstName').errors.required"
+          >
+            First Name is required
+          </div>
+        </div>
+      </div>
+      <div class="form-group mb-4" formGroupName="name">
+        <label class="gProfileModal__label mb-1 fw500">Last Name</label>
+        <input
+          type="text"
+          class="form-control form-control-filled"
+          formControlName="lastName"
+          id="last_name"
+        />
+      </div>
+      <div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500"
+          >Phone<sup class="text-danger">*</sup></label
+        >
+        <input
+          type="text"
+          class="form-control form-control-filled"
+          formControlName="phoneNumber"
+          mask="(000) 000-0000"
+          (blur)="onCheckPhoneUnique()"
+          id="phone_num"
+        />
+        <div *ngIf="isPhoneExist" class="errorMsg text-danger">
+          Phone number already exist.
+        </div>
+        <div *ngIf="isNumberVOIP" class="errorMsg text-danger">
+          VoIP number is not allowed.
+        </div>
+        <ng-container *ngIf="!isPhoneExist">
+          <div
+            *ngIf="
+              (submitted ||
+                dynamicForm.get('phoneNumber').touched ||
+                dynamicForm.get('phoneNumber').dirty) &&
+              dynamicForm.get('phoneNumber').errors
+            "
+            class="errorMsg text-danger"
+          >
+            <div
+              class="error_c"
+              *ngIf="dynamicForm.get('phoneNumber').errors.required"
+            >
+              Phone Number is required
+            </div>
+            <div
+              class="error_c"
+              *ngIf="dynamicForm.get('phoneNumber').errors.minlength"
+            >
+              Invalid Phone Number
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500">Email</label>
+        <input
+          type="text"
+          class="form-control form-control-filled"
+          formControlName="email"
+          (blur)="onCheckEmailExist()"
+          id="email"
+        />
+        <div *ngIf="isEmailExist" class="errorMsg text-danger">
+          Email already exist.
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col form-group mb-4">
+          <label class="gProfileModal__label mb-1 fw500">Date of birth</label>
+          <div class="datePickerBlock" id="bsDrpContainer1">
+            <input
+              type="text"
+              class="form-control"
+              name="dateOfBirthday"
+              placeholder="Select"
+              [maxDate]="today"
+              #dp1="bsDatepicker"
+              bsDatepicker
+              readonly
+              formControlName="dateOfBirthday"
+              [bsConfig]="config"
+              [container]="'#bsDrpContainer1'"
+              [readOnly]
+              id="date_of_birth"
+            />
+            <ng-container *ngIf="dynamicForm.get('dateOfBirthday')?.value">
+              <em class="icon-close _icon" (click)="clearDate(1)" id="clear_dob"></em>
+            </ng-container>
+            <span
+              class="_icon material-icons-outlined fontsize-18 cal_icon"
+              (click)="dp1.show()"
+              id="date_of_birth_calendar_icon"
+            >
+              calendar_month
+            </span>
+          </div>
+        </div>
+  
+        <div class="col form-group mb-4">
+          <label class="gProfileModal__label mb-1 fw500">Anniversary date</label>
+          <div class="datePickerBlock" id="bsDrpContainer2">
+            <input
+              type="text"
+              class="form-control"
+              name="anniversaryDate"
+              placeholder="Select"
+              [maxDate]="today"
+              #dp2="bsDatepicker"
+              bsDatepicker
+              readonly
+              formControlName="anniversaryDate"
+              [bsConfig]="config"
+              [container]="'#bsDrpContainer2'"
+              id="anniversary_date"
+                            
+            />
+            <ng-container *ngIf="dynamicForm.get('anniversaryDate')?.value">
+              <em class="icon-close _icon " (click)="clearDate(2)" id="clear_ad"></em>
+            </ng-container>
+            <span
+              class="_icon material-icons-outlined fontsize-18"
+              (click)="dp2.show()"
+              id="anniversary_date_calendar_icon"
+            >
+              calendar_month
+            </span>
+          </div>
+        </div>
+      </div>
+      
+
+      <div class="form-group mb-4">
+        <label class="ch-checkbox ch-checkbox-bordered mb-0 p-t2">
+          <input type="checkbox" formControlName="isHost" id="is_host"/>
+          <span class="pl30 fw500">Is this a host customer?</span>
+        </label>
+      </div>
+
+      <div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500"
+          >Dietary Restrictions</label
+        >
+        <div class="row mt-3">
+          <div class="col-auto">
+            <label class="ch-radio ch-radio-border">
+              <input
+                type="radio"
+                name="dietary"
+                [value]="true"
+                formControlName="dietary"
+                (change)="onChangeDietaryRestrictions()"
+                id="dietary_yes"
+              />
+              <span>Yes</span>
+            </label>
+          </div>
+          <div class="col-auto">
+            <label class="ch-radio ch-radio-border">
+              <input
+                type="radio"
+                name="dietary"
+                [value]="false"
+                formControlName="dietary"
+                (change)="onChangeDietaryRestrictions()"
+                id="dietary_no"
+              />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+        <ng-container *ngIf="f['dietary'].value">
+          <ul class="dietaryList" formArrayName="dietaries">
+            <ng-container
+              *ngFor="
+                let item of f['dietaries']['controls'];
+                let i = index;
+                let last = last
+              "
+            >
+              <li
+                class="py-2"
+                [formGroupName]="i"
+                [ngClass]="{ lastList: last }"
+              >
+                <label
+                  class="ch-checkbox ch-checkbox-bordered fw500 mb-0"
+                  [ngClass]="{
+                    'is-invalid':
+                      (submitted ||
+                        f['dietaries'].touched ||
+                        f['dietaries'].dirty) &&
+                      f['dietaries'].errors
+                  }"
+                >
+                  <input
+                    type="checkbox"
+                    name="dietary"
+                    formControlName="isSelected"
+                    (change)="onDietaryCheckboxChange(item.value, i)"
+                    id="dietary_{{i}}"
+                  />
+                  <span class="pl30">{{ item.value.name | titlecase }}</span>
+                </label>
+                <div
+                  class="mt-2"
+                  *ngIf="item.value.name == 'other' && item.value.isSelected"
+                >
+                  <textarea
+                    rows="4"
+                    class="form-control form-control-filled"
+                    placeholder="Please write down your dietary restrictions"
+                    maxlength="500"
+                    formControlName="otherDescription"
+                    id="other_Description"
+                  ></textarea>
+                  <div
+                    *ngIf="
+                      (submitted ||
+                        item.get('otherDescription').touched ||
+                        item.get('otherDescription').dirty) &&
+                      item.get('otherDescription').errors
+                    "
+                    class="errorMsg text-danger"
+                  >
+                    <div
+                      class="error_c"
+                      *ngIf="item.get('otherDescription').errors.required"
+                    >
+                      Dietary restriction is required.
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ng-container>
+          </ul>
+        </ng-container>
+      </div>
+      <div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500"
+          >Food Preference Seprated By Comma</label
+        >
+        <input
+          type="text"
+          class="form-control form-control-filled"
+          formControlName="preference"
+          id="food_preference"
+        />
+      </div>
+      <div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500">Note</label>
+        <textarea
+          rows="6"
+          class="form-control form-control-filled"
+          formControlName="featureNote"
+          id="feature_note"
+        ></textarea>
+      </div>
+      <!--<div class="form-group mb-4">
+        <label class="gProfileModal__label mb-1 fw500">Kitchen Accessories Seprated By Comma</label>
+        <textarea rows="6" class="form-control form-control-filled" formControlName="otherInfo"></textarea>
+      </div>-->
+      <div class="row gutters-10 justify-content-end">
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3"
+            (click)="closeComponent()"
+            id="cancel_btn"
+          >
+            Cancel
+          </button>
+        </div>
+        <div class="col-auto">
+          <button
+            type="submit"
+            class="button button-orange button-sm button-min-150 button-text-sm mt-3"
+            (click)="onSubmit()"
+            [disabled]="hasSubmitDisabled"
+            id="save_btn"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

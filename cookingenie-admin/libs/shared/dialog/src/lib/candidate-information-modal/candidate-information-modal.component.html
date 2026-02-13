@@ -1,0 +1,240 @@
+<div class="candidateInfoModal asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="d-block _close"
+          (click)="closeComponent()"
+          id="close_dialog"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0">{{ modalTitle }}</h4>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__body flex-fill">
+    <form novalidate #f="ngForm">
+      <ng-container *ngIf="type == 'culinary'">
+        <div class="row">
+          <div class="col-12 col-xl-6">
+            <div class="form-group mb-3">
+              <label>Work experience<sup class="text-danger">*</sup></label>
+              <select
+                class="form-select form-control-select"
+                name="experience"
+                [(ngModel)]="experienceId"
+                (change)="handleExperienceChange($event)"
+                #experience="ngModel"
+                required
+                [ngClass]="{
+                  'is-invalid':
+                    experience.invalid &&
+                    (experience.touched || experience.dirty || formSubmitted)
+                }"
+                id="work_experience"
+              >
+                <option [value]="null" selected hidden disabled>
+                  Select Experience
+                </option>
+                <option
+                  *ngFor="let item of yearsOfExperience"
+                  [value]="item.experienceId"
+                >
+                  {{ item.experienceName }}
+                </option>
+              </select>
+              <div
+                *ngIf="
+                  (experience.touched || experience.dirty || formSubmitted) &&
+                  experience.invalid
+                "
+                class="errorMsg text-danger"
+              >
+                <div *ngIf="experience.errors.required">
+                  Experience is required
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-6">
+            <div class="form-group mb-3">
+              <label>Resume</label>
+              <div class="form-control _resume">
+                <a
+                  href="javascript:void(0);"
+                  target="_blank"
+                  (click)="openResume(culinaryDetails?.filepath)"
+                  id="resume"
+                >
+                  {{ culinaryDetails?.displayName
+                  }}{{ culinaryDetails?.extension }}
+                </a>
+                <p class="meta-info" *ngIf="culinaryDetails?.filepath == null">
+                  N/A
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="type == 'certification'">
+        <div class="servSafeImage mb-4" *ngIf="!extensionType">
+          <img [src]="servSafePath" alt="" class="img-fluid servSafeImg" />
+        </div>
+        <div class="servSafePDF mb-4" *ngIf="extensionType">
+          <object
+            [data]="servSafePath + '#toolbar=0&navpanes=0' | safeUrl"
+            type="application/pdf"
+            width="100%"
+            height="380px"
+            class="pdfViewer"
+          ></object>
+          <!-- <pdf-viewer [src]="servSafePath" [render-text]="false" [original-size]="false" [fit-to-page]="false" class="pdfViewer" style="width: 100%; height: 380px"></pdf-viewer> -->
+        </div>
+
+        <div class="row gutters-10 pt-3">
+          <div class="col-12 col-lg-6">
+            <div class="form-group mb-4">
+              <label>Certificate name</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="certificateName"
+                disabled
+                id="certificate_name"
+              />
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="form-group mb-4">
+              <label>Expire date</label>
+              <div class="datePickerBlock" id="bsDrpContainer">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="expireDate"
+                  #expireDate="ngModel"
+                  #dp="bsDatepicker"
+                  bsDatepicker
+                  readonly
+                  [bsConfig]="config"
+                  [(ngModel)]="expiryDate"
+                  (ngModelChange)="handleDateChange($event)"
+                  [container]="'#bsDrpContainer'"
+                  id="expiryDate"
+                />
+                <span
+                  class="_icon material-icons-outlined fontsize-18"
+                  (click)="dp.show()"
+                >
+                  calendar_month
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group mb-4">
+              <label>Status<sup>*</sup></label>
+              <div class="d-flex align-items-center pt-2">
+                <label class="ch-radio ch-radio-bordered me-4">
+                  <input
+                    type="radio"
+                    name="status"
+                    [(ngModel)]="CertificateStatus"
+                    (ngModelChange)="handleStatusChange($event)"
+                    [value]="true"
+                    [checked]="CertificateStatus == true"
+                    id="status_verified"
+                  />
+                  <span>Verified</span>
+                </label>
+                <label class="ch-radio ch-radio-bordered">
+                  <input
+                    type="radio"
+                    name="status"
+                    [(ngModel)]="CertificateStatus"
+                    (ngModelChange)="handleStatusChange($event)"
+                    [value]="false"
+                    [checked]="CertificateStatus == false"
+                    d="status_rejected"
+                  />
+                  <span>Rejected</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12" *ngIf="CertificateStatus == false">
+            <div class="form-group mb-4">
+              <label class="gProfileModal__label mb-2">
+                Write a reason to reject the certificate<sup
+                  *ngIf="CertificateStatus == false"
+                  >*</sup
+                >
+              </label>
+              <textarea
+                rows="4"
+                class="form-control"
+                name="statusReason"
+                #statusReason="ngModel"
+                [(ngModel)]="Remark"
+                required
+                [ngClass]="{
+                  'is-invalid':
+                    statusReason.invalid &&
+                    (statusReason.touched ||
+                      statusReason.dirty ||
+                      formSubmitted)
+                }"
+              ></textarea>
+              <div
+                *ngIf="
+                  statusReason.invalid &&
+                  (statusReason.touched || statusReason.dirty || formSubmitted)
+                "
+              >
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="statusReason.errors.required"
+                >
+                  Write a reason to reject the certificate
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </form>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+          id="close_btn"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="onSubmit(f)"
+          id="update_btn"
+        >
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

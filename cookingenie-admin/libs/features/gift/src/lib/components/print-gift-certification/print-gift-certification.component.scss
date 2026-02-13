@@ -1,0 +1,27 @@
+@media print {
+  #printButton {
+    display: none !important;
+  }
+
+  #crossButton {
+    display: none !important;
+  }
+}
+
+.printGiftCertificateWrapper {
+  ._header {
+    border-bottom: 1px solid darken(#fff, 5%);
+
+    #crossButton {
+      display: inline-block;
+      height: 20px;
+      width: 20px;
+    }
+  }
+
+  .tableWrap {
+    & > table {
+      min-height: calc(100vh - 140px);
+    }
+  }
+}

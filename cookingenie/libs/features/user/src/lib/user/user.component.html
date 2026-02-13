@@ -1,0 +1,12 @@
+<div class="userManagementWrapper tw-py-8">
+  <div class="tw-container">
+    <div class="userWrap tw-w-full tw-flex tw-flex-col lg:tw-flex-row tw-items-start tw-gap-6">
+      <div class="userNavigation tw-hidden lg:tw-block" *ngIf="!settingMenuHidden">
+        <cg-user-navigation></cg-user-navigation>
+      </div>
+      <div class="userOutletSection">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

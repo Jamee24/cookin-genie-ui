@@ -1,0 +1,154 @@
+<section class="tagsWrapper">
+  <h1 class="tagsWrapper__heading mb-5" id="header_custom_notification">Custom Notification</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="row justify-content-between mb-1">
+        <div class="col-12 col-md-5 col-xl-4">
+          <div class="tagsWrapper__searchBlock">
+            <input type="text" [(ngModel)]="filterModel.SearchName" placeholder="Search by name…" class="form-control" id="search" (ngModelChange)="searchByCode($event)" />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="tagsWrapper__totalRecords text-md-end">
+            Total genie found
+            <span class="br fw600" id="total_genie_found">{{ totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="selectedGenie">
+        <ng-container *ngIf="selectedGenies.length > 0">
+          <span *ngFor="let genie of sortedGenies | slice:0:4; let i = index;" [id]="'selected-genie-'+i">
+            {{ genie.Name }} 
+            <a href="javascript:void(0);" class="ms-2" (click)="singlegeniecheck(genie.Id, $event)" [id]="'button-remove-'+i">
+              <em class="icon-close"></em>
+            </a>
+          </span>
+          <ng-container *ngIf="selectedGenies.length > 4">
+            <div class="dropdown-container" (mouseenter)="showSelectedGenie=true" (mouseleave)="showSelectedGenie=false" id="dropdown-container">
+              <span class="dropdown-trigger">+ {{selectedGenies.length-4}} more... </span>
+              <div class="dropdown-menu" *ngIf="showSelectedGenie">
+                <div *ngFor="let genie of sortedGenies | slice: 4; let i = index;" class="menu-item p-2">
+                  <div [id]="'selected-genie-'+(i+4)">{{ genie.Name }} </div>
+                  <a href="javascript:void(0);" class="ms-2 selectedGenie" (click)="singlegeniecheck(genie.Id, $event)" [id]="'button-remove-'+(i+4)">
+                    <em class="icon-close"></em>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <a href="javascript:void(0);" (click)="clearFilter()" class="clearFilterButton ibv" id="button-clear-all">
+            <em class="icon-cancel"></em> Clear All
+          </a>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 50px;">
+                <label class="ch-checkbox ch-checkbox-bordered d-block mb-0" *ngIf="geniesCollection?.length > 0">
+                  <input type="checkbox" name="allNonTrades" [checked]="selectAllcheckbox" [value]="selectAll" (change)="selectAll($event)" id="checkbox-selectAll" />
+                  <span>&nbsp;</span>
+                </label>
+              </th>
+              <th scope="col" style="width: 60px;">&nbsp;</th>
+              <th scope="col">Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="geniesCollection?.length > 0; else noRecordFound">
+              <tr *ngFor="let item of geniesCollection; let i = index">
+                <td>
+                  <label class="ch-checkbox ch-checkbox-bordered d-block mb-0">
+                    <input type="checkbox" [checked]="item.selected" name="selectAll" (change)="singlegeniecheck(item.genieId, $event)" [id]="'checkbox-select-'+i" />
+                    <span>&nbsp;</span>
+                  </label>
+                </td>
+                <td>
+                  <div class="tagImage">
+                    <img [src]="item.imagePath ? item.imagePath : './assets/images/defaul_user.jpg'" [alt]="item.genieName" class="img-fluid " />
+                  </div>
+                </td>
+                <td>
+                  <span class="fw500" [id]="'genie-name-'+i">{{ item.genieName }}</span>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #noRecordFound>
+              <tr [hidden]="!hasNoDataFound">
+                <td colspan="5" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                    <h5 class="mb-0 mt-4" id="custom_notification_no_data">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="tagsWrapper__headingSub mb-4">Send Notification</h2>
+      <form autocomplete="off" [formGroup]="dynamicForm">
+        <input type="hidden" formControlName="GenieId" />
+        <div class="tagsWrapper__formWrap">
+          <div class="form-group mb-4">
+            <label class="tagsWrapper__controlLabel">Subject</label>
+            <input type="text" class="form-control form-control-filled" formControlName="Subject" id="control-subject" />
+            <div *ngIf="showError && f.Subject.errors" class="errorMsg text-danger">
+              <div *ngIf="f.Subject.errors.required">Subject is required</div>
+              <div *ngIf="f.Subject.errors.minlength">
+                Name must be at least 1 characters long.
+              </div>
+              <div *ngIf="f.Subject.errors.maxlength">
+                Name must be less than 100 characters long.
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="tagsWrapper__controlLabel">Description</label>
+            <textarea rows="6" class="form-control form-control-filled" formControlName="Description" id="control-description"></textarea>
+            <div *ngIf="showError && f.Description.errors" class="errorMsg text-danger">
+              <div *ngIf="f.Description.errors.required">
+                Description is required
+              </div>
+              <div *ngIf="f.Description.errors.minlength">
+                Name must be at least 1 characters long.
+              </div>
+              <div *ngIf="f.Description.errors.maxlength">
+                Name must be less then 500 characters long.
+              </div>
+            </div>
+          </div>
+
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button type="button" (click)="cancel()" class="button button-orange button-transparent button-sm button-text-sm fw500" id="button-cancel">
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button type="button" [disabled]="submitted || selectedCustomGenieId.length == 0" (click)="onSubmit()" id="button-send"
+                class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

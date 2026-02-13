@@ -1,0 +1,371 @@
+@import './base';
+
+.slotsWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &title {
+      @include fontsize(18);
+      color: $base-orange;
+    }
+
+    &selection {
+      display: $ib;
+      background-color: $base-green-light;
+      border: 1px solid $theme;
+      font-weight: 500;
+      @include fontsize(13);
+      @include padding(10 20);
+      @include pos(r, null);
+
+      &:before {
+        content: '';
+        @include square(18px);
+        @include radius(50%);
+        @include pos(ab, 0 0 null null);
+        @include translate(50%, -50%);
+        @include transition(all 0.3s);
+        background-color: $theme;
+      }
+
+      &:after {
+        content: '';
+        @include pos(ab, -1px 0 null null);
+        @include transform(translate(50%, -50%) rotate(-45deg));
+        @include transition(all 0.3s);
+        height: 5px;
+        width: 9px;
+        border-left: 2px solid $white;
+        border-bottom: 2px solid $white;
+      }
+
+      em {
+        font-size: 65%;
+      }
+    }
+
+    &changeSelectionLink {
+      @include fontsize(13);
+      color: $base-orange;
+      font-weight: 600;
+      text-decoration: underline;
+      text-transform: uppercase;
+    }
+
+    &nav {
+      border-bottom: 1px solid $base-green-light;
+
+      a {
+        @include fontsize(14);
+        @include opacity(0.8);
+        @include padding(10 15);
+        text-align: center;
+        display: $ib;
+        color: $theme;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+          @include opacity(1);
+          font-weight: 600;
+        }
+
+        &.active {
+          font-weight: 600;
+          border-color: $theme;
+          @include opacity(1);
+        }
+      }
+    }
+
+    &sliderWrap {
+      .item {
+        @include margin(11 7);
+
+        & > label {
+          display: $b;
+          cursor: pointer;
+
+          input[type='checkbox'],
+          input[type='radio'] {
+            @include pos(ab, null);
+            @include opacity(0);
+
+            &:checked {
+              & ~ .labelItem,
+              & + .labelItem {
+                border-color: $theme;
+                background-color: $base-green-light;
+
+                &:before,
+                &:after {
+                  @include opacity(1);
+                  visibility: visible;
+                }
+              }
+            }
+          }
+        }
+
+        .labelItem {
+          @include padding(15 5);
+          @include radius(2px);
+          @include pos(r, null);
+          border: 1px solid $base-orange-light;
+
+          &:hover {
+            background-color: $base-green-light;
+          }
+
+          &:before {
+            content: '';
+            @include square(18px);
+            @include radius(50%);
+            @include pos(ab, 0 0 null null);
+            @include translate(30%, -50%);
+            @include transition(all 0.3s);
+            @include opacity(0);
+            visibility: hidden;
+            background-color: $theme;
+          }
+
+          &:after {
+            content: '';
+            @include pos(ab, -1px 0 null null);
+            @include transform(translate(20%, -50%) rotate(-45deg));
+            @include transition(all 0.3s);
+            @include opacity(0);
+            visibility: hidden;
+            height: 5px;
+            width: 9px;
+            border-left: 2px solid $white;
+            border-bottom: 2px solid $white;
+          }
+
+          p {
+            text-transform: uppercase;
+            color: $base-green-medium;
+          }
+
+          h6 {
+            font-weight: 600;
+          }
+
+          .badge {
+            border: 1px solid $base-orange;
+            color: $base-orange;
+            font-weight: 500;
+            @include padding(5 4);
+            @include fontsize(11);
+            @include radius(2px);
+
+            &.low {
+              border-color: $base-danger;
+              color: $base-danger;
+            }
+
+            &.medium {
+              border-color: $theme-warning;
+              color: $theme-warning;
+            }
+
+            &.high {
+              border-color: $theme-success;
+              color: $theme-success;
+            }
+          }
+        }
+      }
+    }
+
+    &timeSlots {
+      @include display-grid;
+      @include grid-template-columns(1fr 1fr 1fr 1fr);
+      gap: 10px;
+
+      .timeSlot {
+        @include pos(r, null);
+        cursor: pointer;
+
+        &:hover {
+          .timeSlotItem {
+            background-color: $base-green-light;
+          }
+        }
+
+        input[type='checkbox'],
+        input[type='radio'] {
+          @include pos(ab, null);
+          @include opacity(0);
+
+          &:checked {
+            & ~ .timeSlotItem,
+            & + .timeSlotItem {
+              border-color: $theme;
+              background-color: $base-green-light;
+
+              &:before,
+              &:after {
+                @include opacity(1);
+                visibility: visible;
+              }
+            }
+          }
+        }
+
+        .timeSlotItem {
+          border: 1px solid $base-orange-light;
+          @include padding(10 10 10 30);
+          @include radius(5px);
+          @include pos(r, null);
+
+          &:before {
+            content: '';
+            @include square(18px);
+            @include radius(50%);
+            @include pos(ab, 0 0 null null);
+            @include translate(50%, -50%);
+            @include transition(all 0.3s);
+            @include opacity(0);
+            visibility: hidden;
+            background-color: $theme;
+          }
+
+          &:after {
+            content: '';
+            @include pos(ab, -1px 0 null null);
+            @include transform(translate(50%, -50%) rotate(-45deg));
+            @include transition(all 0.3s);
+            @include opacity(0);
+            visibility: hidden;
+            height: 5px;
+            width: 9px;
+            border-left: 2px solid $white;
+            border-bottom: 2px solid $white;
+          }
+
+          .icon {
+            @include pos(ab, null null null 7px);
+            @include fontsize(16);
+            color: $theme;
+          }
+
+          h6 {
+            font-weight: 600;
+            color: $base-green-medium;
+            @include margin-bottom(10);
+            @include display-flex;
+            @include align-items(center);
+          }
+
+          p {
+            font-weight: 500;
+            @include display-flex;
+            @include align-items(center);
+
+            sub {
+              font-weight: 400;
+            }
+
+            em {
+              font-size: 75%;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// MOBILE SCSS
+.slotsMobileWrapper {
+  .slotsWrapper__selection {
+    @include padding(10 0);
+    border: none;
+    background-color: transparent;
+
+    &:after,
+    &:before {
+      display: none;
+    }
+  }
+
+  .slotsWrapper__nav {
+    a {
+      @include fontsize(12);
+      @include padding(10);
+    }
+  }
+
+  .slotsWrapper__slotFormWrap {
+    @include pos(f, null 0 0);
+    @include experimental-value(height, calc(100% - 90px));
+    @include radius(15px 15px 0 0);
+    @include padding(20 15);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: $white;
+    width: 100%;
+    z-index: 200;
+  }
+
+  .formMobOverlay {
+    @include pos(f, 0);
+    @include square(100%);
+    z-index: 199;
+    background-color: rgba($black, 0.5);
+  }
+
+  .slotsWrapper__sliderWrap {
+    max-height: 90px;
+    overflow: hidden;
+
+    .item {
+      @include margin(10 2);
+
+      .labelItem {
+        @include padding(5 3);
+
+        &:after,
+        &:before {
+          display: $n;
+        }
+
+        p {
+          @include fontsize(10);
+        }
+
+        h6 {
+          @include fontsize(12);
+
+          span {
+            display: $b;
+            @include margin(2 0);
+          }
+        }
+      }
+    }
+  }
+
+  .slotsWrapper__timeSlots {
+    @include grid-template-columns(1fr 1fr);
+
+    .timeSlot {
+      .timeSlotItem {
+        @include padding(10);
+        @include fontsize(12);
+
+        h6 {
+          text-indent: 20px;
+        }
+      }
+    }
+  }
+
+  .moreSlotsButton {
+    & > a {
+      @include fontsize(11);
+      font-weight: 600;
+      color: $base-green-medium;
+    }
+  }
+}

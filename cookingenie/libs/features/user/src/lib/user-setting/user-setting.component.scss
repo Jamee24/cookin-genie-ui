@@ -1,0 +1,7 @@
+.navLink {
+  @apply tw-text-base xl:tw-text-lg 2xl:tw-text-xl tw-text-stone-500 tw-flex tw-items-center tw-justify-between tw-pl-5 tw-pr-2 tw-py-2 tw-border-l-4 tw-border-l-transparent tw-transition-all;
+  &.active,
+  &:hover {
+    @apply tw-border-l-primary-900 tw-font-semibold tw-text-primary-900;
+  }
+}

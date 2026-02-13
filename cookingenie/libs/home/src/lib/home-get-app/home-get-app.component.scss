@@ -1,0 +1,13 @@
+// .getAppBlock {
+//   &:before {
+//     content: '';
+//     @apply tw-bg-primary-100 tw-absolute tw-left-0 tw-right-0 tw-top-0 tw-h-60;
+//   }
+// }
+
+.howGetAppWrapper {
+  @apply tw-relative tw-bg-primary-100;
+  &:before {
+    @apply tw-content-[''] tw-overflow-hidden tw-bg-[url('/assets/images/pages/home/bg-get-app.png')] tw-bg-no-repeat  tw-absolute tw-right-0 tw-top-0 tw-h-full tw-w-full max-2xl:tw-opacity-40 tw-bg-cover;
+  }
+}

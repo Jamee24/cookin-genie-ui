@@ -1,0 +1,49 @@
+<div [formGroup]="form">
+  <div formArrayName="reviewQuestionResponse">
+    <div class="tw-max-w-[1000px]">
+      <ng-container *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+        <div class="tw-mb-6">
+          <!-- {{item.value | json}} -->
+          <label class="tw-text-stone-500 tw-text-base tw-font-normal tw-leading-normal tw-mb-2 tw-block" *ngIf="item.value.questionName"
+            [htmlFor]="item.value.questionName">{{item.value.questionName}} <sup class="tw-text-alert-900">*</sup></label>
+          <div class="startRatingWrapper" *ngIf="item.value.questionType === questionType.Rating">
+            <input [id]="'rate_5_'+i" type="radio" value="5" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_5_'+i" title="5 stars">
+              <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+            </label>
+            <input [id]="'rate_4_'+i" type="radio" value="4" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_4_'+i" title="4 stars">
+              <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+            </label>
+            <input [id]="'rate_3_'+i" type="radio" value="3" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_3_'+i" title="3 stars">
+              <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+            </label>
+            <input [id]="'rate_2_'+i" type="radio" value="2" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_2_'+i" title="2 stars">
+              <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+            </label>
+            <input [id]="'rate_1_'+i" type="radio" value="1" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_1_'+i" title="1 star">
+              <i-icon [name]="'star'" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+            </label>
+          </div>
+          <ng-container *ngIf="item.value.questionType === questionType.Text">
+            <div class="cg-floating-group">
+              <textarea class="cg-floating-control !tw-h-28 tw-resize-none disabled:tw-cursor-not-allowed" placeholder=" " [id]="'text_'+i" formControlName="response"
+                maxlength="500"></textarea>
+              <label class="cg-floating-label" [for]="'text_'+i">Write a review for Cookingenie</label>
+            </div>
+            <p class="tw-text-[10px] tw-text-stone-300 tw-flex tw-justify-between tw-item-center">
+              <span>Max 500 characters</span>
+              <span>{{item.get('response')?.value?.length || 0}}/500</span>
+            </p>
+          </ng-container>
+          <div class="tw-text-alert-900 tw-text-xs tw-mt-1 tw-font-medium" *ngIf="(item.get('response')?.touched || item.get('response')?.dirty)  && item.get('response')?.errors">
+            <ng-container *ngIf="item.get('response')?.errors?.['required'] || item.get('response')?.errors?.['min']">{{item.value.questionType === questionType.Text ? 'Review' : 'Rating'}} is required</ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="tw-flex tw-justify-between tw-gap-1 tw-min-w-[110px]">
+  <button type="button" class="tw-block tw-h-8 tw-w-8 disabled:tw-cursor-not-allowed disabled:tw-text-stone-300" (click)="guestdecrease()"
+    [disabled]="value === 0 || value === minCount" id="counter-minus-button">
+    <i-icon name="minus-circle-outline" class="tw-block" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+  </button>
+  <div class="tw-flex-1 tw-text-center tw-text-base tw-font-semibold tw-text-black tw-self-center" id="counter-value">{{value}}</div>
+  <button type="button" class="tw-block tw-h-8 tw-w-8 disabled:tw-cursor-not-allowed disabled:tw-text-stone-300" (click)="guestIncrease()" [disabled]="value === maxCount" id="counter-plus-button">
+    <i-icon name="plus-circle-outline" class="tw-block" [height]="'tw-h-8'" [width]="'tw-w-8'"></i-icon>
+  </button>
+</div>

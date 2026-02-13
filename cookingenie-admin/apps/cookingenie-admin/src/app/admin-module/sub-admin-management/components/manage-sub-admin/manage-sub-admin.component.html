@@ -1,0 +1,319 @@
+<section class="cuisineWrapper">
+  <h1 class="cuisineWrapper__heading mb-5" id="header_sub_admin">Sub-Admin</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="row justify-content-between mb-3">
+        <div class="col-12 col-md-5 col-xl-4">
+          <div class="cuisineWrapper__searchBlock mb-3">
+            <input
+              type="text"
+              placeholder="Search by name..."
+              class="form-control"
+              [(ngModel)]="filter.searchText"
+              (ngModelChange)="searchByName($event)"
+              id="search_sub_admin"
+            />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="cuisineWrapper__totalRecords text-md-end">
+            Total sub-admin found
+            <span class="br fw600" id="sub_admin_total_record">{{ dataList?.totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col" class="minW250" id="table_header_userInfo">User Info</th>
+              <th scope="col" id="table_header_permission">Permission</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container
+              *ngIf="dataList?.collection.length > 0; else noRecordFound"
+            >
+              <tr
+                *ngFor="let subAdmin of dataList?.collection; let i = index"
+                [ngClass]="{ trBodyActive: trFlag == i }"
+              >
+                <td>
+                  <div class="userInfo userInfo-sm">
+                    <span class="initials" [id]="'subadmin_initial_'+i">
+                      {{
+                        getInitials(
+                          subAdmin.firstName + ' ' + subAdmin.lastName
+                        )
+                      }}
+                    </span>
+                    <div class="content">
+                      <h6 class="mb-1" [id]="'subadmin_name_'+i">
+                        {{
+                          subAdmin.firstName + ' ' + subAdmin.lastName
+                            | titlecase
+                        }}
+                      </h6>
+                      <p [id]="'subadmin_email_'+i">{{ subAdmin.email }}</p>
+                      <p [id]="'subadmin_phoneNum_'+i">
+                        {{ subAdmin.phoneNumber | mask : '(000) 000-0000' }}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                <td [id]="'subadmin_permission_'+i">
+                  {{ getPermissionListString(subAdmin.permissionList, i) }}
+                </td>
+                <td>
+                  <div class="actions d-flex justify-content-end">
+                    <a
+                      href="javascript:void(0);"
+                      class="actionsButtons editButton"
+                      (click)="updateSubAdmin(subAdmin)"
+                      tooltip="Edit Sub-Admin"
+                      [id]="'edit_subadmin_'+i"
+                    >
+                      <em class="icon-edit-alt"></em>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #noRecordFound>
+              <tr *ngIf="dataList?.collection.length == 0">
+                <td colspan="8" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img
+                      src="./assets/images/no-data-found.png"
+                      alt=""
+                      class="img-fluid mx-auto max220"
+                    />
+                    <h5 class="mb-0 mt-4" id="sub_admin_no_record">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="col-12 mb-2 mt-2">
+          <div
+            *ngIf="dataList?.collection.length > 0"
+            class="d-flex justify-content-end align-items-center"
+          >
+            <app-total-records-display
+              [pagingModel]="dataList?.pagingModel"
+              *ngIf="dataList?.totalRecords != undefined"
+              [prefix]="'manage-sub-admin-'"
+            >
+            </app-total-records-display>
+            <div class="d-flex ms-3">
+              <pagination
+              id="manage-sub-admin-pagination"
+                [totalItems]="dataList?.totalRecords"
+                [maxSize]="5"
+                previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+                [disabled]="pagingDisabled"
+                [boundaryLinks]="true"
+                [rotate]="true"
+                [(ngModel)]="dataList?.pagingModel.currentPage"
+                (pageChanged)="loadPage($event.page)"
+                class="ms-auto"
+                *ngIf="dataList?.collection.length"
+              >
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="cuisineWrapper__headingSub mb-4" id="add_sub_admin">
+        <ng-container *ngIf="!isEdit; else isUpdateTemp">Add</ng-container>
+        <ng-template #isUpdateTemp>Edit</ng-template>
+        Sub-Admin
+      </h2>
+      <form
+        name="form"
+        #f="ngForm"
+        (ngSubmit)="f.form.valid && onSubmit(f)"
+        novalidate
+      >
+        <div class="cuisineWrapper__formWrap">
+          <div class="form-group mb-4">
+            <label class="cuisineWrapper__controlLabel">First Name</label>
+            <input
+              type="text"
+              placeholder=""
+              class="form-control form-control-filled"
+              [pattern]="namePattern"
+              (keypress)="preventLeadingSpace($event)"
+              [(ngModel)]="subAdminModel.firstName"
+              name="firstName"
+              #firstName="ngModel"
+              required
+              id="subAdmin_first_name"
+            />
+            <div
+              *ngIf="f.submitted && firstName.invalid"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="firstName.errors.required">
+                First name is required
+              </div>
+              <div *ngIf="firstName.errors.pattern">
+                Enter valid first name
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="cuisineWrapper__controlLabel">Last Name</label>
+            <input
+              type="text"
+              placeholder=""
+              class="form-control form-control-filled"
+              [(ngModel)]="subAdminModel.lastName"
+              (keypress)="preventLeadingSpace($event)"
+              [pattern]="namePattern"
+              name="lastName"
+              #lastName="ngModel"
+              required
+              id="subAdmin_last_name"
+            />
+            <div
+              *ngIf="f.submitted && lastName.invalid"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="lastName.errors.pattern">
+                Enter valid last name
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="cuisineWrapper__controlLabel">Email</label>
+            <input
+              type="text"
+              class="form-control form-control-filled"
+              [(ngModel)]="subAdminModel.email"
+              name="email"
+              #email="ngModel"
+              [pattern]="emailPattern"
+              (ngModelChange)="emailChange($event)"
+              required
+              id="subAdmin_email"
+            />
+            <div
+              *ngIf="f.submitted && email.invalid"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="email.errors.required">Email is required</div>
+              <div *ngIf="email.errors.pattern">
+                Email must be a valid email address
+              </div>
+            </div>
+            <div *ngIf="isEmailExist" class="errorMsg text-danger">
+              Email already exist.
+            </div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="cuisineWrapper__controlLabel">Phone Number</label>
+            <input
+              type="text"
+              class="form-control form-control-filled"
+              mask="(000) 000 0000"
+              [(ngModel)]="subAdminModel.phoneNumber"
+              name="phoneNumber"
+              #phoneNumber="ngModel"
+              (ngModelChange)="phoneChange($event)"
+              required
+              id="subAdmin_phoneNo"
+            />
+            <div
+              *ngIf="f.submitted && phoneNumber.invalid"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="phoneNumber.errors.required">
+                Phone number is required
+              </div>
+            </div>
+            <div *ngIf="isPhoneExist" class="errorMsg text-danger">
+              Phone number already exist.
+            </div>
+          </div>
+          <div class="form-group mb-4">
+            <label class="cuisineWrapper__controlLabel">Permission</label>
+            <mat-select
+              class="form-control form-control-filled"
+              placeholder="Select Menus"
+              [(ngModel)]="subAdminModel.userApplicationFeature"
+              name="permission"
+              #permission="ngModel"
+              multiple
+              required
+              id="subAdmin_permission"
+            >
+              <mat-option
+                *ngFor="let feature of applicationFeatureList"
+                [value]="feature.value"
+              >
+                {{ feature.text }}
+              </mat-option>
+            </mat-select>
+            <div
+              *ngIf="f.submitted && permission.invalid"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="permission.errors.required">
+                Permission is required
+              </div>
+            </div>
+          </div>
+          <!--<div class="form-group mb-4">
+            <div class="_status">
+              <div>Status:</div>
+              <label class="ch-switch mb-0">
+                <input type="checkbox" [(ngModel)]="isActive" [ngModelOptions]="{standalone: true}">
+                <span>&nbsp;</span>
+              </label>
+              {{isActive}}
+            </div>
+          </div>-->
+        </div>
+        <div class="row gutters-5 justify-content-end mt-4">
+          <div class="col-12 col-sm-auto">
+            <button
+              type="reset"
+              class="button button-orange button-transparent button-sm button-text-sm fw500"
+              (click)="resetForm()"
+              id="cancel_form"
+            >
+              Cancel
+            </button>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button
+              type="submit"
+              [disabled]="isEmailExist || isPhoneExist ||  f.invalid"
+              class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+              #submitButton
+              id="save_form"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

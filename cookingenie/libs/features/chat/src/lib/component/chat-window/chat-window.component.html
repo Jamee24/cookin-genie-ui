@@ -1,0 +1,105 @@
+<div class="chatWindowWrapper" style='background-image: url("./assets/images/pages/chat/chat-bg.png")'>
+  <div *ngIf="hasSearchData; else noSearchDataTemplate">
+    <div class="chatWindowWrapper__header ">
+      <cg-chat-order-info [orderChatDetail]="chatDetail"></cg-chat-order-info>
+    </div>
+    <div class="chatWindowWrapper__body">
+      <cg-chat-history #chatHistoryComponent (emitHasActiveChat)="checkChatActive($event)"></cg-chat-history>
+    </div>
+    <div class="chatWindowWrapper__footer">
+      <div class="tw-px-10 tw-py-2.5">
+        <div class="uploadedFileBlock tw-flex tw-items-center tw-justify-between tw-py-1 tw-px-3 tw-bg-grey-50 tw-rounded-lg tw-text-xs tw-leading-none"
+             *ngIf="messagePayload?.file || isUploading" [@slideUp]>
+          <div class="tw-inline-flex tw-items-center tw-gap-3 tw-text-primary-900 tw-font-semibold" *ngIf="isUploading">
+            <svg class="tw-animate-spin -tw-ml-1 tw-h-5 tw-w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="tw-opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="tw-opacity-70" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
+            </svg>
+            <span>Uploading...</span>
+          </div>
+          <ng-container *ngIf="messagePayload?.file">
+            <span class="tw-block">{{messagePayload.file?.displayName}}{{messagePayload.file?.extension}}</span>
+            <a href="javascript:void(0);" class="tw-text-primary-600" (click)="clearUploadedFile()">
+              <i-icon name="close-circle"></i-icon>
+            </a>
+          </ng-container>
+        </div>
+        <ng-container *ngIf="!hasChatDisabled">
+          <form #f="ngForm" (ngSubmit)="onSendMessage(f)">
+            <div class="tw-relative tw-flex z-10">
+              <span class="tw-absolute tw-inset-y-0 tw-flex tw-items-center" (cgClickOutside)="closeMediaPopup()">
+                <button type="button"
+                        class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-full tw-h-12 tw-w-12 tw-transition tw-duration-500 tw-ease-in-out tw-text-grey-500 hover:tw-bg-gray-300 focus:tw-outline-none"
+                        (click)="openAddMediaPopup();">
+                  <i-icon name="plus-circle-outline"></i-icon>
+                </button>
+                <div class="addmediaPopupWrap tw-absolute tw-w-52 tw-bg-white tw-bottom-full tw-left-0 tw-rounded-xl tw-px-4 tw-py-1 tw-shadow" *ngIf="showAddmediaPopup" [@slideUp]>
+                  <div class="add-media">
+                    <div class="media_upload">
+                      <!-- <a href="javascript:void(0);" class="closeButton d-lg-none d-block" (click)="closeComponent(0)">
+                        <em class="icon-close"></em>
+                      </a> -->
+                      <label class="upload tw-mb-0 tw-relative tw-flex tw-gap-2 tw-py-3 tw-cursor-pointer tw-transition-all hover:tw-text-primary-500">
+                        <i-icon name="image-outline"></i-icon>
+                        <input type="file" id="input-file-now" class="file-upload tw-absolute tw-opacity-0 tw-w-full tw-invisible" accept=".png,.jpg,.jpeg" #fileInput
+                               (change)="fileModelChange($event, 'image')">
+                        <span>Photo</span>
+                      </label>
+                      <hr>
+                      <label class="upload tw-mb-0 tw-relative tw-flex tw-gap-2 tw-py-3 tw-cursor-pointer tw-transition-all hover:tw-text-primary-500">
+                        <i-icon name="upload-file"></i-icon>
+                        <input type="file" id="input-file-now" class="file-upload tw-absolute tw-opacity-0 tw-w-full tw-invisible" accept=".pdf,.doc,.docx,.xlsx,.xls,.txt" #fileInput
+                               (change)="fileModelChange($event, 'file')">
+                        <span>Document</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </span>
+              <textarea #chatTextBox class="inputBox" placeholder="Write your message!" name="message" [(ngModel)]="messageBody" (ngModelChange)="onChatInputChanges()" (keydown.shift.enter)="onShiftEnter($event)"
+                     (keydown.enter)="onEnter($event, f)" (keydown)="keyDownSpace($event)" required></textarea>
+              <div class="tw-absolute tw-right-0 tw-items-center tw-inset-y-0 tw-hidden sm:tw-flex">
+                <button type="submit"
+                        class="tw-inline-flex tw-items-center tw-justify-center tw-rounded-lg tw-px-4 tw-py-3 tw-transition tw-duration-500 tw-ease-in-out tw-text-stone-900 focus:tw-outline-none disabled:tw-cursor-not-allowed"
+                        [disabled]="!messageBody && !messagePayload.file">
+                  <i-icon name="plane"></i-icon>
+                </button>
+              </div>
+            </div>
+          </form>
+        </ng-container>
+
+        <div class="disable-msg tw-text-center tw-py-4 px-2 tw-bg-grey-100 tw-rounded-xl" *ngIf="hasChatDisabled">
+          <p class="tw-mb-0 tw-text-sm tw-text-grey-600">
+            You can't send messages to this chat because your
+            order has been <ng-container *ngIf="model.orderStatus===25">cancelled</ng-container>
+            <ng-container *ngIf="model.orderStatus===24">completed</ng-container>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noSearchDataTemplate>
+  <div class="tw-flex tw-flex-col tw-justify-center tw-flex tw-h-full tw-text-center tw-my-10">
+    <div class="_block tw-text-center profile_img">
+      <img src="./assets/images/illustrations/no_chef_chat.png" alt="no_chat" class="tw-inline-block _block_svg" />
+
+      <h5 class="tw-text-center tw-text-stone-900 tw-text-xl tw-font-semibold tw-leading-relaxed">
+        No chef found, <span class="tw-block">check spelling or try different name</span>
+      </h5>
+
+      <!--<div class="tw-leading-relaxed">
+        <button type="button" cgButton="success" class="tw-min-w-[210px] tw-mt-5" [routerLink]="['/explore/chef']" routerLinkActive="router-link-active">
+          <i-icon name="kitchen-outline"></i-icon> Explore Chef
+        </button>
+      </div>-->
+    </div>
+  </div>
+  <!--<div class="chatWindowWrapper">
+    <cg-chat-welcome-page></cg-chat-welcome-page>
+  </div>-->
+</ng-template>
+

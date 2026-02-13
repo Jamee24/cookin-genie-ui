@@ -1,0 +1,6 @@
+export * from './lib/modify-experience.module';
+export * from './lib/lib.routes';
+
+export * from './lib/lib.routes';
+
+export * from './lib/modify-experience/modify-experience.component';

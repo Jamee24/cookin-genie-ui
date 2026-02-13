@@ -1,0 +1,193 @@
+.timePickerBlock {
+  @include pos(r, null);
+
+  &.open {
+    .toggleButton {
+      border-color: $theme;
+    }
+  }
+
+  .toggleButton {
+    @include display-flex;
+    @include align-items(center);
+    @include justify-content(space-between);
+    @include box-shadow-none;
+    @include radius(8px);
+    @include padding(5 15);
+    height: 48px;
+    width: 100%;
+    background-color: $white;
+    border: 1px solid darken($white, 13%);
+
+    & > em {
+      color: darken($white, 13%);
+    }
+  }
+
+  .dropdown-menu {
+    width: 100%;
+    @include padding(0);
+
+    .timeGrid {
+      @include display-grid;
+      @include grid-template-columns(1fr);
+
+      .hoursBlock {
+        max-height: 200px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+      }
+
+      .listItem {
+        @include pos(r, null);
+        @include margin(0 0 1px);
+        display: block;
+
+        & > input[type='radio'] {
+          @include pos(ab, null);
+          @include opacity(0);
+
+          &:checked {
+            & ~ span,
+            & + span {
+              background-color: $base-green-light;
+            }
+          }
+
+          &:disabled {
+            & ~ span,
+            & + span {
+              background-color: darken($white, 3%);
+              cursor: not-allowed;
+            }
+          }
+        }
+
+        & > span {
+          @include padding(6 15);
+          display: block;
+          font-weight: 600;
+          cursor: pointer;
+        }
+      }
+    }
+
+    .applyButtonGroup {
+      border-top: 1px solid $theme-grey;
+    }
+  }
+}
+
+.datePickerBlock {
+  @include pos(r, null);
+
+  ._icon {
+    @include pos(ab, 0 0 0 null);
+    @include square(40px);
+    text-align: center;
+    line-height: 40px;
+    margin: auto auto;
+    cursor: pointer;
+  }
+
+  .form-control {
+    @include padding-right(45);
+    background-color: $white;
+  }
+}
+
+.paginationNextPrevButton {
+  .pagination {
+    .page-item {
+      &.disabled {
+        cursor: not-allowed;
+
+        .page-link {
+          color: $theme-gray;
+          cursor: not-allowed;
+
+          &:hover {
+            color: $theme-gray;
+          }
+        }
+      }
+
+      .page-link {
+        background-color: transparent;
+        border: none;
+        font-size: 12px;
+        color: $theme-dark-grey;
+        border-radius: 4px;
+        text-align: center;
+        @include padding(5 7);
+
+        &:hover {
+          color: $white;
+          background-color: $base-orange;
+        }
+
+        &:focus {
+          @include box-shadow-none;
+        }
+      }
+      &.pagination-page {
+        display: none;
+      }
+    }
+  }
+}
+
+.startRatingWrapper {
+  @include pos(r, null);
+  @include display-flex(inline-flex);
+  @include flex-wrap(wrap);
+  @include justify-content(space-around);
+  @include flex-direction(row-reverse);
+  gap: 5px;
+  & > input[type='radio'] {
+    @include pos(ab, null);
+    visibility: hidden;
+    opacity: 0;
+    &:disabled {
+      &:not(:checked) {
+        & ~ .ratingLabel {
+          cursor: not-allowed;
+          &:hover {
+            color: #d8d5d3;
+            & ~ .ratingLabel {
+              color: #d8d5d3;
+            }
+          }
+        }
+      }
+    }
+    &:checked {
+      &:disabled {
+        & ~ .ratingLabel {
+          &:hover {
+            color: #1e0f09 !important;
+          }
+        }
+      }
+      & ~ .ratingLabel {
+        color: #1e0f09 !important;
+      }
+    }
+  }
+
+  .ratingLabel {
+    color: #d8d5d3;
+    transition: all 0.4s;
+    cursor: pointer;
+    height: 26px;
+    width: 26px;
+    &:hover,
+    &:hover ~ .ratingLabel {
+      color: #6d6a67;
+      @include scale(1.05);
+    }
+    &:hover {
+      color: #6d6a67;
+    }
+  }
+}

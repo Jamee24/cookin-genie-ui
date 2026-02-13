@@ -1,0 +1,167 @@
+<div class="comboWrapper tw-bg-surface-100" *ngIf="isComboLoaded; else pageLoader;">
+  <div class="tw-h-80 tw-bg-grey-200 tw-overflow-hidden tw-relative">
+    <img class="tw-w-full tw-h-full tw-object-cover" [src]="comboDetail.bannerImagePath ? comboDetail.bannerImagePath : ''" />
+  </div>
+  <div class="tw-container tw-py-10">
+    <div class="tw-flex tw-gap-6">
+      <div class="tw-flex-1">
+        <div class="tw-flex tw-items-center tw-gap-3 tw-mb-4">
+          <a href="javascript:void(0);" (click)="goBackToGenieProfile();" id="goBackToGenieProfile-link">
+            <i-icon name="arrow-left" class="!tw-block"></i-icon>
+          </a>
+          <h6 class="tw-text-stone-500 tw-text-base tw-font-semibold tw-leading-normal"> Back to exploring {{getGenieFirstName(comboDetail.genieName)}}'s menu</h6>
+        </div>
+        <cg-customize-chef-special-card #customizeChefSpecialCardComponent [comboDetail]="comboDetail" [selectedPrice]="selectedPrice" (addToCart)="addUpdateComboToCart($event)"
+          (emitButtonDisabled)="checkComboValidation($event)" (instructionChange)="updateInstruction($event)"></cg-customize-chef-special-card>
+      </div>
+      <div class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[360px]">
+        <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+          <div class="tw-flex tw-items-start tw-gap-4 tw-mb-4">
+            <cg-avatar [imagePath]="comboDetail.genieImagePath ? comboDetail.genieImagePath : './assets/images/default/placeholder.jpg'" [altText]="comboDetail.genieName"
+              [size]="'lg'" [roundedClass]="'full'"></cg-avatar>
+            <div class="tw-flex-1">
+              <h4 class="tw-text-2xl tw-font-semibold tw-text-stone-900" id="chef-special-genieName">{{comboDetail.genieName}}</h4>
+              <div class="tw-flex tw-flex-wrap tw-gap-2 tw-mt-4">
+                <ng-container *ngFor="let info of genieTagInfo; let i = index">
+                  <cg-tag id="chef-special-tags-{{i}}" [label]="info.label" [icon]="info.icon" [size]="'xs'" [iconColor]="info.color"
+                    [ngClass]="{'tw-cursor-pointer': info.icon === 'star'}"></cg-tag>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="tw-flex tw-flex-wrap tw-gap-2 tw-mb-3">
+            <ng-container *ngFor="let info of comboDetail.cuisines; let i = index">
+              <cg-tag id="chef-special-cuisines-tags-{{i}}" [label]="info" [size]="'xs'"></cg-tag>
+            </ng-container>
+          </div>
+          <div class="tw-flex tw-items-start tw-text-stone-500 tw-text-sm tw-gap-2 tw-py-1">
+            <i-icon [name]="'calendar-empty'" [height]="'tw-h-5'" [width]="'tw-w-5'"></i-icon>
+            Available from <strong id="chef-special-genie-nextAvailability">{{comboDetail.nextAvailability | date: 'mediumDate'}}</strong>
+          </div>
+          <div class="tw-flex tw-items-start tw-text-stone-500 tw-text-sm tw-gap-2 tw-py-1">
+            <i-icon [name]="'dollar-outline'" [height]="'tw-h-5'" [width]="'tw-w-5'"></i-icon>
+            Minimum order <strong id="chef-special-genie-minimumOrderValue">{{comboDetail.minimumOrderValue | currency}}</strong>
+          </div>
+        </div>
+        <div class="tw-sticky tw-z-10 tw-top-[110px] max-md:tw-top-[125px] max-lg:tw-top-[80px]">
+          <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+            <div class="tw-flex tw-justify-between tw-items-center tw-gap-2 tw-mb-4">
+              <h4 class="tw-text-lg tw-font-semibold tw-text-stone-900">Schedule Date & Time</h4>
+              <a href="javascript:void(0);" class="tw-transition-all hover:tw-text-primary-800" (click)="onChangeScheduleSlot();" *ngIf="cart" id="changeGenieSchedule">
+                <i-icon [name]="'edit'" [height]="'tw-h-5'" [width]="'tw-w-5'"></i-icon>
+              </a>
+            </div>
+            <div class="tw-flex tw-flex-col tw-text-sm tw-gap-2">
+              <div class="tw-flex tw-items-start tw-gap-2">
+                <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-32 tw-text-stone-500">Booking:</label>
+                <p class="tw-flex-1 tw-text-stone-900" id="chef-special-order-preferredDate">{{cart ? (cart.availablityDate | date : 'fullDate') : (searchInfo &&
+                  searchInfo.date.preferredDate ?
+                  (searchInfo.date.preferredDate | date : 'fullDate') :
+                  'N/A')}}</p>
+              </div>
+              <div class="tw-flex tw-items-start tw-gap-2" *ngIf="cart && cart.fromTime">
+                <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-32 tw-text-stone-500">Chef's arrival:</label>
+                <p class="tw-flex-1 tw-text-stone-900" id="chef-special-order-arrival-time">{{cart.fromTime}}</p>
+              </div>
+              <div class="tw-flex tw-items-start tw-gap-2">
+                <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-32 tw-text-stone-500">Meal ready by:</label>
+                <p class="tw-flex-1 tw-text-stone-900" id="chef-special-order-ready-time">{{cart ? cart.toTime : (searchInfo && searchInfo.time ? (searchInfo.time) : 'N/A')}}</p>
+              </div>
+            </div>
+          </div>
+          <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100">
+            <h4 class="tw-text-lg tw-font-semibold tw-text-stone-900 tw-mb-4">Customize your chef special</h4>
+            <div class="tw-flex tw-flex-col tw-text-sm tw-gap-2">
+              <div class="tw-flex tw-items-start tw-gap-2">
+                <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-32 tw-text-stone-500">Location:</label>
+                <ng-container *ngIf="cart && cart.genieId === comboDetail.genieId && cart.customerAddress; else thenTemplate">
+                  <p class="tw-flex-1 tw-text-stone-900" [innerHTML]="cart.customerAddress" id="chef-special-order-location"></p>
+                </ng-container>
+                <ng-template #thenTemplate>
+                  <ng-container *ngIf="searchInfo && searchInfo.location.zipCode; else elseTemplate">
+                    <p class="tw-flex-1 tw-text-stone-900" id="chef-special-order-zipCode">{{searchInfo.location.zipCode}}</p>
+                  </ng-container>
+                </ng-template>
+                <ng-template #elseTemplate>N/A</ng-template>
+                <!-- <p class="tw-flex-1 tw-text-stone-900">{{cart && cart.customerAddress ? cart.customerAddress : (searchInfo && searchInfo.location.zipCode ?
+                searchInfo.location.zipCode: 'N/A')}}</p> -->
+              </div>
+              <div class="tw-flex tw-items-start tw-gap-2">
+                <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-32 tw-text-stone-500">Price per person:</label>
+                <p class="tw-flex-1 tw-text-stone-900 tw-font-semibold" id="chef-special-order-perPortionPrice">{{perPortionPrice | currency}}</p>
+              </div>
+            </div>
+            <div class="tw-mt-5">
+              <cg-ppdropdown position="down" [options]="comboDetail.portionPriceJson || []" [ppType]="'active'" [defaultOption]="selectedPrice" class="!tw-flex tw-w-full"
+                (selectionChange)="onPriceSelectionChange($event)" [id]="'chef-special-pp'"></cg-ppdropdown>
+            </div>
+            <div class="tw-mt-6">
+              <button cgButton="primary" [block]="true" (click)="onAddUpdateCombo();" [disabled]="isDisabled" id="checkout-chefspecial-button">
+                <div class="tw-flex tw-w-full tw-justify-between">
+                  <div>
+                    Checkout
+                  </div>
+                  <div id="chef-special-order-totalCheckoutPrice"> {{ totalCheckoutPrice | currency:'USD':'symbol':'1.2-2' }} </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<cg-dialog #DeleteConfirmationModal [dialogTitle]="''">
+  <div class="tw-text-center">
+    <h2 class="tw-text-2xl tw-text-stone-950 tw-mb-4 tw-font-bold">Are you sure?</h2>
+    <p class="tw-text-base tw-text-stone-400">You have not selected any dishes from these courses - {{courseWithNoDish}}</p>
+  </div>
+  <ng-container footer>
+    <div class="tw-flex tw-gap-3 tw-justify-center tw-items-center tw-mt-4">
+      <button type="button" cgButton class="tw-min-w-[150px]" (click)="onConfirmAddCombo()" id="continue-button">Continue</button>
+      <button type="button" cgButton="secondary" class="tw-min-w-[150px]" (click)="DeleteConfirmationModal.closeModal()" id="back-button">Back</button>
+    </div>
+  </ng-container>
+</cg-dialog>
+<ng-template #pageLoader>
+  <cg-skeleton-loader class="!tw-h-60 !tw-w-full"></cg-skeleton-loader>
+  <div class="tw-container tw-py-10">
+    <div class="tw-flex tw-gap-6">
+      <div class="tw-flex-1">
+        <div class="tw-flex tw-items-center tw-gap-3 tw-mb-3">
+          <cg-skeleton-loader [height]="'20px'" [width]="'20px'"></cg-skeleton-loader>
+          <cg-skeleton-loader [height]="'20px'" [width]="'300px'"></cg-skeleton-loader>
+        </div>
+        <cg-skeleton-loader [height]="'45px'" [width]="'65%'" [class]="'!tw-mb-1'"></cg-skeleton-loader>
+        <cg-skeleton-loader [height]="'15px'"></cg-skeleton-loader>
+        <ng-container *ngFor="let item of [].constructor(3)">
+          <div class="tw-flex tw-items-center tw-gap-2 tw-mt-4">
+            <cg-skeleton-loader [width]="'300px'"></cg-skeleton-loader>
+          </div>
+          <ng-container *ngFor="let item of [].constructor(3)">
+            <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4 tw-flex tw-gap-3">
+              <cg-skeleton-loader [height]="'25px'" [width]="'25px'"></cg-skeleton-loader>
+              <div class="tw-flex-1">
+                <cg-skeleton-loader [width]="'60%'" [class]="'!tw-mb-1'"></cg-skeleton-loader>
+                <cg-skeleton-loader [height]="'15px'" [class]="'!tw-mb-1'"></cg-skeleton-loader>
+                <cg-skeleton-loader [height]="'10px'" [class]="'!tw-mb-0'"></cg-skeleton-loader>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[360px]">
+        <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+        </div>
+        <div class="tw-bg-white tw-p-5 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+          <cg-skeleton-loader class="!tw-w-full"></cg-skeleton-loader>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

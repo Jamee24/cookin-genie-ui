@@ -1,0 +1,46 @@
+<div class="admin_body">
+  <h2 class="admin_head" id="header_customer_profile">Customer Profile</h2>
+  <div>
+    <app-customer-profile-header
+      [InputCustomerId]="customerId"
+    ></app-customer-profile-header>
+    <div class="adm_pTabsB">
+      <div class="adm_pTabsB_t">
+        <div>
+          <p [ngClass]="{ pact_ts: tabsFlag == 1 }" (click)="pTabsChange(1)" id="customer_tab_order">
+            Orders
+          </p>
+          <!--<p [ngClass]="{'pact_ts': tabsFlag == 2}" (click)="pTabsChange(2)">Gifts</p>-->
+          <p [ngClass]="{ pact_ts: tabsFlag == 3 }" (click)="pTabsChange(3)" id="customer_tab_carts">
+            Active Carts
+          </p>
+          <p [ngClass]="{ pact_ts: tabsFlag == 4 }" (click)="pTabsChange(4)" id="customer_tab_address">
+            Address
+          </p>
+          <p [ngClass]="{ pact_ts: tabsFlag == 5 }" (click)="pTabsChange(5)" id="customer_tab_req_dish">
+            Requested Dish
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="nAd_tblP" [ngClass]="{ nAd_tblP_lb: tabsFlag == 1 }">
+      <app-customer-profile-order
+        [InputCustomerId]="customerId"
+        *ngIf="tabsFlag == 1"
+      ></app-customer-profile-order>
+      <!--<app-customer-profile-gift [InputCustomerId]="customerId" *ngIf="tabsFlag == 2"></app-customer-profile-gift>-->
+      <app-customer-cart
+        [InputCustomerId]="customerId"
+        *ngIf="tabsFlag == 3"
+      ></app-customer-cart>
+      <app-customer-address
+        [InputCustomerId]="customerId"
+        *ngIf="tabsFlag == 4"
+      ></app-customer-address>
+      <app-request-dish
+        [InputCustomerId]="customerId"
+        *ngIf="tabsFlag == 5"
+      ></app-request-dish>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,223 @@
+.cgFullCalendar {
+  position: relative;
+  .cgCalendarHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 10px;
+    border: 1px solid #eee;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    & > h4 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0;
+      padding: 0;
+      color: #555;
+    }
+    .cgCalendarActions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      & > button {
+        outline: none;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        height: 40px;
+        width: 60px;
+        background-color: #fff;
+        color: #ef6125;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.4s;
+        &:hover {
+          background-color: #ef6125;
+          color: #fff;
+        }
+        &:disabled {
+          background-color: #f5f5f5;
+          color: #999;
+          cursor: not-allowed;
+        }
+        & + button {
+          margin-left: -1px;
+        }
+        &:first-child {
+          border-radius: 6px 0 0 6px;
+        }
+        &:last-child {
+          border-radius: 0 6px 6px 0;
+        }
+        & > svg {
+          height: 16px;
+          width: 16px;
+        }
+      }
+    }
+  }
+  .cgFullCalendarTableWrap {
+    position: relative;
+    .cgCalendarTable {
+      width: 100%;
+      thead {
+        tr {
+          th {
+            width: calc(100% / 7);
+            border: 1px solid #ddd;
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px 5px;
+            color: #999;
+          }
+        }
+      }
+      tbody {
+        tr {
+          .cgDaysColumn {
+            border: 1px solid #ddd;
+            width: calc(100% / 7);
+            padding: 5px;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+            color: #444f34;
+            &:hover {
+              &:not(.past-date),
+              &:not(.other-month) {
+                background-color: rgba(251, 146, 60, 0.1);
+                &:before {
+                  content: '';
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  right: 0;
+                  bottom: 0;
+                  border: 2px solid #fb923c;
+                  z-index: -1;
+                  transition: all 0.2s;
+                }
+              }
+            }
+            &.past-date,
+            &.other-month {
+              cursor: auto;
+              background-color: rgba(0, 0, 0, 0.05);
+              color: #999;
+            }
+            &.past-date {
+              .cgDayHeader {
+                .cgDate {
+                  color: #999;
+                  text-decoration: line-through;
+                }
+              }
+            }
+            &.not-calendar-date {
+              .cgDayHeader {
+                .cgDate {
+                  color: #999;
+                }
+              }
+            }
+            .cgDay {
+              min-height: 140px;
+            }
+            .cgDayHeader {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              &.today {
+                .cgDate {
+                  background-color: #fb923c;
+                  color: #fff;
+                }
+              }
+              .cgDate {
+                height: 24px;
+                width: 24px;
+                text-align: center;
+                line-height: 24px;
+                display: block;
+                font-weight: 600;
+                border-radius: 50%;
+                font-size: 14px;
+                color: #333;
+              }
+              .cgIconBlock {
+                position: relative;
+                height: 20px;
+                width: 20px;
+                color: #999;
+                & > svg {
+                  height: 100%;
+                  width: 100%;
+                }
+                &.cgAvailabilityOverride {
+                  color: #10a37f;
+                }
+                &:hover {
+                  ._cgToolTip {
+                    transform: translateY(0);
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+                ._cgToolTip {
+                  position: absolute;
+                  bottom: 100%;
+                  right: 0;
+                  background-color: rgba(black, 0.8);
+                  color: #fff;
+                  font-size: 10px;
+                  font-weight: 500;
+                  border-radius: 8px;
+                  padding: 4px 10px;
+                  white-space: nowrap;
+                  transition: all 0.3s;
+                  transform: translateY(100%);
+                  opacity: 0;
+                  visibility: hidden;
+                }
+              }
+            }
+            .cgDayMain {
+              padding-top: 5px;
+              ._cgMeta {
+                padding: 2px 0px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                font-weight: 500;
+                border-radius: 4px;
+                margin-bottom: 3px;
+                text-align: center;
+
+                @media screen and (max-width: 1500px) {
+                  font-size: 10px;
+                }
+
+                &._booked {
+                  color: #6cc909;
+                }
+                &._unavailable {
+                  justify-content: center;
+                  text-align: center;
+                  color: rgba(#000000, 0.4);
+                }
+                ._no {
+                  width: 100%;
+                  text-align: center;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

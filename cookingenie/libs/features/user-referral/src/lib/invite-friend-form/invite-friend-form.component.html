@@ -1,0 +1,32 @@
+<h3 class="tw-text-gray-900 tw-text-lg tw-font-semibold tw-leading-normal">Invite Friends</h3>
+<p class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-normal">Send invites to join CookinGenie via email address and phone number</p>
+<form class="tw-mt-5" [formGroup]="inviteFriendForm" (ngSubmit)="onInviteFormSubmit()">
+  <div class="tw-flex tw-items-start tw-gap-6 max-md:tw-flex-col">
+    <div class="tw-flex-1 tw-w-full">
+      <div class="cg-floating-group">
+        <input type="text" class="cg-floating-control" placeholder=" " id="referralName" formControlName="name" autocomplete="off"
+          [ngClass]="{'is-invalid': control['name'].errors && (control['name'].touched || control['name'].dirty)}">
+        <label class="cg-floating-label" for="referralName">Friend's Name<sup>*</sup></label>
+        <div class="cg-floating-invalid" *ngIf="(control['name']?.touched || control['name']?.dirty)  && control['name']?.errors">
+          <i-icon name="info-filled" height="tw-h-4" width="tw-w-4"></i-icon>
+          <ng-container *ngIf="control['name']?.errors?.['required']">Name is required.</ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="tw-flex-1 tw-w-full">
+      <div class="cg-floating-group">
+        <input type="text" class="cg-floating-control" placeholder=" " id="referralCommunication" formControlName="communication" autocomplete="off"
+          [ngClass]="{'is-invalid': control['communication'].errors && (control['communication'].touched || control['communication'].dirty)}">
+        <label class="cg-floating-label" for="referralCommunication">Phone Number or Email<sup>*</sup></label>
+        <div class="cg-floating-invalid" *ngIf="(control['communication']?.touched || control['communication']?.dirty)  && control['communication']?.errors">
+          <i-icon name="info-filled" height="tw-h-4" width="tw-w-4"></i-icon>
+          <ng-container *ngIf="control['communication']?.errors?.['required']">Email/Phone is required.</ng-container>
+          <ng-container *ngIf="control['communication']?.errors?.['pattern']">Please enter valid email address or phone number.</ng-container>
+        </div>
+      </div>
+    </div>
+    <div>
+      <button type="submit" cgButton="success" id="shareReferralInvite" class="tw-min-w-[170px] !tw-text-sm" [size]="'xl'">Send invite</button>
+    </div>
+  </div>
+</form>

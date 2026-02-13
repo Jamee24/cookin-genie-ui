@@ -1,0 +1,15 @@
+.ppDropdownWrap{
+  .ppSelectedCart {
+    @apply tw-bg-secondary-900 tw-bg-opacity-5 tw-border tw-border-secondary-900;
+  }
+  .ppNotSelectedCart {
+    @apply hover:tw-bg-stone-100;
+  }
+  .ppDisabled {
+    @apply tw-cursor-not-allowed tw-bg-stone-100;
+  }
+  .ppViewOnly{
+    @apply tw-px-0 tw-py-1 #{!important};
+    @apply tw-bg-opacity-0 hover:tw-bg-opacity-0
+  }
+}

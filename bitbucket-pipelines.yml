@@ -1,0 +1,585 @@
+options:
+  max-time: 120
+  size: 2x
+  docker: true
+definitions:
+  services:
+    docker:
+      # image: docker:dind
+      memory: 7128
+  caches:
+    trivy: aquasecurity/trivy
+    sonar: sonarqube/sonar
+  steps:
+    - step: &Admin-UI
+        services:
+          - docker
+        name: Admin UI Build & Test SCA
+        runs-on: 
+          - self.hosted
+          - linux
+          - taazaa.shared.runner.01
+        size : 4x
+        script:
+          # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+          # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+          - export SONAR_PROJECT_KEY=Cookingenie_Admin_UI
+          - export PROJECT_FOLDER=./cookingenie-admin
+          - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/admin-ui
+          - export REGISTRY_NAME=tcr.taazaa.cloud
+          - export BUILD_ENVIRONMENT=test
+          - export NPMSCRIPT=web-shell
+          - export CONTEXT_FOLDER=./cookingenie-admin
+          - export DOCKERFILE_PATH=./cookingenie-admin/Dockerfile_for_build_env
+          # SCA with SonarQube
+          - cd $PROJECT_FOLDER
+          - pipe: taazaainc/taazaa.shared.sonarqube-scan-nodejs:1.0.0
+            variables:
+              SONAR_HOST_URL: ${SONAR_HOST_URL}
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              EXTRA_ARGS: '-Dproject.settings=./sonar-project.properties -Dsonar.projectVersion=${BITBUCKET_BUILD_NUMBER}'
+          - sleep 30
+          - pipe: taazaainc/taazaa.shared.sonarqube-quality-gate:1.0.0
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              SONAR_PROJECT_KEY: ${SONAR_PROJECT_KEY}
+          # Image Build
+          - cd $BITBUCKET_CLONE_DIR
+          - docker build --build-arg npmscript=$NPMSCRIPT --build-arg CONFIGURATION=qa -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+          - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+          # Image Scanning
+          - pipe: taazaainc/taazaa.shared.trivy-pipe:1.0.0
+            variables:
+              imageRef: '$IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER'
+              format: 'table'
+              exitCode: '0'
+              ignoreUnfixed: 'true'
+              vulnType: 'os,library'
+              severity: 'CRITICAL,HIGH'
+        condition: 
+          changesets:
+            includePaths:
+              - "cookingenie-admin/**"
+    - step: &Web-UI
+        services:
+          - docker
+        size: 4x
+        name: Web-UI Build & Test SCA
+        runs-on: 
+          - self.hosted
+          - linux
+          - taazaa.shared.runner.01
+        script:
+          # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+          # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+          - export SONAR_PROJECT_KEY=Cookingenie_Web_UI
+          - export PROJECT_FOLDER=./cookingenie
+          - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/web-ui
+          - export REGISTRY_NAME=tcr.taazaa.cloud
+          - export TCR_USERNAME=tzbbsa
+          - export BUILD_ENVIRONMENT=qa
+          - export NPMSCRIPT=web-shell
+          - export CONTEXT_FOLDER=./cookingenie
+          - export DOCKERFILE_PATH=.cookingenie/Dockerfile_for_build_env
+          # SCA with SonarQube
+          - cd $PROJECT_FOLDER
+          - pipe: taazaainc/taazaa.shared.sonarqube-scan-nodejs:1.0.0
+            variables:
+              SONAR_HOST_URL: ${SONAR_HOST_URL}
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              EXTRA_ARGS: '-Dproject.settings=./sonar-project.properties -Dsonar.projectVersion=${BITBUCKET_BUILD_NUMBER}'
+          - sleep 30
+          - pipe: taazaainc/taazaa.shared.sonarqube-quality-gate:1.0.0
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              SONAR_PROJECT_KEY: ${SONAR_PROJECT_KEY}
+          # Image Build
+          - cd $BITBUCKET_CLONE_DIR
+          - docker build --build-arg APP_NAME=$NPMSCRIPT --build-arg CONFIGURATION=qa -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+          - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+          # Image Scanning
+          - pipe: taazaainc/taazaa.shared.trivy-pipe:1.0.0
+            variables:
+              imageRef: '$IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER'
+              format: 'table'
+              exitCode: '0'
+              ignoreUnfixed: 'true'
+              vulnType: 'os,library'
+              severity: 'CRITICAL,HIGH'
+        condition: 
+          changesets:
+            includePaths:
+              - "cookingenie/**"
+  common_steps: &common_steps #These common steps are being used for all the branches which is mentioned in the pull-request section.
+    - parallel:
+        steps:
+          - step: *Admin-UI
+          - step: *Web-UI
+pipelines:
+  pull-requests:
+    'feature/*':
+      - <<: *common_steps
+    'release/*':
+      - <<: *common_steps
+    'bugfix/*':
+      - <<: *common_steps
+    'hotfix/*':
+      - <<: *common_steps
+  branches:
+    qa: #trigger when branch name matches with qa...
+      - parallel:
+          steps:          
+            - step:
+                services:
+                  - docker
+                name: Web Admin UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/admin-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=qa
+                  - export NPMSCRIPT=buildqa
+                  - export CONTEXT_FOLDER=.
+                  - export DOCKERFILE_PATH=./cookingenie-admin/Dockerfile_for_build_env
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg npmscript=$NPMSCRIPT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=qa
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-qa.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/admin-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie-admin/**" 
+            - step:
+                services:
+                  - docker
+                name: Web UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/web-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=qa
+                  - export NPMSCRIPT=web-shell
+                  - export CONTEXT_FOLDER=./cookingenie
+                  - export DOCKERFILE_PATH=./cookingenie/Dockerfile
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg APP_NAME=$NPMSCRIPT --build-arg CONFIGURATION=$BUILD_ENVIRONMENT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=qa
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-qa.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-qa/web-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - sleep 20
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie/**"
+    stage: #trigger when branch name matches with stage...
+      - parallel:
+          steps:          
+            - step:
+                services:
+                  - docker
+                name: Web Admin UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-stage/admin-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=stage
+                  - export NPMSCRIPT=buildstage
+                  - export CONTEXT_FOLDER=.
+                  - export DOCKERFILE_PATH=./cookingenie-admin/Dockerfile_for_build_env
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg npmscript=$NPMSCRIPT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=stage
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-stage.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-stage/admin-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie-admin/**" 
+            - step:
+                services:
+                  - docker
+                name: Web UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-stage/web-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=stage
+                  - export NPMSCRIPT=web-shell
+                  - export CONTEXT_FOLDER=./cookingenie
+                  - export DOCKERFILE_PATH=./cookingenie/Dockerfile
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg APP_NAME=$NPMSCRIPT --build-arg CONFIGURATION=$BUILD_ENVIRONMENT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=stage
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-stage.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-stage/web-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - sleep 20
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie/**"
+    dev: #trigger when branch name matches with dev...
+      - parallel:
+          steps:          
+            - step:
+                services:
+                  - docker
+                name: Web Admin UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-dev/admin-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=dev
+                  - export NPMSCRIPT=builddev
+                  - export CONTEXT_FOLDER=.
+                  - export DOCKERFILE_PATH=./cookingenie-admin/Dockerfile_for_build_env
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg npmscript=$NPMSCRIPT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=dev
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-dev.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-dev/admin-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie-admin/**" 
+            - step:
+                services:
+                  - docker
+                name: Web UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-dev/web-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=dev
+                  - export NPMSCRIPT=web-shell
+                  - export CONTEXT_FOLDER=./cookingenie
+                  - export DOCKERFILE_PATH=./cookingenie/Dockerfile
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg APP_NAME=$NPMSCRIPT --build-arg CONFIGURATION=$BUILD_ENVIRONMENT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=dev
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-dev.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-dev/web-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - sleep 20
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie/**"
+    master: #trigger when branch name matches with master...
+      - parallel:
+          steps:          
+            - step:
+                services:
+                  - docker
+                name: Web Admin UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-prod/admin-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=prod
+                  - export NPMSCRIPT=buildprod
+                  - export CONTEXT_FOLDER=.
+                  - export DOCKERFILE_PATH=./cookingenie-admin/Dockerfile_for_build_env
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg npmscript=$NPMSCRIPT -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=prod
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-prod.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-prod/admin-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie-admin/**" 
+            - step:
+                services:
+                  - docker
+                name: Web UI Build & Push Docker Image
+                runs-on: 
+                  - self.hosted
+                  - linux
+                  - taazaa.shared.runner.01
+                script:
+                  # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+                  # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-prod/web-ui
+                  - export REGISTRY_NAME=tcr.taazaa.cloud
+                  - export TCR_USERNAME=tzbbsa
+                  - export BUILD_ENVIRONMENT=prod
+                  - export NPMSCRIPT=web-shell
+                  - export CONTEXT_FOLDER=./cookingenie
+                  - export DOCKERFILE_PATH=./cookingenie/Dockerfile
+                  # Build the Docker image (this will use the Dockerfile in the root of the repo)
+                  - docker build --build-arg APP_NAME=$NPMSCRIPT --build-arg CONFIGURATION=production -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+                  - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+                  # Authenticate with the Taazaa Container Registry
+                  - docker login $REGISTRY_NAME -u $TCR_USERNAME -p $TCR_PASSWORD
+                  # Push the new Docker image to the Taazaa Container Registry
+                  - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER
+                  - docker push $IMAGE_NAME:latest
+                  # Updating image in manifests repo.
+                  - export USER_EMAIL=tzbbsa@taazaa.com
+                  - export BUILD_ENVIRONMENT=prod
+                  - export USER_NAME=Taazaa-Admin
+                  - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/contacthealth-manifests.git
+                  - export BRANCH_NAME=master
+                  - export MANIFESTS_LOCATION=./helm/base/cookingenie
+                  - export MANIFESTS_FILE=values-prod.yaml
+                  - export IMAGE_NAME=tcr.taazaa.cloud/cookingenie-prod/web-ui
+                  - export MGIT_REPONAME=cookingenie-manifests
+                  - mkdir -p ~/.ssh
+                  - (umask  077 ; echo $MASTER_SSH_PUB_KEY | cat > ~/.ssh/known_hosts)
+                  - (umask  077 ; echo $MASTER_SSH_PRIV_KEY | base64 --decode > ~/.ssh/id_rsa)
+                  - git clone git@bitbucket.org:taazaainc/cookingenie-manifests.git
+                  - cd $MGIT_REPONAME
+                  - git fetch --all
+                  - git checkout $BRANCH_NAME
+                  - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_BUILD_NUMBER}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+                  - git add .
+                  - git config user.email "${USER_EMAIL}"
+                  - git config user.name "${USER_NAME}"
+                  - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_BUILD_NUMBER}"
+                  - sleep 20
+                  - git pull origin master
+                  - git push origin master
+                condition: 
+                  changesets:
+                    includePaths:
+                      - "cookingenie/**"
+

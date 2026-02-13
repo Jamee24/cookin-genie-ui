@@ -1,0 +1,48 @@
+<div class="tw-rounded-3xl tw-border tw-border-solid"
+  [ngClass]="{
+    'tw-bg-slate-100 tw-w-[354px] tw-h-[346px]  tw-border-white tw-bg-square-custom':
+      shape === 'square',
+    'tw-bg-white tw-w-[500px] tw-h-[185px]  tw-border-slate-200 tw-p-[32px] tw-bg-rectangle-custom':
+      shape === 'rectangle'
+  }"
+>
+  <div
+    [ngClass]="{
+      'tw-pt-[108px] tw-mb-[40px] tw-mr-[97px] tw-ml-[24px]': shape === 'square',
+      'tw-flex tw-flex-col tw-items-start':
+        shape === 'rectangle'
+    }"
+  >
+    <h1 class="tw-font-bold  tw-text-slate-700 "
+      [ngClass]="{
+        'tw-text-[32px]  tw-leading-[50px]':
+          shape === 'square',
+        'tw-text-[26px] tw-leading-[42px]':
+          shape === 'rectangle'
+      }"
+    >
+      Not Sure What to order?
+    </h1>
+    <p
+      [ngClass]="{
+        'tw-text-base font-semibold leading-8 tw-text-slate-700':
+          shape === 'square',
+        'tw-text-[14px] font-semibold leading-[22px] tw-text-slate-700':
+          shape === 'rectangle'
+      }"
+    >
+      Don’t worry! We got your back.
+    </p>
+    <button class="tw-bg-orange-500 tw-text-white tw-font-bold tw-rounded-xl"
+      [ngClass]="{
+        ' tw-text-base  tw-leading-7 tw-py-2.5 tw-px-14  tw-mt-6':
+          shape === 'square',
+        '  tw-text-[14px] tw-leading-[24px] tw-py-[8px] tw-px-[21px]  tw-mt-[12px]':
+          shape === 'rectangle'
+      }"
+      (click)="btnClick()"
+    >
+      Find me a chef
+    </button>
+  </div>
+</div>

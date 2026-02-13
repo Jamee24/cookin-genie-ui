@@ -1,0 +1,77 @@
+@import './base';
+
+.gProfileModal {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+
+      .ch-checkbox {
+        &.is-invalid {
+          span {
+            color: lighten($theme-danger, 30%);
+
+            &:before {
+              border-color: $theme-danger;
+            }
+          }
+        }
+      }
+
+      .dietaryList {
+        @include display-flex;
+        @include margin(0 -10);
+        @include flex-wrap(wrap);
+
+        & > li {
+          @include flex(0 0 50%);
+          @include padding(5 10);
+          max-width: 50%;
+
+          .ch-checkbox {
+            margin: 0;
+          }
+
+          &.lastList {
+            @include flex(0 0 100%);
+            max-width: 100%;
+          }
+        }
+      }
+    }
+
+    &secHeading {
+      @include fontsize(14);
+      font-weight: 500;
+      color: $base-orange;
+    }
+  }
+
+  .icon-close{
+    margin-right: 30px;
+    width: 20px;
+    color: #bbbb;
+  }
+
+  .cal_icon{
+    width: 30px;
+  }
+
+}

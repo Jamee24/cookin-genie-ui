@@ -1,0 +1,216 @@
+<div class="comboDetailWrapper">
+  <div class="row align-items-center mb-4">
+    <div class="col">
+      <h1 class="mb-0">
+        <a href="javascript:void(0);" class="me-2" (click)="goBack()" id="close_combo_detail">
+          <em class="icon-arrow-left p-t2"></em>
+        </a>
+        <span id="header-chef-specials-detail">
+        Chef Specials Details
+      </span>
+      </h1>
+    </div>
+    <div class="col-auto">
+      <button
+        type="button"
+        class="button button-theme button-border button-min-175 button-sm button-text-sm fw500"
+        (click)="edit(comboCollection.comboId)"
+        id="edit_combo_detail"
+      >
+        Edit
+      </button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-md-7">
+      <div class="card">
+        <div class="card-body">
+          <div class="coverImageBlock mb-4">
+            <img
+              src="{{
+                comboCollection.bannerImagePath
+                  ? comboCollection.bannerImagePath
+                  : './assets/images/cg-placeholder.jpg'
+              }}"
+              alt="combo_cover"
+              class="img-fluid"
+              id="combo_cover"
+            />
+          </div>
+          <!-- <div class="coverImageBlock mb-4" *ngIf="!comboCollection.bannerImagePath">
+            <span>No banner image</span>
+          </div> -->
+
+          <div
+            class="row align-items-center justify-content-between gutters-7 mb-4"
+          >
+            <div class="col-12 col-lg-8">
+              <h2 id="combo_name">{{ comboCollection.comboName }}</h2>
+              <p class="fw500" id="combo_description">
+                <ng-container *ngIf="!showFullDescription">{{
+                  comboCollection?.description | slice : 0 : 100
+                }}</ng-container>
+                <ng-container *ngIf="showFullDescription">{{
+                  comboCollection?.description
+                }}</ng-container>
+                <ng-container
+                  *ngIf="comboCollection?.description?.length > 100"
+                >
+                  <a
+                    href="javascript:void(0);"
+                    class="color-orange fw500 text-nowrap"
+                    (click)="showMoreDescription(); $event.stopPropagation()"
+                    id="show_description"
+                  >
+                    {{ showFullDescription ? ' Read Less' : '...Read More' }}
+                  </a>
+                </ng-container>
+              </p>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="genieInfoBlock">
+                <span class="genieImage">
+                  <img
+                    src="{{
+                      comboCollection.genieImagePath
+                        ? comboCollection.genieImagePath
+                        : './assets/images/defaul_user.jpg'
+                    }}"
+                    [alt]="comboCollection.genieName"
+                    class="img-fluid"
+                    id="genie_img"
+                  />
+                </span>
+                <div>
+                  <h6 class="mb-0" id="combo_genie">{{ comboCollection.genieName }}</h6>
+                  <a
+                    href="javascript:void(0);"
+                    class="color-orange fw500"
+                    (click)="goToProfile(comboCollection.genieId)"
+                    [id]="'view_genie'"
+                    >View Profile</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul class="comboMoreData">
+            <ng-container *ngIf="comboCollection.comboType == 1">
+              <li>
+                <span class="d-flex align-items-center">
+                  <img
+                    src="./assets/images/icons/price.svg"
+                    alt="price"
+                    class="me-2"
+                  />
+                  Per Person Price
+                </span>
+                <label class="mb-0" id="combo_perPersonPrice">{{
+                  comboCollection.price | currency
+                }}</label>
+              </li>
+              <li>
+                <span class="d-flex align-items-center">
+                  <img
+                    src="./assets/images/icons/avatar.svg"
+                    alt="avatar"
+                    class="me-2"
+                  />
+                  Minimum of
+                </span>
+                <label class="mb-0" id="combo_minPerson"
+                  >{{ comboCollection.portionSize }} Persons</label
+                >
+              </li>
+            </ng-container>
+            <ng-container *ngIf="comboCollection.comboType == 2">
+              <li *ngFor="let item of comboCollection.comboPriceRange;let index = index">
+                <span class="d-flex align-items-center">
+                  <img
+                  id="combo_portion_{{index}}"
+                    src="./assets/images/icons/price.svg"
+                    alt="price"
+                    class="me-2"
+                  />
+                  {{ item.minPortion }} - {{ item.maxPortion }} Portion
+                </span>
+                <label class="mb-0" id="combo_price_{{index}}">{{ item.price | currency }}</label>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-5">
+      <div class="card dishes_details">
+        <div class="card-body">
+          <h5 class="mb-4">Dishes Included:</h5>
+          <ng-container *ngIf="categoryCollections.length > 0">
+            <div
+              class="courses"
+              *ngFor="let categoryItem of categoryCollections; let i = index"
+            >
+              <div class="d-flex menuGroupBlock">
+                <div class="col position-relative">
+                  <h6 class="fw600" id="combo_courseName_{{i}}">
+                    {{ categoryItem?.courseName }}
+                    <span class="course_cateory" id="combo_categoryName_{{i}}"
+                      >• {{ categoryItem?.categoryName }}</span
+                    >
+                  </h6>
+                  <p class="course_description fw400">
+                    Dishes Included:<span class="fw600">{{
+                      categoryItem?.noOfItem
+                    }}</span>
+                    <ng-container *ngIf="categoryItem?.additionalPrice > 0">
+                      | Additional Cost for Extra Dish:<span id="combo_additionalDishCost_{{i}}" class="fw600">{{
+                        categoryItem?.additionalPrice | currency
+                      }}</span>
+                    </ng-container>
+                  </p>
+                </div>
+              </div>
+              <ng-container
+                *ngFor="let item of categoryItem?.dishes; let j = index"
+              >
+                <div class="menuItemsBlock">
+                  <span class="itemImage">
+                    <img
+                      alt=""
+                      class="img-block"
+                      [src]="
+                        item?.dishImagePath
+                          ? item?.dishImagePath
+                          : './assets/default/dish_default.png'
+                      "
+                    />
+                  </span>
+                  <div class="content" *ngIf="item.price != null">
+                    <h5 class="mb-0 fw600" id="combo_dishName_{{i}}_{{j}}">{{ item.dishName }}</h5>
+                    <label class="price fw600 mb-0" id="combo_dish_costPerPerson_{{i}}_{{j}}"
+                      >{{ item.price | currency }}<small>/person</small></label
+                    >
+                  </div>
+                  <div class="content" *ngIf="item.price == null">
+                    <h5 class="mb-0 fw600" id="combo_dishName_{{i}}_{{j}}">{{ item.dishName }}</h5>
+                    <label class="price fw600 mb-0">N/A</label>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="categoryCollections.length == 0">
+            <div class="noRecordFoundWrapper text-center">
+              <img
+                src="./assets/images/no-data-found.png"
+                alt=""
+                class="img-fluid mx-auto max220"
+              />
+              <h5 class="mb-0 mt-4">No dishes added.</h5>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

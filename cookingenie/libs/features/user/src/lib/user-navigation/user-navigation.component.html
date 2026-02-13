@@ -1,0 +1,11 @@
+<aside class="tw-border tw-border-stone-100 tw-py-[22px] tw-rounded-2xl">
+  <nav>
+    <ul class="tw-flex tw-flex-col tw-gap-[18px]">
+      <ng-container *ngFor="let item of navigations; let i = index;">
+        <li>
+          <a href="javascript:void(0);" class="navLink" [routerLink]="[item.navLink]" [id]="'user-nav-menu-'+i" routerLinkActive="active">{{item.label}}</a>
+        </li>
+      </ng-container>
+    </ul>
+  </nav>
+</aside>

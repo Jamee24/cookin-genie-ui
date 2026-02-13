@@ -1,0 +1,78 @@
+<section class="tw-py-[8rem] howGetAppWrapper">
+  <div class="tw-container tw-relative tw-z-10">
+
+      <div class="tw-flex-1 max-md:tw-flex-[1_1_100%] tw-relative getAppBlock max-md:tw-order-1">
+        <h2 class=" tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-[28px] tw-font-semibold tw-leading-10 tw-mb-6">Get our customer app  </h2>
+        <p class="tw-mb-8 tw-text-xl">We will send you a link, open it on your phone to download the app</p>
+
+        <form [formGroup]="contactForm" >
+          <div class="tw-flex tw-gap-10 tw-mb-5">
+
+            <div class="tw-flex " (click)="toggleTab(true)">
+              <label class=" radio-circle radio-circle--Outline  tw-mt-1">
+                <input type="radio" class=" tw-absolute tw-invisible tw-opacity-0" id="receiver_phone" [checked]="phoneInput">
+                <span class="tw-cursor-pointer">&nbsp;</span>
+              </label>
+              <label class="tw-text-xl tw-font-semibold tw-pl-2">Phone Number</label>
+            </div>
+
+            <div class="tw-flex" (click)="toggleTab(false)">
+              <label class=" radio-circle radio-circle--Outline tw-mt-1">
+                <input type="radio" class=" tw-absolute tw-invisible tw-opacity-0" id="receiver_email" [checked]="!phoneInput">
+                <span class="tw-cursor-pointer">&nbsp;</span>
+              </label>
+              <label class="tw-text-xl tw-font-semibold tw-pl-2">Email</label>
+            </div>
+
+          </div>
+          <ng-container *ngIf="phoneInput">
+            <div class="cg-floating-group tw-max-w-[500px] tw-mb-2">
+            <input type="text"
+              class="tw-block tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600 hover:tw-border-green-600 tw-w-full"
+              placeholder="Enter your phone number" id="mobileNumber" formControlName="phoneNumber" mask="(000) 000-0000" required />
+              <div class="cg-floating-invalid" *ngIf="(contactForm.get('phoneNumber')?.touched || contactForm.get('phoneNumber')?.dirty)  && contactForm.get('phoneNumber')?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="contactForm.get('phoneNumber')?.errors?.['required']">Phone number is required.</ng-container>
+                <ng-container *ngIf="contactForm.get('phoneNumber')?.errors?.['minlength']">Please enter valid phone number.</ng-container>
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="!phoneInput">
+            <div class="cg-floating-group tw-max-w-[500px] tw-mb-2">
+            <input type="text"
+              class="tw-block tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600 hover:tw-border-green-600 tw-w-full"
+              placeholder="Enter your email address" id="email" formControlName="email" required />
+              <div class="cg-floating-invalid" *ngIf="(contactForm.get('email')?.touched || contactForm.get('email')?.dirty)  && contactForm.get('email')?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="contactForm.get('email')?.errors?.['required']">Email is required.</ng-container>
+                <ng-container *ngIf="contactForm.get('email')?.errors?.['pattern']">Please enter valid email address.</ng-container>
+              </div>
+            </div>
+          </ng-container>
+
+          <button type="submit" cgButton="primary" class="tw-min-w-[600px] tw-my-5" id="get-the-link-button" [disabled]="disableBtn" (click)="onSubmit()">Get the link</button>
+
+        </form>
+
+        <div class="tw-mt-14 ">
+          <p class="tw-mb-4">Download from</p>
+        <div class="tw-flex tw-flex-wrap tw-items-center max-md:tw-justify-center tw-gap-3">
+          <a target="_blank" href="https://play.google.com/store/apps/details?id=com.app.cookingenie_user">
+            <img src="./assets/images/pages/home/google-play-store.png" alt="google play store">
+          </a>
+          <a target="_blank" href="https://apps.apple.com/in/app/cookingenie-book-a-chef/id1661757689">
+            <img src="./assets/images/pages/home/apple-store.png" alt="apple play store">
+          </a>
+        </div>
+      </div>
+      </div>
+
+
+
+    </div>
+
+
+  <div class="tw-absolute tw-bottom-0 tw-right-32 tw-top-96 tw-max-w-[500px] ">
+    <img src="./assets/images/pages/home/app-screenshot.png" alt="get_app_mobiles" class="tw-max-w-full tw-block tw-h-auto">
+  </div>
+</section>

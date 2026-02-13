@@ -1,0 +1,153 @@
+@import './base';
+
+.comboDetailWrapper {
+  font-family: $fontSpaceGrotesk;
+
+  h1 {
+    @include fontsize(24);
+    font-weight: 600;
+  }
+
+  .card {
+    @include radius(8px);
+    min-height: 100%;
+
+    .card-body {
+      h2 {
+        @include fontsize(22);
+        font-weight: 600;
+      }
+
+      p {
+        color: $theme-gray;
+      }
+
+      & > h5 {
+        @include fontsize(18);
+        font-weight: 600;
+      }
+
+      .coverImageBlock {
+        overflow: hidden;
+        @include radius(12px);
+        @include fluid-ratio(16 8, img);
+
+        & > img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .genieInfoBlock {
+        background-color: $theme-tint-grey;
+        @include padding(15);
+        @include radius(8px);
+        @include display-grid;
+        @include grid-template-columns(40px 1fr);
+        grid-gap: 10px;
+        gap: 10px;
+
+        .genieImage {
+          @include radius(50%);
+          @include square(40px);
+          overflow: hidden;
+
+          & > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        a {
+          text-decoration: underline;
+        }
+      }
+
+      .comboMoreData {
+        li {
+          border-top: 1px solid $theme-platinum;
+          @include padding(15 0);
+          @include display-grid;
+          @include grid-template-columns(auto auto);
+          @include justify-content(space-between);
+          @include align-items(center);
+          @include fontsize(15);
+          grid-gap: 10px;
+          gap: 10px;
+
+          label {
+            font-weight: 600;
+          }
+        }
+      }
+      .courses {
+        border: 1px solid $theme-platinum;
+        position: relative;
+        @include radius(8px);
+        @include padding(16);
+        border-bottom: 1px solid $theme-platinum;
+        @include margin-bottom(15);
+        .menuGroupBlock {
+          background: $theme-tint-grey;
+          border: 1px solid $theme-platinum;
+          @include radius(8px);
+          @include padding(18 20);
+          .course_cateory {
+            font-size: 12px;
+            color: $theme-gray;
+            color: $base-orange;
+          }
+          .course_description {
+            color: $theme-dark-grey;
+            font-size: 12px;
+          }
+        }
+        .menuItemsBlock {
+          @include display-grid;
+          @include grid-template-columns(45px 1fr auto);
+          @include align-items(flex-start);
+          @include padding(15);
+          gap: 5px 15px;
+          &:not(:last-child) {
+            @include padding-bottom(15);
+            border-bottom: 1px solid $theme-tint-grey;
+          }
+
+          .itemImage {
+            @include pos(r, null);
+            @include square(48px);
+            @include radius(8px);
+            overflow: hidden;
+
+            & > img {
+              height: 48px;
+              width: 100%;
+              object-fit: cover;
+            }
+          }
+
+          .content {
+            overflow: hidden;
+
+            h5 {
+              @include fontsize(14);
+              @include truncate();
+              font-weight: 500;
+            }
+          }
+          .price {
+            @include fontsize(14);
+            font-weight: 600;
+            color: $theme-gray;
+          }
+        }
+      }
+    }
+  }
+  .dishes_details {
+    max-height: calc(100vh - 50px);
+    overflow: auto;
+  }
+}

@@ -1,0 +1,193 @@
+<footer id="footerWrapper" class="tw-w-full tw-py-10 lg:tw-pt-20 lg:tw-pb-14 tw-relative tw-bg-stone-900 tw-text-white tw-overflow-hidden">
+  <div class="tw-container">
+    <div class="tw-grid sm:tw-grid-cols-12 tw-gap-5 sm:tw-gap-8">
+      <div class="tw-col-start-1 tw-col-span-12 lg:tw-col-span-5">
+        <a href="javascript:void(0);" [routerLink]="['/']" class="tw-inline-block tw-w-28 md:tw-w-44 lg:tw-w-60" id="footer-cg-home-link">
+          <img
+            loading="lazy"
+            src="./assets/images/brand/logo_white.svg"
+            alt="CG"
+            width="240"
+            height="48"
+          />
+        </a>
+
+      </div>
+      <div class="tw-col-span-6 sm:tw-col-span-3 lg:tw-col-span-2">
+        <h4 class="tw-text-stone-300 tw-text-sm 2xl:tw-text-base tw-font-semibold tw-mb-3">Company</h4>
+        <ul class="">
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+            id="footer-home-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4"
+              [routerLink]="['/']">
+              Home
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+            id="footer-about-us-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4"
+              [routerLink]="['/about-us']">
+              About Us
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+            id="footer-how-it-works-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4"
+              [routerLink]="['/how-it-works']">
+              How It Works
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+            id="footer-safety-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4"
+              [routerLink]="['/safety']">
+              Safety
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="{{wpUrl}}/become-a-chef/"
+            id="footer-become-genie-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4"
+            >
+              Become A Genie
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="{{wpUrl}}/locate-us/"
+            id="footer-locate-us-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Locate Us
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="tw-col-span-6 sm:tw-col-span-3 lg:tw-col-span-2">
+        <h4 class="tw-text-stone-300 tw-text-sm 2xl:tw-text-base tw-font-semibold tw-mb-3">Resources</h4>
+        <ul class="">
+          <li class="tw-py-2">
+            <a href="{{wpUrl}}/blog/"
+            id="footer-blog-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Blog
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="{{wpUrl}}/faqs/"
+            id="footer-faq-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              FAQ
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+            id="footer-gift-link"
+              [routerLink]="['/gift-experience']"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Gift Cards
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a
+              [routerLink]="[ (isUserLoggedIn$ | async) ? 'user/referrals' : 'referral']"
+              id="footer-referral-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Refer A Friend
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="{{wpUrl}}/glossary/"
+            id="footer-glossary-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Glossary
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="tw-col-span-6 sm:tw-col-span-3  lg:tw-col-span-2">
+        <h4 class="tw-text-stone-300 tw-text-sm 2xl:tw-text-base tw-font-semibold tw-mb-3">Contact</h4>
+        <ul class="">
+          <li class="tw-py-2">
+            <a href="tel:(833) 436 4387"
+            id="footer-contact-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              (833)-436-4387
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="mailto:support@cookingenie.com"
+            id="footer-mail-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Support&#64;cookingenie.com
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a href="javascript:void(0);"
+              [routerLink]="['/contact-us']"
+              id="footer-support-link"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Customer Support
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="tw-col-span-6 sm:tw-col-span-3  lg:tw-col-span-1">
+        <h4 class="tw-text-stone-300 tw-text-sm 2xl:tw-text-base tw-font-semibold tw-mb-3">Follow us</h4>
+        <ul class="">
+          <li class="tw-py-2">
+            <a
+              href="https://www.instagram.com/cookin.genie/"
+              id="footer-instagram-link"
+              target="_blank"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Instagram
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a
+              href="https://www.facebook.com/cookingenie/"
+              id="footer-facebook-link"
+              target="_blank"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Facebook
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a
+              href="https://www.pinterest.com/CookinGenie/"
+              id="footer-pinterest-link"
+              target="_blank"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Pinterest
+            </a>
+          </li>
+          <li class="tw-py-2">
+            <a
+              href="https://www.youtube.com/channel/UCINSEJlW5i4nnaVHzhIowUA"
+              id="footer-youtube-link"
+              target="_blank"
+              class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base hover:tw-underline hover:text-white hover:tw-underline-offset-4">
+              Youtube
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="md:tw-flex tw-items-center tw-gap-5 tw-mt-8 tw-text-center">
+      <div class="tw-text-white tw-text-xs xl:tw-text-sm 2xl:tw-text-base tw-font-medium">
+        <p>CookinGenie&#64;{{currentYear}}. All right reserved</p>
+      </div>
+      <div>
+        <p>|</p>
+      </div>
+      <div class="tw-justify-center tw-items-center tw-gap-3 tw-inline-flex tw-text-white tw-font-medium tw-text-xs xl:tw-text-sm 2xl:tw-text-base">
+
+        <a href="javascript:void(0);" id="footer-privacy-policy-link" class="hover:tw-underline hover:tw-underline-offset-4" href="{{wpUrl}}/privacy-policy/">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,173 @@
+<section class="tw-container tw-mx-auto">
+    <div class="tw-py-[clamp(3rem,6vw,6.25rem)]">
+        <div class="tw-w-full tw-flex tw-justify-between max-lg:tw-flex-wrap">
+            <div class="tw-basis-1/2 max-lg:tw-basis-full">
+                <div class="tw-mb-10 tw-pb-12 tw-text-left max-lg:tw-text-center">
+                    <h1
+                        class="tw-text-[48px] tw-leading-[76px] tw-mb-3 tw-font-semibold tw-my-6 tw-text-stone-900 max-xl:tw-text-3xl  max-xl:tw-leading-[48px] max-lg:tw-text-xl max-lg:tw-leading-8">
+                        Refer a friend
+                    </h1>
+                    <p
+                        class="tw-text-xl tw-leading-8 tw-text-stone-500 tw-font-normal max-lg:tw-leading-6 max-lg:tw-text-base">
+                        Share the Love: Introduce Your Friends to CookinGenie and Treat Both You and Your Friends to a
+                        {{ referralAmount.existingCustomer | currency:'USD':'symbol':'1.0-2' }}
+                        Voucher on Their First Order!
+                    </p>
+                </div>
+                <form [formGroup]="referralForm" (ngSubmit)="handleSumbit(referralForm.value)">
+                    <div class="tw-grid tw-grid-cols-2 tw-mb-0 max-md:tw-block tw-gap-6">
+                        <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+                            <input
+                                type="text"
+                                class="cg-floating-control"
+                                [ngClass]="{'is-invalid': referrarEmailCtrl?.errors && (referrarEmailCtrl?.touched || referrarEmailCtrl?.dirty)}"
+                                placeholder="Enter your email address"
+                                id="referrarEmail"
+                                formControlName="referrarEmail"
+                                autocomplete="off" />
+                            <label class="cg-floating-label" for="referrarEmail">Enter your email address<sup>*</sup></label>
+                            <div class="cg-floating-invalid"
+                                *ngIf="(referrarEmailCtrl?.touched || referrarEmailCtrl?.dirty)  && referrarEmailCtrl?.errors">
+                                <i-icon name="info-filled"></i-icon>
+                                <ng-container *ngIf="referrarEmailCtrl?.errors?.['required']">Email is
+                                    required.</ng-container>
+                                <ng-container *ngIf="referrarEmailCtrl?.errors?.['email']">Please enter valid
+                                    email.</ng-container>
+                            </div>
+                        </div>
+
+                        <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+                            <input
+                                type="text"
+                                class="cg-floating-control"
+                                [ngClass]="{'is-invalid': referralEmailCtrl?.errors && (referralEmailCtrl?.touched || referralEmailCtrl?.dirty)}"
+                                placeholder="Enter your friend's email address"
+                                id="referralFriendsEmail"
+                                formControlName="communication"
+                                autocomplete="off"
+                            />
+                            <label class="cg-floating-label" for="referralFriendsEmail">Enter your friend's email address<sup>*</sup></label>
+                            <div class="cg-floating-invalid"
+                                *ngIf="(referralEmailCtrl?.touched || referralEmailCtrl?.dirty)  && referralEmailCtrl?.errors">
+                                <i-icon name="info-filled"></i-icon>
+                                <ng-container *ngIf="referralEmailCtrl?.errors?.['required']">Email is required.</ng-container>
+                                <ng-container *ngIf="referralEmailCtrl?.errors?.['email']">Please enter valid email.</ng-container>
+                            </div>
+                        </div>
+
+                        <p class="tw-col-span-2">
+                            Once the order is completed using the email address you provided, you'll receive a
+                            {{ referralAmount.existingCustomer | currency:'USD':'symbol':'1.0-2' }}
+                            voucher
+                        </p>
+
+                        <div class="tw-col-span-2">
+                            <div class="tw-mt-8 tw-flex tw-justify-end">
+                                <button
+                                    class="tw-w-[228px]"
+                                    [disabled]="referralForm.invalid || isProcessing"
+                                    type="submit"
+                                    cgButton="primary">
+                                    Refer Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="max-lg:tw-basis-full">
+                <div>
+                    <svg width="574" height="541" viewBox="0 0 574 541" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="282.363" cy="340.655" rx="192.013" ry="192.343" fill="#F4F4F4"/>
+                        <g opacity="0.3" filter="url(#filter0_f_11158_50168)">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M376.376 523.035C376.376 527.133 323.737 530.455 258.802 530.455C193.867 530.455 141.225 527.133 141.225 523.035C141.225 518.94 193.867 515.617 258.802 515.617C323.737 515.617 376.376 518.94 376.376 523.035Z" fill="#EF6125"/>
+                        </g>
+                        <path d="M237.895 77.9023C173.755 83.3412 150.182 137.724 169.493 169.425C183.12 191.791 206.211 222.019 249.255 214.768C292.296 207.516 295.923 167.613 273.255 162.185C250.587 156.76 169.83 182.073 178.957 240.553C185.545 282.747 242.65 294.91 242.65 294.91" stroke="#EF6125" stroke-width="1.65428" stroke-dasharray="5.79"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M274.965 44.5144C274.965 44.5144 284.156 20.4647 285.125 11.1091C285.635 6.22055 277.547 -7.39032 268.082 5.19974C258.617 17.7898 262.935 33.2268 274.965 44.5144Z" fill="#170F0B"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M242.356 18.3211C231.589 14.6738 226.715 17.5176 224.638 23.1937C222.56 28.8718 225.461 39.6795 241.7 42.1432C257.941 44.607 274.042 44.5124 274.042 44.5124C274.042 44.5124 253.123 21.9685 242.356 18.3211Z" fill="#170F0B"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M273.128 49.2738C273.372 48.2685 273.695 47.305 274.055 46.3633C272.068 46.6778 270.045 47.1195 268.01 47.7176C265.801 48.3648 263.74 49.2138 261.802 50.1864C260.961 51.7789 260.279 53.4805 259.836 55.3075C257.108 66.555 263.549 77.8916 274.371 81.6038C275.543 81.3711 276.721 81.1021 277.9 80.7567C281.196 79.7895 284.236 78.5097 286.985 77.0263C276.416 72.3815 270.334 60.7904 273.128 49.2738Z" fill="#170F0B"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M257.691 55.1454C257.949 54.0343 258.3 52.9718 258.689 51.9336C249.326 57.942 244.083 67.267 244.948 72.7049C238.965 75.2807 235.154 77.4506 235.154 77.4506C235.154 77.4506 239.668 77.1064 246.246 75.84C249.769 80.9973 259.536 84.4505 270.334 83.2121C260.552 78.1446 255.03 66.6123 257.691 55.1454Z" fill="#170F0B"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M288.402 59.4908C286.088 58.9324 284.653 56.5947 285.21 54.2535C285.765 51.9284 288.104 50.4875 290.417 51.046C292.741 51.608 294.162 53.9546 293.608 56.2815C293.049 58.6209 290.728 60.0511 288.402 59.4908ZM277.583 46.6085C277.122 47.6816 276.73 48.8137 276.45 49.9862C273.996 60.2658 279.665 70.606 289.28 74.1926C297.303 69.1707 301.808 62.0599 299.981 55.8857C297.948 48.9602 288.605 45.3838 277.583 46.6085Z" fill="#170F0B"/>
+                        <path d="M265.173 132.434L262.211 130.207" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M263.317 119.441L261.095 122.408" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M248.882 120.187L251.844 122.414" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M249.611 134.651L251.834 131.684" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M51.8525 263.387V268.951" stroke="#EF6125" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M35.1826 280.078H40.7374" stroke="#EF6125" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M49.9873 294.904V289.34" stroke="#EF6125" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M66.6593 280.078H61.1045" stroke="#EF6125" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path d="M429.561 458.125C433.651 458.125 436.967 461.447 436.967 465.545C436.967 469.641 433.651 472.963 429.561 472.963C425.471 472.963 422.154 469.641 422.154 465.545" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M464.754 387.646C469.243 386.224 476.122 380.656 477.716 374.664C479.159 379.961 485.213 386.224 490.676 386.7C484.528 388.911 478.648 395.475 477.716 400.631C477.08 395.375 468.95 388.412 464.754 387.646Z" fill="#EF6125"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 455.338C2.24535 454.628 5.68479 451.843 6.48147 448.848C7.20306 451.495 10.2286 454.628 12.9611 454.866C9.88612 455.971 6.94665 459.252 6.48147 461.831C6.1628 459.204 2.09883 455.721 0 455.338Z" fill="#EF6125"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M40.7384 209.588C40.7384 212.662 38.2509 215.152 35.1837 215.152C32.1147 215.152 29.6289 212.662 29.6289 209.588C29.6289 206.513 32.1147 204.023 35.1837 204.023C38.2509 204.023 40.7384 206.513 40.7384 209.588Z" fill="#DF4C0E"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M574.001 198.457C574.001 202.556 570.686 205.877 566.596 205.877C562.504 205.877 559.188 202.556 559.188 198.457C559.188 194.36 562.504 191.039 566.596 191.039C570.686 191.039 574.001 194.36 574.001 198.457Z" fill="#EF6125"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M148.122 170.639C148.122 173.713 145.635 176.203 142.567 176.203C139.498 176.203 137.013 173.713 137.013 170.639C137.013 167.564 139.498 165.074 142.567 165.074C145.635 165.074 148.122 167.564 148.122 170.639Z" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M61.8918 522.554C58.0696 524.011 53.7933 522.088 52.3392 518.26C50.8833 514.431 52.8046 510.147 56.6268 508.691C60.4489 507.232 64.7252 509.157 66.1793 512.986C67.6334 516.814 65.7139 521.098 61.8918 522.554Z" stroke="#10A37F" stroke-width="2.41607" stroke-linecap="round"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M143.027 533.004H373.601C379.447 533.004 384.188 528.243 384.188 522.373V367.456C384.188 361.571 379.436 356.801 373.577 356.801H137.432C134.637 356.801 132.372 359.075 132.372 361.882V522.304C132.372 528.213 137.141 533.004 143.027 533.004Z" fill="#FF7E47"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M142.885 531.144H170.865C171.08 531.144 171.255 530.969 171.255 530.753V334.931C171.255 334.715 171.08 334.539 170.865 334.539H142.885C137.078 334.539 132.372 339.239 132.372 345.039V520.644C132.372 526.443 137.078 531.144 142.885 531.144Z" fill="#EF6125"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M326.207 466.225H398.606C398.82 466.225 398.995 466.048 398.995 465.829V422.107C398.995 421.889 398.82 421.711 398.606 421.711H326.207C320.391 421.711 315.674 426.493 315.674 432.389V455.547C315.674 461.445 320.391 466.225 326.207 466.225Z" fill="#170F0B"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M342.146 334.539H143.139V334.565C137.173 334.709 132.372 339.612 132.372 345.669C132.372 351.725 137.173 356.628 143.139 356.772V356.796H354.17C354.386 356.796 354.562 356.62 354.562 356.402V347.07C354.562 340.149 349.002 334.539 342.146 334.539Z" fill="#DF4C0E"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M350.858 443.969C350.858 449.091 346.713 453.243 341.6 453.243C336.486 453.243 332.342 449.091 332.342 443.969C332.342 438.847 336.486 434.695 341.6 434.695C346.713 434.695 350.858 438.847 350.858 443.969Z" fill="white"/>
+                        <defs>
+                        <filter id="filter0_f_11158_50168" x="131.299" y="505.692" width="255.003" height="34.6912" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                        <feGaussianBlur stdDeviation="4.96283" result="effect1_foregroundBlur_11158_50168"/>
+                        </filter>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tw-bg-surface-200">
+    <div class="tw-container tw-mx-auto tw-py-[clamp(3rem,6vw,6.25rem)]">
+        <div class="tw-text-center">
+            <h2 class="tw-text-center tw-text-stone-900 tw-text-4xl tw-font-bold tw-leading-[58px] tw-mb-2 max-xl:tw-text-3xl  max-xl:tw-leading-10 max-lg:tw-text-xl max-lg:tw-leading-8">
+                Let's Connect!
+            </h2>
+            <p class="tw-text-stone-500 tw-font-normal tw-text-xl tw-leading-8 max-xl:tw-text-base">
+                Feel free to share your needs with us
+            </p>
+        </div>
+        <div class="tw-flex tw-justify-center tw-flex-wrap tw-gap-6 tw-mt-8">
+            <ng-container>
+                <cg-contact-us-card
+                    [image]="'./assets/images/illustrations/icons/headphone.svg'" [title]="'Call us'"
+                    [value]="'(833) 436-4387'"
+                    [description]="'Were here to listen. Drop us a line and lets connect.'">
+                </cg-contact-us-card>
+            </ng-container>
+            <ng-container>
+                <cg-contact-us-card
+                    [image]="'./assets/images/illustrations/icons/envelope.svg'"
+                    [title]="'Email us'"
+                    [value]="'support@cookingenie.com'"
+                    [description]="'Were here to listen. Drop us a line and lets connect.'">
+                </cg-contact-us-card>
+            </ng-container>
+        </div>
+    </div>
+</section>
+<section class="tw-py-[clamp(3rem,6vw,6rem)]">
+    <div class="tw-container">
+      <div class="tw-rounded-3xl tw-border tw-border-solid tw-bg-white tw-w-full tw-border-slate-200 tw-px-[42px] tw-py-[30px] tw-bg-rectangle-custom">
+        <div class="tw-flex tw-justify-between tw-items-start max-sm:tw-flex-wrap ">
+          <div>
+            <h1 class="tw-font-bold  tw-text-slate-700 tw-text-[26px] tw-leading-[42px]">
+              Confused? No problem
+            </h1>
+            <p class="tw-text-[14px] font-semibold leading-[22px] tw-text-slate-700">
+              We've answered some of the most common questions that will help you better understand how you can<br /> join
+              cookingenie
+            </p>
+          </div>
+          <a cgButton="primary" [routerLink]="['/contact-us']" class="tw-mt-[12px] tw-w-[214px]">
+            Contact us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,82 @@
+// @import './../../../admin.scss';
+
+.adminLogin {
+  background: #f3f4f6;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 32px);
+}
+
+.input_icons .ii_favP {
+  position: absolute;
+  right: 10px;
+  top: 3px;
+  color: #acb1ad;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.admin_login_block {
+  width: 25rem;
+  background: #fff;
+  padding: 2rem 2rem;
+  > h5 {
+    text-align: center;
+    color: #22657b;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 0px;
+  }
+  .admin_logo {
+    text-align: center;
+    padding: 0;
+    img {
+      width: 80px;
+    }
+  }
+}
+
+.admin_from {
+  label {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+}
+
+.admin_lBtn {
+  width: 100%;
+  background: #22657b;
+  padding: 0.5rem 2rem;
+  border: 0px;
+  border-radius: 10rem;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: all 0.5s ease;
+}
+
+.admin_lBtn:hover {
+  background: #155469;
+}
+#a_footer {
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: auto;
+  font-size: 12px;
+  color: #707072;
+  padding-left: 30px;
+  padding-right: 30px;
+
+  a {
+    color: #707072;
+    text-decoration: none;
+    display: inline-block;
+    padding: 0 5px;
+  }
+
+  a:hover {
+    color: #22647a;
+    text-decoration: none;
+  }
+}

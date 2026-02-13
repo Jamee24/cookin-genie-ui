@@ -1,0 +1,27 @@
+@import './base';
+
+.page401Wrapper {
+  @include display-flex;
+  @include align-items(center);
+  @include justify-content(center);
+  @include experimental-value(min-height, calc(100vh - 90px));
+  @include padding(80 15);
+
+  &__ {
+    &Block {
+      color: darken($white, 50%);
+
+      h1 {
+        line-height: 0.8;
+        font-weight: 700;
+        color: $theme;
+        @include fontsize(200);
+      }
+
+      h2 {
+        @include fontsize(20);
+        color: inherit;
+      }
+    }
+  }
+}

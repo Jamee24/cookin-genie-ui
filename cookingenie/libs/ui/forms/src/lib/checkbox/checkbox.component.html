@@ -1,0 +1,11 @@
+<label class="checkbox-label {{labelClass}}" [ngClass]="{'tw-text-xl': size === 'large', 'tw-text-lg': size === 'medium', 'tw-text-sm': size === 'small'}">
+  <input type="checkbox" class="peer" checked type="checkbox" value="{{value ? value : label}}" [checked]="checked" [disabled]="disable" [id]="id" (change)="cbChange($event)"
+    [ngClass]="{'tw-w-4 tw-h-4': size === 'small', 'tw-w-5 tw-h-5': size === 'medium', 'tw-w-6 tw-h-6': size === 'large'}">
+  <span>
+    <span class="checkbox-icon {{iconSize === 'large' ? '!tw-w-6 !tw-h-6': iconSize === 'small' ? '!tw-w-4 !tw-h-4' : '!tw-w-5 !tw-h-5'}}">
+      <i-icon name="checkbox-empty" [height]="'tw-h-'+getIconSize(this.iconSize)" [width]="'tw-w-'+getIconSize(this.iconSize)"></i-icon>
+      <i-icon class="tw-text-secondary-900" name="checkbox-checked" [height]="'tw-h-'+getIconSize(this.iconSize)" [width]="'tw-w-'+getIconSize(this.iconSize)"></i-icon>
+    </span>
+    {{label}}
+  </span>
+</label>

@@ -1,0 +1,253 @@
+<ng-container *ngIf="isLoaded; else loadingCart">
+  <ng-container *ngIf="!isEmpty; else emptyCart">
+    <div class="tw-bg-white tw-p-4 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+      <h3 class="tw-text-lg tw-font-semibold tw-text-stone-900 tw-mb-4">Order Summary</h3>
+      <ng-container *ngIf="_menuList.length || comboList.length || mealPrepList.length">
+        <p class="tw-mb-4 tw-text-sm tw-leading-relaxed">
+          <span class="tw-text-primary-900 tw-underline tw-cursor-pointer tw-mr-1" id="summary-genie-link" (click)="goToChefMenu()">
+            {{chefName }}
+          </span> is excited to prepare a delightful meal for you.
+        </p>
+        <div class="tw-flex tw-flex-col tw-text-sm tw-gap-2">
+          <div class="tw-flex tw-items-start tw-gap-2">
+            <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-24 tw-text-stone-500" id="summary-location-title">Location:</label>
+            <p class="tw-flex-1 tw-text-stone-900" id="summary-location" [innerHTML]="getFormattedAddress()"></p>
+          </div>
+          <div class="tw-flex tw-items-start tw-gap-2">
+            <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-24 tw-text-stone-500" id="summary-booking-detail-title">Booking:</label>
+            <p class="tw-flex-1 tw-text-stone-900 tw-flex tw-items-start tw-gap-2 tw-justify-between" id="summary-date-time">
+              <span>{{arrivalDate | date:'EEEE'}}, {{arrivalDate | date:'longDate'}}</span>
+              <button type="button" class="tw-transition-all hover:tw-text-primary-800" *ngIf="hasCheckout" (click)="handleCheckoutReschedule()" id="checkout-reschedule-button">
+                <i-icon [name]="'edit'" [height]="'tw-h-5'" [width]="'tw-w-5'"></i-icon>
+              </button>
+            </p>
+          </div>
+          <div class="tw-flex tw-items-start tw-gap-2">
+            <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-24 tw-text-stone-500" id="summary-chef-arrival-title">Chef's arrival:</label>
+            <p class="tw-flex-1 tw-text-stone-900" id="summary-chef-arrival-time">{{arrivalTime}}</p>
+          </div>
+          <div class="tw-flex tw-items-start tw-gap-2">
+            <label class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-24 tw-text-stone-500" id="summary-meal-ready-title">Meal ready by:</label>
+            <p class="tw-flex-1 tw-text-stone-900" id="summary-meal-ready-time">{{mealReadyTime}}</p>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="comboList?.length && isModifyDishes">
+        <ng-container *ngFor="let combo of comboList; let i = index;">
+          <div class="tw-mt-5 tw-mb-4">
+            <cg-ppdropdown [ppType]="'active'" [isDisabled]="isDisabled" [options]="combo.portionPriceJson" [defaultOption]="getCartPortion(combo.portionPriceJson)"
+              [dishAddedToCart]="false" (selectionChange)="onPortionSelectedChanged($event, combo.id, combo.comboId, cartItemType.Combo)" [id]="'pricePortionDropdown'"
+              class="!tw-flex tw-w-full">
+            </cg-ppdropdown>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div class="tw-bg-white tw-p-4 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4">
+      <h3 class="tw-text-lg tw-font-semibold tw-text-stone-900 tw-mb-4">Cart detail</h3>
+      <div class="categories">
+        <ng-container *ngIf="_menuList?.length">
+          <ng-container *ngFor="let category of groupedMenuItems; let i = index;">
+            <div class="category" [id]="'summary-alacarte-category-group-'+i">
+              <h6 [id]="'summary-alacarte-category-name-'+i"> {{ category.name }} </h6>
+              <ng-container *ngFor="let item of category.items; let j = index;">
+                <div class="menu-item">
+                  <div class="menu-item-header">
+                    <div class="menu-item-name" [id]="'summary-alacarte-name-'+j"> {{ item.menuItemName }} </div>
+                    <a href="javascript:void(0)" (click)="onDeleteClicked(item.id, item.menuItemId)" *ngIf="!isDisabled" [id]="'summary-alacarte-delete-'+j">
+                      <i-icon name="delete" width="tw-w-4" height="tw-h-4"></i-icon>
+                    </a>
+                  </div>
+                  <div>
+                    <cg-ppdropdown [isDisabled]="isDisabled || isDisabledAlacartePortions" [options]="item.portionPriceJson" [defaultOption]="getCartPortion(item.portionPriceJson)"
+                      [dishAddedToCart]="false" [size]="'sm'" [id]="'summary-alacarte-option-'+i"
+                      (selectionChange)="onPortionSelectedChanged($event, item.id, item.menuItemId, cartItemType.Dish)">
+                    </cg-ppdropdown>
+                  </div>
+                  <div *ngIf="item.instructionNote" class="menu-item-text tw-text-ellipsis tw-overflow-hidden tw-whitespace-nowrap" [id]="'summary-alacarte-instruction-'+i">
+                    <i-icon class="tw-text-secondary-900 tw-mr-1" width="tw-w-3" height="tw-h-3" name="knifeandfork">
+                    </i-icon>
+                    {{item.instructionNote}}
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="comboList?.length && !isModifyDishes">
+          <div class="category">
+            <h6> Chef Special </h6>
+            <ng-container *ngFor="let combo of comboList;let i=index">
+              <div class="menu-item tw-flex tw-flex-col tw-gap-3">
+                <div class="tw-pb-3 tw-border-b tw-border-dashed tw-border-stone-200">
+                  <div class="menu-item-header">
+                    <div class="menu-item-name" [id]="'summary-combo-name-'+i"> {{ combo.comboName }} </div>
+                    <a href="javascript:void(0)" [id]="'summary-combo-delete-'+i" (click)="onDeleteClicked(combo.id, combo.comboId)" *ngIf="!isDisabled">
+                      <i-icon name="delete" width="tw-w-4" height="tw-h-4"></i-icon>
+                    </a>
+                  </div>
+                  <div>
+                    <cg-ppdropdown [isDisabled]="isDisabled" [options]="combo.portionPriceJson" [defaultOption]="getCartPortion(combo.portionPriceJson)" [dishAddedToCart]="false"
+                      [id]="'summary-combo-option-'+i" [size]="'sm'" (selectionChange)="onPortionSelectedChanged($event, combo.id, combo.comboId, cartItemType.Combo)">
+                    </cg-ppdropdown>
+                  </div>
+                </div>
+                <ng-container *ngFor="let category of combo.categoryCollection; let j=index;">
+                  <div>
+                    <h6 [id]="'summary-combo-course-name-'+j">{{category.courseName}}</h6>
+                    <div class="tw-py-2 tw-border-b last:tw-border-b-0 tw-border-stone-100" *ngFor="let item of category.collection; let k=index;">
+                      <div class="menu-item-name" [id]="'summary-combo-dish-name-'+k"> {{ item.dishName }} </div>
+                      <div *ngIf="item.instruction" [id]="'summary-combo-dish-instruction-'+k" class="menu-item-text tw-text-ellipsis tw-overflow-hidden tw-whitespace-nowrap">
+                        <i-icon class="tw-text-secondary-900" width="tw-w-3" height="tw-h-3" name="knifeandfork">
+                        </i-icon>
+                        {{item.instruction}}
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="mealPrepList?.length">
+          <div class="category">
+            <h6 id="summary-meal-prep-title">Meal Prep</h6>
+            <ng-container *ngFor="let mp of mealPrepList; let i = index;">
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <div class="menu-item-name" [id]="'summary-meal-prep-name-'+i">{{mp.itemName}} </div>
+                  <a href="javascript:void(0)" [id]="'summary-meal-prep-delete-'+i" (click)="onDeleteClicked(mp.id, mp.itemId)" *ngIf="!isDisabled">
+                    <i-icon name="delete" width="tw-w-4" height="tw-h-4"></i-icon>
+                  </a>
+                </div>
+                <div>
+                  <cg-ppdropdown [isDisabled]="isDisabled" [options]="mp.mealPrepPortionPriceJson" [defaultOption]="getCartPortion(mp.mealPrepPortionPriceJson)"
+                    [dishAddedToCart]="false" [size]="'sm'" [id]="'summary-meal-option-'+i"
+                    (selectionChange)="onPortionSelectedChanged($event, mp.id, mp.itemId, cartItemType.MealPrep)">
+                  </cg-ppdropdown>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="giftCardList?.length && !isModifyOrder">
+          <div class="category">
+            <h6 [id]="'summary-gift-title'"> Gift Card </h6>
+            <ng-container *ngFor="let item of giftCardList; let i = index">
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <div class="menu-item-name" [id]="'summary-gift-card-name-'+i"> {{ item.giftName }} </div>
+                  <a href="javascript:void(0)" [id]="'summary-gift-card-delete-'+i" (click)="onDeleteClicked(item.id, item.id)" *ngIf="!isDisabled">
+                    <i-icon name="delete" width="tw-w-4" height="tw-h-4"></i-icon>
+                  </a>
+                </div>
+                <div class="menu-item-gift-text" [id]="'summary-gift-recipient-name-'+i"> {{item.recipientName}} </div>
+                <div class="menu-item-text tw-text-ellipsis tw-overflow-hidden tw-whitespace-nowrap" [id]="'summary-gift-instruction-'+i"> {{item.instructionNote}} </div>
+                <div *ngIf="item?.pricePersonList">
+                  <cg-ppdropdown [isDisabled]="isDisabled" [options]="item.pricePersonList" [defaultOption]="getCartPortion(item.pricePersonList)" [dishAddedToCart]="false"
+                    [size]="'sm'" [isGiftCard]="true" [id]="'summary-gift-option-'+i" (selectionChange)="onPortionSelectedChanged($event, item.id, item.id, cartItemType.Gift)">
+                  </cg-ppdropdown>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="(_menuList.length || comboList.length) && serviceInfo">
+          <div class="category">
+            <h6 [id]="'summary-service-style-title'"> Service Style </h6>
+            <div class="menu-item">
+              <div class="menu-item-name" [id]="'summary-service-style-type'">{{ serviceInfo.serviceType }}</div>
+              <div class="menu-item-text" [id]="'summary-service-style-price-block'">
+                <span [id]="'summary-service-style-price'">{{ serviceInfo.servicePrice && serviceInfo.person ? ((serviceInfo.servicePrice * serviceInfo.person) |
+                  currency:'USD':'symbol':'1.2-2') : 'Free' }}</span>
+                <span [id]="'summary-service-style-person'">{{ serviceInfo.person ? ' for ' + serviceInfo.person + ' people' : '' }}</span>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="tw-bg-white tw-p-4 tw-rounded-2xl tw-border tw-border-stone-100 tw-mb-4 tw-sticky tw-top-[105px]" *ngIf="showPayment">
+      <h3 class="tw-text-lg tw-font-semibold tw-text-stone-900 tw-mb-2" [id]="'summary-payment-title'">Payment Summary</h3>
+      <div class="payment">
+        <div *ngIf="price" class="payment-item" id="cartTotal">
+          <span>Cart Total</span>
+          <ng-container *ngIf="!isModifyOrder">
+            <span [id]="'summary-payment-cart-total'"> {{price | currency:'USD':'symbol':'1.2-2'}} </span>
+          </ng-container>
+          <ng-container *ngIf="isModifyOrder"><span>
+              <span [id]="'initial-payment-cart-total'" [ngClass]="{'tw-line-through tw-text-stone-400':additionalAmount!==0}">
+                {{inititalCartVal | currency:'USD':'symbol':'1.2-2'}}</span>
+              <ng-container *ngIf="additionalAmount!==0"><span [id]="'summary-payment-cart-total'"> {{price | currency:'USD':'symbol':'1.2-2'}}</span></ng-container>
+            </span></ng-container>
+        </div>
+        <ng-container *ngIf="additionalAmount!==0">
+          <div class="payment-item" [id]="'summary-additional-amount'">
+            <span [id]="'summary-additional-amount-title'">{{additionalAmount>0 ? 'Additional': 'Refund' }} Amount</span>
+            <span [id]="'summary-additional-amount-price'">{{additionalAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+          </div>
+        </ng-container>
+        <div *ngIf="serviceFee>0" class="payment-item" id="processingFee">
+          <span [id]="'summary-processing-fee-title'">Processing Fee ({{serviceFeePercent}}%)</span>
+          <span [id]="'summary-processing-fee-price'"> {{serviceFee | currency:'USD':'symbol':'1.2-2'}} </span>
+        </div>
+        <div *ngIf="tipAmount" class="payment-item" id="tip">
+          <span class="tw-inline-flex tw-gap-1">
+            <span>
+              Tip
+            </span>
+            <span
+              class="tw-text-teal-600 tw-text-[10px] tw-leading-none tw-font-medium tw-px-2 tw-py-1 tw-bg-stone-100 tw-rounded-xl tw-justify-center tw-items-center tw-gap-1 tw-inline-flex">
+              Not charged yet
+            </span>
+          </span>
+          <span [id]="'summary-tip-amount'"> {{ tipAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+        </div>
+        <div *ngIf="couponDiscount" class="payment-item" id="couponDiscount">
+          <span>Promo Code</span>
+          <span [id]="'summary-coupon-discount-amount'"> -{{couponDiscount | currency:'USD':'symbol':'1.2-2'}}</span>
+        </div>
+        <div *ngIf="giftCardDiscount" class="payment-item" id="giftCardDiscount">
+          <span>Gift Card</span>
+          <span [id]="'summary-gift-discount-amount'"> -{{giftCardDiscount | currency:'USD':'symbol':'1.2-2'}} </span>
+        </div>
+        <div *ngIf="walletDiscount" class="payment-item" id="walletDiscount">
+          <span>Wallet Discount</span>
+          <span [id]="'summary-wallet-discount-amount'"> -{{walletDiscount | currency:'USD':'symbol':'1.2-2'}} </span>
+        </div>
+        <div class="payment-item" id="orderTotal">
+          <span class="tw-font-semibold" [id]="'summary-order-total-title'">Amount to be {{remainingAmount < 0 ? 'refunded' :'paid'}}</span>
+              <span class="tw-font-semibold" [id]="'summary-order-total-amount'">{{remainingAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="showCheckout && !isModifyOrder" class="tw-mt-8">
+      <button cgButton="primary" [block]="true" (click)="onCheckoutClicked()" id="checkout-btn">
+        <div class="tw-flex tw-w-full tw-justify-between">
+          <div> Checkout </div>
+          <div [id]="'summary-checkout-button-price'"> {{ price | currency:'USD':'symbol':'1.2-2' }} </div>
+        </div>
+      </button>
+      <p class="tw-mt-3 tw-text-[12px] tw-leading-[20px] tw-text-stone-500" *ngIf="minOrderValue && minOrderValue > price">
+        To confirm the chef's booking, a
+        <span class="tw-font-bold" [id]="'summary-minimum-order-amount'"> minimum order of {{ minOrderValue | currency:'USD':'symbol':'1.2-2' }} </span>
+        is required
+      </p>
+    </div>
+  </ng-container>
+</ng-container>
+<ng-template #loadingCart>
+  <div class="tw-flex tw-flex-col tw-gap-6">
+    <ng-container *ngFor="let _ of [].constructor(15)">
+      <cg-skeleton-loader class="!tw-h-4 !tw-w-full !tw-rounded-2xl"></cg-skeleton-loader>
+    </ng-container>
+  </div>
+</ng-template>
+<ng-template #emptyCart>
+  <div class="tw-h-[600px] tw-flex tw-flex-col tw-gap-8 tw-justify-center tw-p-6 tw-text-center tw-border-2 tw-border-dashed tw-border-primary-900">
+    <h5> No items found in your cart! </h5>
+    <a cgButton="primary" [block]="false" (click)="clearSearchFilters()" id="clearSearchFilter">
+      {{ emptyBtn }}
+    </a>
+  </div>
+</ng-template>

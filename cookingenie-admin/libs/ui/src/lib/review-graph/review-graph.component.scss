@@ -1,0 +1,87 @@
+.ad_tot_rev_tab {
+  margin-bottom: 16px;
+  .revSection {
+    margin: 10px 2px;
+    h6 {
+      color: #999999;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      text-align: left;
+      margin-bottom: 0;
+    }
+  }
+  .tot_avg_tab {
+    border-right: 1px dashed #a6a5a4;
+    h2 {
+      color: #404040;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 50px;
+      text-align: left;
+      margin-bottom: 0;
+    }
+    p {
+      color: #6d6a67;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 21px;
+      text-align: left;
+    }
+  }
+}
+
+.ad_r_sortby {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto 189px;
+  gap: 10px;
+  font-size: 14px;
+  color: #4b6584;
+  font-weight: 500;
+}
+.ad_r_reviRating {
+  text-align: center;
+  padding: 35px 0 0 0;
+
+  h6 {
+    font-size: 45px;
+    font-weight: 400;
+    margin: 0 0 10px 0;
+    line-height: normal;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+    color: var(--metallic-blue);
+    padding-top: 10px;
+  }
+}
+
+.rev_bar_sec {
+  margin-bottom: 8px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  .star_val {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    width: 12px;
+  }
+  div {
+    margin-left: 2px;
+    width: 150px;
+  }
+  .rev_val {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    color: #999999;
+  }
+  .starIcon{
+    margin-bottom: 1.5px;
+  }
+}

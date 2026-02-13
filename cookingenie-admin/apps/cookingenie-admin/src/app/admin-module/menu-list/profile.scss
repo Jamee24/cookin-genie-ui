@@ -1,0 +1,362 @@
+@import './base';
+
+p {
+  margin: 0;
+}
+.color-brown {
+  color: $base-orange;
+}
+.instruction {
+  cursor: pointer;
+}
+
+.adPr_head {
+  display: grid;
+  grid-template-columns: 80px 150px 40px auto 220px 220px 19px;
+  gap: 30px;
+  color: #6c8aab;
+}
+
+.adRnd_CImg {
+  width: 80px;
+  height: 80px;
+}
+
+p.aFont_13b5 {
+  line-height: 22px;
+  margin-bottom: 1px;
+}
+
+.a_p03 {
+  border-left: 1px solid #e1efff;
+}
+
+.a_p01,
+.a_p02 {
+  align-self: center;
+}
+
+.a_p06,
+.a_p05 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-content: space-evenly;
+}
+
+///////// table cell width
+.ad_tw100 {
+  width: 100px;
+}
+
+.ad_tw140 {
+  width: 140px;
+}
+
+.ad_tw230 {
+  width: 230px;
+}
+
+.ad_tw45 {
+  width: 45px;
+}
+
+.ad_tw168 {
+  width: 168px;
+}
+
+.ad_profileR_Tabs {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  height: 100%;
+}
+
+.ad_cn_Review {
+  padding: 10px 0 0px 0;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 10px;
+
+  p {
+    font-size: 15px;
+    color: #4b6584;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .adRnd_CImg {
+    height: 50px;
+    width: 50px;
+    border-radius: 0px;
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+    -ms-border-radius: 0px;
+    -o-border-radius: 0px;
+  }
+}
+
+.adm_menu_item {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 10px;
+
+  img {
+    width: 42px;
+    height: 42px;
+    border-radius: 2px;
+    border: solid 1px #90a9c7;
+  }
+
+  h6 {
+    font-weight: 500;
+    margin: 0;
+    line-height: normal;
+    margin-bottom: 3px;
+  }
+
+  .ad_gSpan {
+    padding: 0 5px;
+  }
+}
+
+.adminRatingTable {
+  tbody {
+    tr {
+      td {
+        ._ratingHeader {
+          display: flex;
+          margin-bottom: 20px;
+
+          h6 {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+          }
+
+          ._rateOrder {
+            border-left: 1px solid darken(#fff, 5%);
+            padding-left: 15px;
+
+            ._emoji {
+              text-align: center;
+              display: flex;
+              align-items: center;
+
+              & > img {
+                max-width: 21px;
+              }
+
+              p {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+
+        ._reviewBlock {
+          ._blk {
+            margin-bottom: 20px;
+
+            ._rateOrder {
+              border-left: 1px solid darken(#fff, 5%);
+              padding-left: 15px;
+
+              ._emoji {
+                text-align: center;
+                display: flex;
+                align-items: center;
+
+                & > img {
+                  max-width: 21px;
+                }
+
+                p {
+                  font-size: 12px;
+                }
+              }
+            }
+
+            h5 {
+              line-height: 1;
+              font-size: 14px;
+              font-weight: 500;
+              margin-bottom: 10px;
+              color: #35485e;
+            }
+
+            .toggleViewBtn {
+              height: 25px;
+              width: 25px;
+              line-height: 25px;
+            }
+          }
+        }
+
+        button {
+          &.active {
+            color: $theme-success;
+          }
+
+          &.min90 {
+            min-width: 90px;
+          }
+
+          &.min105 {
+            min-width: 105px;
+          }
+
+          &.publishButton {
+            &:not([disabled]) {
+              background-color: #4886ff;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.sideBar__orderReview {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  right: -100%;
+  top: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1010;
+  transition: all 0.3s ease;
+
+  &.ad_bar_open {
+    right: 0px;
+  }
+}
+
+.sideBar__orderReview_block {
+  float: right;
+  width: 100%;
+  height: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 1);
+  z-index: 20;
+  padding: 30px 20px;
+  overflow-y: auto;
+}
+
+.inputReorderGroup {
+  position: relative;
+
+  &:hover,
+  &.active {
+    .form-control {
+      border-color: darken(#fff, 15%);
+    }
+
+    .input-group-text {
+      opacity: 1;
+    }
+  }
+
+  &.active {
+    .form-control {
+      pointer-events: all;
+      width: 93px;
+    }
+
+    .btn-group {
+      display: block;
+    }
+  }
+
+  .form-control {
+    padding: 5px;
+    height: 30px;
+    font-size: 14px;
+    border-color: transparent;
+    border-radius: 0;
+    width: 65px;
+    pointer-events: none;
+  }
+
+  .input-group-text {
+    padding: 5px;
+    font-size: 16px;
+    border-radius: 0;
+    line-height: 1;
+    opacity: 0;
+    border-radius: 0;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .btn-group {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: none;
+    background-color: #fff;
+    padding: 3px;
+    box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.2);
+
+    button {
+      padding: 5px;
+      border-radius: 0;
+      background-color: darken(#fff, 15%);
+      line-height: 1;
+      margin: 0 1px;
+
+      &:hover {
+        background-color: darken(#fff, 25);
+      }
+
+      mat-icon {
+        font-size: 16px;
+        height: 16px;
+        width: 16px;
+        line-height: 16px;
+        display: block;
+      }
+    }
+  }
+}
+
+.itemTagsBlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & > img {
+    border: none;
+    border-radius: 0;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.wordWrap {
+  word-break: break-word;
+}
+::ng-deep.popOverWidthnew {
+  box-shadow: 0px 2px 40px rgba(64, 64, 64, 0.08);
+  border-radius: 12px;
+  border: transparent;
+  @include padding(20);
+  width: 385px !important;
+
+  @include media('<=767px') {
+    width: 285px !important;
+    @include padding(10);
+  }
+
+  &.bs-popover-top > .arrow::after,
+  &.bs-popover-top > .popover-arrow::after {
+    display: none;
+  }
+  .popover-arrow.arrow {
+    display: none;
+  }
+  .popover-content {
+    padding: 0px;
+    color: #333 !important;
+  }
+}

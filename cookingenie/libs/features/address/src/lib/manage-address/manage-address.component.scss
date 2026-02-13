@@ -1,0 +1,38 @@
+.addressNav {
+  @apply tw-flex tw-items-start tw-gap-3 tw-transition-all tw-border-b tw-border-stone-100;
+
+  & > .navItem {
+    @apply tw-text-stone-500 tw-relative tw-transition-all tw-whitespace-nowrap tw-font-normal tw-leading-tight;
+    &:hover,
+    &.active {
+      &:after {
+        @apply tw-w-6 tw-opacity-100;
+      }
+    }
+    &.active {
+      @apply tw-font-semibold;
+    }
+    &:after {
+      @apply tw-content-[''] tw-block tw-border-b-2 tw-border-stone-900 tw-mt-2 tw-w-0 tw-opacity-0 tw-transition-all;
+    }
+    &:disabled{
+      @apply tw-cursor-not-allowed tw-opacity-50;
+      &:hover{
+        &:after {
+          @apply tw-opacity-0;
+        }
+      }
+    }
+  }
+}
+
+.manageAddressBlock{
+  @apply tw-min-h-[calc(100vh-345px)];
+}
+
+.addressAction {
+  @apply  tw-py-7 tw-flex tw-items-center tw-justify-between tw-relative tw-translate-y-8;
+  &:before {
+    @apply tw-content-[''] tw-absolute -tw-left-[9999px] -tw-right-[9999px] tw-h-full tw-bg-white tw-shadow -tw-z-[1];
+  }
+}

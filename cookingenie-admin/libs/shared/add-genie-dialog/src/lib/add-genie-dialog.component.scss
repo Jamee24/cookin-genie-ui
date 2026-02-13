@@ -1,0 +1,184 @@
+@import './base';
+
+.gProfileModal {
+  @include pos(r, null);
+  @include display-flex;
+  @include flex-direction(column);
+  min-height: 100%;
+
+  &__ {
+    &header {
+      background-color: $base-green-light;
+      color: $theme;
+      @include padding(15 30);
+
+      h4 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      ._close {
+        &:hover {
+          color: $base-orange;
+        }
+      }
+
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+      @include padding(25 30);
+
+      ._link {
+        text-decoration: underline;
+      }
+
+      .ch-radio {
+        input[type="radio"] {
+          &:disabled {
+
+            &~span,
+            &+span {
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+
+      ._messageDanger {
+        color: $theme-danger;
+      }
+    }
+
+    &label {
+      font-size: 12px;
+      font-weight: 600;
+
+      sup {
+        color: $base-danger;
+      }
+    }
+
+    &secHeading {
+      @include fontsize(14);
+      font-weight: 500;
+      color: $base-orange;
+    }
+  }
+
+  span.disabled {
+    color: #999999;
+    pointer-events: none;
+  }
+
+}
+
+.ch-sliding-switch-wrap {
+  padding: 3px;
+  background: #fff;
+  border-radius: 100px;
+
+  .ch-sliding-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    text-align: center;
+    position: relative;
+    border-radius: 100px;
+
+    &:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    & > .pill {
+      display: block;
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      bottom: 0px;
+      width: 100px;
+      background-color: #444F34;
+      color: #fff;
+      z-index: 1;
+      pointer-events: none;
+      transition: transform 0.3s;
+      border-radius: 100px;
+    }
+
+    label {
+      width: 100px;
+      position: relative;
+      padding: 0px;
+      overflow: hidden;
+      transition: color 0.3s;
+      cursor: pointer;
+      margin: 0px;
+      height: 20px;
+      font-size: 12px;
+      font-weight: 500;
+
+      &:first-child {
+        border-left: none;
+      }
+
+      &.selected {
+        color: white;
+      }
+
+      input {
+        position: absolute;
+        top: -200%;
+
+        &:disabled + div {
+          opacity: 0.5;
+          pointer-events: none;
+        }
+      }
+
+      div {
+        z-index: 5;
+        position: absolute;
+        top: 1px;
+        width: 100%;
+      }
+    }
+
+    &.online {
+      & > .pill {
+        @include translateX(0%);
+      }
+    }
+
+    &.evaluation {
+      & > .pill {
+        @include translateX(100%);
+      }
+    }
+
+    &.offline {
+      & > .pill {
+        @include translateX(200%);
+      }
+    }
+  }
+}
+.form-control[readonly] {
+  background-color: #e9ecef;
+  opacity: 1; 
+}

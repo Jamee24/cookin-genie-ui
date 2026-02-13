@@ -1,0 +1,92 @@
+.starRating {
+  font-size: 16px;
+  font-weight: 600;
+  font-style: normal;
+  font-stretch: normal;
+  letter-spacing: normal;
+  text-align: right;
+  color: var(--battleship-grey);
+  .start_rati {
+    background: url(/assets/images/star_empty.png) left top no-repeat;
+    height: 16px;
+    position: relative;
+    background-size: 93px;
+    float: right;
+  }
+  .star_fill {
+    background: url(/assets/images/star_rating.png) left top no-repeat;
+    height: 16px;
+    position: absolute;
+    left: 0;
+    top: 0px;
+    background-size: 93px;
+  }
+}
+
+.starRating {
+  display: inline-grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto auto;
+  grid-gap: 5px;
+}
+
+.sFlotin {
+  display: grid;
+  grid-template-columns: 93px auto;
+  grid-template-rows: auto;
+  grid-gap: 0px;
+  align-items: center;
+}
+
+.Admin_sFlotin {
+  display: grid;
+  grid-template-columns: 93px auto;
+  grid-template-rows: auto;
+  grid-gap: 10px;
+  align-items: center;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+
+  .star {
+    position: relative;
+    color: #cbd5e1; 
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+
+    .icon {
+      display: inline-block;
+      height: 1.7rem;
+      &.icon-star-half {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0.625rem;
+        height: 1.7rem;
+      }
+    }
+
+    &.full {
+      .icon {
+        color: #454F33; 
+    }
+  }
+    &.half {
+      .icon {
+        &.icon-star-half {
+          color: #454F33;
+        }
+      }
+    }
+
+    &.empty {
+      .icon {
+        color: #cbd5e1; 
+      }
+    }
+  }
+  }

@@ -1,0 +1,31 @@
+<div class="tw-flex tw-items-center">
+  <input
+    [ngClass]="{
+      'tw-h-3 tw-w-5 after:tw-h-2 after:tw-w-2 checked:after:tw-ml-2.5 checked:after:tw-h-2 checked:after:tw-w-2 focus:after:tw-h-2 focus:after:tw-w-2'
+      :size ==='xsmall',
+      'tw-h-[34px] tw-w-20 after:tw-h-[30px] after:tw-w-[30px] checked:after:tw-ml-[47px] checked:after:tw-h-[30px] checked:after:tw-w-[30px] focus:after:tw-h-[30px] focus:after:tw-w-[30px]':
+        size === 'large',
+      ' tw-h-[29px] tw-w-16 after:tw-h-6 after:tw-w-6 checked:after:tw-ml-[37px] checked:after:tw-h-6 checked:after:tw-w-6 focus:after:tw-h-6 focus:after:tw-w-6':
+        size === 'medium',
+      'tw-h-[21px] tw-w-12 after:tw-h-4 after:tw-w-4 checked:after:tw-ml-[29px] checked:after:tw-h-4 checked:after:tw-w-4 focus:after:tw-h-4 focus:after:tw-w-4':
+        size === 'small'
+    }"
+    class="tw-mr-2 tw-mt-[0.3rem] tw-appearance-none tw-rounded-[30px] tw-bg-neutral-300 before:tw-pointer-events-none before:tw-absolute before:tw-h-9 before:tw-w-3.5 before:tw-rounded-full before:tw-bg-transparent before:tw-content-[''] after:tw-absolute after:tw-mt-0.5 after:tw-z-[2] after:tw-ml-[3px] after:tw-rounded-full after:tw-border-none after:tw-bg-neutral-100 after:tw-transition-[background-color_0.2s,transform_0.2s] after:tw-content-[''] checked:tw-bg-[#77BE6C] checked:after:tw-absolute checked:after:tw-z-[2] checked:after:tw-mt-0.5 checked:after:tw-rounded-full checked:after:tw-border-none checked:after:tw-bg-primary checked:after:tw-transition-[background-color_0.2s,transform_0.2s] checked:after:tw-content-[''] hover:tw-cursor-pointer focus:tw-outline-none focus:tw-ring-0 focus:before:tw-scale-100 focus:before:tw-opacity-[0.12] focus:before:tw-transition-[box-shadow_0.2s,transform_0.2s] focus:after:tw-absolute focus:after:tw-z-[1] focus:after:tw-block focus:after:tw-rounded-full focus:after:tw-content-[''] checked:focus:tw-border-primary checked:focus:tw-bg-primary checked:focus:tw-before:ml-[1.0625rem] checked:focus:tw-before:scale-100 checked:focus:tw-before:shadow-[3px_-1px_0px_13px_#3b71ca] checked:focus:tw-before:transition-[box-shadow_0.2s,transform_0.2s] dark:tw-bg-neutral-600 dark:after:tw-bg-neutral-400 dark:checked:tw-bg-primary dark:checked:tw-after:bg-primary dark:checked:tw-focus:before:shadow-[3px_-1px_0px_13px_#3b71ca]"
+    type="checkbox"
+    [checked]="value"
+    [disabled]="disabled"
+    (focus)="markAsTouched()"
+    (change)="tgChange($event)"
+  />
+  <label
+    class="tw-inline-block tw-pl-[0.15rem] hover:tw-cursor-pointer"
+    [ngClass]="{
+      'tw-text-xl': size === 'large',
+      'tw-text-lg': size === 'medium',
+      'tw-text-base': size === 'small',
+      'tw-text-sm': size === 'xsmall'
+    }"
+    for="flexSwitchCheckDefault"
+    >{{ label }}</label
+  >
+</div>

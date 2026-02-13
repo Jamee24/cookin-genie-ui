@@ -1,0 +1,330 @@
+@import './base';
+
+.viewChatModal {
+  @include pos(r, null);
+  @include display-flex;
+  @include flex-direction(column);
+  height: 100%;
+  overflow: hidden;
+
+  &__ {
+    &header {
+      ._header {
+        @include padding(10 20);
+      }
+
+      .infoBlock {
+        background-color: $theme-tint-space-blue;
+        @include padding(10 20);
+
+        .order_no {
+          border: 1px solid $theme-platinum;
+          border-radius: 8px;
+          background-color: $white;
+          font-size: $fontnormal;
+          line-height: 12px;
+          display: inline-block;
+          @include padding(10);
+          color: $theme-dark-grey;
+          font-weight: 600;
+
+          @include media('<=767px') {
+            font-size: 12px;
+            @include padding(12 8);
+          }
+        }
+
+        ._meta {
+          font-size: 14px;
+          color: $theme-dark-grey;
+          font-weight: 600;
+          line-height: 1.4;
+        }
+
+        h6 {
+          font-size: 13px;
+          font-weight: 600;
+          color: $base-orange;
+        }
+
+        ._imgBlock {
+          @include square(26px);
+          @include radius(50%);
+          overflow: hidden;
+          border: 1px solid $base-orange;
+          background-color: $base-orange;
+
+          & > img {
+            @include square(100%);
+            object-fit: cover;
+            vertical-align: top;
+          }
+        }
+
+        h5 {
+          font-size: 14px;
+          font-weight: 600;
+          color: $theme;
+        }
+      }
+
+      .closeButton {
+        @include square(32px);
+        @include radius(50%);
+        @include fontsize(10);
+        text-align: center;
+        line-height: 34px;
+        display: inline-block;
+        background-color: $theme-tint-fawn;
+
+        &-floating {
+          @include pos(ab, -45px 20px null null);
+          background-color: $white;
+        }
+
+        &:hover {
+          background-color: $base-orange;
+          color: $white;
+        }
+      }
+    }
+
+    &body {
+      @include padding(15 20);
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      .date_status {
+        padding: 0 0px 12px;
+        font-size: 14px;
+
+        p,
+        hr {
+          color: $theme-grey;
+        }
+      }
+
+      .messageRow {
+        @include display-flex;
+
+        .userImgBlock {
+          @include square(32px);
+          @include radius(50%);
+          overflow: hidden;
+
+          & > img {
+            @include square(100%);
+            object-fit: cover;
+          }
+        }
+
+        .messageContainerBlock {
+          margin-top: auto;
+          margin-bottom: 10px;
+          max-width: 65%;
+          @include pos(r, null);
+
+          @include media('<=767px') {
+            max-width: 100%;
+          }
+
+          ._messageBody {
+            background-color: $theme-tint-grey;
+            word-break: break-word;
+            font-weight: 500;
+            font-size: 14px;
+            @include radius(12px);
+            @include padding(8 15);
+
+            @include media('<=767px') {
+              font-size: 12px;
+              @include padding(6 10);
+            }
+
+            .downloadButton {
+              color: $theme-gray;
+
+              &:hover {
+                color: $base-orange;
+              }
+            }
+
+            &--image {
+              @include padding(0);
+              @include display-flex;
+              @include align-items(flex-start);
+              background-color: transparent !important;
+
+              .dishImageBlock {
+                @include radius(12px);
+                overflow: hidden;
+                max-width: 290px;
+                max-height: 190px;
+
+                & > img {
+                  height: 100%;
+                  object-fit: cover;
+                }
+              }
+            }
+
+            &--files {
+              @include display-flex;
+              @include align-items(flex-start);
+
+              .fileIcon {
+                @include square(40px);
+              }
+
+              .file_size {
+                font-size: 12px;
+                line-height: 16px;
+                color: $theme-grey;
+              }
+            }
+
+            & + ._messageBody {
+              margin-top: 10px;
+            }
+          }
+
+          .msg_time {
+            // @include pos(ab, null null -18px 0);
+            color: $theme-grey;
+            font-size: 10px;
+            white-space: nowrap;
+            font-weight: 500;
+            margin-top: 2px;
+          }
+        }
+
+        &--customer {
+          @include justify-content(flex-end);
+
+          .userImgBlock {
+            order: 2;
+            margin-left: 10px;
+          }
+
+          .messageContainerBlock {
+            .msg_time {
+              text-align: right;
+            }
+
+            ._messageBody--image {
+              .dishImageBlock {
+                order: 2;
+              }
+
+              .downloadButton {
+                order: 1;
+                margin-right: 10px;
+              }
+            }
+          }
+        }
+
+        &--genie {
+          @include justify-content(flex-start);
+
+          .userImgBlock {
+            margin-right: 10px;
+          }
+
+          .messageContainerBlock {
+            ._messageBody {
+              background-color: $theme-tint-fawn;
+            }
+
+            ._messageBody--image {
+              .downloadButton {
+                margin-left: 10px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .my-image-modal {
+  max-width: 608px !important;
+
+  .modal-content {
+    height: auto;
+    overflow: hidden;
+
+    @include media('<=575px') {
+      height: 100%;
+    }
+  }
+
+  .modal-body {
+    .dishImageBlock {
+      max-height: 100%;
+      height: 100%;
+      cursor: pointer;
+      @include radius(12px);
+      z-index: 0;
+      overflow: hidden;
+
+      & > img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      &:after {
+        content: '';
+        @include pos(ab, 0);
+        z-index: 1;
+      }
+    }
+
+    .closeButton {
+      @include square(32px);
+      @include radius(50%);
+      @include pos(ab, 25px 25px null null);
+      @include box-shadow(0 0 7px rgba($black, 0.2));
+      line-height: 34px;
+      text-align: center;
+      background-color: $white;
+      z-index: 10;
+      font-size: 14px;
+
+      // @include media('<=575px') {
+      //   top: -40px;
+      //   right: 15px;
+      // }
+
+      &:hover {
+        background-color: $base-orange;
+        color: $white;
+      }
+    }
+
+    .download {
+      @include square(32px);
+      @include radius(50%);
+      @include pos(ab, 25px null null 25px);
+      @include box-shadow(0 0 7px rgba($black, 0.2));
+      line-height: 34px;
+      text-align: center;
+      background-color: $white;
+      z-index: 10;
+      font-size: 14px;
+      color: $black;
+
+      // @include media('<=575px') {
+      //   top: -40px;
+      //   left: 15px;
+      // }
+
+      &:hover {
+        background-color: $white;
+        color: $base-orange;
+      }
+    }
+  }
+}

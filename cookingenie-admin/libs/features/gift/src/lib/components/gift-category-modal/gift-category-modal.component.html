@@ -1,0 +1,228 @@
+<section class="giftCategoryWrapper sideBarWrapper">
+  <div class="sideBarWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="sideBarWrapper__close me-3"
+        (click)="closeComponent()"
+        id="side_bar_close"
+      >
+        <em class="icon-x-mark p-t2"></em>
+      </a>
+      <span id="header_gift_category">
+      Gift Category List </span>
+    </h2>
+  </div>
+  <div class="giftCategoryWrapper__body">
+    <div class="giftCategoryWrapper__listWrap" *ngIf="!hasFormVisible">
+      <div class="row gutters-5 mb-4">
+        <div class="col">
+          <h3 class="giftCategoryWrapper__subTitle my-2">
+            Category ({{ categoryList?.collection?.length }})
+          </h3>
+        </div>
+        <div class="col-auto">
+          <button
+            class="button button-orange button-sm"
+            (click)="toggleCategory()"
+            id="add_new_category"
+          >
+            <em class="icon-plus-circle-o me-2 p-t2"></em> Add New Category
+          </button>
+        </div>
+      </div>
+      <ng-container
+        *ngFor="let item of categoryList?.collection; let i = index"
+      >
+        <div
+          class="giftCategoryWrapper__block mb-4"
+          (click)="openGiftTemplateModal(item)"
+          [id]="'gift_template_'+i"
+        >
+          <label
+            *ngIf="item.relativeOrder != 9999"
+            class="relativeOrder"
+            tooltip="Relative order"
+            container="body"
+            [id]="'gift_relative_order_'+i"
+          >
+            {{ item.relativeOrder == 9999 ? null : item.relativeOrder }}
+          </label>
+          <div class="row gutters-10 align-items-center mb-2">
+            <div class="col-auto">
+              <span class="imgBlock">
+                <img [id]="'gift_template_img_'+i" src="{{ item.filePath }}" alt="" class="img-fluid" />
+              </span>
+            </div>
+            <div class="col">
+              <h5 [id]="'gift_template_name_'+i">{{ item.name }}</h5>
+              <h6 class="mb-0" [id]="'gift_template_count_'+i">{{ item.templateCount }} Templates</h6>
+            </div>
+            <div class="col-auto">
+              <div class="d-flex align-items-center actions">
+                <a
+                  href="javascript:void(0);"
+                  class="_delete me-2"
+                  (click)="deleteCategory(item.id); $event.stopPropagation()"
+                  [id]="'del_gift_template_'+i"
+                >
+                  <em class="icon-delete-alt"></em>
+                </a>
+                <a
+                  href="javascript:void(0);"
+                  (click)="updateCategory(item); $event.stopPropagation()"
+                  [id]="'edit_gift_template_'+i"
+                >
+                  <em class="icon-edit-alt"></em>
+                </a>
+              </div>
+            </div>
+          </div>
+          <p [id]="'gift_template_description_'+i">
+            {{ item.description | slice : 0 : 200 }}
+            <ng-container *ngIf="sliceIndexLimit[i]">
+              {{ item.description | slice : 200 }}
+            </ng-container>
+            <ng-container *ngIf="item.description.length > 200">
+              <a
+                href="javascript:void(0);"
+                (click)="showMoreDescription(i); $event.stopPropagation()"
+                [id]="'more_desc_'+i"
+              >
+                &nbsp; {{ sliceIndexLimit[i] ? 'See Less' : '...See more' }}
+              </a>
+            </ng-container>
+          </p>
+        </div>
+      </ng-container>
+
+      <div
+        class="giftCollection__noResult text-center"
+        *ngIf="categoryList?.collection?.length === 0"
+      >
+        <img
+          src="./assets/images/no-gift.png"
+          alt=""
+          class="img-fluid mx-auto"
+        />
+        <h5 class="mb-0 mt-4">No gift category found!</h5>
+      </div>
+    </div>
+
+    <ng-container *ngIf="hasFormVisible">
+      <div class="giftCategoryWrapper__formWrap">
+        <div class="row gutters-5 mb-4">
+          <div class="col">
+            <h3 class="giftCategoryWrapper__subTitle my-2">
+              <a
+                *ngIf="!editMode"
+                href="javascript:void(0);"
+                (click)="toggleCategory(); resetForm()"
+                id="back-to-template"
+                ><em class="icon-arrow-left me-3"></em> Add New Category</a
+              >
+              <a
+                *ngIf="editMode"
+                href="javascript:void(0);"
+                (click)="toggleCategory(); resetForm()"
+                id="back-to-template"
+                ><em class="icon-arrow-left me-3"></em> Edit Category</a
+              >
+            </h3>
+          </div>
+        </div>
+        <form name="form" #f="ngForm" novalidate>
+          <div class="form-group mb-3 pb-2">
+            <label class="control-label">Category Name</label>
+            <input
+              type="text"
+              class="form-control form-control-filled"
+              minlength="2"
+              maxlength="50"
+              name="name"
+              [(ngModel)]="giftCategoryModel.name"
+              #name="ngModel"
+              required
+              id="category_name"
+            />
+          </div>
+          <div class="form-group mb-3 pb-2">
+            <label class="control-label">Relative Order</label>
+            <input
+              type="text"
+              class="form-control form-control-filled"
+              name="relativeOrder"
+              [(ngModel)]="giftCategoryModel.relativeOrder"
+              #name="ngModel"
+              appNumeric
+              maxlength="3"
+              required
+              id="relative_order"
+            />
+          </div>
+          <div class="form-group mb-3 pb-2">
+            <label class="control-label">Description</label>
+            <textarea
+              class="form-control form-control-filled"
+              rows="7"
+              required
+              name="description"
+              [(ngModel)]="giftCategoryModel.description"
+              #name="ngModel"
+              id="description"
+            ></textarea>
+          </div>
+          <div class="form-group pb-3">
+            <label class="sideBarWrapper__uploadFile text-center py-5">
+              <input
+                type="file"
+                accept="image/*"
+                required
+                class="form-control"
+                (change)="onFileChange($event)"
+                id="image"
+              />
+              <span>
+                <img
+                  [src]="imagePath"
+                  alt="upload_image"
+                  class="img-fluid mx-auto"
+                />
+                <h6>Drag and drop or click here</h6>
+              </span>
+              <div
+                class="text-center sideBarWrapperdFileOverlay"
+                *ngIf="spinnerVisible"
+              >
+                <em class="fa fa-spinner fa-spin fa-5x"></em>
+              </div>
+            </label>
+          </div>
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button
+                type="reset"
+                (click)="toggleCategory(); resetForm()"
+                class="button button-orange button-transparent button-sm button-text-sm fw500"
+                id="cancel_category_form"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button
+                type="button"
+                [disabled]="f.invalid"
+                (click)="submit()"
+                class="button button-orange button-sm button-min-150 button-text-sm fw500"
+                id="submit_category_form"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </ng-container>
+  </div>
+</section>

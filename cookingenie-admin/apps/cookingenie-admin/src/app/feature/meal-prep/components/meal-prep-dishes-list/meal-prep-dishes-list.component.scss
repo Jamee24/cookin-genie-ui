@@ -1,0 +1,43 @@
+@import './base';
+
+.mealPrepDishItem {
+  gap: 10px;
+  .ch-checkbox {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 24px;
+  }
+  ._content {
+    @include experimental-value(width, calc(100% - 35px));
+  }
+  h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: $theme;
+  }
+  p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #46433f;
+  }
+  ._ingredients {
+    font-size: 10px;
+    color: #6d6a67;
+    @include display-flex;
+    @include align-items(center);
+    @include flex-wrap(wrap);
+    span {
+      white-space: nowrap;
+      &:not(:last-child) {
+        &:after {
+          content: '';
+          display: inline-block;
+          @include square(4px);
+          @include radius(50%);
+          @include margin(0 5);
+          background-color: #d8d5d3;
+        }
+      }
+    }
+  }
+}

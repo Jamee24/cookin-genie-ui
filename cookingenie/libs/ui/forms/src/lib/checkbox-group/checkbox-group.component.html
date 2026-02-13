@@ -1,0 +1,23 @@
+<div class="checkboxGroup" [formGroup]="checkboxGroupFrom">
+  <div class="checkboxGroupList {{direction}}" formArrayName="list">
+    <ng-container *ngIf="optionSelectAll">
+      <label class="checkbox-group-label {{spaceBetween ? 'tw-justify-between' : ''}} {{checkboxPositionClass}}">
+        <input type="checkbox" [id]="namePrefix + 'all'" [name]="namePrefix + 'all'" [checked]="setAllStateChecked" [indeterminate]="setAllStateIndeterminate" (change)="getSelecteAll($event);">
+        <span class="_checkIcon">
+          <i-icon name="tick" height="tw-h-5" width="tw-w-5" class="_icon"></i-icon>
+        </span>
+        <span class="_label">{{ optionSelectAll }}</span>
+      </label>
+    </ng-container>
+
+    <ng-container *ngFor="let option of controls.controls; let i=index;">
+      <label class="checkbox-group-label {{spaceBetween ? 'tw-justify-between' : ''}} {{checkboxPositionClass}}">
+        <input type="checkbox" [id]="namePrefix + i" [name]="namePrefix + options[i].label.toLowerCase()" [formControlName]="i" (change)="getSelectedValues(option, options[i].value);">
+        <span class="_checkIcon">
+          <i-icon name="tick" height="tw-h-5" width="tw-w-5" class="_icon"></i-icon>
+        </span>
+        <span class="_label">{{ options[i].label }}</span>
+      </label>
+    </ng-container>
+  </div>
+</div>

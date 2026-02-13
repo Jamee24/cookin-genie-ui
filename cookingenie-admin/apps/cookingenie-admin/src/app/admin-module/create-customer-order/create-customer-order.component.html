@@ -1,0 +1,716 @@
+<section class="newOrderWrapper">
+  <div class="row align-items-center">
+    <div class="col">
+      <h1 class="pageTitle mb-4" id="header-create-new-order">Create New Order</h1>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 col-lg-12">
+      <div class="newOrderFormWrap mb-4">
+        <div class="row mb-4">
+          <div class="col-5 col-xxl-3">
+            <h6 class="mb-2">Select Customer</h6>
+            <ng-select [(ngModel)]="customer" (change)="getCustomerDetail(customer?.value); getCustomerCard(customer?.value)" [trackByFn]="trackByFn" class="ngSelectDefaultLg" id="search_customer"
+              [items]="people$ | async" [multiple]="false" bindLabel="text" placeholder="Search by customer name…" [minTermLength]="3" [typeahead]="peopleInput$"
+              [hideSelected]="false" (clear)="clearItem()">
+              <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                <div class="ng-value" *ngFor="let item of items | slice : 0 : 2">
+                  <span class="ng-value-label">{{ item.text }} </span>
+                  <span class="ng-value-icon right ms-1" (click)="clear(item); $event.stopPropagation()" aria-hidden="true">×</span>
+                </div>
+                <div class="ng-value" *ngIf="items.length > 2">
+                  <span class="ng-value-label">{{ items.length - 2 }} more...</span>
+                </div>
+              </ng-template>
+            </ng-select>
+          </div>
+          <div class="col-auto">
+            <button class="button button-orange button-border button-lg-2 button-min-150 button-text-sm fw500 mt-4" (click)="createCustomer()" id="create_new_customer">
+              <em class="icon-plus-rounded me-2 p-t2 fontSize15"></em> Create
+              New Customer
+            </button>
+          </div>
+        </div>
+
+        <div class="row gutters-10" *ngIf="customerProfile">
+          <div class="col-lg-3 col-xxl-3">
+            <h6>Selected Customer</h6>
+            <div class="customerInfo mb-4">
+              <a href="javascript:void(0);" class="deleteCust" id="deleteCust" (click)="clearItem()">
+                <em class="icon-close-alt"></em>
+              </a>
+              <div class="d-flex align-items-start">
+                <div class="imgBlock me-3">
+                  <img src="{{customerProfile.filePath ? customerProfile.filePath : './assets/images/defaul_user.jpg'}}" alt="" class="img-fluid" id="customer_img"/>
+                </div>
+                <div class="flex-fill">
+                  <h5 id="customer_name">{{ customerProfile.customerName }}</h5>
+                  <p id="customer_phone">
+                    <em class="icon-phone-o"></em>
+                    {{ customerProfile.phone | mask : '(000) 000-0000' }}
+                  </p>
+                  <p class="mb-0" *ngIf="customerProfile.email" id="customer_email">
+                    <em class="icon-envelope-o"></em>
+                    {{ customerProfile.email }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-xxl">
+            <div class="form-group mb-3">
+              <label class="control-label fw500 mb-2">Select Address <sup>*</sup></label>
+              <div class="form-control-select">
+                <select class="form-control form-control-filled form-control-select" name="address" [(ngModel)]="selectedAddress" [trackByFn]="trackByFn" id="select_address"
+                  (ngModelChange)="addressChange()" required>
+                  <option *ngIf="selectedAddress === ''" value="" selected disabled hidden id="option_select_address">
+                    Select Address
+                  </option>
+                  <option [ngValue]="item" *ngFor="let item of addressList" id="select_address_{{i}}">
+                    {{ item.addressLine1}}
+                    <ng-container *ngIf="item.addressLine2">, {{ item.addressLine2 }}</ng-container>, {{ item.city }}, {{ item.stateCode }}, {{ item.zipCode }}
+                  </option>
+                </select>
+              </div>
+              <a class="addNewAddressButton" (click)="createCustomerAddress()" id="add_new_Address_btn">Add new address</a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-xxl-2">
+            <ng-container *ngIf="selectedAddress">
+              <div class="form-group mb-3">
+                <label class="control-label fw500 mb-2">Select Genie <sup>*</sup></label>
+                <div class="form-control-select">
+                  <select class="form-control form-control-filled form-control-select" name="genie" [(ngModel)]="selectedGenie" [trackByFn]="trackByFn" id="select_genie"
+                    (ngModelChange)="genieChange()" required>
+                    <option value="" selected disabled hidden id="option_select_genie">
+                      Select Genie
+                    </option>
+                    <option value="" *ngIf="genieList.length == 0"  id="option_no_genie">
+                      No Genie Found
+                    </option>
+                    <option [ngValue]="item.genieId" *ngFor="let item of genieList"  id="option_select_genie_{{i}}">
+                      {{ item.fullName }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="selectedGenie && (genieMenuList.length > 0 || mealPrepCollection.length > 0)">
+    <div class="col-12 col-lg-8">
+      <div class="menuItemsWrap table-responsive">
+        <nav class="mb-4 justify-content-between pb-2">
+          <div>
+            <a href="javascript:void(0);" [ngClass]="{ active: activeMenuType == 2 }" (click)="openMenuTypeContainer(2)" id="tab_chefSpecial">Chef Specials</a>
+            <a href="javascript:void(0);" [ngClass]="{ active: activeMenuType == 1 }" (click)="openMenuTypeContainer(1)" id="tab_dishes">Dishes</a>
+            <a href="javascript:void(0);" [ngClass]="{ active: activeMenuType == 3 }" (click)="openMenuTypeContainer(3)" id="tab_mealPrep">Meal Preps</a>
+          </div>
+          <div class="w-25">
+            <app-search-box (customerSearch)="onSearch($event)" [styles]="styles" [placeholder]="'Search Dish'" [initialValue]="searchTerm"></app-search-box>
+          </div>
+        </nav>
+        <div class="mainTableWrapper">
+          <ng-container *ngIf="activeMenuType == 1">
+            <table class="table" aria-describedby="table list">
+              <thead>
+                <tr>
+                  <th scope="col">Dish Name</th>
+                  <th scope="col">Cusinie</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="w120">Portion</th>
+                  <th scope="col" class="w100">Price</th>
+                  <th scope="col" class="w60">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container *ngIf="(genieMenuList | filterListing : searchTerm : ['name']).length > 0; else noData">
+                  <tr *ngFor="let item of genieMenuList  | filterListing : searchTerm : ['name'];let i =index">
+                    <td [id]="'dish_name_'+i">{{ item.name }}</td>
+                    <td class="text-nowrap" [id]="'dish_cuisine_'+i">{{ item.cusine }}</td>
+                    <td [id]="'dish_category_'+i">{{ item.categoryName }}</td>
+                    <td>
+                      <div class="form-control-select">
+                        <select [(ngModel)]="item.portionsize" class="form-control form-control-filled form-control-select" (change)="portionChange(item)" [id]="'select_dish_portion_'+i">
+                          <option [ngValue]="null" hidden selected>
+                            Portion
+                          </option>
+                          <option [ngValue]="portionsize.portion" *ngFor="let portionsize of item.portionPriceJson">
+                            {{ portionsize.portion }}
+                          </option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="fw600" [id]="'dish_price_'+i">
+                      {{item.price && item.price > 0 ? (item.price | currency) : '-'}}
+                    </td>
+                    <td>
+                      <a href="javascript:void(0);" class="buttonRemove" *ngIf="item.added" (click)="removeItem(item)" 
+                      [id]="'remove_dish_'+i">
+                        <em class="icon-delete-alt"></em>
+                      </a>
+                    </td>
+                  </tr>
+                </ng-container>
+                <ng-template #noData>
+                  <div class="mt-2" id="new_order_no_dishes">No dishes found</div>
+                </ng-template>
+              </tbody>
+            </table>
+          </ng-container>
+
+          <ng-container *ngIf="activeMenuType == 2 && comboCollection.length > 0">
+            <table class="table" aria-describedby="table list">
+              <thead>
+                <tr>
+                  <th scope="col" class="minW200">Name</th>
+                  <th scope="col" class="ps-0">Dishes</th>
+                  <th scope="col" class="w120">Portion</th>
+                  <th scope="col" class="w80">Price</th>
+                  <th scope="col" class="w30">&nbsp;</th>
+                </tr>
+              </thead>
+              <ng-container *ngFor="let combo of comboCollection | filterListing : searchTerm : ['comboName']; let i = index">
+                <tbody class="comboItemBody" [ngClass]="{ open: comboId == combo.comboId }">
+                  <tr>
+                    <td [id]="'combo_name_'+i">({{ combo.comboName }})</td>
+                    <td class="ps-0">
+                      <button type="button" class="comboToggleButton" (click)="openComboDishes(combo)" [ngClass]="{ open: comboId == combo.comboId }" [id]="'select_combo_dishes_'+i">
+                        Select <em class="icon-angle-down"></em>
+                      </button>
+                    </td>
+                    <td>
+                      <div class="form-control-select">
+                        <select [(ngModel)]="combo.portionSize" class="form-control form-control-filled form-control-select"
+                          (change)="comboPortionChange(combo, $event.target.selectedIndex)" [id]="'select_combo_portion_'+i">
+                          <option [ngValue]="null" hidden selected>
+                            Portion
+                          </option>
+                          <option [ngValue]="portionsize.portion" *ngFor="let portionsize of combo.portionPriceJson">
+                            {{ portionsize.portion }}
+                          </option>
+                        </select>
+                      </div>
+                    </td>
+                    <td [id]="'combo_price_'+i">
+                      <ng-container *ngIf="combo.itemAdded">{{ combo.price | currency }}</ng-container>
+                    </td>
+                    <td>
+                      <a href="javascript:void(0);" class="buttonRemove" *ngIf="combo.itemAdded" (click)="removeCombo(combo.comboId)">
+                        <em class="icon-delete-alt"></em>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+                <ng-container *ngIf="comboId == combo.comboId">
+                  <ng-container *ngFor="let category of combo.comboViewCategoriesDto; let j = index">
+                    <tbody class="innerComboBody bodyCategory">
+                      <tr>
+                        <td class="pb-1">&nbsp;</td>
+                        <td colspan="4" class="pb-1 border-0">
+                          <h6 class="mb-0" [id]="'combo_category_'+i+'_'+j">
+                            {{ category.courseName }} | ({{category.categoryName}})
+                            <span [id]="'combo_category_itemAllowed_'+i+'_'+j"> 
+                              ({{ category.noOfItemAllowed }} dishes included
+                              <ng-container *ngIf="category.price"> - additional amount applies if added more </ng-container>)
+                            </span>
+                          </h6>
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tbody class="innerComboBody" *ngFor="let item of category.comboViewDishesDto; let k = index" [ngClass]="{ disabled: item.isDisabled }">
+                      <tr>
+                        <td>&nbsp;</td>
+                        <td>
+                          <div class="dishName">
+                            <label class="ch-checkbox ch-checkbox-bordered mb-0 d-inline-block">
+                              <input type="checkbox" (change)="checkeventcmbo( $event, combo, category, item.dishId)" [(ngModel)]="item.isAlreadyInCart" [id]="'select_combo_dish_'+i+'_'+j+'_'+k"
+                                [disabled]="item.isDisabled" />
+                              <span class="ps-25">&nbsp;</span>
+                            </label>
+                            <h6 class="mb-0" [id]="'combo_dish_'+i+'_'+j+'_'+k">{{ item.dishName }}</h6>
+                          </div>
+                        </td>
+                        <td>-</td>
+                        <td>
+                          <label class="mb-0" *ngIf="item.isExtraCost" [id]="'combo_dish_price_'+i+'_'+j+'_'+k">{{item.price * combo.portionSize | currency }}</label>
+                        </td>
+                        <td>&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </table>
+          </ng-container>
+
+          <ng-container *ngIf="activeMenuType == 3 && mealPrepCollection.length > 0">
+            <table class="table" aria-describedby="table list">
+              <thead>
+                <tr>
+                  <th scope="col">Meal Prep Name</th>
+                  <th scope="col" class="w120">Portion</th>
+                  <th scope="col" class="w100">Price</th>
+                  <th scope="col" class="w60">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of mealPrepCollection | filterListing : searchTerm : ['itemName'];let i=index">
+                  <td [id]="'mealPrep_name_'+i">{{ item.itemName }}</td>
+                  <td>
+                    <div class="form-control-select">
+                      <select [id]="'mealPrep_portion_'+i" [(ngModel)]="item.portionsize" class="form-control form-control-filled form-control-select" (change)="mealPrepPortionChange(item)">
+                        <option [value]="null" hidden selected>
+                          Portion
+                        </option>
+                        <option [value]="portionsize.portion" *ngFor="let portionsize of item.mealPrepPortionPriceJson">
+                          {{ portionsize.portion }}
+                        </option>
+                      </select>
+                    </div>
+                  </td>
+                  <td class="fw600" [id]="'mealPrep_price_'+i">
+                    {{ item.price && item.price > 0 ? (item.price | currency) : '-' }}
+                  </td>
+                  <td>
+                    <a href="javascript:void(0);" class="buttonRemove" *ngIf="item.added" (click)="removeMealPrepItem(item)" [id]="'remove_mealPrep_'+i">
+                      <em class="icon-delete-alt"></em>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </ng-container>
+
+          <ng-container *ngIf="activeMenuType == 2 && comboCollection.length == 0">
+            No chef special found
+          </ng-container>
+          <ng-container *ngIf="activeMenuType == 3 && mealPrepCollection.length == 0">
+            No meal prep found
+          </ng-container>
+        </div>
+      </div>
+      <div class="newOrderFormWrap mb-4 mt-4">
+        <div class="row gutters-10" *ngIf="customerProfile">
+          <div class="col-12">
+            <div class="row mb-3">
+              <div class="col">
+                <h6 class="fw600 mb-2">Dietary Restrictions</h6>
+              </div>
+              <div class="col-auto">
+                <div class="row mt-2 mt-md-0">
+                  <div class="col-auto">
+                    <label class="ch-radio ch-radio-border mb-0">
+                      <input type="radio" name="toggle" id="dietary_yes" [(ngModel)]="isDietary" [value]="true" (change)="onToggleDietaryForm(true)" />
+                      <span>Yes</span>
+                    </label>
+                  </div>
+                  <div class="col-auto">
+                    <label class="ch-radio ch-radio-border mb-0">
+                      <input type="radio" name="toggle" id="dietary_no" [(ngModel)]="isDietary" [value]="false" (change)="onToggleDietaryForm(false)" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12" *ngIf="isDietary" [@slideUpDown]>
+                <ul class="dietaryList">
+                  <ng-container *ngFor="let item of dietaryCollection; let i = index">
+                    <li class="d-flex py-2">
+                      <label class="ch-checkbox ch-checkbox-bordered fontsize-15 fw500 mb-0">
+                        <input type="checkbox" name="dietary_{{ i }}" id="dietary_{{ i }}" [(ngModel)]="item.isSelected" #dietary="ngModel" (ngModelChange)="onDietaryChange($event, item)" required />
+                        <span class="pl30" id="dietary_name_{{ i }}">{{ item.name | titlecase }}</span>
+                      </label>
+                    </li>
+                    <li class="py-2" *ngIf="item.name == 'other' && item.isSelected">
+                      <textarea rows="4" class="form-control" placeholder="Please write down your dietary restrictions" name="other" [(ngModel)]="item.otherDescription" id="other_dietary_{{ i }}"
+                        (ngModelChange)="onOtherValueChange($event)" required></textarea>
+                    </li>
+                  </ng-container>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="slotDateBlock w-100">
+              <ng-container *ngIf="selectedGenie">
+                <div class="form-group mb-3">
+                  <label class="control-label fw600 mb-2">Select Date <sup>*</sup></label>
+                  <label class="mb-0 d-block selectLabel">
+                    <em class="icon-calendar"></em>
+                    <input type="text" placeholder="Select Date" class="form-control form-control-filled" id="select_date" bsDatepicker [bsConfig]="bsConfig" [isDisabled]="isDatePickerDisabled" [datesEnabled]="enabledDates" placement="top" (onShown)="onOpenCalendar($event)" (bsValueChange)="onDateSelection($event)" [(bsValue)]="selectedDate">
+                  </label>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="slotTimeBlock w-100">
+              <ng-container class="col-6" *ngIf="selectedDate">
+                <div class="form-group mb-3">
+                  <label class="control-label fw500 mb-2">Select Hour <sup>*</sup></label>
+                  <div class="form-control-select">
+                    <select class="form-control form-control-filled form-control-select" name="time" [trackByFn]="trackByFn" [(ngModel)]="selectedHour" id="select_hour"
+                      (ngModelChange)="changeSlots()" required>
+                      <option value="" selected disabled hidden id="option_select_hour">
+                        Select Hour
+                      </option>
+                      <option [ngValue]="item" *ngFor="let item of avaliablitySlots;let i = index" id="option_select_hour_{{i}}">
+                        {{ item.id }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+
+          <div class="col-lg-6" *ngIf=" orderModel?.cartInfo.length > 0 || orderModel?.cartcomboInfo.length > 0">
+            <ng-container>
+              <div class="editOrderModal__priceWrap pt-4 pb-2">
+                <div class="mb-4">
+                  <h6 class="editOrderModal__sectionTitle mb-4">
+                    Service Style
+                  </h6>
+                </div>
+                <div class="radiobox-details-wrap">
+                  <div *ngFor="let style of serviceStylelist;let i=index" class="s-radiobox-bordered mb-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <label class="ch-radio fw500 pe-2">
+                        <input type="radio" name="serviceStyle" [value]="style" [(ngModel)]="selectedServiceStyle" (ngModelChange)="calculateServiceStylePrice()" [id]="'serviceStyle_'+i"
+                          [checked]="serviceStylePrice == style.servicePrice" />
+                        <span></span>
+                      </label>
+                      <div class="ch-label">
+                        <p>
+                          <b [id]="'serviceStyle_name_'+i">{{ style.serviceType }}</b><span class="middot mx-2"></span>
+                          <span class="ch-price" [id]="'serviceStyle_price_'+i">{{ style.servicePrice === 0 ? 'Free' : '$' + style.servicePrice + '/person'}}</span>
+                        </p>
+                        <p class="text-muted" [id]="'serviceStyle_description_'+i">
+                          I want my chef to
+                          {{ style.serviceType === 'Family Style'
+                          ? 'cook only' : style.serviceType === 'Plating'
+                          ? 'cook and do beautiful plating' : 'do cooking, plating and cleaning'}}
+                        </p>
+                        <div class="portionInput form-control-input d-inline-flex" *ngIf="
+                            selectedServiceStyle?.id == style.id &&
+                            style.servicePrice != 0
+                          ">
+                          <div class="input-box">
+                            <input type="text" class="form-control form-control-input" appNumeric maxlength="2" min="2" #ServiceStylePortionInput="ngModel" [id]="'serviceStyle_portion_'+i"
+                              [disabled]="!editModeServiceStyle" [(ngModel)]="serviceStylePortion" [class.edit-mode]="editModeServiceStyle" />
+                            <a href="javascript:void(0);" [id]="'edit_serviceStyle_portion_'+i" *ngIf="!editModeServiceStyle" class="edit-control" (click)="editService(true)">
+                              <img src="./assets/images/icons/edit-pencil.svg" alt="edit" width="18" />
+                            </a>
+                            <a href="javascript:void(0);" *ngIf="editModeServiceStyle" class="edit-control">
+                              <img style="position: relative; left: -20px" src="./assets/icons/save.svg" alt="edit" width="18" (click)="InputPortion(serviceStylePortion)" [id]="'save_serviceStyle_portion_'+i"/>
+                              <img style="position: relative; left: -13px" src="./assets/images/icons/cancel.svg" alt="edit" width="18" (click)="closeEditServicePortion()" [id]="'cancel_serviceStyle_portion_'+i" />
+                            </a>
+                          </div>
+                          <div *ngIf="isServicePortionNotAdded" class="errorMsg text-danger">
+                            <small>Field is required.</small>
+                          </div>
+                          <div *ngIf="isPortionNotInRange" class="errorMsg text-danger">
+                            <small>Portion size should be between 2 to 50.</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ch-price"
+                      *ngIf="selectedServiceStyle?.id == style.id && style.servicePrice != 0 && !isServicePortionNotAdded && !isPortionNotInRange && !editModeServiceStyle">
+                      <b [id]="'serviceStyle_total_'+i">{{ serviceStyleTotal | currency }}</b>
+                    </div>
+                    <div class="col-auto" *ngIf="selectedServiceStyle?.id == style.id && style.servicePrice != 0 && editModeServiceStyle">
+                      <label class="_price mb-2"><b>--</b></label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="cartInfoWrap">
+        <h6 class="mb-3">Cart Details</h6>
+        <ng-container *ngIf="!selectedGenie || (orderModel?.cartInfo.length == 0 && orderModel?.cartcomboInfo.length == 0 && orderModel?.cartMealPrepInfo.length == 0)">
+          <div class="alert alert-warning mb-0">Cart is Empty</div>
+        </ng-container>
+        <ng-container *ngIf="(selectedGenie && orderModel?.cartInfo.length > 0) || orderModel?.cartcomboInfo.length > 0 || orderModel?.cartMealPrepInfo.length > 0">
+          <div class="checkoutBasketInfo">
+            <div class="infoRow">
+              <em class="icon-chef-hat-o icons"></em>
+              <h5>Selected Genie</h5>
+              <div class="userMeta align-items-center">
+                <span class="imgBlk me-2">
+                  <img src="{{orderModel?.cartHeaderInfo?.GenieImage ? orderModel?.cartHeaderInfo?.GenieImage : './assets/images/defaul_user.jpg'}}"
+                    [alt]="orderModel?.cartHeaderInfo?.GenieName" class="img-fluid" id="genie_img"/>
+                </span>
+                <div class="_content">
+                  <h6 class="mb-0" id="genie_name">
+                    {{ orderModel?.cartHeaderInfo?.GenieName }}
+                  </h6>
+                </div>
+              </div>
+            </div>
+            <div class="infoRow">
+              <em class="icon-calendar icons"></em>
+              <h5>Selected Date & Time</h5>
+              <div id="scheduled_date" class="selectionBlock" *ngIf="orderModel?.cartHeaderInfo.AvaliablityDate != ''">
+                {{ orderModel?.cartHeaderInfo.AvaliablityDate | date : 'EEE, d MMM' }}
+                &nbsp;|&nbsp;
+                <span id="scheduled_time">
+                  {{ orderModel?.cartHeaderInfo?.FromTime | slice : 0 : orderModel?.cartHeaderInfo?.FromTime?.length - 2 }}
+                  {{ orderModel?.cartHeaderInfo?.FromTime | slice : -2 }} -
+                  {{ orderModel?.cartHeaderInfo?.ToTime | slice : 0 : orderModel?.cartHeaderInfo?.ToTime?.length - 2}}
+                  {{ orderModel?.cartHeaderInfo?.ToTime | slice : -2 }}
+                </span>
+              </div>
+            </div>
+            <div class="infoRow">
+              <em class="icon-map-marker icons"></em>
+              <h5>Selected Address</h5>
+              <div class="selectionBlock" id="selected_Address" [innerHTML]="orderModel?.cartHeaderInfo?.CustomerAddress"></div>
+            </div>
+          </div>
+
+          <div class="basketWrap pt-2">
+            <div class="basketSection" *ngIf="orderModel?.cartcomboInfo.length > 0">
+              <h3 class="mb-3" id="combo_header">Chef Specials</h3>
+              <ng-container *ngFor="let item of orderModel?.cartcomboInfo; let i = index">
+                <div class="basketListItem">
+                  <div class="row gutters-5">
+                    <div class="col-auto">
+                      <span class="itemImgBlock">
+                        <img [id]="'cart_combo_img_'+i" [src]="item?.imagePath ? item?.imagePath : './assets/default/dish_default.png'" [alt]="item.menuItemName" class="img-fluid" />
+                      </span>
+                    </div>
+                    <div class="col">
+                      <h6 [id]="'cart_combo_name_'+i">{{ item.menuItemName }}</h6>
+                      <div class="d-flex align-items-center">
+                        <label [id]="'cart_combo_portion_'+i" class="portionLabel me-2"><img src="./assets/images/icons/icon-user.png" alt="" class="me-2" />
+                          {{ item.portionSize }}</label>
+                        <a href="javascript:void(0);" class="moreDishesLink fw600" (click)="toggleCollapesible(i)" [ngClass]="{ opened: collapesSection == i }" [id]="'cart_combo_viewDishes_'+i">
+                          View Dishes <em class="icon-angle-down p-t2"></em>
+                        </a>
+                      </div>
+                    </div>
+                    <div class="col-auto text-end">
+                      <div class="d-flex align-items-center">
+                        <label class="itemPrice mb-0" [id]="'cart_combo_price_'+i">{{ item.finalPrice | currency }}</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="comboDishItemSection pt-2" *ngIf="collapesSection == i">
+                    <ng-container *ngFor=" let comboDish of item.comboCategoryList; let m = index">
+                      <div class="item py-2">
+                        <h6 class="fontsize-12 mb-2 color-gray text-uppercase fw600" [id]="'cart_combo_category_'+i+'_'+m">
+                          {{ comboDish.categoryName }}
+                        </h6>
+                        <div class="row gutters-5 align-items-center mb-3" *ngFor="let dish of comboDish.comboItem; let k = index">
+                          <div class="col text-truncate" [tooltip]="dish.dishName">
+                            <h6 class="mb-0 fw500 text-truncate" [id]="'cart_combo_dish_'+i+'_'+m+'_'+k">
+                              {{ dish.dishName }}
+                            </h6>
+                          </div>
+                          <div class="col-auto" *ngIf="dish.isExtraCost">
+                            <label class="itemPrice mb-0 fw500" [id]="'cart_combo_dish_price'+i+'_'+m+'_'+k">+{{ dish.showPrice | currency }}</label>
+                          </div>
+                          <div class="col-12">
+                            <div class="addInstructionBlock">
+                              <a class="javascript:void(0);" class="toggleAddInstructionBtn mt-2" [id]="'cart_combo_dish_add_instruction_'+i+'_'+m+'_'+k" (click)="toggleInstruction(dish)">
+                                <em class="icon-plus me-2" *ngIf="dish.dishId != instructiondishid || dish.ComboCategoryId != instructionComboCategoryId"></em>
+                                <em class="icon-minus me-2" *ngIf="dish.dishId == instructiondishid && dish.ComboCategoryId == instructionComboCategoryId"></em>
+                                Add Special Instructions
+                              </a>
+                              <ng-container *ngIf="dish.dishId == instructiondishid && dish.ComboCategoryId == instructionComboCategoryId">
+                                <textarea class="form-control mt-2" rows="3" [id]="'cart_combo_dish_instruction_'+i+'_'+m+'_'+k" placeholder="Type here" [(ngModel)]="dish.instruction"></textarea>
+                              </ng-container>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+            <div class="basketSection" *ngIf="orderModel?.cartInfo.length > 0">
+              <h3 class="mb-3" id="dishes_header">Order Dishes</h3>
+              <div class="basketListItem" *ngFor="let item of orderModel?.cartInfo; let i = index">
+                <div class="row gutters-5">
+                  <div class="col-auto">
+                    <span class="itemImgBlock">
+                      <img [src]="
+                          item?.imagePath
+                            ? item?.imagePath
+                            : './assets/default/dish_default.png'
+                        " [alt]="item.menuItemName" class="img-fluid" [id]="'cart_dish_img_'+i"/>
+                    </span>
+                  </div>
+                  <div class="col">
+                    <h6 [id]="'cart_dish_name_'+i">{{ item.menuItemName }}</h6>
+                    <label class="portionLabel" [id]="'cart_dish_portion_'+i"><img src="./assets/images/icons/icon-user.png" alt="" class="me-2" />
+                      {{ item.portionSize }}</label>
+                  </div>
+                  <div class="col-auto text-end">
+                    <div class="d-flex align-items-center">
+                      <label class="itemPrice mb-0" [id]="'cart_dish_price_'+i">{{
+                        item.price | currency
+                        }}</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="addInstructionBlock">
+                      <a class="javascript:void(0);" class="toggleAddInstructionBtn mt-2" [id]="'cart_dish_addInstruction_'+i" (click)="toggleAddInstruction(i)">
+                        <em class="icon-plus me-2" *ngIf="isInstructionVisibleIndex !== i"></em>
+                        <em class="icon-minus me-2" *ngIf="isInstructionVisibleIndex === i"></em>
+                        Add Special Instructions
+                      </a>
+                      <ng-container *ngIf="isInstructionVisibleIndex === i">
+                        <textarea class="form-control mt-2" rows="3" placeholder="Type here" [id]="'cart_dish_instruction_'+i" [(ngModel)]="item.instructionNote"></textarea>
+                      </ng-container>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="basketSection" *ngIf="orderModel?.cartMealPrepInfo.length > 0">
+              <h3 class="mb-3" id="mealPrep_header">Meal Preps</h3>
+              <div class="basketListItem" *ngFor="let item of orderModel?.cartMealPrepInfo; let i = index">
+                <div class="row gutters-5">
+                  <div class="col-auto">
+                    <span class="itemImgBlock">
+                      <img [id]="'cart_mealPrep_img_'+i" [src]="
+                          item?.imagePath
+                            ? item?.imagePath
+                            : './assets/default/dish_default.png'
+                        " [alt]="item.menuItemName" class="img-fluid" />
+                    </span>
+                  </div>
+                  <div class="col">
+                    <h6 [id]="'cart_mealPrep_name_'+i">{{ item.menuItemName }}</h6>
+                    <label class="portionLabel" [id]="'cart_mealPrep_portion_'+i"><img src="./assets/images/icons/icon-user.png" alt="" class="me-2" />
+                      {{ item.portionSize }}</label>
+                  </div>
+                  <div class="col-auto text-end">
+                    <div class="d-flex align-items-center">
+                      <label class="itemPrice mb-0" [id]="'cart_mealPrep_price_'+i">{{
+                        item.price | currency
+                        }}</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="basketSection serviceChargeWrap" *ngIf="orderModel?.cartInfo.length > 0 || orderModel?.cartcomboInfo.length > 0">
+              <h3 class="mb-3" id="serviceStyle_header">Service Style</h3>
+              <div class="basketListItem border-0">
+                <div class="row gutters-5">
+                  <div class="col-auto"></div>
+                  <div class="col">
+                    <h6 [id]="'cart_serviceStyle_type'">{{ serviceType }}</h6>
+                    <label class="portionLabel" >
+                      <img src="./assets/images/icons/icon-user.png" alt="" class="me-2" />
+                      <span [id]="'cart_serviceStyle_portion'">{{ serviceStylePortion }}</span>
+                    </label>
+                  </div>
+                  <div class="col-auto text-end">
+                    <div class="d-flex align-items-center">
+                      <label class="itemPrice mb-0" [id]="'cart_serviceStyle_total'">{{
+                        serviceStyleTotal | currency
+                        }}</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="totalPay">
+            <div class="row gutters-5" id="billTotal">
+              <div class="col">
+                <h6 class="mb-0" id="billTotal_title">Bill Total</h6>
+              </div>
+              <div class="col-auto">
+                <label class="price mb-0 fw600" id="billTotal_amount">{{orderModel?.amount + serviceStyleTotal  | currency}}</label>
+              </div>
+            </div>
+            <div class="row gutters-5" id="processingFee">
+              <div class="col">
+                <h6 class="mb-0" id="processingFee_title">Processing Fee <span id="processingFee_percent">({{serviceFeePercent}}%)</span></h6>
+              </div>
+              <div class="col-auto">
+                <label class="price mb-0 fw600" id="processingFee_amount">{{serviceFee  | currency}}</label>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <ng-container>
+        <div class="cartInfoWrap mt-4">
+          <h5 class="fw600 mb-2">
+            Please consider a tip for
+            {{ orderModel?.cartHeaderInfo?.GenieName }}
+          </h5>
+          <p class="fontsize-14 fw500 color-grey mb-4">
+            This will be charged 24 hours after your order completion. You can
+            make changes to it until then.
+          </p>
+          <div class="orderMeta mb-4" style="display: none">
+            <span class="me-3"><img src="./assets/images/tipcash.svg" alt="cooked_cookingenie" loading="lazy" /></span>
+            <p class="fontsize-14 fw600 mb-0">
+              Show your appreciation to
+              {{ orderModel?.cartHeaderInfo?.GenieName }} by giving a tip
+            </p>
+          </div>
+          <div class="tipWrap">
+            <ng-container *ngFor="let item of tipCollection">
+              <label class="tipBox" >
+                <input type="checkbox" name="tip" [value]="item.price" (change)="onChangeTipValue($event)" [checked]="item?.price == checkedTipValue" id="tip_{{item?.price}}"/>
+                <span>{{ item?.price }}%</span>
+              </label>
+            </ng-container>
+            <label class="tipBox" >
+              <input type="text" placeholder="Other" class="form-control" [(ngModel)]="otherTipValue" (ngModelChange)="tipOtherValueUpdate.next($event)" id="otherTipVal"
+                [ngClass]="{ active: otherTipValue }" suffix="%" mask="separator.2" />
+            </label>
+          </div>
+          <p class="mt-2 text-start" *ngIf="tipAmount > 0">*Tip amount <span class="fw-bold" id="selected_tipAmount">{{tipAmount | currency}}</span> will be charged 24 hours after your order completion.
+            You can make changes to it until then.</p>
+        </div>
+      </ng-container>
+
+      <div class="text-center mt-4" *ngIf="orderModel?.cartInfo.length > 0 || orderModel?.cartcomboInfo.length > 0 || orderModel?.cartMealPrepInfo.length > 0">
+        <button type="button" class="button button-theme button-rounded button-block fw600" (click)="proceedToCheckout()" [disabled]="!showDishList" id="proceedToCheckout">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasCreateCustomerVisible" [@slideInOut] [ngClass]="{ open: hasCreateCustomerVisible }">
+  <div class="asideLayoutWrap size-lg">
+    <app-create-customer (emitCloseEvent)="closeAsideComponent($event)" [openFrom]="'create_order'"></app-create-customer>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasProceedToCheckout" [@slideInOut] [ngClass]="{ open: hasProceedToCheckout }">
+  <div class="asideLayoutWrap">
+    <app-checkout-dialog [calculationPayload]="calculationModel" [orderModel]="orderModel" [cardCollection]="creditCardList" [customerData]="customerProfile" [serviceFeePercent]="serviceFeePercent"
+      (emitCloseEvent)="closeCheckoutComponent($event)"></app-checkout-dialog>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+<section class="asideLayoutWrapper" *ngIf="hasCreateCustomerAddressVisible" [@slideInOut] [ngClass]="{ open: hasCreateCustomerAddressVisible }">
+  <div class="asideLayoutWrap">
+    <app-create-customer-address (emitCloseEvent)="closeAddressAsideComponent($event)" [userId]="orderModel.customerId" [openFrom]="'create_address'"></app-create-customer-address>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

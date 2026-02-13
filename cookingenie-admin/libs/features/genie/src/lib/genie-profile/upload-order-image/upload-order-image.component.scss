@@ -1,0 +1,110 @@
+.back-button {
+  background: transparent;
+  border: 0px;
+  float: left;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--bluey-grey);
+
+  img {
+    margin-right: 7px;
+  }
+}
+
+.menuRawMaterialWrapper {
+  .adm_sidebCont {
+    .adsid_bot {
+      .admin_SB_bottom {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+      }
+    }
+  }
+
+  .admin_BordTableSmall {
+    td {
+    }
+  }
+}
+
+.kitchenImagesWrapper {
+  ._blk {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid darken(#fff, 10%);
+    border-radius: 5px;
+    margin: 8px 0;
+    background-color: darken(#fff, 4%);
+
+    &.fileUploadBlk {
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      input[type='file'] {
+        position: absolute;
+        opacity: 0;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        cursor: pointer;
+        z-index: 1;
+
+        &::-webkit-file-upload-button {
+          cursor: pointer;
+        }
+      }
+
+      .iconLabel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        cursor: pointer;
+        line-height: 70px;
+        font-size: 70px;
+        height: 70px;
+        margin: auto auto;
+        color: darken(#fff, 20%);
+      }
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      padding-top: 80%;
+    }
+
+    & > img {
+      min-height: 100%;
+      min-width: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+    }
+
+    .removeImgBtn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      z-index: 2;
+      border-radius: 0;
+    }
+  }
+}
+
+.gutters-5 {
+  margin-left: -5px;
+  margin-right: -5px;
+
+  & > .col,
+  & > [class*='col-'] {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}

@@ -1,0 +1,11 @@
+<div class="tw-relative tw-bg-white tw-rounded-2xl tw-border tw-border-stone-200 tw-text-center tw-py-10 tw-px-5">
+  <div class="tw-mx-auto tw-w-16 tw-h-16 lg:tw-w-20 lg:tw-h-20 xl:tw-w-24 xl:tw-h-24 2xl:tw-w-28 2xl:tw-h-28 tw-rounded-full tw-border tw-border-stone-100 tw-overflow-hidden tw-mb-5">
+    <img class="tw-object-cover tw-h-full tw-w-full" [src]="ChefImage" />
+  </div>
+  <h4 class="tw-text-center tw-text-stone-900 tw-text-base lg:tw-text-lg xl:tw-text-xl 2xl:tw-text-2xl tw-font-semibold !tw-leading-[38px]" [id]="'chef-card-name-'+Index">{{ChefName}}</h4>
+  <p class="tw-text-center tw-text-stone-500 tw-text-base xl:tw-text-lg 2xl:tw-text-xl tw-text- tw-font-medium !tw-leading-[32px]"><span [id]="'chef-card-jobdone-'+Index">{{ChefJobsDone}}</span> Jobs done</p>
+  <div class="tw-justify-center tw-items-center tw-gap-1 tw-inline-flex tw-text-base xl:tw-text-lg 2xl:tw-text-xl">
+    <i-icon [name]="IconName" class="tw-text-crayola-900"></i-icon>
+    <div class="tw-text-stone-500 tw-font-medium tw-leading-loose" [id]="'chef-card-rating-'+Index">{{ChefRating | number:'1.1-1'}}</div>
+  </div>
+</div>

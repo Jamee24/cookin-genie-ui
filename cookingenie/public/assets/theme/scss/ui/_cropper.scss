@@ -1,0 +1,7 @@
+.imageCropper{
+  & > div {
+    img.ngx-ic-source-image{
+      margin: 0 auto;
+    }
+  }
+}

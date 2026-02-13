@@ -1,0 +1,528 @@
+<div class="createComboWrapper">
+  <form novalidate #fb="ngForm">
+    <div class="row gutters-7 align-items-center mb-4">
+      <div class="col">
+        <h1 class="mb-0">
+          <a href="javascript:void(0);" class="me-2" (click)="goBack()" id="close_dialog">
+            <em class="icon-arrow-left p-t2"></em>
+          </a>
+          <span id="create_chef_special_header">
+            <ng-container *ngIf="model.comboId == emptyGuidId">Create New
+            </ng-container>
+            <ng-container *ngIf="model.comboId != emptyGuidId">Update
+            </ng-container>
+            Chef Specials</span>
+        </h1>
+      </div>
+      <div class="col-auto" *ngIf="model.StatusId == 4">
+        <button type="submit" (click)="comboEvent(fb, true)" class="button button-theme button-min-200 button-sm button-text-sm fw500" [disabled]="isButtonDisabled" id="save_draft">
+          Save as Draft
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="submit" (click)="comboEvent(fb, false)" class="button button-theme button-min-200 button-sm button-text-sm fw500" [disabled]="isButtonDisabled" id="save">
+          Save &
+          <ng-container *ngIf="model.comboId == emptyGuidId">Add </ng-container>
+          <ng-container *ngIf="model.comboId != emptyGuidId">Update
+          </ng-container>
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12 col-md-7">
+        <div class="card">
+          <div class="card-body">
+            <div class="row align-items-center gutters-7 mb-4">
+              <div class="col-auto">
+                <span class="stepCount"> 1 </span>
+              </div>
+              <div class="col">
+                <h2 class="mb-1">Basic Info</h2>
+                <p class="mb-0">
+                  Add some basic details about the chef special.
+                </p>
+              </div>
+            </div>
+            <div class="formWrap">
+              <div class="row gutters-19">
+                <div class="col-12 col-md-6">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Select Genie<sup class="text-danger">*</sup></label>
+                    <ng-select (change)="genieChangeEvent()" [disabled]="model.comboId != emptyGuidId" class="ngSelectDefault-lg" appearance="outline" [searchable]="true" id="select_genie"
+                      [clearable]="true" [(ngModel)]="model.genieId" name="genieId" #genieId="ngModel" [items]="genieList" bindLabel="name" bindValue="genieId" required>
+                      <ng-template ng-label-tmp let-item="item">
+                        <span>
+                          <img [src]="
+                              item.imagePath != null && item.imagePath != ''
+                                ? item.imagePath
+                                : './assets/images/user_default.png'
+                            " alt="" width="20px" height="20px" class="me-2" />
+
+                          {{ item.name }}
+                        </span>
+                      </ng-template>
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm" let-index="index">
+                        <span>
+                          <img [src]="
+                              item.imagePath != null && item.imagePath != ''
+                                ? item.imagePath
+                                : './assets/images/user_default.png'
+                            " alt="" width="20px" height="20px" class="me-2" />
+                          {{ item.name }}
+                        </span>
+                      </ng-template>
+                    </ng-select>
+                    <div *ngIf="fb.submitted && genieId.invalid" class="errorMsg text-danger">
+                      <div *ngIf="genieId.errors.required">
+                        Genie is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Name<sup class="text-danger">*</sup></label>
+                    <input type="text" class="form-control" [(ngModel)]="model.name" placeholder="Enter chef specials name" name="name" #name="ngModel" required id="combo_name"/>
+                    <div *ngIf="fb.submitted && name.invalid" class="errorMsg text-danger">
+                      <div *ngIf="name.errors.required">Name is required</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12">
+                  <div class="d-flex align-items-center mb-4">
+                    <label class="ch-radio mb-0 me-5">
+                      <input type="radio" name="comboType" id="combo_type_1" [value]="1" [(ngModel)]="model.comboType" (change)="onComboTypeChange()" />
+                      <span>Fixed Per Person Price</span>
+                    </label>
+                    <label class="ch-radio mb-0">
+                      <input type="radio" name="comboType" id="combo_type_2" [value]="2" [(ngModel)]="model.comboType" (change)="onComboTypeChange()" />
+                      <span>Price Range</span>
+                    </label>
+                  </div>
+                </div>
+                <ng-container *ngIf="model.comboType == 1">
+                  <!--<div class="col-12 col-md-6">
+                    <div class="form-group mb-4">
+                      <label class="control-label">Minimum of</label>
+                      <div class="portionSelectionBlock">
+                        <button type="button" class="button button-theme button-border button-sm fontsize-16" (click)="decreasePortion()">
+                          <em class="icon-minus p-t2"></em>
+                        </button>
+                        <div class="ppContent flex-fill fw500">
+                          {{model.portionSize}} Persons
+                        </div>
+                        <button type="button" class="button button-theme button-border button-sm fontsize-16" (click)="increasePortion()">
+                          <em class="icon-plus p-t2"></em>
+                        </button>
+                      </div>
+                    </div>
+                  </div>-->
+
+                  <!--<div class="col-12 col-md-6">
+                    <div class="form-group mb-4">
+                      <label class="control-label">Per Person Price<sup class="text-danger">*</sup></label>
+                      <div class="tPrice">
+                        <input type="text" class="form-control" name="price" #price="ngModel" required [(ngModel)]="model.price" placeholder="Enter price" appNumeric decimals="2"
+                               maxlength="6" min="1">
+                      </div>
+                      <div *ngIf="fb.submitted && price.invalid" class="errorMsg text-danger">
+                        <div *ngIf="price.errors.required">Price is required</div>
+                        <div *ngIf="price.errors.min">Price should be greater then 0</div>
+                      </div>
+                    </div>
+                  </div>-->
+
+                  <div class="col-12">
+                    <div class="rangeSelectionBlock mb-4">
+                      <div class="row g-0">
+                        <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Min Persons<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Max Persons<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-12 col-lg-6 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Per Person Price<sup class="text-danger">*</sup></label>
+                        </div>
+                      </div>
+
+                      <div class="p-3">
+                        <ng-container>
+                          <ng-container *ngFor="
+                              let item of model.comboPriceRangeJson;
+                              let last = last;
+                              let first = first;
+                              let i = index
+                            ">
+                            <div class="row gutters-7">
+                              <div class="col-12 col-lg-3">
+                                <select class="form-select form-control-filled form-control-select" (change)="onSelected(item, i, $event)" name="minPortion_{{ i }}" id="minPortion_{{ i }}"
+                                  [(ngModel)]="item.minPortion" #minPortion="ngModel" #rangeDropdown required>
+                                  <option [value]="null" selected disabled hidden>
+                                    Select
+                                  </option>
+                                  <option [value]="item.value" *ngFor="let item of portionCollection">
+                                    {{ item.text }}
+                                  </option>
+                                </select>
+                                <div *ngIf="
+                                    (fb.submitted || addPortionRangeRow) &&
+                                    minPortion.invalid
+                                  " class="errorMsg text-danger fw400">
+                                  <div *ngIf="minPortion.errors.required">
+                                    Min persons is required
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-lg-3">
+                                <select class="form-select form-control-filled form-control-select" (change)="onSelected(item, i, $event)" name="maxPortion_{{ i }}" id="maxPortion_{{ i }}"
+                                  [(ngModel)]="item.maxPortion" #maxPortion="ngModel" #rangeDropdown required>
+                                  <option [value]="null" selected disabled hidden>
+                                    Select
+                                  </option>
+                                  <option [value]="item.value" *ngFor="let item of portionCollection">
+                                    {{ item.text }}
+                                  </option>
+                                </select>
+                                <div *ngIf="
+                                    (fb.submitted || addPortionRangeRow) &&
+                                    maxPortion.invalid
+                                  " class="errorMsg text-danger fw400">
+                                  <div *ngIf="maxPortion.errors.required">
+                                    Max persons is required
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="col-12 col-lg-6">
+                                <div class="form-group flex-fill mb-0">
+                                  <div class="tPrice" (change)="onSelected(item, i, $event)">
+                                    <input type="text" class="form-control form-control-filled" name="price" #price="ngModel" required [(ngModel)]="item.price" id="price"
+                                      placeholder="Enter price" appNumeric decimals="2" maxlength="6" min="1" />
+                                  </div>
+                                  <div *ngIf="fb.submitted && price.invalid" class="errorMsg text-danger">
+                                    <div *ngIf="price.errors.required">
+                                      Price is required
+                                    </div>
+                                    <div *ngIf="price.errors.min">
+                                      Price should be greater then 0
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="model.comboType == 2">
+                  <div class="col-12">
+                    <div class="rangeSelectionBlock mb-4">
+                      <div class="row g-0">
+                        <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Min Persons<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Max Persons<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-12 col-lg-6 form-group mb-0 col_head">
+                          <label class="gProfileModal__label mb-0 fw500">Price<sup class="text-danger">*</sup></label>
+                        </div>
+                      </div>
+                      <div class="p-3">
+                        <!-- {{model.comboPriceRangeJson | json}} -->
+                        <ng-container *ngIf="model.comboPriceRangeJson">
+                          <ng-container *ngFor="
+                              let item of model.comboPriceRangeJson;
+                              let last = last;
+                              let first = first;
+                              let i = index
+                            ">
+                            <div class="row gutters-7">
+                              <div class="col-12 col-lg-3">
+                                <select class="form-select form-control-filled form-control-select" (change)="onPortionChange(item, i, $event)" name="minPortion_{{ i }}" id="minPortion_{{ i }}"
+                                  [(ngModel)]="item.minPortion" #minPortion="ngModel" #rangeDropdown required>
+                                  <option [value]="null" selected disabled hidden>
+                                    Select
+                                  </option>
+                                  <option [value]="p.value" *ngFor="let p of portionCollection" [hidden]="
+                                      checkHiddenOption(
+                                        model.comboPriceRangeJson,
+                                        p.value
+                                      ) ||
+                                      checkHiddenInBetween(
+                                        model.comboPriceRangeJson,
+                                        p.value
+                                      )
+                                    ">
+                                    {{ p.text }}
+                                  </option>
+                                </select>
+                                <div *ngIf="
+                                    (fb.submitted || addPortionRangeRow) &&
+                                    minPortion.invalid
+                                  " class="errorMsg text-danger fw400">
+                                  <div *ngIf="minPortion.errors.required">
+                                    Min persons is required
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-lg-3">
+                                <select class="form-select form-control-filled form-control-select" (change)="onPortionChange(item, i, $event)" name="maxPortion_{{ i }}" id="maxPortion_{{ i }}"
+                                  [(ngModel)]="item.maxPortion" #maxPortion="ngModel" required>
+                                  <option [value]="null" selected disabled hidden>
+                                    Select
+                                  </option>
+                                  <option [value]="p.value" *ngFor="let p of portionCollection" [hidden]="
+                                      checkHiddenOption(
+                                        model.comboPriceRangeJson,
+                                        p.value
+                                      ) ||
+                                      checkHiddenInBetween(
+                                        model.comboPriceRangeJson,
+                                        p.value
+                                      )
+                                    ">
+                                    {{ p.text }}
+                                  </option>
+                                </select>
+                                <div *ngIf="
+                                    (fb.submitted || addPortionRangeRow) &&
+                                    maxPortion.invalid
+                                  " class="errorMsg text-danger fw400">
+                                  <div *ngIf="maxPortion.errors.required">
+                                    Max persons is required
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-lg-6">
+                                <div class="d-flex align-items-start">
+                                  <div class="form-group flex-fill mb-0" [ngClass]="{ 'mb-3': !last }">
+                                    <input type="text" class="form-control form-control-filled" name="rangePrice_{{ i }}" id="price_{{ i }}" [(ngModel)]="item.price" #rangePrice="ngModel"
+                                      placeholder="Enter price" appNumeric decimals="2" required />
+                                    <div *ngIf="
+                                        (fb.submitted || addPortionRangeRow) &&
+                                        rangePrice.invalid
+                                      " class="errorMsg text-danger fw400">
+                                      <div *ngIf="rangePrice.errors.required">
+                                        Price is required
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="mt-3 ms-3 _actions">
+                                    <!-- *ngIf="portionSizeList?.length != i+1" -->
+                                    <ng-container *ngIf="last">
+                                      <a href="javascript:void(0);" class="button button-theme portionButtons px-1 me-2" (click)="addMoreRangePrice(i)" id="add_range_price_{{i}}">
+                                        <em class="icon-plus"></em>
+                                      </a>
+                                    </ng-container>
+                                    <a href="javascript:void(0);" class="button button-orange portionButtons px-1" *ngIf="
+                                        model.comboPriceRangeJson.length > 1
+                                      " (click)="removeRangePrice(i)" id="remove_range_price_{{i}}">
+                                      <em class="icon-delete-alt"></em>
+                                    </a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                <div class="col-12">
+                  <div class="form-group mb-4">
+                    <label class="control-label">Description</label>
+                    <textarea rows="6" class="form-control" [(ngModel)]="model.description" name="description" #description="ngModel" placeholder="Enter description" id="description"></textarea>
+                    <div *ngIf="fb.submitted && description.invalid" class="errorMsg text-danger">
+                      <div *ngIf="description.errors.required">
+                        Description is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bannerImageWrap">
+                <div class="form-group mb-4 bannerImageCol2">
+                  <label class="control-label d-block fw500 mb-1">Thumbnail Image</label>
+                  <app-image-upload [inputImagePath]="model.thumbnailImage" [MinImageWidth]="200" [CropedImageWidth]="200" [ResizeImageMinWidth]="200" [AspectImageRatio]="1 / 1" [HasRoundedBox]="true" [showRatioOption]="false" [thumnailFileBlockSizeClass]="'ratio_1_1 w-235'" (emitOutput)="processToUploadServer($event, true)"></app-image-upload>
+                </div>
+                <div class="form-group mb-4 bannerImageCol1">
+                  <label class="control-label d-block fw500 mb-1">Cover Image</label>
+                  <app-image-upload [MinImageWidth]="1200" [CropedImageWidth]="1200" [ResizeImageMinWidth]="1200" [hasCoverImage]="true" [AspectImageRatio]="16/4" [inputImagePath]="model.bannerImage" (removeBannerImage)="removeBannerProperty()" (emitOutput)="processToUploadServer($event)"></app-image-upload>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <div class="card dishes_details">
+          <div class="card-body">
+            <div class="row align-items-center gutters-7 mb-4">
+              <div class="col-auto">
+                <span class="stepCount"> 2 </span>
+              </div>
+              <div class="col">
+                <h2 class="mb-1">Add Dishes</h2>
+                <p class="mb-0">
+                  Add dishes that will be included in the chef special.
+                </p>
+                <div *ngIf="fb.submitted && adddisherrorMessage != null" class="errorMsg text-danger">
+                  <div>{{ adddisherrorMessage }}</div>
+                </div>
+              </div>
+              <div class="col-auto addcombo position-relative" dropdown>
+                <a class="button button-theme button-min-70 button-sm button-text-sm fw500" (click)="showitemlist()" id="show_item_list" dropdownToggle>
+                  Add
+                  <em class="toggleicon" [ngClass]="{
+                      'icon-angle-down': showlist,
+                      'icon-angle-up': !showlist
+                    }"></em>
+                </a>
+                <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu" [ngClass]="{ 'd-none': !model.genieId }">
+                  <li *ngFor="
+                      let categoryItem of categoryCollection;
+                      let i = index
+                    ">
+                    <a class="dropdown-item menuGroupBlock" href="javascript:void(0)" id="select_category_{{i}}" (click)="selectAdd(categoryItem, i)">
+                      <h6 class="mb-0">{{ categoryItem?.categoryName }}</h6>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="courses" *ngFor="
+                let categoryItem of categoryCollections
+                  | orderByRelativrOrder : 'relativeOrder' : 'asc';
+                let i = index;
+                let first = first;
+                let last = last
+              ">
+              <div class="relativeOrderAction" *ngIf="categoryCollections.length > 1">
+                <!--(click)="downArrow('down',categoryItem)"-->
+                <a *ngIf="!last" href="javascript:void(0);" class="icon_span text-center" id="order_up_{{i}}"  (click)="updateRelativeOrder('down', categoryItem, i)"
+                  [ngClass]="{ disabled: isdisabled }">
+                  <em class="icon-arrow-right icon"></em>
+                </a>
+                <!--(click)="upArrow('up',categoryItem)"-->
+                <a *ngIf="!first" href="javascript:void(0);" class="icon_span text-center" id="order_down_{{i}}" (click)="updateRelativeOrder('up', categoryItem, i)"
+                  [ngClass]="{ disabled: isdisabled }">
+                  <em class="icon-arrow-left icon"></em>
+                </a>
+              </div>
+              <div class="d-flex menuGroupBlock">
+                <div class="col p-0 position-relative">
+                  <h6 class="fw600" id="combo_course_{{i}}">
+                    {{ categoryItem.courseName }}
+                    <span class="course_cateory" id="combo_category_{{i}}">
+                      •
+                      {{ categoryItem.categoryName }}
+                    </span>
+                  </h6>
+                  <p class="course_description fw400">
+                    Dishes Included:<span class="fw600">
+                      {{ categoryItem.noOfItem }}
+                    </span>
+                    <ng-container *ngIf="categoryItem.additionalPerCost > 0">
+                      | Additional Cost for Extra Dish:<span class="fw600">{{
+                        categoryItem.additionalPerCost | currency
+                        }}</span>
+                    </ng-container>
+                  </p>
+                </div>
+                <div class="col-auto p-0 addcombo position-relative" dropdown>
+                  <a dropdownToggle id="options_{{i}}">
+                    <mat-icon>more_vert</mat-icon>
+                  </a>
+                  <ul *dropdownMenu class="dropdown-menu dropdown-menu-right edit_menu" role="menu">
+                    <li>
+                      <a class="dropdown-item" href="javascript:void(0)" (click)="selectCategory(categoryItem)" id="edit_combo_{{i}}">
+                        <img src="./assets/images/icons/edit-pencil.svg" class="me-4" />
+                        <span>Edit</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="javascript:void(0)" (click)="opendeletemodal(confirmation, categoryItem)" id="delete_combo_{{i}}">
+                        <img src="./assets/images/icons/delete.svg" class="me-4" />
+                        <span>Delete</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="menuItemsBlock" *ngFor="let dish of categoryItem.comboDishes; let j = index">
+                <span class="itemImage">
+                  <img [src]="
+                      dish.dishImage != null && dish.dishImage != ''
+                        ? dish.dishImage
+                        : './assets/images/dish_default.png'
+                    " class="img-block" />
+                </span>
+                <div class="content">
+                  <h5 class="mb-2 fw600" id="combo_{{i}}_dish_{{j}}">{{ dish.dishName }}</h5>
+                </div>
+                <div class="price" *ngIf="dish.price != null">
+                  <span class="text-end fw600" id="combo_{{i}}_price_{{j}}">{{ dish.price | currency }}<small>/person</small></span>
+                </div>
+                <div class="price" *ngIf="dish.price == null">
+                  <span class="text-end fw600">N/A</span>
+                </div>
+              </div>
+            </div>
+            <br />
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<section class="asideLayoutWrapper" *ngIf="hasMenusVisible" [@slideInOut] [ngClass]="{ open: hasMenusVisible }">
+  <div class="asideLayoutWrap size-md">
+    <app-combo-menus [maindata]="selectedData" [model]="model" (emitCloseEvent)="closeAsideComponent($event)">
+    </app-combo-menus>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<ng-template #confirmation>
+  <div class="modal-body text-center">
+    <div class="clearfix">
+      <button type="button" class="close btn-close pull-right" aria-label="Close" #closebutton id="close_btn" (click)="denydeletecategory()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="mb-4">
+      <img src="../../../../../assets/images/icons/confirmation-modal.svg" alt="titleImage_cookingenie" class="img-fluid mx-auto" />
+    </div>
+    <p class="mb-3 fw400 px-5">
+      Are you sure you want to delete
+      <span class="fw600">"{{ removeCategory.courseName }}"</span>. You can not
+      view this course anymore
+    </p>
+
+    <div class="row gutters-7 justify-content-center pt-2 pb-4">
+      <div class="col-auto">
+        <button type="button" id="no_btn" class="button button-theme button-min-170 button-border button-rounded button-block fw600 px-2" (click)="denydeletecategory()">
+          No
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" (click)="deleteCategory()" id="del_btn" class="button button-theme button-min-170 button-block button-rounded fw600 px-2">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

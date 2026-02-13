@@ -1,0 +1,523 @@
+<div class="addCouponWrapper">
+  <div class="addCouponWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_coupon_form"
+      >
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      <ng-container *ngIf="couponEditId == ''">Create</ng-container>
+      <ng-container *ngIf="couponEditId != ''">Update</ng-container> Coupon
+    </h2>
+  </div>
+  <div class="addCouponWrapper__body">
+    <form name="form" #f="ngForm" novalidate>
+      <div class="formWrap">
+        <div class="form-group mb-3 pb-3">
+          <label class="control-label">Coupon Code</label>
+          <input
+            type="text"
+            placeholder=""
+            name="code"
+            [(ngModel)]="couponEditModel.code"
+            class="form-control"
+            minlength="4"
+            maxlength="20"
+            #code="ngModel"
+            required
+            id="coupon_code"
+          />
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (code.dirty || code.touched || f.submitted) &&
+              code.errors?.required
+            "
+          >
+            Coupon Code is required.
+          </p>
+          <p
+            class="text-danger errorMsg"
+            *ngIf="
+              (code.dirty || code.touched || f.submitted) &&
+              code.invalid &&
+              code.errors.minlength
+            "
+          >
+            Coupon Code must be at least 4 characters long.
+          </p>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <h5 class="formWrap__smT1 small fw600 mb-3">Validity</h5>
+          </div>
+          <div class="col">
+            <div class="form-group mb-3 pb-3">
+              <label class="control-label">Start Date</label>
+              <div class="formWrap__dateField">
+                <!--[minDate]="minDate"-->
+                <input
+                  type="text"
+                  placeholder=""
+                  [minDate]="minDate"
+                  name="validFrom"
+                  [bsConfig]="config"
+                  class="form-control"
+                  [(ngModel)]="couponEditModel.validFrom"
+                  #dp1="bsDatepicker"
+                  bsDatepicker
+                  #validFrom="ngModel"
+                  required
+                  readonly
+                  id="valid_form"
+                />
+                <em class="icon-calendar" (click)="dp1.show()"></em>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="form-group mb-3 pb-3">
+              <label class="control-label">Till Date</label>
+              <div class="formWrap__dateField">
+                <input
+                  type="text"
+                  placeholder=""
+                  [minDate]="minDateSecond"
+                  name="validTill"
+                  (onShown)="handler()"
+                  [bsConfig]="config"
+                  class="form-control"
+                  [(ngModel)]="couponEditModel.validTill"
+                  #dp2="bsDatepicker"
+                  bsDatepicker
+                  #validFrom="ngModel"
+                  required
+                  readonly
+                  id="valid_till"
+                />
+                <em class="icon-calendar" (click)="dp2.show()"></em>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group mb-3 pb-3">
+          <label class="control-label small">Discount Type *</label>
+          <div class="row gutters-10 align-items-center">
+            <div class="col-auto">
+              <label class="ch-radio fw500 me-2 mb-2">
+                <input
+                  type="radio"
+                  name="discountType"
+                  [(ngModel)]="couponEditModel.discountType"
+                  [value]="1"
+                  (change)="handleDiscountType(1)"
+                  id="discount_fixed"
+                />
+                <span>Fixed</span>
+              </label>
+            </div>
+            <div class="col-auto">
+              <label class="ch-radio fw500 me-2 mb-2">
+                <input
+                  type="radio"
+                  name="discountType"
+                  [(ngModel)]="couponEditModel.discountType"
+                  [value]="2"
+                  (change)="handleDiscountType(2)"
+                  id="discount_percent"
+                />
+                <span>Percentage (%)</span>
+              </label>
+            </div>
+
+            <div class="col">
+              <div class="input-group mb-1">
+                <!-- <div class="input-group-prepend" *ngIf="discountType === 1">
+                  <span class="input-group-text fw600">($)</span>
+                </div>
+                <input type="number" maxlength="3" oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); if (this.value>100) this.value = 100;" name="discountValue" [(ngModel)]="couponEditModel.discountValue" class="form-control" placeholder="" max="100" min="1" #discountValue="ngModel" required>
+                <div class="input-group-append" *ngIf="discountType === 2">
+                  <span class="input-group-text fw600">(%)</span>
+                </div> -->
+                <!-- <ng-container *ngIf="discountType === 1">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text fw600">($)</span>
+                  </div>
+                  <input type="number" maxlength="3" name="discountValue" [(ngModel)]="couponEditModel.discountValue" class="form-control" placeholder="" max="999" min="1" #discountValue="ngModel" required>
+                </ng-container> -->
+                <ng-container>
+                  <ng-container *ngIf="discountType === 1">
+                    <span class="input-group-text fw600">($)</span>
+                  </ng-container>
+                  <input
+                    type="text"
+                    appNumeric
+                    [decimals]="decimalAccept"
+                    maxlength="5"
+                    min="1"
+                    oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); if (this.value>999) this.value = 999;"
+                    name="discountValue1"
+                    [(ngModel)]="couponEditModel.discountValue"
+                    class="form-control"
+                    placeholder=""
+                    #discountValue="ngModel"
+                    required
+                    id="discount_val"
+                  />
+                  <ng-container *ngIf="discountType === 2">
+                    <span class="input-group-text fw600">(%)</span>
+                  </ng-container>
+                </ng-container>
+              </div>
+              <ng-container>
+                <div
+                  *ngIf="
+                    discountValue.invalid &&
+                    (discountValue.touched ||
+                      discountValue.dirty ||
+                      f.submitted)
+                  "
+                >
+                  <p
+                    class="text-danger errorMsg"
+                    *ngIf="discountValue.errors.required"
+                  >
+                    Discount value are required.
+                  </p>
+                  <p
+                    class="text-danger errorMsg"
+                    *ngIf="discountValue.errors.min"
+                  >
+                    Discount value cannot be smaller than 1
+                  </p>
+                </div>
+              </ng-container>
+              <!-- <ng-container *ngIf="discountType === 2">
+                <div *ngIf="discountValue1.invalid && (discountValue1.touched || discountValue1.dirty || f.submitted)">
+                  <p class="text-danger errorMsg" *ngIf="discountValue1.errors.required">Discount value are required.</p>
+                  <p class="text-danger errorMsg" *ngIf="discountValue1.errors.min">Discount value cannot be smaller than 1</p>
+                </div>
+              </ng-container> -->
+            </div>
+          </div>
+        </div>
+        <div class="form-group mb-3 pb-3">
+          <label class="control-label small mb-3">Coupon Applicability *</label>
+          <div class="row">
+            <div class="col-auto">
+              <label class="ch-radio fw500 mb-3">
+                <input
+                  type="radio"
+                  name="applicationRuleType"
+                  [(ngModel)]="couponEditModel.applicationRuleType"
+                  [value]="1"
+                  name="coupon_applicability"
+                  (click)="enableList(1)"
+                  id="coupon_applicability_1"
+                />
+                <span>No Restriction</span>
+              </label>
+            </div>
+            <div class="col-auto">
+              <label class="ch-radio fw500 mb-3">
+                <input
+                  type="radio"
+                  name="applicationRuleType"
+                  [(ngModel)]="couponEditModel.applicationRuleType"
+                  [value]="3"
+                  name="coupon_applicability"
+                  (click)="enableList(3)"
+                  id="coupon_applicability_2"
+                />
+                <span>Specific Genie</span>
+              </label>
+            </div>
+            <div class="col-auto">
+              <label class="ch-radio fw500 mb-3">
+                <input
+                  type="radio"
+                  name="applicationRuleType"
+                  [(ngModel)]="couponEditModel.applicationRuleType"
+                  [value]="2"
+                  name="coupon_applicability"
+                  (click)="enableList(2)"
+                  id="coupon_applicability_3"
+                />
+                <span>Specific Dish</span>
+              </label>
+            </div>
+
+            <div class="col-12" *ngIf="isEnableList">
+              <ng-container>
+                <div class="selectedBlock position-relative mb-2" dropdown [insideClick]="true">
+                  <span dropdownToggle (click)="(false)">{{ toolTips }}</span>
+                  <ul *dropdownMenu class="dropdown-menu">
+                    <li class="searchItem">
+                      <div class="form-group mb-0 py-2 px-3">
+                        <input
+                          type="text"
+                          class="form-control"
+                          placeholder="{{ placeholder }}"
+                          [(ngModel)]="genieInputValue"
+                          name="genieInputValue"
+                          id="applicability_search"
+                        />
+                      </div>
+                    </li>
+                    <li
+                      *ngFor="
+                        let item of applicableDropDownListValue
+                          | filterByKey : 'text' : genieInputValue;
+                        let i = index
+                      "
+                    >
+                      <label>
+                        <input
+                          (change)="selectApplicableFromDropdown($event, item)"
+                          [(ngModel)]="item.isSelected"
+                          type="checkbox"
+                          [value]="item.value"
+                          name="item_{{ i }}"
+                          id="item_{{ i }}"
+                        />
+                        <span>
+                          <span class="img">
+                            <img
+                              [src]="item.imagePath"
+                              [alt]="item.text"
+                              class="img-fluid"
+                            />
+                          </span>
+                          {{ item.text }}
+                          <ng-container
+                            *ngIf="couponEditModel.applicationRuleType == 2"
+                          >
+                            ({{ item.genieName }})</ng-container
+                          >
+                        </span>
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="
+                    couponEditModel.applicationRuleType == 3 &&
+                    couponEditModel.createGenieApplicableCoupleCommand.length ==
+                      0
+                  "
+                >
+                  Genie is required please select atleast one genie.
+                </p>
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="
+                    couponEditModel.applicationRuleType == 2 &&
+                    couponEditModel.createItemApplicableCoupleCommand.length ==
+                      0
+                  "
+                >
+                  Dish is required please select atleast one dish.
+                </p>
+
+                <div
+                  class="selectedTag"
+                  *ngIf="couponEditModel.applicationRuleType == 2"
+                >
+                  <span
+                    *ngFor="
+                      let item of couponEditModel.createItemApplicableCoupleCommand
+                    "
+                  >
+                    {{ item.text }}
+                    <ng-container
+                      *ngIf="couponEditModel.applicationRuleType == 2"
+                    >
+                      ({{ item.genieName }})</ng-container
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      (click)="removeSelectedValue(item)"
+                      class="ms-2"
+                      id="remove_genie"
+                    >
+                      <em class="icon-close"></em>
+                    </a>
+                  </span>
+                </div>
+                <div
+                  class="selectedTag"
+                  *ngIf="couponEditModel.applicationRuleType == 3"
+                >
+                  <span
+                    *ngFor="
+                      let item of couponEditModel.createGenieApplicableCoupleCommand
+                    "
+                  >
+                    {{ item.text }}
+                    <a
+                      href="javascript:void(0);"
+                      (click)="removeSelectedValue(item)"
+                      class="ms-2"
+                      id="remove_genie"
+                    >
+                      <em class="icon-close"></em>
+                    </a>
+                  </span>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <h5 class="formWrap__smT1 small fw600 mb-3">Coupon Usage</h5>
+          </div>
+          <div class="col">
+            <div class="form-group mb-3 pb-3">
+              <label class="control-label">Max Usage Count *</label>
+              <input
+                type="number"
+                name="maxUseCount"
+                [(ngModel)]="couponEditModel.maxUseCount"
+                placeholder=""
+                class="form-control"
+                min="1"
+                pattern="^[1-9][0-9]*(\.[0-9]+)?|0+\.[0-9]*[1-9][0-9]*$"
+                #maxUseCount="ngModel"
+                required
+                id="max_usage"
+              />
+              <div
+                *ngIf="
+                  maxUseCount.invalid &&
+                  (maxUseCount.touched || maxUseCount.dirty || f.submitted)
+                "
+              >
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="maxUseCount.errors.required"
+                >
+                  Max usage count are required.
+                </p>
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="maxUseCount.errors.min || maxUseCount.errors.pattern"
+                >
+                  Value cannot be smaller than 1
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="form-group mb-3 pb-3">
+              <label class="control-label">Max usage per customer *</label>
+              <input
+                type="number"
+                placeholder=""
+                name="maxUserCount"
+                class="form-control"
+                min="0"
+                [(ngModel)]="couponEditModel.maxUserCount"
+                min="1"
+                pattern="^[1-9][0-9]*(\.[0-9]+)?|0+\.[0-9]*[1-9][0-9]*$"
+                #maxUserCount="ngModel"
+                required
+                id="usage_per_customer"
+              />
+              <div
+                *ngIf="
+                  maxUserCount.invalid &&
+                  (maxUserCount.touched || maxUserCount.dirty || f.submitted)
+                "
+              >
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="maxUserCount.errors.required"
+                >
+                  Max usage per customer are required.
+                </p>
+                <p
+                  class="text-danger errorMsg"
+                  *ngIf="maxUserCount.errors.min || maxUserCount.errors.pattern"
+                >
+                  Max usage per customer cannot be smaller than 1
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group mb-3 pb-3">
+          <label class="control-label">Minimum order value *</label>
+          <div class="input-group mb-1">
+            <span class="input-group-text fw600">($)</span>
+            <input
+              type="number"
+              maxlength="3"
+              oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength)"
+              placeholder=""
+              name="minOrderValue"
+              class="form-control"
+              [(ngModel)]="couponEditModel.minOrderValue"
+              min="25"
+              #minOrderValue="ngModel"
+              required
+              id="min_ordr_val"
+            />
+          </div>
+          <div
+            *ngIf="
+              minOrderValue.invalid &&
+              (minOrderValue.touched || minOrderValue.dirty || f.submitted)
+            "
+          >
+            <p
+              class="text-danger errorMsg"
+              *ngIf="minOrderValue.errors.required"
+            >
+              Minimum order value are required.
+            </p>
+            <p class="text-danger errorMsg" *ngIf="minOrderValue.errors.min">
+              Minimum order value cannot be smaller than $25
+            </p>
+          </div>
+        </div>
+        <div class="row gutters-5 justify-content-end">
+          <div class="col-12 col-sm-auto">
+            <button
+              type="button"
+              (click)="cancel()"
+              class="button button-orange button-transparent button-sm button-text-sm fw500"
+              id="cancel_coupon_form"
+            >
+              Cancel
+            </button>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button
+            id="submit_coupon_form"
+              type="button"
+              (click)="submit()"
+              class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+              [disabled]="
+                f.invalid ||
+                (couponEditModel.applicationRuleType == 3 &&
+                  couponEditModel.createGenieApplicableCoupleCommand.length ==
+                    0) ||
+                (couponEditModel.applicationRuleType == 2 &&
+                  couponEditModel.createItemApplicableCoupleCommand.length == 0)
+              "
+            >
+              <ng-container *ngIf="couponEditId == ''">Add</ng-container>
+              <ng-container *ngIf="couponEditId != ''">Update</ng-container>
+              Coupon
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

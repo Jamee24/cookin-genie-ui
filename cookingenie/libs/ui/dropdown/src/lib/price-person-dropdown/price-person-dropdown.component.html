@@ -1,0 +1,39 @@
+<div class="tw-inline-flex ppDropdownWrap" [ngClass]="{'ppDropdown-success !tw-block': ppType === 'active'}" (cgClickOutside)="actionDropdownClose()">
+  <div class="tw-px-3 tw-py-2 tw-justify-start tw-items-center tw-gap-1.5 tw-flex tw-rounded-xl {{checkDishAddedToCart(dishAddedToCart)}}" [ngClass]="{
+
+        'ppDisabled' : isDisabled,
+        'ppViewOnly': isViewOnlyMode,
+        'tw-justify-between tw-bg-secondary-900 tw-bg-opacity-5 tw-border tw-border-secondary-900 tw-font-semibold tw-py-4 hover:!tw-bg-secondary-900 hover:!tw-bg-opacity-5': ppType === 'active', '!tw-bg-stone-100 tw-border-stone-300 hover:!tw-bg-stone-100 hover:!tw-bg-opacity-100': (ppType === 'active' && isDisabled)
+    }" [id]="id" (click)="!isDisabled ? toggleDropdown($event) : false">
+    <ng-container *ngIf="ppType !== 'active'">
+      <i-icon *ngIf="dishAddedToCart" class="tw-rounded-2xl tw-bg-secondary-900 tw-text-white" name="tick" [width]="size === 'sm' ? 'tw-w-4' : 'tw-w-5'"
+        (click)="!isDisabled ? toggleDropdown($event) : false" [height]="size === 'sm' ? 'tw-h-4' : 'tw-h-5'">
+      </i-icon>
+    </ng-container>
+    <span class="tw-text-stone-900 leading-normal">
+      <span class="tw-font-bold" [id]="'selected-price-'+id" *ngIf="!ppType">
+        {{ (isGiftCard ? (selectedOption.price * selectedOption.portion) : selectedOption.price) | currency }}
+      </span>
+      <span [id]="'selected-portion-'+id "> <ng-container *ngIf="!ppType">for</ng-container> {{ selectedOption.portion }} {{ isGiftCard ? ' gift card' : ' people' }}</span>
+    </span>
+    <i-icon *ngIf="!isDisabled" [name]="isOpen ? 'angle-up' : 'angle-down'" width="tw-w-[18px]" height="tw-w-[18px]"
+      [ngClass]="{'tw-bg-secondary-900 tw-rounded tw-text-white': ppType === 'active'}">
+    </i-icon>
+  </div>
+
+  <ul [id]="'dropdown-menu-'+id"
+    class="tw-absolute tw-left-0 tw-inline-flex tw-px-1 tw-py-3 tw-flex-col tw-border tw-rounded-xl tw-bg-white tw-border-stone-100 tw-text-stone-500 tw-z-10"
+    [ngClass]="{'tw-top-full': position === 'down', 'tw-bottom-12': position === 'up'}" *ngIf="isOpen"
+    [ngStyle]="{ 'max-height': size === 'sm' ? '172px' : '206px', 'width': isGiftCard ? '65%' : '110%', 'overflow-y': 'auto', 'right': isGiftCard ? '16px' : '0px', 'left': isGiftCard ? 'unset' : '0px' }">
+    <li class="tw-inline-flex tw-justify-between tw-px-4 tw-py-1 tw-rounded-xl hover:tw-bg-stone-100" [class.tw-text-stone-900]="selectedOption === option"
+      *ngFor="let option of options;let index=index" (click)="selectOption(option); $event.stopPropagation();" [id]="'price-portion-option-'+index">
+      <span [class]="selectedOption === option ? 'tw-font-bold' : 'tw-font-medium'">
+        <span *ngIf="!isGiftCard" [ngStyle]="{ 'margin-right': '3px' }" [id]="'price-portion-option-price-'+index">{{ option.price | currency }}</span>
+        <i-icon *ngIf="selectedOption === option" class="tw-rounded-2xl tw-bg-secondary-900 tw-text-white" name="tick" [width]="size === 'sm' ? 'tw-w-2.5' : 'tw-w-3'"
+          [height]="size === 'sm' ? 'tw-h-2.5' : 'tw-h-3'">
+        </i-icon>
+      </span>
+      <span [id]="'price-portion-option-portion-'+index">{{ option.portion }} {{ isGiftCard ? ' gift card' : ' people' }} </span>
+    </li>
+  </ul>
+</div>

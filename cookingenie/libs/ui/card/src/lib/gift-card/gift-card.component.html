@@ -1,0 +1,20 @@
+<img
+    class="tw-w-full tw-h-[249px] tw-rounded-tl-2xl tw-rounded-tr-2xl tw-cursor-pointer"
+    [id]="'gift-card-img-'+joinTitle(title)"
+    [src]="imagePath"
+    [alt]="title"
+    (click)="giftNowClicked()"
+    />
+
+<div class="tw-inline-flex tw-justify-between tw-items-center tw-gap-4 tw-px-4 tw-py-4">
+    <h3 class="tw-text-2xl tw-font-semibold tw-text-stone-900 tw-truncate" [title]="title">{{title}}</h3>
+    <button
+        class="tw-flex-shrink-0 tw-flex-grow-0 tw-w-[150px]"
+        [id]="'gift-button-'+joinTitle(title)"
+        cgButton="secondary-alt"
+        size="md"
+        (click)="giftNowClicked()"
+    >
+        Gift now
+    </button>
+</div>

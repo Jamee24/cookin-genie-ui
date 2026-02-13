@@ -1,0 +1,114 @@
+<div class="assignGiftWrapper">
+  <div class="assignGiftWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()" id="cancel_assign"
+      >
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      Assign Gift Card
+    </h2>
+  </div>
+  <div class="assignGiftWrapper__body">
+    <form name="form" #f="ngForm" novalidate>
+      <div class="formWrap">
+        <div class="row gutters-10 align-items-center">
+          <div class="col-12 col-md">
+            <div class="row gutters-10">
+              <div class="col-12 col-md-4">
+                <div class="form-group mb-3">
+                  <label class="control-label">Name</label>
+                  <input
+                    type="text"
+                    [(ngModel)]="editModel.assigneeName"
+                    name="assigneeName"
+                    maxlength="25"
+                    #assigneeName="ngModel"
+                    placeholder=""
+                    class="form-control"
+                    required
+                    id="assignee_name"
+                  />
+                  <p
+                    class="text-danger errorMsg"
+                    *ngIf="assigneeName.errors?.['required']"
+                  >
+                    Name is required
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="form-group mb-3">
+                  <label class="control-label">Phone</label>
+                  <input
+                    type="text"
+                    placeholder=""
+                    [(ngModel)]="editModel.assigneePhone"
+                    pattern="^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$"
+                    name="assigneePhone"
+                    #assigneePhone="ngModel"
+                    class="form-control"
+                    id="assignee_phone"
+                  />
+                  <p
+                    class="text-danger errorMsg"
+                    *ngIf="assigneePhone.errors?.['pattern']"
+                  >
+                    Invalid phone
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="form-group mb-3">
+                  <label class="control-label">Email</label>
+                  <input
+                    type="text"
+                    placeholder=""
+                    [(ngModel)]="editModel.assigneeEmail"
+                    pattern="^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$"
+                    name="assigneeEmail"
+                    #assigneeEmail="ngModel"
+                    class="form-control"
+                    id="assignee_email"
+                  />
+                  <p
+                    class="text-danger errorMsg"
+                    *ngIf="assigneeEmail.errors?.['pattern']"
+                  >
+                    Invalid email
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row gutters-5 justify-content-end mt-4">
+          <div class="col-12 col-sm-auto">
+            <button
+              type="button"
+              (click)="closeComponent()"
+              class="button button-orange button-transparent button-sm button-text-sm fw500"
+              id="cancel_assign_gift"
+            >
+              Cancel
+            </button>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button
+              type="button"
+              (click)="submit()"
+              class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+              [disabled]="f.invalid"
+              id="assign_gift"
+            >
+              Assign
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

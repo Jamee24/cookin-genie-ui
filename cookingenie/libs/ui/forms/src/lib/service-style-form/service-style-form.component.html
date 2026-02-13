@@ -1,0 +1,62 @@
+<div class="serviceStyleWrapper">
+  <h3 class="tw-text-stone-900 tw-text-lg tw-font-semibold tw-leading-relaxed" *ngIf="title">{{title}}</h3>
+  <p class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug tw-mt-1" *ngIf="subTitle">{{subTitle}}</p>
+
+  <form [formGroup]="serviceStyleForm" (ngSubmit)="onFormSubmit();" *ngIf="!showSkeletonLoaderInIt" [@fadeInDelay]="{value: '', params: { delay: 700}}">
+    <div class="dietaryBlock tw-grid tw-grid-cols-12 tw-mt-3">
+      <ng-container *ngFor="let item of serviceStyleCollection; let i = index">
+        <div class="tw-col-span-4">
+          <div class="tw-flex tw-items-start tw-gap-3 ">
+            <label class="radio-circle tw-pt-0.5 tw-cursor-pointer" [id]="'service-style-label-' + i">
+              <input type="radio" class="tw-absolute tw-invisible tw-opacity-0" name="serviceStyle" formControlName="serviceStyle" [value]="item" [id]="'service-style-input-'+i"
+                (change)="onServiceStyleChange()">
+              <span>&nbsp;</span>
+            </label>
+            <div>
+              <label [for]="item.id" class="tw-text-stone-900 tw-text-base tw-font-semibold tw-leading-tight tw-mb-2 tw-block">
+                <span class="tw-mr-1" [id]="'service-style-type-' + i">{{item.serviceType | titlecase}}</span>
+                <span class="tw-text-sm tw-font-medium tw-leading-none" [id]="'service-style-type-price-' + i">{{item.servicePrice > 0 ? (item.servicePrice |
+                  currency:'USD':'symbol':'1.2-2') + '/person' :
+                  'Included'}}</span>
+              </label>
+              <p class="tw-text-stone-400 tw-text-xs tw-font-medium tw-leading-tight tw-mb-2" [id]="'service-style-customer-description-' + i">
+                {{item.customerDescription}}
+              </p>
+              <ng-container *ngIf="item.servicePrice > 0 && item.id === controlValue?.id">
+                <a href="javascript:void(0);" (click)="showPortionInput(true)" *ngIf="!showServicePortionInput" [@fadeIn] id="service-style-changeportion_{{i}}"
+                  class="tw-h-7 tw-px-3 tw-py-2 tw-bg-secondary-900 tw-bg-opacity-5 tw-rounded-lg tw-border tw-border-secondary-900 tw-justify-start tw-items-center tw-gap-1.5 tw-inline-flex tw-text-stone-900 tw-text-xs tw-font-semibold">
+                  <span class="tw-font-semibold" [id]="'service-style-service-price-' + i">{{serviceStylePortion*item.servicePrice | currency:'USD':'symbol':'1.2-2'}}</span>
+                  <span [id]="'service-style-service-people-' + i"> for {{serviceStylePortion}} people</span>
+                  <i-icon name="edit" [height]="'tw-h-4'" [width]="'tw-w-4'"></i-icon>
+                </a>
+                <div class="cg-floating-group tw-mt-3" *ngIf="showServicePortionInput" [@fadeIn]>
+                  <input type="text" class="cg-floating-control" placeholder=" " [id]="'service-style-portion-input'" name="service_{{item.sequenceNo}}"
+                    [ngModel]="serviceStylePortion" #portion [ngModelOptions]="{standalone: true}" max="50" maxlength="2" cgInputNumber />
+                  <label class="cg-floating-label" [for]="'service-style-portion-label'">Number of person</label>
+                  <div class="tw-inline-flex tw-items-center tw-gap-2 tw-absolute tw-right-2 tw-top-4">
+                    <button cgButton="default" [size]="'sm'" [iconButton]="true" (click)="updateServiceStylePortion(portion.value, item.id)"
+                      [id]="'service-style-portion-update-button'">
+                      <i-icon name="tick" height="tw-h-4" width="tw-w-4"></i-icon>
+                    </button>
+                    <button cgButton="default" [size]="'sm'" [iconButton]="true" (click)="showPortionInput(false)" [id]="'service-style-portion-cancel-button'">
+                      <i-icon name="close" height="tw-h-4" width="tw-w-4"></i-icon>
+                    </button>
+                  </div>
+                  <div *ngIf="!isServiceInRange" class="errorMsg tw-text-alert-700"><small>Portion size should be between 2 to 50.</small></div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </form>
+
+  <div class="tw-mt-5 tw-grid tw-grid-cols-12 tw-gap-10" *ngIf="showSkeletonLoaderInIt">
+    <div class="tw-col-span-4" *ngFor="let item of [].constructor(3)">
+      <cg-skeleton-loader></cg-skeleton-loader>
+      <cg-skeleton-loader [width]="'40%'"></cg-skeleton-loader> <br>
+      <cg-skeleton-loader [width]="'60%'"></cg-skeleton-loader>
+    </div>
+  </div>
+</div>

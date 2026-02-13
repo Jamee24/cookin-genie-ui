@@ -1,0 +1,213 @@
+@import './base';
+
+.addGiftWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          @include rotate(45deg);
+
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+  }
+
+  .formWrap {
+    .form-group {
+      .control-label {
+        @include fontsize(14);
+        @include margin-bottom(7);
+        font-weight: 500;
+        display: $b;
+
+        &.small {
+          @include fontsize(12);
+        }
+      }
+
+      .form-control {
+        height: 55px;
+        background-color: darken($white, 5%);
+        border-color: darken($white, 5%);
+
+        &:focus {
+          border-color: $theme;
+          background-color: $white;
+          @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+        }
+      }
+
+      .input-group {
+        .input-group-text {
+          @include fontsize(18);
+          padding: 0.375rem 1rem;
+          background-color: lighten($theme-grey, 7%);
+        }
+      }
+
+      .selectedBlock {
+        @include pos(r, null);
+
+        & > span {
+          display: $b;
+          height: 55px;
+          background-color: darken($white, 5%);
+          border-color: darken($white, 5%);
+          cursor: pointer;
+          @include padding(16 15);
+          @include radius(5px);
+        }
+
+        .dropdown-menu {
+          min-width: 300px;
+          max-height: 300px;
+          overflow-x: hidden;
+          overflow-y: auto;
+          @include padding(0);
+
+          li {
+            &.searchItem {
+              @include pos(st, 0 null null);
+              z-index: 1;
+              background-color: $white;
+            }
+
+            .form-group {
+              .form-control {
+                height: 34px;
+              }
+            }
+
+            label {
+              display: $b;
+              cursor: pointer;
+              @include margin(0);
+              @include pos(r, null);
+
+              input[type='checkbox'] {
+                @include pos(ab, 0);
+                @include opacity(0);
+
+                &:checked {
+                  & ~ span,
+                  & + span {
+                    &:before {
+                      background-color: $theme;
+                      border-color: $theme;
+                    }
+
+                    &:after {
+                      @include opacity(1);
+                    }
+                  }
+                }
+              }
+
+              & > span {
+                // display: $b;
+                cursor: pointer;
+                @include padding(8 35 8 15);
+                @include display-flex;
+                @include align-items(center);
+
+                .img {
+                  @include padding(0);
+                  @include square(30px);
+                  @include radius(50%);
+                  @include margin-right(10);
+                  overflow: hidden;
+                  background-color: darken($white, 7%);
+
+                  & > img {
+                    min-height: 30px;
+                    object-fit: cover;
+                  }
+                }
+
+                &:before {
+                  content: '';
+                  @include pos(ab, 13px 10px null null);
+                  @include square(18px);
+                  @include radius(3px);
+                  border: 1px solid $theme-grey;
+                  background-color: $white;
+                }
+
+                &:after {
+                  content: '';
+                  @include pos(ab, 17px 14px null null);
+                  @include rotate(-45deg);
+                  @include opacity(0);
+                  height: 6px;
+                  width: 10px;
+                  border-left: 2px solid $white;
+                  border-bottom: 2px solid $white;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .selectedTag {
+        span {
+          color: $base-orange;
+          font-weight: 500;
+          display: $ib;
+          background-color: darken($white, 7%);
+          @include fontsize(11);
+          @include padding(2 4);
+          @include margin(5 5 5 0);
+          @include display-flex(inline-flex);
+          @include align-items(center);
+
+          a {
+            color: darken($theme-grey, 10%);
+          }
+        }
+      }
+
+      .errorMsg {
+        @include fontsize(12);
+      }
+    }
+
+    &__ {
+      &dateField {
+        @include pos(r, null);
+
+        .form-control {
+          @include padding-right(40);
+        }
+
+        em {
+          @include pos(ab, 15px 8px null null);
+          @include fontsize(24);
+          cursor: pointer;
+        }
+      }
+
+      &smT1 {
+        @include fontsize(12);
+        color: $base-orange;
+      }
+    }
+  }
+
+  .submitButton {
+    &:disabled {
+      @include opacity(0.7);
+    }
+  }
+}

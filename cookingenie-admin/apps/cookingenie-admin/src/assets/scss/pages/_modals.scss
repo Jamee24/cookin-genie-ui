@@ -1,0 +1,138 @@
+.confirmationModal {
+  &.modal-dialog {
+    max-width: 560px;
+    font-family: $fontSpaceGrotesk;
+  }
+
+  .modal-body {
+    @include padding(30);
+    @include pos(r, null);
+
+    .close {
+      @include square(32px);
+      @include radius(50%);
+      @include opacity(1);
+      @include pos(ab, 10px 10px null null);
+      text-align: center;
+      line-height: 32px;
+      background-color: $theme-tint-grey;
+      color: $theme-dark-grey;
+      font-size: 14px;
+
+      &:hover {
+        background-color: $base-orange;
+        color: $white;
+      }
+    }
+
+    p {
+      color: $theme-gray;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+}
+
+.servSafePDF {
+  @include pos(r, null);
+  @include radius(8px);
+  @include box-shadow(0 0 10px $theme-tint-fawn);
+  background-color: $theme-tint-fawn;
+  border: 1px solid $theme-tint-fawn;
+  overflow: hidden;
+
+  & > .pdfViewer {
+    height: 380px !important;
+    width: 100% !important;
+    object-fit: cover;
+    display: block;
+
+    .ng2-pdf-viewer-container {
+      overflow-x: hidden;
+    }
+  }
+}
+
+.dietaryPopover {
+  &.popover {
+    border: none;
+
+    .popover-arrow {
+      &::before {
+        display: none;
+      }
+    }
+
+    &.popover-right {
+      .popover-arrow {
+        &:after {
+          border-right-color: #f3faf9;
+        }
+      }
+    }
+
+    &.popover-left {
+      .popover-arrow {
+        &:after {
+          border-left-color: #f3faf9;
+        }
+      }
+    }
+
+    .popover-body {
+      background-color: #f3faf9;
+      font-family: $fontSpaceGrotesk;
+      font-size: 12px;
+      font-weight: 400;
+      color: $theme-dark-grey;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      @include radius(6px);
+    }
+  }
+}
+
+.spoonacularSearch {
+  .dropdown-menu {
+    min-width: 320px;
+    padding: 0;
+
+    ._listGroup {
+      ._listGroupItem {
+        @include padding(10 15);
+        background-color: #fff;
+
+        &.active {
+          background-color: $theme;
+          border-color: $theme;
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+.popOverWidthnew {
+  box-shadow: 0px 2px 40px rgba(64, 64, 64, 0.08);
+  border-radius: 12px;
+  border: transparent;
+  @include padding(20);
+  max-width: 385px !important;
+
+  @include media('<=767px') {
+    width: 285px !important;
+    @include padding(10);
+  }
+
+  &.bs-popover-top > .arrow::after,
+  &.bs-popover-top > .popover-arrow::after {
+    display: none;
+  }
+  .popover-arrow.arrow,
+  .popover-arrow.popover-arrow {
+    display: none;
+  }
+  .popover-content {
+    padding: 0px;
+    color: #333 !important;
+  }
+}

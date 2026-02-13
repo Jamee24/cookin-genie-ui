@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "availabilityDate": "2024-02-01T00:00:00",
+      "interval": [
+        {
+          "startDate": "2024-02-01T08:00:00",
+          "endDate": "2024-02-01T16:00:00"
+        }
+      ],
+      "bookedSlots": [
+        {
+          "startDate": "2024-02-01T12:00:00",
+          "endDate": "2024-02-01T14:00:00"
+        }
+      ],
+      "weekday": "Monday",
+      "isOverride": false,
+      "isUnavailable": false
+    },
+    {
+      "availabilityDate": "2024-02-24T00:00:00",
+      "interval": [
+        {
+          "startDate": "2024-02-24T08:00:00",
+          "endDate": "2024-02-24T12:00:00"
+        },
+        {
+          "startDate": "2024-02-24T14:00:00",
+          "endDate": "2024-02-24T16:00:00"
+        }
+      ],
+      "bookedSlots": [],
+      "weekday": "Wednesday",
+      "isOverride": true,
+      "isUnavailable": false
+    },
+    {
+      "availabilityDate": "2024-02-28T00:00:00",
+      "interval": [],
+      "bookedSlots": [],
+      "weekday": "Tuesday",
+      "isOverride": false,
+      "isUnavailable": true
+    }
+  ]
+}

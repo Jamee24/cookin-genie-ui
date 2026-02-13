@@ -1,0 +1,213 @@
+<div class="comboMenusWrapper" *ngIf="data != null">
+  <div class="comboMenusWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_Btn"
+      >
+        <em class="icon-close p-t2"></em>
+      </a>
+      Add Dishes in {{ data?.categoryName }}
+    </h2>
+  </div>
+
+  <div class="comboMenusWrapper__body flex-fill">
+    <div class="comboPortionBlock">
+      <div class="row mb-3">
+        <div class="col-12">
+          <h6 class="fw600 mb-2">
+            Course Name<span style="color: red">*</span>
+          </h6>
+          <input
+            type="text"
+            name="courseName"
+            #courseName="ngModel"
+            required
+            [(ngModel)]="data.courseName"
+            placeholder="Enter Course Name (e.g Veg Special)"
+            class="form-control dish_name"
+            id="course_name"
+          />
+          <!--[(ngModel)]="data.additionalPerCost"-->
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6">
+          <h6 class="mb-2 fw600">No. of Dishes included</h6>
+          <div
+            class="d-flex align-items-center justify-content-between portionBlock"
+          >
+            <button
+              type="button"
+              class="button button-theme button-border button-sm"
+              (click)="decreasePortion()"
+              id="decrease_portion"
+            >
+              <em class="icon-minus p-t2"></em>
+            </button>
+            <div class="portionCount px-2">{{ data?.noOfItem }}</div>
+            <button
+              type="button"
+              class="button button-theme button-border button-sm"
+              (click)="increasePortion()"
+              id="increase_portion"
+            >
+              <em class="icon-plus p-t2"></em>
+            </button>
+          </div>
+        </div>
+        <div class="col-6">
+          <h6 class="mb-2 fw600">Price for Additional Dishes</h6>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="additionalPerCost"
+              #additionalPerCost="ngModel"
+              required
+              [(ngModel)]="data.additionalPerCost"
+              placeholder="$15.00/person"
+              appNumeric
+              decimals="2"
+              maxlength="6"
+              min="1"
+              id="additional_per_cost"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="searchBlock my-4">
+      <input
+        type="text"
+        placeholder="Search Dishes"
+        [(ngModel)]="searchTextModel"
+        (ngModelChange)="searchModelChange(searchTextModel)"
+        class="form-control ng-pristine ng-valid ng-touched"
+        id="search_dishes"
+      />
+      <img src="./assets/images/icons/search.svg" alt="" class="icon" />
+    </div>
+    <div class="menuGroupBlock">
+      <ng-container *ngIf="data.comboDishes.length > 0">
+        <!--<p>Select atleast <span class="fw600">{{data?.noOfItem}}</span> dishes .</p>-->
+        <div
+          class="menuItemsBlock"
+          *ngFor="
+            let item of data.comboDishes
+              | searchdishByName : searchTextModel : 'dishName';
+            let i = index
+          "
+        >
+          <ng-container *ngIf="item.isCombo == true">
+            <label class="mb-0 ch-checkbox ch-checkbox-bordered">
+              <input
+                type="checkbox"
+                [(ngModel)]="item.isExists"
+                (change)="checkboxEvent($event, item, item.dishId)"
+                id="dish_{{i}}"
+              />
+              <span>&nbsp;</span>
+            </label>
+            <span class="itemImage">
+              <img
+                [src]="
+                  item.dishImage != null && item.dishImage != ''
+                    ? item.dishImage
+                    : './assets/images/dish_default.png'
+                "
+                alt=""
+                class="img-block"
+              />
+            </span>
+            <div class="content">
+              <h5 class="mb-0 fw600">{{ item.dishName }}</h5>
+              <!--<p class="dish_description">{{item.description}}</p>-->
+            </div>
+            <div class="action text-end" *ngIf="item.price != null">
+              <label class="price fw600 mb-0"
+                >{{ item.price | currency }}<small>/person</small></label
+              >
+            </div>
+            <div class="action text-end" *ngIf="item.price == null">
+              <label class="price fw600 mb-0">N/A</label>
+            </div>
+          </ng-container>
+        </div>
+
+        <div
+          class="menuItemsBlock"
+          *ngFor="
+            let item of data.comboNotExistsDish
+              | searchdishByName : searchTextModel : 'dishName';
+            let i = index
+          "
+        >
+          <ng-container>
+            <!--*ngIf="item.IsCombo == true"-->
+            <label class="mb-0 ch-checkbox ch-checkbox-bordered">
+              <input
+                type="checkbox"
+                [(ngModel)]="item.isExists"
+                (change)="checkboxEvent($event, item, item.dishId)"
+                id="dish_{{i}}"
+              />
+              <span>&nbsp;</span>
+            </label>
+            <span class="itemImage">
+              <img
+                [src]="
+                  item.dishImage != null && item.dishImage != ''
+                    ? item.dishImage
+                    : './assets/images/dish_default.png'
+                "
+                alt=""
+                class="img-block"
+              />
+            </span>
+            <div class="content">
+              <h5 class="mb-0 fw600">{{ item.dishName }}</h5>
+              <!--<p class="dish_description">{{item.description}}</p>-->
+            </div>
+            <div class="action text-end" *ngIf="item.price != null">
+              <label class="price fw600 mb-0"
+                >{{ item.price | currency }}<small>/person</small></label
+              >
+            </div>
+            <div class="action text-end" *ngIf="item.price == null">
+              <label class="price fw600 mb-0">N/A</label>
+            </div>
+          </ng-container>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="comboMenusWrapper__footer">
+    <div class="row gutters-7">
+      <div class="col-12 col-md-6">
+        <button
+          type="button"
+          class="button button-theme button-border button-block button-sm button-text-sm fw500 mt-2"
+          (click)="closeComponent()"
+          id="close_btn"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-12 col-md-6">
+        <button
+          type="button"
+          class="button button-theme button-block button-sm button-text-sm fw500 mt-2"
+          (click)="onSubmit()"
+          id="submit_btn"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

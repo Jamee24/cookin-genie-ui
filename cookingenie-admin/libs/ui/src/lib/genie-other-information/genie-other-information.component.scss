@@ -1,0 +1,33 @@
+@import './base';
+
+.gProfileModal {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+    }
+
+    &secHeading {
+      @include fontsize(14);
+      font-weight: 500;
+      color: $base-orange;
+    }
+  }
+}

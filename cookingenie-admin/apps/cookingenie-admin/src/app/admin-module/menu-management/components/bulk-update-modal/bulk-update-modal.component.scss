@@ -1,0 +1,106 @@
+@import './base';
+
+.bulkPriceWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          @include rotate(45deg);
+
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &bulkListWrap {
+      border-top: 2px solid darken($white, 7%);
+
+      .subHead {
+        @include fontsize(14);
+        font-weight: 500;
+        color: darken($white, 30%);
+
+        &.noteText {
+          color: $theme-danger;
+          @include fontsize(12);
+        }
+      }
+    }
+
+    &bulkItemInfo {
+      @include display-grid;
+      @include align-items(center);
+      @include grid-template-columns(45px 1fr);
+      gap: 15px;
+
+      & > span {
+        @include square(45px);
+        @include radius(10px);
+        overflow: hidden;
+
+        & > img {
+          min-height: 45px;
+          object-fit: cover;
+        }
+      }
+
+      h5 {
+        @include fontsize(16);
+        font-weight: 600;
+        color: $theme;
+      }
+
+      p {
+        font-weight: 500;
+        color: $base-orange;
+      }
+    }
+
+    &bulkItemPrice {
+      @include display-flex;
+      @include align-items(center);
+      @include fontsize(12);
+      gap: 10px;
+      color: $base-green-medium;
+      min-width: 170px;
+
+      &.highlight {
+        color: $theme-danger;
+      }
+    }
+
+    &bulkItemPricePortion {
+      @include padding(4 5);
+      @include radius(3px);
+      background-color: $theme;
+      color: $white;
+      width: 45px;
+      line-height: 1;
+    }
+
+    &bulkItemRemove {
+      color: $base-orange;
+      font-weight: 500;
+
+      em {
+        @include fontsize(18);
+      }
+    }
+
+    &bulkUpdateSubmit {
+      &:disabled {
+        @include opacity(0.5);
+      }
+    }
+  }
+}

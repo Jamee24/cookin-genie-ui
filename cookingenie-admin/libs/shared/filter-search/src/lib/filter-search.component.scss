@@ -1,0 +1,31 @@
+@import './base';
+
+.filterSearchWrap {
+  @include pos(r, null);
+  & > label {
+    @include pos(ab, 0 null 0 10px);
+    @include opacity(0.2);
+    @include square(25px);
+    line-height: 25px;
+    font-size: 18px;
+    color: $black;
+    margin: auto;
+  }
+  & > .form-control {
+    padding-left: 35px;
+  }
+
+  .clearSearch{
+    @include pos(ab, 0 5px 0 null);
+    @include square(25px);
+    line-height: 25px;
+    text-align: center;
+    z-index: 1;
+    margin: auto;
+    opacity: 0.6;
+    font-size: 12px;
+    &:hover{
+      color: $theme-danger;
+    }
+  }
+}

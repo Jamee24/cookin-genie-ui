@@ -1,0 +1,39 @@
+.radioGroup {
+  @apply tw-flex tw-gap-3;
+  &.vertical {
+    @apply tw-flex-col;
+  }
+
+  .cgRadioLabel {
+    @apply tw-flex tw-gap-1.5 tw-relative tw-items-center;
+
+    input[type='radio'] {
+      @apply tw-opacity-0 tw-absolute tw-left-0;
+
+      &:checked {
+        & + ._circle {
+          & > span {
+            @apply tw-bg-white tw-border-secondary-900;
+            &:after {
+              @apply tw-bg-secondary-900;
+            }
+          }
+        }
+      }
+    }
+
+    ._circle {
+      @apply tw-flex-grow-0 tw-flex-shrink-0 tw-basis-6 tw-h-6 tw-w-6 tw-relative tw-p-[3px];
+      & > span {
+        @apply tw-bg-stone-75 tw-border tw-border-stone-200 tw-h-[18px] tw-w-[18px] tw-rounded-full tw-relative tw-cursor-pointer tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[18px] tw-block;
+        &:after {
+          @apply tw-content-[''] tw-absolute tw-rounded-full tw-bg-transparent tw-left-0.5 tw-right-0.5 tw-bottom-0.5 tw-top-0.5 tw-m-auto tw-transition-all;
+        }
+      }
+    }
+
+    ._label {
+      @apply tw-text-sm tw-text-stone-500 tw-font-normal tw-leading-normal;
+    }
+  }
+}

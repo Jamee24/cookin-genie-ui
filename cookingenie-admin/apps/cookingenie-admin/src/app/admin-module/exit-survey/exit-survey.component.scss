@@ -1,0 +1,55 @@
+@import './base';
+
+.exitSurveyWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &pageSearch {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-right(35);
+      }
+
+      em {
+        @include pos(ab, 15px 10px null null);
+      }
+    }
+
+    &tableWrap {
+      tr {
+        &.active {
+          td {
+            background-color: #f9f9f9;
+          }
+        }
+      }
+    }
+
+    &answersBlock {
+      h2 {
+        @include fontsize(20);
+        @include margin-bottom(5);
+        font-weight: 500;
+        color: $base-orange;
+      }
+
+      ul {
+        li {
+          font-weight: 500;
+          color: $theme;
+          @include padding(8 0);
+
+          ._textBlock {
+            @include padding(15);
+            @include radius(4px);
+            font-weight: 400;
+            color: $theme;
+            background-color: $theme-light-grey;
+            display: $b;
+          }
+        }
+      }
+    }
+  }
+}

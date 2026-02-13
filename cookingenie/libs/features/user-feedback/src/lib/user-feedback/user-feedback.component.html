@@ -1,0 +1,49 @@
+<section class="myFeedbackWrapper">
+  <h1 class="tw-text-stone-900 tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-3xl tw-font-semibold tw-mb-5">Reviews</h1>
+
+  <div class="userReviews" *ngIf="reviews.length > 0; else noDataFoundTemp">
+    <ng-container *ngFor="let item of reviews;let i=index">
+      <div class="reviewBlock">
+        <span class="userImage">
+          <img src="./assets/images/default/placeholder2.jpg" alt="user">
+        </span>
+        <div class="reviewContent">
+          <div class="reviewContentTop">
+            <div class="tw-py-2.5">
+              <h5 class="tw-text-stone-900 tw-text-base tw-font-medium tw-leading-tight tw-mb-1" id="reviews-genieName-{{i}}">{{item.genieName | initials | titlecase}}</h5>
+              <label class="tw-text-stone-900 tw-text-xs tw-font-bold tw-leading-3 tw-inline-flex tw-items-center tw-gap-1.5">
+                <i-icon name="star" class="!tw-block" height="tw-h-3" width="tw-w-3"></i-icon>
+                <span class="tw-mt-[1px]" id="reviews-rating-{{i}}">{{item.rating}}.0</span>
+              </label>
+            </div>
+            <div class="action tw-flex tw-items-center tw-gap-3">
+              <button type="button" cgButton="secondary" class="tw-min-w-[170px]" [id]="'view-order'+i" (click)="viewOrder(item)">View order</button>
+              <button type="button" cgButton="success" class="tw-min-w-[170px]" [id]="'view-menu'+i" (click)="viewMenu(item)">View menu</button>
+            </div>
+          </div>
+          <div class="tw-block tw-break-words">
+            <p class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug tw-mt-2" id="reviews-review-{{i}}">{{item.review}}</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</section>
+
+
+<ng-template #noDataFoundTemp>
+  <div class="tw-flex tw-flex-col tw-gap-5 tw-items-center tw-my-10">
+    <div class="tw-w-[320px]">
+      <img src="./assets/images/illustrations/reviews.webp" alt="address" class="tw-max-w-full tw-h-auto tw-block" />
+    </div>
+    <h5 class="tw-text-center tw-text-stone-900 tw-text-xl tw-font-semibold tw-leading-relaxed">No reviews are found.
+    </h5>
+    <button type="button" cgButton="success" class="tw-min-w-[210px]" [routerLink]="['/explore/chef']" routerLinkActive="router-link-active" id="review-explore-button"><i-icon
+        name="kitchen-outline"></i-icon> Explore Chef</button>
+  </div>
+  <!-- <div class="noRecordFoundWrapper tw-text-center">
+    <img src="./assets/images/illustrations/no_chefs.png" alt="no-data-found_cookingenie" class="tw-mx-auto tw-max-w-[100px]">
+    <h5 class="tw-mb-0 tw-mt-5 tw-text-base tw-font-bold">No Reviews Found!</h5>
+  </div> -->
+</ng-template>

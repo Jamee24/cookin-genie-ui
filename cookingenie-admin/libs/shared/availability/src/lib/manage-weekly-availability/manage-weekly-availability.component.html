@@ -1,0 +1,85 @@
+<div class="manageWeeklyAvailability">
+  <div class="row g-0">
+    <div class="col-6 manageWeeklyAvailability--column">
+      <ng-container *ngIf="!skeletonLoader; else skeletonLoaderTemplate">
+        <app-weekly-availability
+          [genieId]="genieId"
+          [minimumSlotGap]="minimumSlotGap"
+          [isEdit]="isEdit"
+          [weeklyData]="weeklyData"
+          (emitApiCall)="onSaveChanges($event)"
+        ></app-weekly-availability>
+      </ng-container>
+    </div>
+    <div class="col-6 manageWeeklyAvailability--column">
+      <ng-container
+        *ngIf="!skeletonLoader; else skeletonLoaderOverrideTemplate"
+      >
+        <div class="row align-items-end">
+          <div class="col">
+            <h4 class="mb-1">Override Availabilities</h4>
+            <p class="mb-0">
+              Override your availability for specific dates when your hours
+              differ from your regular weekly hours.
+            </p>
+          </div>
+          <div class="col-auto">
+            <button
+              type="button"
+              class="button button-theme button-rounded button-sm px-3 fw600"
+              (click)="openOverrideAvailabilityCalendar()"
+              id="Add_specific_availability"
+            >
+              + Add specific availability
+            </button>
+          </div>
+        </div>
+        <app-override-availabilities
+          [overrideData]="overrideData"
+          (emitChanges)="onOverrideChanges($event)"
+        ></app-override-availabilities>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<ng-template #skeletonLoaderTemplate>
+  <div class="_sl_container">
+    <ng-container *ngFor="let item of [].constructor(7)">
+      <div class="row mt-4">
+        <div class="col-auto">
+          <app-skeleton-loader
+            [width]="'40px'"
+            [height]="'25px'"
+          ></app-skeleton-loader>
+        </div>
+        <div class="col">
+          <div class="row">
+            <div class="col">
+              <app-skeleton-loader [height]="'25px'"></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader [height]="'25px'"></app-skeleton-loader>
+            </div>
+          </div>
+        </div>
+        <div class="col-auto">
+          <app-skeleton-loader
+            [width]="'40px'"
+            [height]="'25px'"
+          ></app-skeleton-loader>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>
+
+<ng-template #skeletonLoaderOverrideTemplate>
+  <div class="_sl_container">
+    <ng-container *ngFor="let item of [].constructor(10)">
+      <div class="mt-2">
+        <app-skeleton-loader [height]="'25px'"></app-skeleton-loader>
+      </div>
+    </ng-container>
+  </div>
+</ng-template>

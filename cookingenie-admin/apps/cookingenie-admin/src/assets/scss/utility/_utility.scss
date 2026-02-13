@@ -1,0 +1,455 @@
+.br {
+  display: block;
+}
+
+.ibv {
+  display: $ib;
+  vertical-align: middle;
+}
+
+.ib {
+  display: $ib;
+}
+
+.ltsp-3 {
+  letter-spacing: 0.03em;
+}
+
+.color-theme {
+  color: $theme;
+}
+
+.color-orange {
+  color: $base-orange;
+}
+
+.bg-theme {
+  background-color: $theme;
+}
+
+.color-999 {
+  color: $theme-gray;
+}
+
+._linkHover {
+  color: $theme;
+
+  &:hover {
+    color: $base-orange !important;
+  }
+}
+
+.text-decoration-underline {
+  text-decoration: underline;
+}
+
+// Position
+@for $j from 1 to 11 {
+  .p-t#{$j} {
+    @include pos(r, 0px + $j null null);
+  }
+}
+
+// FONT SIZE
+@for $j from 1 to 50 {
+  .fontsize-#{$j} {
+    font-size: 0px + $j !important;
+  }
+}
+
+// FONT WWIGHT
+$step: 100;
+
+@for $j from 3 to 8 {
+  $k: $j * $step;
+
+  .fw#{$k} {
+    font-weight: $k !important;
+  }
+}
+
+//CheckBox Custome
+.ch-checkbox {
+  display: $ib;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 14px;
+  @include pos(r, null);
+  @include transition(all 0.4s);
+
+  & * {
+    @include transition(all 0.4s);
+  }
+
+  &.ch-checkbox-bordered {
+    input[type='checkbox'],
+    input[type='radio'] {
+      &:checked {
+        & + span,
+        & ~ span {
+          &:before {
+            background-color: lighten($theme, 8%);
+            border-color: lighten($theme, 8%);
+          }
+        }
+      }
+
+      &:disabled {
+        & + span,
+        & ~ span {
+          cursor: not-allowed;
+
+          &:before {
+            background-color: lighten($base-green-medium, 25%);
+            border-color: lighten($base-green-medium, 10%);
+          }
+
+          &:after {
+            border-color: $theme;
+          }
+        }
+      }
+    }
+
+    span {
+      &:before {
+        background-color: transparent;
+        border: 1px solid $base-green-medium;
+      }
+    }
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    @include pos(ab, 0 null null 0);
+    @include opacity(0);
+
+    &:checked {
+      & + span,
+      & ~ span {
+        &:before {
+          background-color: lighten($theme, 8%);
+        }
+
+        &:after {
+          @include opacity(1);
+          @include transform(translateY(0) rotate(-45deg));
+        }
+      }
+    }
+
+    &:disabled {
+      & + span,
+      & ~ span {
+        @include opacity(0.5);
+      }
+    }
+  }
+
+  span {
+    display: $b;
+    overflow: hidden;
+    min-height: 20px;
+    @include pos(r, null);
+    @include padding-left(20);
+
+    &.pl30 {
+      @include padding-left(30);
+    }
+
+    &.pl25 {
+      @include padding-left(25);
+    }
+
+    &.w20 {
+      width: 20px;
+    }
+
+    &:before {
+      content: '';
+      background-color: $theme;
+      @include radius(3px);
+      @include pos(ab, 1px null null 1px);
+      @include square(18px);
+      @include transition(inherit);
+    }
+
+    &:after {
+      content: '';
+      border-left: 2px solid $white;
+      border-bottom: 2px solid $white;
+      height: 5px;
+      width: 10px;
+      @include opacity(0);
+      @include pos(ab, 6px null null 5px);
+      @include transform(translateY(-100%) rotate(-45deg));
+    }
+  }
+}
+
+//Custom Radio Button
+.ch-radio {
+  display: $ib;
+  cursor: pointer;
+  @include pos(r, null);
+  @include fontsize(14);
+  @include transition(all 0.4s);
+
+  & * {
+    @include transition(all 0.4s);
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+  }
+
+  input[type='radio'],
+  input[type='checkbox'] {
+    @include pos(ab, 0 null null 0);
+    @include opacity(0);
+
+    &:checked {
+      & + span,
+      & ~ span {
+        &:after {
+          @include scale(1);
+          @include opacity(1);
+        }
+      }
+    }
+  }
+
+  span {
+    display: $b;
+    min-height: 20px;
+    line-height: 20px;
+    @include pos(r, null);
+    @include padding-left(25);
+
+    &:after,
+    &:before {
+      content: '';
+      @include pos(ab, 0 null null 0);
+      @include transition(inherit);
+      @include square(19px);
+      @include radius(50%);
+    }
+
+    &:before {
+      border: 1px solid $theme;
+    }
+
+    &:after {
+      background-color: $theme;
+      border: 3px solid $white;
+      top: 1px;
+      left: 1px;
+      @include square(17px);
+      @include scale(0);
+      @include opacity(0);
+    }
+  }
+
+  &.ch-radio-brown {
+    input[type='radio'],
+    input[type='checkbox'] {
+      &:checked {
+        & + span,
+        & ~ span {
+          &:before {
+            border-color: $base-orange;
+          }
+        }
+      }
+    }
+
+    span {
+      &:before {
+        border-color: $theme-grey;
+      }
+
+      &:after {
+        border-color: $base-orange;
+        border-width: 4px;
+        background-color: $white;
+      }
+    }
+  }
+}
+
+// Custome Switch button
+.ch-switch {
+  @include pos(r, null);
+  cursor: pointer;
+
+  & *,
+  & *:after,
+  & *:before {
+    @include transition(all 0.4s);
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+  }
+
+  input[type='checkbox'] {
+    @include pos(ab, 0 null null 0);
+    @include opacity(0);
+
+    &:checked {
+      & + span,
+      & ~ span {
+        background-color: $theme-success-light;
+
+        &:after {
+          left: 25px;
+        }
+      }
+    }
+
+    &:disabled {
+      & + span,
+      & ~ span {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  span {
+    display: $ib;
+    width: 45px;
+    height: 22px;
+    cursor: pointer;
+    background-color: $theme-grey;
+    @include pos(r, null);
+    @include radius(30px);
+
+    &:after {
+      content: '';
+      @include pos(ab, 2px null null 2px);
+      @include radius(50%);
+      @include square(18px);
+      background-color: $white;
+      z-index: 1;
+    }
+  }
+}
+
+.ch-upload-button {
+  @include pos(r, null);
+
+  input[type='file'] {
+    @include pos(ab, 0 null null 0);
+    @include square(100%);
+    @include opacity(0);
+    cursor: pointer;
+  }
+
+  span {
+    cursor: pointer;
+  }
+}
+
+.ch-select {
+  @include pos(r, null);
+
+  .form-control {
+    @include appearance(none);
+    // @include bg-norepeat('#{$url}arrow-down.png', #fff, no-repeat, 98% center, 10px);
+    @include padding-right(25);
+  }
+}
+
+// Radio Box with Border Box and Details
+.s-radiobox-bordered {
+  border: 1px solid #e9ebe7;
+  border-radius: 6px;
+  padding: 10px;
+  .ch-label {
+    p {
+      font-family: $fontSpaceGrotesk;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(0, 0, 0, 0.87);
+      &.text-muted {
+        font-weight: 500;
+        font-size: 10px;
+        color: #999999;
+      }
+    }
+  }
+  .ch-price {
+    font-family: $fontSpaceGrotesk;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: #404040;
+  }
+}
+
+.textEllipsis {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cursorPointer {
+  cursor: pointer;
+}
+
+.gutters-3 {
+  @include margin-left(-3);
+  @include margin-right(-3);
+
+  & > .col,
+  & > [class*='col-'] {
+    @include padding-left(3);
+    @include padding-right(3);
+  }
+}
+
+.gutters-5 {
+  @include margin-left(-5);
+  @include margin-right(-5);
+
+  & > .col,
+  & > [class*='col-'] {
+    @include padding-left(5);
+    @include padding-right(5);
+  }
+}
+
+.gutters-7 {
+  @include margin-left(-7);
+  @include margin-right(-7);
+
+  & > .col,
+  & > [class*='col-'] {
+    @include padding-left(7);
+    @include padding-right(7);
+  }
+}
+
+.gutters-10 {
+  @include margin-left(-10);
+  @include margin-right(-10);
+
+  & > .col,
+  & > [class*='col-'] {
+    @include padding-left(10);
+    @include padding-right(10);
+  }
+}
+
+.gutters-xxl-30 {
+  @include media('>1600px') {
+    @include margin-left(-30);
+    @include margin-right(-30);
+
+    & > .col,
+    & > [class*='col-'] {
+      @include padding-left(30);
+      @include padding-right(30);
+    }
+  }
+}

@@ -1,0 +1,79 @@
+.chefAsidePanel {
+  @apply tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[355px] tw-max-w-[355px];
+
+  .asideCardWrap {
+    @apply tw-bg-white tw-border tw-border-stone-100 tw-p-4 tw-rounded-xl;
+  }
+}
+.chefCategoriesNav {
+  @apply tw-flex tw-sticky max-[1199px]:tw-top-[65px] tw-top-[97px] tw-bg-white tw-items-start tw-gap-8 tw-transition-all;
+
+  &:after{
+    @apply tw-content-[''] tw-bg-white tw-absolute tw-top-0 tw-bottom-0 tw-left-full tw-w-full;
+  }
+
+  & > .navItem {
+    @apply tw-text-2xl tw-text-stone-400 tw-relative tw-transition-all tw-whitespace-nowrap tw-font-normal tw-leading-tight tw-pt-2;
+    &:hover,
+    &.active {
+      @apply tw-text-stone-900;
+      &:after {
+        @apply tw-w-6 tw-opacity-100;
+      }
+    }
+    &.active {
+      @apply tw-font-semibold;
+    }
+    &:not(:last-child){
+      &:before{
+        @apply tw-content-[''] tw-absolute tw-top-0 tw-bottom-0 -tw-right-[18px] tw-border-r-2 tw-border-stone-200 tw-h-5 tw-m-auto;
+      }
+    }
+    &:after {
+      @apply tw-content-[''] tw-block tw-border-b-2 tw-border-stone-900 tw-mt-2 tw-w-0 tw-opacity-0 tw-transition-all;
+    }
+    &:disabled {
+      @apply tw-cursor-not-allowed tw-opacity-50;
+      &:hover {
+        &:after {
+          @apply tw-opacity-0;
+        }
+      }
+    }
+  }
+}
+.asideFilterWrapper {
+  @apply tw-w-full tw-flex-none tw-transition-all tw-duration-500;
+
+  .stickyCalendar {
+    // @apply tw-sticky tw-top-[107px] tw-flex tw-flex-col tw-gap-5 2xl:tw-mt-4;
+    @apply tw-flex tw-flex-col tw-gap-5;
+  }
+
+  .close {
+    @apply tw-absolute tw-right-2 tw-top-2 tw-hidden;
+  }
+
+  &--floating {
+    @apply max-[1550px]:tw-fixed max-[1550px]:tw-left-0 max-[1550px]:tw-top-[75px] max-[1550px]:tw-bottom-0 max-[1550px]:tw-bg-white max-[1550px]:tw-py-7 max-[1550px]:tw-px-4 max-[1550px]:tw-rounded-tr-2xl max-[1550px]:tw-rounded-br-2xl max-[1550px]:tw-shadow max-[1550px]:tw-z-10 max-[1550px]:-tw-translate-x-full max-[1550px]:tw-opacity-0 max-[1550px]:tw-invisible tw-overflow-x-hidden tw-overflow-y-auto;
+
+    &.open {
+      @apply max-[1550px]:tw-translate-x-0 max-[1550px]:tw-opacity-100 max-[1550px]:tw-visible;
+    }
+
+    .close {
+      @apply tw-block;
+    }
+
+    .stickyCalendar {
+      @apply tw-relative tw-top-0;
+    }
+  }
+}
+
+.viewAvailabiltyButton {
+  @apply tw-hidden;
+  &._visible {
+    @apply max-[1550px]:tw-inline-flex;
+  }
+}

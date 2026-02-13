@@ -1,0 +1,64 @@
+<div class="gProfileModal">
+  <div class="gProfileModal__header">
+    <div class="row">
+      <div class="col">
+        <h2>
+          <a
+            href="javascript:void(0);"
+            class="closeButton me-3"
+            (click)="closeComponent()"
+            id="close_dialog"
+          >
+            <em class="icon-x-mark p-t2"></em>
+          </a>
+          Request Advance Payment
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="gProfileModal__body">
+    <form autocomplete="off" [formGroup]="dynamicForm" #formDir="ngForm">
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="row gutters-10 justify-content-between">
+            <div class="col-12">
+              <div class="d-flex align-items-center">
+                <div class="exitSurveyWrapper__pageSearch me-2">
+                  <input
+                    type="text"
+                    class="form-control"
+                    required
+                    formControlName="amount"
+                    appNumeric
+                    placeholder="Amount"
+                    autocomplete="off"
+                    [decimals]="2"
+                    id="amount"
+                  />
+                  <div
+                    *ngIf="submitted && f['amount'].errors"
+                    class="errorMsg text-danger"
+                  >
+                    <div *ngIf="f['amount'].errors['required']">
+                      Please enter valid Amount
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="button button-orange"
+                  (click)="submit()"
+                  id="submit-btn"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto"></div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

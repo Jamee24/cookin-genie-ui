@@ -1,0 +1,138 @@
+@import './base';
+.pass_showHide .ps_btnClick {
+  top: 15px;
+}
+.myCardWrapper {
+  @include pos(r, null);
+
+  .color-orange {
+    color: $base-orange;
+  }
+
+  &__ {
+    &header {
+      .backButton {
+        color: $base-orange;
+        display: inline-block;
+        @include fontsize(12);
+      }
+    }
+
+    &itemsWrap {
+      border-bottom: 1px solid darken($base-green-light, 5%);
+    }
+
+    &itemGrid {
+      @include display-grid;
+      @include grid-template-columns(1fr 1fr 1fr);
+      gap: 25px;
+    }
+
+    &cardItem {
+      @include pos(r, null);
+      @include display-grid;
+      @include grid-template-columns(auto 1fr);
+      @include align-items(center);
+      width: 100%;
+      cursor: pointer;
+      gap: 15px;
+
+      input[type='radio'] {
+        @include opacity(0);
+        @include pos(ab, null);
+
+        &:checked {
+          & + .radioButton,
+          & ~ .radioButton {
+            border-color: $theme;
+
+            &:after {
+              @include scale(1);
+              @include opacity(1);
+            }
+          }
+
+          & + .myCardWrapper__cardItemBox,
+          & ~ .myCardWrapper__cardItemBox {
+            border-color: $theme;
+          }
+        }
+      }
+
+      .radioButton {
+        @include pos(r, null);
+        @include square(16px);
+        @include radius(50%);
+        border: 1px solid $base-green-medium;
+
+        &:after {
+          content: '';
+          display: $b;
+          background-color: $theme;
+          @include opacity(0);
+          @include transition(all 0.3s);
+          @include scale(0);
+          @include pos(ab, 2px null null 2px);
+          @include square(10px);
+          @include radius(50%);
+        }
+      }
+    }
+
+    &cardItemBox {
+      border: 1px solid $theme-grey;
+      background-color: $white;
+      cursor: pointer;
+      @include padding(8 10);
+      @include radius(5px);
+
+      .imgBlock {
+        width: 26px;
+        @include flex(0 0 26px);
+      }
+
+      p {
+        @include fontsize(15);
+        color: $theme;
+
+        &.expDate {
+          @include fontsize(11);
+          color: $theme-grey;
+        }
+      }
+    }
+
+    &priceWrap {
+      .totalBilling {
+        border-top: 2px solid $theme;
+      }
+    }
+
+    &price {
+      @include fontsize(15);
+      // min-width: 75px;
+    }
+
+    &price--del {
+      @include fontsize(12);
+      color: darken($theme-grey, 15%);
+    }
+
+    &formWrap {
+      border-bottom: 1px solid darken($base-green-light, 5%);
+    }
+  }
+}
+
+.myCardMobileWrapper {
+  .myCardWrapper__price {
+    @include fontsize(12);
+    text-align: right;
+    color: $base-orange;
+  }
+
+  .myCardWrapper__itemGrid {
+    @include grid-template-columns(1fr);
+    gap: 10px;
+  }
+}

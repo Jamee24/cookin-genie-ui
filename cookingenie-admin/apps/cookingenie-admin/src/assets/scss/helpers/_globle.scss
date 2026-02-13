@@ -1,0 +1,94 @@
+// ==================================== GLOBLE CSS ==================================== //
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+  font-family: $font;
+  font-weight: 400;
+  color: $theme-dark-grey;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -webkit-text-stroke: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  overflow-x: hidden;
+  // @include transition(all 500ms ease-in-out);
+  background-color: $white;
+}
+
+ol,
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+a {
+  @include anchor;
+  @include transition(all 0.5s);
+  color: $theme;
+  text-decoration: $n;
+  outline: none !important;
+  cursor: pointer;
+
+  &:hover {
+    color: darken($theme, 30%);
+    text-decoration: $n;
+  }
+
+  &:focus {
+    outline: none !important;
+  }
+}
+
+input[type='file'] {
+  cursor: pointer;
+
+  &::-webkit-file-upload-button {
+    cursor: pointer;
+  }
+}
+
+button,
+input {
+  &[type='button'],
+  &[type='submit'] {
+    cursor: pointer;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-weight: 500;
+}
+
+// .material-symbols-outlined {
+//   font-variation-settings: 'FILL'0, 'wght'400, 'GRAD'0, 'opsz'48;
+
+//   &.msoFill {
+//     font-variation-settings: 'FILL'1;
+//   }
+// }

@@ -1,0 +1,16 @@
+<form [formGroup]="AddressForm">
+  <div class="searchCompact" [ngClass]="{'alwaysVisible': alwaysVisible}" [hidden]="hide" id="searchComptactContainer" #searchComptactContainer>
+    <cg-search [guestNumber]="guestNumber" [date]="selectedDate" [zip]="zipCode" [searchModel]="searchModel" [searchType]="searchType" [focusedInput]="focusedInput">
+    </cg-search>
+  </div>
+  <ng-container *ngIf="!alwaysVisible">
+    <div class="searchWrapper" *ngIf="isSearchVisible" id="searchFullContainer" #searchFullContainer>
+      <div class="searchContainer">
+        <cg-search [form]="AddressForm" [guestNumber]="guestNumber" [date]="selectedDate" [zip]="zipCode" [searchModel]="searchModel" [searchType]="'full'"
+          [focusedInput]="focusedInput" (emitSelectedDate)="onSelectDateCalender($event)" (emitGuest)="onGuestChange($event)" (emitSelectedAddress)="onSelectAddress($event)"
+          (emitApplySearch)="onApplySearch($event)" (emitClearSearch)="onClearSearch($event)" #cgSearchContainer>
+        </cg-search>
+      </div>
+    </div>
+  </ng-container>
+</form>

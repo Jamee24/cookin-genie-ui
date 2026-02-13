@@ -1,0 +1,186 @@
+<section class="tw-container tw-mx-auto tw-px-4 xl:tw-px-5 2xl:tw-px-6">
+  <div class="tw-mt-[clamp(3rem,6vw,3rem)] tw-mb-7 tw-relative">
+    <i-icon (click)="goBack()" class="tw-cursor-pointer tw-mb-2 tw-absolute -tw-left-9 tw-top-2" [name]="'arrow-left'" [height]="'tw-h-6'" [width]="'tw-w-6'"></i-icon>
+    <h2 class="tw-text-black tw-text-4xl max-lg:tw-text-sm tw-font-bold tw-leading-sung tw-mb-2">
+      Personalize your gift card
+    </h2>
+    <p class="tw-text-stone-500 tw-text-xl tw-font-normal tw-leading-loose">
+      Create a custom message to make your gift card extra special.
+    </p>
+  </div>
+  <form [formGroup]="purchaseForm" (ngSubmit)="onSubmit()">
+    <div class="tw-flex max-md:tw-block tw-gap-5 tw-pb-[clamp(3rem,6vw,6rem)]">
+      <div class="content tw-py-8 tw-px-6 tw-basis-[55%] tw-max-w-[55%] max-md:tw-basis-full max-md:tw-max-w-full tw-bg-slate-50 tw-rounded-3xl max-md:tw-mb-6">
+        <div class="">
+          <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-tight tw-mb-2">
+            Choose amount
+          </h5>
+        </div>
+        <div class="tw-grid tw-grid-cols-6 max-[1439px]:tw-grid-cols-4 max-lg:tw-grid-cols-3 max-md:tw-grid-cols-3 max-[320px]:tw-grid-cols-2 tw-gap-6 tw-rounded-xl tw-pb-6">
+          <div *ngFor="let item of amountList;let i=index">
+            <cg-toggle-tag  [idPrefix]="'gift-amount'" [index]="i" class="tw-w-full tw-h-12" [label]="item.label" [selectable]="true" [selected]="item.selected"
+              (tagClicked)="priceUpdate(item.value, item.label)"></cg-toggle-tag>
+          </div>
+          <div>
+            <input type="text" [style.width]="'102px'"
+              class="tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-2 tw-py-2.5 tw-text-center tw-border tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600"
+              placeholder="Custom" [(ngModel)]="customPrice" [ngModelOptions]="{ standalone: true }" #amount (input)="priceUpdate(customPrice, 'custom')"
+              (keypress)="validateInput($event)" />
+          </div>
+        </div>
+        <div class="">
+          <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-tight tw-mb-2">
+            Sharing method
+          </h5>
+        </div>
+        <div class="tw-grid tw-grid-cols-3 max-md:tw-grid-cols-2 max-[150px]:tw-grid-cols-2 tw-gap-6 tw-rounded-xl">
+          <!-- <cg-toggle-tag
+    class="tw-h-12 tw-w-full tw-text-center tw-select-none tw-cursor-pointer tw-rounded-lg tw-border-2 tw-py-3 tw-px-6 tw-font-bold"
+    [ngClass]="{
+      '!tw-bg-opacity-5 !tw-bg-secondary-900 !tw-border-secondary-900 tw-email': item.selected,
+      '!tw-bg-opacity-5 !tw-bg-secondary-900 !tw-border-secondary-900': !textSelected,
+    }"
+    [selected]="item.selected"
+    [label]="item.label"
+    [selectable]="true"
+    (tagClicked)="inputSelected(item.label, $event)"
+    (click)="item.label === 'Email' ? addEmailField()  : null">
+  </cg-toggle-tag> -->
+          <button class="tw-h-12 tw-w-full tw-text-center tw-select-none tw-cursor-pointer tw-rounded-lg tw-border-2 tw-py-3 tw-px-6 tw-font-bold" type="button"
+            (click)="deliveryMode('print')" [ngClass]="pdfSelected ? '!tw-bg-opacity-5 !tw-bg-secondary-900 !tw-border-secondary-900 tw-email':''">
+            Print
+          </button>
+
+          <button class="tw-h-12 tw-w-full tw-text-center tw-select-none tw-cursor-pointer tw-rounded-lg tw-border-2 tw-py-3 tw-px-6 tw-font-bold" type="button"
+            (click)="deliveryMode('email')" [ngClass]="emailSelected ? '!tw-bg-opacity-5 !tw-bg-secondary-900 !tw-border-secondary-900 tw-email':''">
+            Email
+          </button>
+
+          <button class="tw-h-12 tw-w-full tw-text-center tw-select-none tw-cursor-pointer tw-rounded-lg tw-border-2 tw-py-3 tw-px-6 tw-font-bold" type="button"
+            (click)="deliveryMode('text')" [ngClass]="textSelected ? '!tw-bg-opacity-5 !tw-bg-secondary-900 !tw-border-secondary-900 tw-email':''">
+            Text
+          </button>
+
+          <!-- <div class="tw-text-grey-500 tw-col-span-3 max-md:tw-col-span-2 max-[320px]:tw-col-span-2 tw-mt-4" *ngIf="showMessage">
+
+  </div> -->
+        </div>
+
+        <div class="tw-mt-3">
+          <p class="tw-text-sm tw-text-grey-500 tw-mb-1" *ngIf="showMessage">{{ showMessage }}</p>
+          <p class="tw-text-sm tw-text-grey-500 tw-mb-1" *ngIf="pdfSelected">*You can also print your gift card when ever you want through <strong class="tw-text-grey-700">
+              Order History</strong></p>
+        </div>
+
+        <!-- <div class="tw-pdf tw-flex tw-items-center tw-w-full tw-bg-primary-50 tw-text-primary-400 tw-text-sm tw-rounded-lg tw-items-center tw-px-4 tw-py-3 tw-mt-3" *ngIf="pdfSelected">
+          <i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon><span class="tw-px-2">
+            You can also print your gift card when ever you want
+            through <b>My Orders.</b></span>
+        </div> -->
+        <div class="tw-grid tw-grid-cols-3 max-md:tw-grid-cols-2 max-[320px]:tw-grid-cols-2 tw-gap-6 tw-rounded-xl tw-mt-3">
+
+          <div>
+            <label class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-[38px] tw-mb-3">Recipient
+              name</label>
+            <input type="text"
+              class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600"
+              placeholder="Full  name" formControlName="recipientName" (keydown)="handleInput($event)" />
+            <span *ngIf="purchaseForm.get('recipientName')?.errors?.['required'] && purchaseForm.get('recipientName')?.touched"
+              class="tw-text-alert-600 tw-text-xs tw-px-1 tw-gap-1 tw-flex tw-items-center tw-mt-1"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Recipient
+              Name is required</span>
+          </div>
+
+          <div *ngIf="emailSelected">
+            <label class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-[38px] tw-mb-3">Recipient
+              email</label>
+            <input type="email"
+              class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600"
+              placeholder="Email" formControlName="recipientEmail" />
+            <span *ngIf="purchaseForm.get('recipientEmail')?.errors?.['required'] && purchaseForm.get('recipientEmail')?.touched"
+              class="tw-text-alert-600 tw-text-xs tw-px-1 tw-gap-1 tw-flex tw-items-center tw-mt-1"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Recipient
+              email is required</span>
+            <span *ngIf="purchaseForm.get('recipientEmail')?.errors?.['pattern'] && purchaseForm.get('recipientEmail')?.touched"
+              class="tw-text-alert-600 tw-text-xs tw-px-1 tw-gap-1 tw-flex tw-items-center tw-mt-1"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Please enter
+              valid email.</span>
+          </div>
+
+          <div *ngIf="textSelected">
+            <label class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-[38px] tw-mb-3">Recipient
+              Phone</label>
+            <input type="text"
+              class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600"
+              placeholder="Phone" formControlName="recipientPhone" mask="(000) 000-0000" (keypress)="preventDefault($event)" />
+            <span *ngIf="purchaseForm.get('recipientPhone')?.errors?.['required'] && purchaseForm.get('recipientPhone')?.touched"
+              class="tw-text-alert-600 tw-text-xs tw-px-1 tw-gap-1 tw-flex tw-items-center tw-mt-1"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Recipient
+              phone is required</span>
+            <span *ngIf="purchaseForm.get('recipientPhone')?.errors?.['pattern'] && purchaseForm.get('recipientPhone')?.dirty"
+              class="tw-text-alert-600 tw-text-xs tw-px-1 tw-gap-1 tw-flex tw-items-center tw-mt-1"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Please enter
+              a valid phone.</span>
+          </div>
+
+          <div>
+            <label class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-[38px] tw-mb-3">
+              Quantity
+            </label>
+            <div>
+              <select id="quantity" name="quantity" formControlName="quantity"
+                class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600">
+                <option *ngFor="let item of selectQuantity;" [ngValue]="item">{{item}}</option>
+              </select>
+              <span *ngIf="purchaseForm.get('quantity')?.errors?.['required'] && purchaseForm.get('quantity')?.touched"
+                class="tw-text-alert-600 tw-text-sm tw-px-1  tw-flex tw-items-center"><i-icon name="info-filled" height="tw-h-5" width="tw-w-5"></i-icon>Quantity is required</span>
+            </div>
+          </div>
+          <div class="tw-col-span-3 max-md:tw-col-span-2 max-[320px]:tw-col-span-2">
+            <label class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-[38px] tw-mb-3">
+              Gift message
+            </label>
+            <textarea placeholder="Anything you want to say" c formControlName="giftMessage" #giftmessage (input)="updateMessage(giftmessage.value)" maxlength="600"
+              class="tw-block tw-w-full tw-cursor-pointer tw-select-none tw-rounded-xl tw-px-3 tw-py-2.5 tw-border  tw-border-slate-200 focus:tw-rounded-xl tw-outline-none focus:tw-border focus:tw-border-green-600 resize-none h-[120px]">
+            </textarea>
+            <p class="max-characters tw-text-[10px] tw-font-medium tw-text-grey-500 tw-flex tw-justify-between tw-mt-1"><span>Max 600 characters</span>
+              <span>{{purchaseForm.controls['giftMessage'].value.length || 0}}/600</span>
+            </p>
+          </div>
+          <div class="tw-col-span-3">
+            <div class="tw-text-end">
+              <button type="submit" cgButton="success" class="tw-w-[180px]" [disabled]="!purchaseForm.valid">
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="imageBlock tw-grow-0 tw-shrink-0 tw-basis-[45%] tw-max-w-[45%] max-md:tw-basis-full max-md:tw-max-w-full tw-flex tw-items-start tw-gap-5">
+        <div class="tw-p-7 tw-bg-slate-50 tw-rounded-3xl tw-flex-1">
+          <ng-container *ngIf="isLoaded; else loadingCard">
+            <img class="tw-w-[634px] tw-h-[347px] tw-rounded-2xl" [src]="giftCardDetails?.filePath" alt="title" />
+            <div class="tw-flex tw-justify-between tw-items-start tw-px-4 tw-py-6 tw-pb-0">
+              <div class="twBreakWord">
+                <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-tight tw-mb-2">
+                  {{giftCardDetails?.name}}
+                </h5>
+                <p>{{message}}</p>
+              </div>
+              <div>
+                <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-base tw-font-bold tw-leading-tight tw-mb-2">
+                  {{price | currency:'USD':'symbol':'1.2-2'}}
+                </h5>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+
+<ng-template #loadingCard>
+  <div class="tw-flex tw-flex-col tw-gap-3 tw-w-[634px]">
+    <cg-skeleton-loader height="347px" width="100%" class="!tw-rounded-2xl"></cg-skeleton-loader>
+    <cg-skeleton-loader height="16px" width="30%" class="!tw-rounded-2xl"></cg-skeleton-loader>
+
+    <cg-skeleton-loader height="14px" width="100%" class="!tw-rounded-2xl"></cg-skeleton-loader>
+    <cg-skeleton-loader height="14px" width="100%" class="!tw-rounded-2xl"></cg-skeleton-loader>
+  </div>
+</ng-template>

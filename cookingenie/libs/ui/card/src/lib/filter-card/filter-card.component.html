@@ -1,0 +1,87 @@
+<ng-container *ngIf="filterCategories.length">
+  <ng-container *ngIf="filterStyleType === 'default'">
+    <div class="tw-flex tw-flex-col tw-gap-4 tw-px-4 tw-py-6 tw-bg-stone-100 tw-bg-opacity-30 tw-rounded-2xl tw-border tw-border-stone-100">
+      <div class="tw-flex tw-flex-col tw-gap-4 tw-pb-[18px] tw-border-b-2 last:tw-border-b-0 tw-border-stone-100"
+        *ngFor="let category of filterCategories; trackBy: trackByCategoryId; let i= index;">
+        <div class="tw-inline-flex tw-justify-between tw-align-middle tw-cursor-pointer" [id]="'filter-card-category-toggle-'+i"  (click)="category.show = !category.show">
+          <div class="tw-text-[18px] tw-leading-[26px] tw-font-semibold">
+            <span [id]="'filter-card-category-name-'+i">{{ category.name }}</span>
+            <cg-badge *ngIf="filtersSelection && filtersSelection[category.id]?.length" [value]="filtersSelection[category.id].length || 0" theme="secondary">
+            </cg-badge>
+          </div>
+          <i-icon [@rotatedState]="category.show ? 'up' : 'down'" [name]="'angle-up'" height="tw-h-[18px]" width="tw-w-[18px]"></i-icon>
+        </div>
+
+        <ng-container *ngIf="category.show">
+          <ng-container *ngTemplateOutlet="category.displayType === 'checkbox' ? checkbox : date; context: { category }">
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="filterStyleType === 'card'">
+    <div class="tw-bg-white tw-border tw-border-stone-100 tw-p-4 tw-rounded-xl" [ngClass]="{'tw-mb-3': !last}"
+      *ngFor="let category of filterCategories; trackBy: trackByCategoryId; let last = last; let first = first; let i=index">
+      <div class="tw-flex tw-justify-between tw-items-center tw-cursor-pointer" [id]="'filter-card-category-toggle-'+i" (click)="category.show = !category.show">
+        <div class="tw-text-lg !tw-leading-[26px] tw-font-medium">
+          <span [id]="'filter-card-category-name-'+i">{{ category.name }}</span>
+          <cg-badge *ngIf="filtersSelection && filtersSelection[category.id]?.length" [value]="filtersSelection[category.id].length || 0" theme="secondary">
+          </cg-badge>
+        </div>
+        <i-icon [id]="'filterCard-'+i" [@rotatedState]="category.show ? 'up' : 'down'" [name]="'angle-up'" height="tw-h-[18px]" width="tw-w-[18px]"></i-icon>
+      </div>
+
+      <div class="tw-pt-3" *ngIf="category.show">
+        <ng-container *ngTemplateOutlet="category.displayType === 'checkbox' ? checkbox : date; context: { category }">
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="filterStyleType === 'dropdown'">
+    <div class="tw-flex tw-items-start tw-gap-3" (cgClickOutside)="closeAllDropdown();">
+      <div class="tw-relative" *ngFor="let category of filterCategories; trackBy: trackByCategoryId; let last = last; let first = first; let i = index;">
+        <button type="button" [id]="'filter-dropdown-button-'+i" cgButton="secondary" class="!tw-py-1 !tw-px-3" (click)="openDropdown(i)">
+          <span [id]="'filter-card-category-name-'+i">{{ category.name }}</span>
+          <cg-badge *ngIf="filtersSelection && filtersSelection[category.id]?.length" [value]="filtersSelection[category.id].length || 0" theme="secondary"></cg-badge>
+          <i-icon [name]="'angle-down'" height="tw-h-4" width="tw-w-4"></i-icon>
+        </button>
+        <div class="dropdown tw-absolute tw-right-0 tw-top-full tw-min-w-[160px] tw-max-h-96 tw-overflow-auto tw-shadow tw-rounded-xl tw-bg-white tw-p-3" [id]="'filter-dropdown-menu-'+i" *ngIf="dropdownFlag===i">
+          <ul>
+            <ng-container *ngFor="let filter of category.options; trackBy: trackByFilterId; let j = index;">
+              <li class="tw-flex tw-whitespace-nowrap tw-py-1" *ngIf="filter.count || filter.isSelected" [id]="'filter-option-list-'+j">
+                <cg-checkbox [size]="'medium'" [label]="filter.name" [value]="filter.id" [id]="'filter-option-input-'+i+'-'+j" [checked]="filter.isSelected" [disable]="allCheckboxDisabled"
+                  (checkboxChangeUnchecked)="filterCheckboxChanges($event, category)" (checkboxChange)="filterCheckboxChanges($event, category)"></cg-checkbox>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+</ng-container>
+
+<ng-template #checkbox let-category="category">
+  <div class="tw-flex tw-flex-wrap tw-gap-2 tw-transition-all tw-duration-300">
+    <ng-container *ngFor="let filter of category.options; trackBy: trackByFilterId;let i=index">
+      <cg-toggle-tag [idPrefix]="'filter-tag'" [index]="i" *ngIf="filter.count || filter.isSelected" [id]="filter.id" [label]="filter.name" [selectable]="selectable" [selected]="filter.isSelected"
+        (tagClicked)="filterClicked($event, category)"></cg-toggle-tag>
+    </ng-container>
+
+    <a *ngIf="selectable && filtersSelection[category.id].length"
+      class="tw-text-secondary-900 tw-p-2 tw-text-[12px] tw-font-medium tw0leading-[18px] tw-inline-flex tw-items-center" href="javascript:void(0)" (click)="clearFilter(category)">
+      Clear filter
+    </a>
+  </div>
+</ng-template>
+
+<ng-template #date let-category="category">
+  <cg-calendar [availability]="category.dateOptions" [isAvailabilityCheck]="true" (emitSelectDateEvent)="dateSelected($event, category.id)"
+    class="tw-rounded-3xl tw-overflow-hidden tw-border tw-border-stone-200">
+  </cg-calendar>
+</ng-template>
+
+
+<!-- <ng-template #noFilterAvailableTemp>No Filters Availabile</ng-template> -->

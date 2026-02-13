@@ -1,0 +1,15 @@
+<ng-container *ngFor="let item of [].constructor(count)">
+  <div
+    class="skeletonLoaderBlock"
+    [ngStyle]="{
+      height: height,
+      width: width,
+      'min-width': minWidth,
+      'max-width': maxWidth,
+      'border-radius': radius
+    }"
+    [ngClass]="class ? class : ''"
+  >
+    &nbsp;
+  </div>
+</ng-container>

@@ -1,0 +1,138 @@
+<div class="nAd_tblP">
+  <div class="ag_filterBlock">
+    <div class="ag_filterIn">
+      <div class="row">
+        <div class="col-6">
+          <app-filter-search (emitSearchValue)="onSearch($event)" [placeholder]="'Search by name/order No'"></app-filter-search>
+          <!-- <app-admin-search (orderSearch)="onSearch($event)"></app-admin-search> -->
+        </div>
+      </div>
+    </div>
+    <div class="ag_allOrders">
+      <p  id="disbursement_total_record">
+        <ng-container *ngIf="dataList?.pagingModel.totalRecords > 0">{{
+          dataList?.pagingModel.totalRecords
+        }}</ng-container>
+        <ng-container *ngIf="dataList?.pagingModel.totalRecords == 0"
+          >No
+        </ng-container>
+        Record<ng-container *ngIf="dataList?.pagingModel.totalRecords >= 2"
+          >s</ng-container
+        >
+        Found
+      </p>
+    </div>
+  </div>
+  <table class="admin_BordTable" aria-describedby="table">
+    <thead>
+      <tr>
+        <th scope="col">Genie</th>
+        <th scope="col">Order#</th>
+        <th scope="col">Customer</th>
+        <th scope="col">Order Amt.</th>
+        <th scope="col">Advance Request Amt.</th>
+        <th scope="col">CookinGenie Commission</th>
+        <th scope="col">Misc. Amount</th>
+        <th scope="col">Stripe Fee</th>
+        <th scope="col">SendDot Fee</th>
+        <th scope="col">Tip Amount</th>
+        <th scope="col">Total Paid</th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    <ng-container *ngIf="dataList?.collection.length > 0">
+      <tbody
+        *ngFor="let item of dataList?.collection; let i = index"
+        [ngClass]="{ trBodyActive: trFlag == i }"
+      >
+        <tr>
+          <td>
+            <div class="userInfo pointer align-items-start">
+              <!-- <span class="initials">
+        <img class="gla_img cursor_poi cursor" [src]="item.genieImage" [attr.alt]="item.genieName">
+      </span> -->
+              <div class="userInfoContent">
+                <a
+                  class="mb-0"
+                  href="javascript:void(0);"
+                  (click)="genieProfile(item.genieId)"
+                  class="_columnLink"
+                  [id]="'genie_'+i"
+                >
+                  {{ item.genieName }}</a
+                >
+                <p class="small">{{ item.genieEmail }}</p>
+              </div>
+            </div>
+          </td>
+          <td [id]="'disbursement_order_'+i">{{ item.orderNo }}</td>
+          <td [id]="'disbursement_customer_'+i">{{ item.customerName }}</td>
+          <td [id]="'disbursement_orderAmt_'+i">{{ item.orderAmount | currency }}</td>
+          <td [id]="'advance_amt_'+i">{{ item.advanceAmount | currency }}</td>
+          <td [id]="'cgCommission_amt_'+i">
+            {{ item.cgCommission | currency }}
+          </td>
+          <td [id]="'misc_amt_'+i">
+            {{ item.miscellaneousAmount | currency }}
+          </td>
+          <td [id]="'disbursement_sendDotFee_'+i">
+            {{ item.sendDotFee | currency }}
+          </td>
+          <td [id]="'disbursement_stripeFee_'+i">
+            {{ item.stripeFee | currency }}
+          </td>
+          <td [id]="'disbursement_total_'+i">
+            {{ item.tipAmount + item.sendDotFee + item.stripeFee | currency }}
+          </td>
+          <td [id]="'disbursement_paid_'+i">
+            {{ item.totalPayAmount | currency }}
+          </td>
+          <td>
+            <div class="col-auto" style="background-color: rgb(233, 241, 195)" [id]="'disbursement_pid_amt_'+i">
+              Paid &bull; {{ item.totalPayAmount | currency }}
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </ng-container>
+    <ng-container *ngIf="dataList?.collection.length == 0">
+      <tbody>
+        <tr>
+          <td id="disbursement_no_record" colspan="10" class="text-center">No Record</td>
+        </tr>
+      </tbody>
+    </ng-container>
+  </table>
+
+  <div class="row">
+    <div class="col-12 mb-2">
+      <div
+        *ngIf="dataList?.collection.length > 0"
+        class="d-flex justify-content-end align-items-center mt-4"
+      >
+        <app-total-records-display
+          [pagingModel]="dataList?.pagingModel"
+          *ngIf="dataList?.totalRecords != undefined"
+          [prefix]="'disbursement-'"
+        >
+        </app-total-records-display>
+        <div class="d-flex ms-3">
+          <pagination
+            [totalItems]="dataList?.pagingModel.totalRecords"
+            [maxSize]="5"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+            [disabled]="pagingDisabled"
+            [boundaryLinks]="true"
+            [rotate]="true"
+            [(ngModel)]="dataList?.pagingModel.currentPage"
+            (pageChanged)="loadPage($event.page)"
+            class="ms-auto"
+            *ngIf="dataList?.collection.length"
+            [prefix]="'disbursement-pagination-'"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

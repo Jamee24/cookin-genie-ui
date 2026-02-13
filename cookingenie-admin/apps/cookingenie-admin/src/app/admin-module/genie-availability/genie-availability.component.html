@@ -1,0 +1,176 @@
+<section class="tagsWrapper">
+    <div class="row align-items-center mb-3 ">
+        <div class="col-12 col-lg-4">
+            <h1 class="tagsWrapper__heading " id="genie_availability_header">Genie availability</h1>
+        </div>
+        <div class="col-12 col-lg-8">
+            <form [formGroup]="filterForm">
+                <div class="row ">
+                    <div class="col-sm gx-2">
+                        <div class="filterSearchWrap">
+                            <label>
+                                <em class="icon-search"></em>
+                            </label>
+                            <input class="form-control" id="search_genie" type="text" placeholder="Search genie"
+                                formControlName="genieName">
+                            <a href="javascript:void(0);" class="clearSearch" id="clear_genie_btn"
+                                *ngIf="filterForm.get('genieName')?.value" (click)="cancelGenieFilter()">
+                                <em class="icon-close"></em>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-sm gx-2">
+                        <div class="filterSearchWrap">
+                            <label>
+                                <em class="icon-search"></em>
+                            </label>
+                            <input class="form-control" id="search_zipcode" type="text" placeholder="Search zipcode" mask="00000"
+                                formControlName="zipCode">
+                            <a href="javascript:void(0);" class="clearSearch" id="clear_zip_btn"
+                                *ngIf="filterForm.get('zipCode')?.value" (click)="cancelZipcodeilter()">
+                                <em class="icon-close"></em>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-sm gx-2 mb-2">
+                        <div class="datePickerBlock" id="bsDrpContainer1">
+                            <input type="text" class="form-control" #dp1="bsDatepicker" bsDatepicker readonly
+                                formControlName="date" [bsConfig]="config" [container]="'#bsDrpContainer1'" [readOnly]
+                                id="selected_date" />
+
+                        </div>
+                    </div>
+                    <div class="col-sm gx-2"><button type="button" class="button button-theme" id="download_avaiability"
+                            (click)="generateExcel()">
+                            Download
+                        </button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive mainTableWrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Genie</th>
+                    <ng-container *ngFor="let day of dayArr;let i =index">
+                        <th>
+                            <div class="day" [id]="'day_'+day.day">{{day.day}}</div>
+                            <div [id]="'date_'+i">{{day.date}}</div>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="genieAvailabilityData && genieAvailabilityData.length>0">
+                    <ng-container *ngFor="let item of genieAvailabilityData ; let i=index">
+                        <tr>
+                            <td [id]="'location_'+i">{{item.location}} </td>
+                            <td>
+                                <div class="genieDetails">
+                                    <div class="userImage">
+                                        <span>
+                                        <img [id]="'genie_img_'+i" src="{{item.genieImage ? item.genieImage : './assets/images/defaul_user.jpg'}}"
+                                            class="img-fluid genieImg" />
+                                        </span>
+                                        <label class="status mb-0">&nbsp;</label>
+                                    </div>
+                                    <div>
+                                        <p [id]="'genie_name_'+i" class="mb-1 fw-semibold">{{item.name}} </p>
+                                        <p [id]="'genie_phone_'+i">{{item.phone| mask : '(000) 000-0000'}}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <ng-container *ngFor="let availability of item.availability; let j = index;">
+                                <ng-container *ngIf="availability?.interval.length>0;else unavailableTemp ">
+                                    <td>
+                                        <div class="interval" [id]="'availability_'+i+'_'+j">
+                                            <ng-container *ngFor="let interval of availability.interval | slice:0:2;let index=index ">
+                                                <div class="interval_day" [id]="'slot_'+i+'_'+j+'_'+index">{{interval.startTime}}-{{interval.endTime}}
+                                                </div>
+                                            </ng-container>
+
+                                            <ng-container *ngIf="availability.interval.length > 2">
+                                                <div class="interval_more" (mouseover)="toggleShowMore(i, j)"
+                                                    (mouseleave)="toggleShowMore(i, j)">View
+                                                    {{availability.interval.length-2}} more</div>
+                                                <div class="dropdown-container">
+                                                    <ng-container *ngIf="showMoreIntervals[i][j]">
+                                                        <div class="dropdown-menu">
+                                                            <ng-container
+                                                                *ngFor="let interval of availability.interval | slice:2;let index=index">
+                                                                <div class="menu-item p-2" [id]="'slot_'+i+'_'+j+'_'+(index+2)">{{ interval.startTime }} - {{
+                                                                    interval.endTime }}</div>
+                                                            </ng-container>
+                                                        </div>
+                                                    </ng-container>
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </td>
+                                </ng-container>
+                                <ng-template #unavailableTemp>
+                                    <td class="unavailable"> N/A
+
+                                    </td>
+                                </ng-template>
+                            </ng-container>
+                        </tr>
+                    </ng-container>
+                </ng-container>
+            </tbody>
+            <ng-container *ngIf="genieAvailabilityData?.length == 0">
+                <tbody>
+                    <tr>
+                        <td colspan="10" class="px-0">
+                            <div class="noRecordFoundWrapper text-center">
+                                <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                                <h5 class="mb-0 mt-4">No Data Found</h5>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </ng-container>
+        </table>
+    </div>
+
+    <div class="tablePaginationBlock">
+        <div class="row justify-content-end align-items-center gutters-10">
+            <div class="col-auto d-flex align-items-center">
+                <h6 class="mb-0">Rows per page:</h6>
+                <div class="form-control-select">
+                    <select class="form-control" name="pageSize" [(ngModel)]="pagingModel.pageSize"
+                        [ngModelOptions]="{ standalone: true }" (ngModelChange)="onPagingSizeChange($event)">
+                        <option [value]="10">10</option>
+                        <option [value]="20">20</option>
+                        <option [value]="30">30</option>
+                        <option [value]="40">40</option>
+                        <option [value]="50">50</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="d-flex align-items-center">
+                    <app-total-records-display [prefix]="'genie-availability-'" [pagingModel]="pagingModel" [Type]="2"></app-total-records-display>
+
+                    <div class="ms-2">
+                        <pagination [totalItems]="totalRecords" [(ngModel)]="pagingModel.currentPage"
+                            [totalItems]="totalRecords" (pageChanged)="onPagingChange($event.page)" [maxSize]="0"
+                            [disabled]="pagingDisabled" [rotate]="true" [customPreviousTemplate]="prevPaginationTemplate"
+                            [customNextTemplate]="nextPaginationTemplate" class="paginationNextPrevButton" id="genie-availability-pagination">
+                        </pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #prevPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+        <em class="icon-arrow-angle-left"></em>
+    </ng-template>
+    <ng-template #nextPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+        <em class="icon-arrow-angle-right"></em>
+    </ng-template>
+</section>

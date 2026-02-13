@@ -1,0 +1,19 @@
+<cg-header></cg-header>
+<main class="mainWrapper">
+  <router-outlet></router-outlet>
+</main>
+<cg-footer *ngIf="!isInIframe"></cg-footer>
+
+<!-- <ng-container *ngIf="(showCart$ | async) && cartItems">
+  <cg-floating-cart
+    [title]="cartTitle"
+    [thumbnailPath]="cartImage"
+    [items]="cartItems"
+    [value]="cartValue"
+    [showViewMenu]="cartShowMenu"
+    (cartAction)="handleCartAction($event)"
+  >
+  </cg-floating-cart>
+</ng-container> -->
+
+<cg-location-date-overlay></cg-location-date-overlay>

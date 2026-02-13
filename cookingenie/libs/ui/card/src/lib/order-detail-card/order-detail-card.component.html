@@ -1,0 +1,219 @@
+<ng-container *ngIf="order">
+
+  <div *ngIf="hasDietaryRestriction" class="tw-w-full tw-bg-opacity-30 tw-bg-stone-100 tw-rounded-3xl tw-border tw-border-stone-100 tw-p-5 tw-mb-7">
+    <h4 class="tw-text-stone-900 tw-text-lg tw-font-semibold tw-mb-3">Allergies & restrictions</h4>
+    <div class="tw-flex tw-flex-wrap tw-items-start tw-gap-3">
+      <ng-container *ngFor="let dietary of order.dietaryRestrictionCollection; let i = index">
+        <div *ngIf="dietary.isSelected" [ngClass]="{'tw-basis-full tw-inline-flex': dietary.name === 'other'}">
+          <div class="tw-px-3 tw-py-1.5 tw-bg-white tw-rounded-md tw-border tw-border-stone-200 tw-text-stone-900 tw-text-xs tw-font-normal tw-leading-normal" [id]="'dietary_'+i">
+            {{dietary.name | titlecase}}
+            <ng-container *ngIf="dietary.name === 'other'">
+              : {{dietary.otherDescription}}
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="orderCart">
+    <div class="tw-flex tw-justify-between" *ngIf="order.comboItemList.length > 0 || order.itemList.length > 0 || order.mealPrepItemList.length > 0">
+      <h6 class="tw-text-lg tw-font-semibold tw-leading-snug tw-mb-1">
+        Your order
+      </h6>
+      <button type="button" class="tw-text-secondary-500 tw-font-bold tw-text-sm tw-transition-all tw-inline-flex tw-items-center tw-gap-1 hover:tw-text-primary-700"
+        (click)="downloadOrderInvoice(order.orderId)" id="downloadReceipt">
+        <i-icon name="download" height="tw-h-4" width="tw-w-4"></i-icon>
+        <span>Download Receipt</span>
+      </button>
+    </div>
+    <ng-container *ngFor="let item of order.comboItemList;let i=index">
+      <div class="orderCartCategory">
+        <div class="orderItem">
+          <div class="orderItem--dishname">
+            <h6 class="tw-text-sm tw-font-semibold tw-leading-snug tw-mb-1" [id]="'combo_name_'+i">{{ item.comboName }}</h6>
+            <ng-container *ngFor="let dish of item.collection;let j=index">
+              <p class="tw-py-1.5" [id]="'combo_'+i+'_dish_'+j">{{ dish.dishName }}</p>
+              <div *ngIf="dish.instruction" class="orderItem--instruction" [id]="'combo_'+i+'_dishInstruction_'+j">
+                <i-icon class="tw-text-secondary-900" width="tw-w-3" height="tw-h-3" name="knifeandfork">
+                </i-icon>
+                {{dish.instruction}}
+              </div>
+            </ng-container>
+          </div>
+          <div class="orderItem--portion" [id]="'combo_portion_'+i">
+            <p>{{item.portionSize}} People</p>
+          </div>
+          <div class="orderItem--price" [id]="'combo_price_'+i">
+            <p>{{item.price | currency: 'USD':'symbol':'1.2-2'}}</p>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+    <ng-container *ngFor="let item of order.itemList;let i=index">
+      <div class="orderCartCategory">
+        <h6 class="tw-text-sm tw-font-semibold tw-leading-snug tw-mb-0" [id]="'dish_category_'+i">
+          {{item.categoryName}}
+        </h6>
+        <div class="orderItem">
+          <div class="orderItem--dishname">
+            <p [id]="'dish_name_'+i">{{item.itemName}}</p>
+            <div *ngIf="item.instruction" class="orderItem--instruction" [id]="'dish_instruction_'+i">
+              <i-icon class="tw-text-secondary-900" width="tw-w-3" height="tw-h-3" name="knifeandfork">
+              </i-icon>
+              {{item.instruction}}
+            </div>
+          </div>
+          <div class="orderItem--portion" [id]="'dish_portion_'+i">
+            <p>{{item.portion}} People</p>
+          </div>
+          <div class="orderItem--price" [id]="'dish_price_'+i">
+            <p>{{item.price | currency: 'USD':'symbol':'1.2-2'}}</p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngFor="let item of order.mealPrepItemList;let i = index">
+      <div class="orderCartCategory">
+        <div class="orderItem">
+          <div class="orderItem--name">
+            <p [id]="'mealPrep_name_'+i">{{item.itemName}}</p>
+          </div>
+          <div class="orderItem--portion">
+            <p [id]="'mealPrep_portion_'+i">{{item.portionSize}} People</p>
+          </div>
+          <div class="orderItem--price">
+            <p [id]="'mealPrep_price_'+i">{{item.price | currency: 'USD':'symbol':'1.2-2'}}</p>
+          </div>
+        </div>
+        <ng-container *ngIf="item.dayCollection">
+          <ng-container *ngFor="let collection of item.dayCollection; let lastDay = last;let day=index">
+            <div class="dailyMenu" [ngClass]="{'last-day': lastDay}">
+              <div class="tw-text-sm tw-font-semibold" [id]="'mealPrep_day_'+i+'_'+day">Day {{ collection.dayId }}</div>
+              <ng-container *ngFor="let category of collection.categoryCollection;let cIndex=index">
+                <div class="tw-flex tw-items-start tw-ml-10">
+                  <strong class="tw-mr-1 tw-text-sm tw-font-semibold title" [id]="'mealPrep_category_'+i+'_'+day+'_'+cIndex">{{ category.mealPrepCategoryName }}:</strong>
+                  <div class="tw-inline-flex tw-flex-wrap tw-gap-1.5 tw-items-start">
+                    <ng-container *ngFor="let dish of category.dishes; let last= last;let index=index">
+                      <span class="tw-text-sm tw-inline" [id]="'mealPrep_day_'+i+'_'+day+'_'+cIndex+'_'+index">{{ dish.name }}<ng-container *ngIf="!last">,</ng-container><ng-container *ngIf="last">.</ng-container></span>
+                    </ng-container>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <div class="orderCartCategory" *ngIf="order.serviceStyle?.length > 0">
+      <h6 class="tw-text-sm tw-font-semibold tw-leading-snug tw-mb-0">Service Style</h6>
+      <div class="orderItem" id="serviceStyle">
+        <div class="orderItem--dishname">
+          <p id="service_style_type">{{order.serviceType}}</p>
+        </div>
+        <div class="orderItem--portion">
+          <p id="service_style_portion">{{order.servicePortion}} People</p>
+        </div>
+        <div class="orderItem--price">
+          <p id="service_style_price">{{order.serviceStylePrice | currency: 'USD':'symbol':'1.2-2'}}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="orderCartCategory" *ngIf="order.giftItemList.length > 0" id="giftCard">
+      <div class="tw-flex tw-justify-between tw-items-center tw-mb-3">
+        <h6 class="tw-text-sm tw-font-semibold tw-leading-snug tw-mb-0">Gift Card</h6>
+        <button type="button" class="tw-text-secondary-500 tw-font-bold tw-text-sm tw-transition-all tw-inline-flex tw-items-center tw-gap-1 hover:tw-text-primary-700" id="download_order_invoice"
+          (click)="downloadOrderInvoice(order.orderId)" *ngIf="order.comboItemList.length === 0 && order.itemList.length === 0 && order.mealPrepItemList.length === 0">
+          <i-icon name="download" height="tw-h-4" width="tw-w-4"></i-icon>
+          <span>Download Receipt</span>
+        </button>
+      </div>
+      <ng-container *ngFor="let gift of order.giftItemList;let i = index">
+        <div class="orderItem">
+          <div class="orderItem--name">
+            <p [id]="'giftName_'+i">{{gift.giftName}}</p>
+          </div>
+          <div class="orderItem--portion">
+            <button type="button" class="tw-text-stone-400 tw-font-semibold tw-text-xs tw-transition-all tw-inline-flex tw-items-center tw-gap-1 hover:tw-text-primary-700" [id]="'download_gift_'+i"
+              (click)="openPdfTab(gift.id)">
+              <i-icon name="download" height="tw-h-4" width="tw-w-4"></i-icon>
+              <span>Download</span>
+            </button>
+            <!-- <p>1 Gift card</p> -->
+          </div>
+          <div class="orderItem--price">
+            <p [id]="'gift_price_'+i">{{gift.price | currency: 'USD':'symbol':'1.2-2'}}</p>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="orderPriceBreakup">
+    <div class="orderPriceBreakup--item" id="itemTotal">
+      <label id="itemTotal_title">Item total</label>
+      <h6>
+        <span *ngIf="order.orderAmount" id="itemTotal_price">
+          {{order.orderAmount + order.serviceStylePrice | currency:'USD':'symbol':'1.2-2'}}
+        </span>
+      </h6>
+    </div>
+    <ng-container *ngIf="order.serviceFee!==0">
+      <div class="orderPriceBreakup--item" id="processingFee">
+        <label id="processingFee_title">Processing Fee ({{serviceFeePercent}}%)</label>
+        <h6>
+          <span id="processingFee_price">
+            {{order.serviceFee | currency:'USD':'symbol':'1.2-2'}}
+          </span>
+        </h6>
+      </div>
+    </ng-container>
+    <div class="orderPriceBreakup--item" *ngIf="order.couponDiscount>0" id="couponDiscount">
+      <label>Coupon<p><small id="couponDiscount_code">{{order.couponCode}}</small></p></label>
+      <h6 id="couponDiscount_amount">-{{order.couponDiscount| currency:'USD':'symbol':'1.2-2'}}</h6>
+    </div>
+    <div class="orderPriceBreakup--item" *ngIf="order.giftCardDiscount>0" id="giftCardDiscount">
+      <label>Gift Card<p><small id="giftCardDiscount_code">{{order.giftCode}}</small></p></label>
+      <h6 id="giftCardDiscount_amount">-{{order.giftCardDiscount| currency:'USD':'symbol':'1.2-2'}}</h6>
+    </div>
+    <div class="orderPriceBreakup--item" *ngIf="order.cgWallet>0" id="walletDiscount">
+      <label id="walletDiscount_title">My Wallet</label>
+      <h6 id="walletDiscount_price">-{{order.cgWallet| currency:'USD':'symbol':'1.2-2'}}</h6>
+    </div>
+    <div class="orderPriceBreakup--item" id="cartTotal">
+      <h6 class="!tw-font-semibold" id="cartTotal_total">Cart total</h6>
+      <h6 class="!tw-font-semibold" id="cartTotal_price">
+        {{(order.actualAmount+order.serviceFee) -(order.couponDiscount + order.giftCardDiscount + order.cgWallet)| currency:'USD':'symbol':'1.2-2' }}
+      </h6>
+    </div>
+  </div>
+
+  <div class="orderCardPayment" *ngIf="order.cardNumber !== null" id="cardPayment">
+    <div class="orderCardPayment--card">
+
+      <i-icon class="tw-mr-1" name="card-swap"></i-icon>
+      <label><span *ngIf="order.cardNumber" id="cardPayment_cardNum"> **** {{order.cardNumber}} </span></label>
+    </div>
+    <h5 id="cardPayment_amount">
+      {{(order.actualAmount+order.serviceFee) -(order.couponDiscount + order.giftCardDiscount + order.cgWallet)| currency:'USD':'symbol':'1.2-2' }}
+    </h5>
+  </div>
+
+  <ng-container *ngIf="order.serviceFee!==0">
+  <div class="tw-font-bold tw-text-sm">*Note: Processing fees are non-refundable</div>
+  </ng-container>
+
+  <div class="tw-pt-4" *ngIf="(order.itemList?.length > 0 || order.comboItemList?.length > 0 || order.mealPrepItemList?.length > 0) && order.tipForGenie" id="tip">
+    <p class="tw-text-stone-500 tw-text-sm tw-leading-relaxed">
+      As a gesture of gratitude, a
+      <span class="tw-text-secondary-900 tw-font-semibold" id="tip_price">
+        {{order.tipForGenie?.price | currency}} ({{order.tipForGenie?.percentage || 0}}%) tip
+      </span>
+      will be automatically charged to your card after 24 hours. If you'd like to make any changes or cancel the tip, you
+      have a 24-hour window to do so. {{order.chefName}} appreciate your support!
+    </p>
+  </div>
+</ng-container>

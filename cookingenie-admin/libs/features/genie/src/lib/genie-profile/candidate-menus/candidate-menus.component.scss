@@ -1,0 +1,103 @@
+@import './base';
+
+.cadidateMenusWrapper {
+  & > h2 {
+    font-size: 22px;
+    font-weight: 500;
+    font-family: $fontSpaceGrotesk;
+    @include margin-bottom(20);
+  }
+
+  &__ {
+    &card {
+      @include pos(r, null);
+      @include radius(8px);
+      min-height: 100%;
+      border: 1px solid $theme-platinum;
+
+      .table {
+        thead {
+          tr {
+            th {
+              vertical-align: top;
+              font-weight: 600;
+              &:first-child {
+                @include radius(10px 0 0 0);
+              }
+
+              &:last-child {
+                @include radius(0 10px 0 0);
+              }
+            }
+          }
+        }
+
+        tbody {
+          tr {
+            &:last-child {
+              border-bottom: none;
+            }
+          }
+        }
+
+        td {
+          border-bottom-color: $theme-tint-grey;
+
+          p {
+            &.small {
+              font-size: 90%;
+            }
+          }
+
+          .dishImageBlock {
+            @include square(50px);
+            @include radius(8px);
+            overflow: hidden;
+
+            & > img {
+              @include square(100%);
+              object-fit: cover;
+            }
+          }
+
+          .tags {
+            @include display-flex;
+            @include align-items(center);
+            @include flex-wrap(wrap);
+            gap: 7px;
+            min-width: 130px;
+
+            & > span {
+              width: 24px;
+            }
+          }
+
+          .actionDropdown {
+            margin-top: -10px;
+          }
+
+          ._portion {
+            border: 1px solid $base-orange;
+            color: $base-orange;
+            display: inline-block;
+            line-height: 1;
+            font-weight: 500;
+            @include margin(0 5 5 0);
+            @include padding(2 5);
+            @include radius(5px);
+          }
+
+          ._editIcon {
+            display: inline-block;
+            font-size: 17px;
+            @include padding(5);
+
+            &:hover {
+              color: $base-orange;
+            }
+          }
+        }
+      }
+    }
+  }
+}

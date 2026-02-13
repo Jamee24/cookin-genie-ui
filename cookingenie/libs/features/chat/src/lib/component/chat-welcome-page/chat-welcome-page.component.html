@@ -1,0 +1,33 @@
+<div class="tw-flex tw-justify-center tw-items-center tw-h-[88vh]">
+  <div class="tw-text-center">
+    <div class="tw-mb-2 tw-mt-3.5 tw-mx-auto tw-w-[170px] tw-h-[170px] max-md:tw-h-[125px] max-md:tw-w-[125px] tw-bg-white tw-shadow-xl tw-rounded-full tw-relative tw-flex tw-items-center tw-justify-center">
+      <span class="tw-w-[160px] tw-h-[160px] max-md:tw-h-[115px] max-md:tw-w-[115px] tw-rounded-full tw-overflow-hidden tw-block tw-relative tw-z-10">
+        <img alt="user_cookingenie" class="tw-h-full tw-w-full tw-object-cover" [src]="userImage">
+      </span>
+    </div>
+    <div class="tw-mt-5">
+      <h5 class="tw-text-2xl tw-leading-8 tw-mb-1 max-md:tw-text-base tw-font-semibold">Welcome! <span class="tw-text-orange-600">{{userData?.customerName | titlecase}}</span></h5>
+      <p class="tw-text-xs tw-tracking-wide tw-leading-loose tw-font-normal tw-text-slate-400">Connect with genies when you start an order with them!</p>
+    </div>
+    <div class="tw-flex max-md:tw-block tw-py-4 tw-justify-center">
+      <div class="tw-mb-2">
+        <i-icon name="hand-wave" class="tw-h-8 tw-w-8"></i-icon>
+        <p class="tw-text-sm">Say Hi to<br />your Genie</p>
+      </div>
+      <div class="tw-block max-md:tw-hidden tw-mb-2 -tw-mx-6">
+        <i-icon name="curve-top" width="tw-w-[60px]" height="tw-h-2.5"></i-icon>
+      </div>
+      <div class="tw-mb-2">
+        <i-icon name="conversation" class="tw-h-8 tw-w-8"></i-icon>
+        <p class="tw-text-sm">Start a<br />conversation</p>
+      </div>
+      <div class="tw-block max-md:tw-hidden tw-mb-2 tw-mt-1.5  -tw-mx-6">
+        <i-icon name="curve-bottom" width="tw-w-[60px]" height="tw-h-2.5"></i-icon>
+      </div>
+      <div class="tw-mb-2">
+        <i-icon name="talk" class="tw-h-8 tw-w-8"></i-icon>
+        <p class="tw-text-sm">Talk about<br />your orders</p>
+      </div>
+    </div>
+  </div>
+</div>

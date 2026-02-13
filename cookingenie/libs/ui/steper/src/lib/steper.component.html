@@ -1,0 +1,62 @@
+<ng-container>
+  <ng-container *ngIf="useCustomStepper; else stepperDefault">
+    <ng-content></ng-content>
+  </ng-container>
+
+  <section class="tw-container tw-py-[clamp(3rem,6vw,2rem)]">
+    <div class="tw-mb-4 tw-flex tw-gap-3 tw-justify-between tw-items-center">
+
+      <h1 class="tw-text-gray-900 tw-text-3xl 2xl:tw-text-4xl tw-font-semibold tw-font-sans tw-leading-10 tw-mb-2 max-md:tw-text-xl" id="checkout-title">{{
+        activeStepInfo.title }}</h1>
+
+        <p class="tw-text-sm 2xl:tw-text-base font-semibold leading-6 tw-mb-2">{{ activeStepInfo.step }}</p>
+    </div>
+
+    <div class="tw-flex tw-gap-6  max-lg:tw-block tw-mb-0">
+      <div class="content tw-basis-3/4 max-lg:tw-mb-5" [class.disabled]="disabled">
+        <div class="tw-flex tw-flex-col ng-tns-c3919777784-5 ng-star-inserted">
+          <ng-template cookingenieSteper></ng-template>
+        </div>
+      </div>
+
+      <ng-container>
+        <ng-content select="[summary]"></ng-content>
+      </ng-container>
+    </div>
+
+    <div class="tw-sticky tw-bottom-0 tw-py-8 tw-bg-white">
+      <div class="tw-w-full tw-bg-slate-200">
+        <div class="tw-border-[3px] tw-border-slate-900"
+          [ngClass]="{'tw-w-[33.33%]':activeStepInfo.id===1,'tw-w-[66.66%]':activeStepInfo.id===2,'tw-w-[100%]':activeStepInfo.id===3}">
+        </div>
+      </div>
+
+      <div class="tw-w-full !tw-flex tw-justify-between tw-mt-7">
+        <ng-container *ngIf="!disabled">
+          <button type="button" (click)="onPrev()" cgButton="secondary"
+            class="tw-w-48 !tw-text-sm !tw-font-normal" id="checkout-back-btn">
+            {{prevActionBtnLabel}}
+          </button>
+          <button *ngIf="!isLastStep" (click)="onNext()"
+            type="submit" cgButton="primary" class="tw-w-48 !tw-text-sm !tw-font-normal"
+            [disabled]="disabledButton" id="checkout-next-btn">
+            <div class="tw-text-white tw-text-sm tw-font-semibold tw-leading-normal">{{nextActionBtnLabel}}</div>
+          </button>
+          <button *ngIf="isLastStep" (click)="finishWizard()" id="checkout-finish-btn"
+            type="submit" cgButton="primary" class="tw-w-48 !tw-text-sm !tw-font-normal" [disabled]="disableBookChefButton">
+            <div class="tw-text-white tw-text-sm tw-font-semibold tw-leading-normal" >{{finishActionBtnLabel}}</div>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<ng-template #stepperDefault>
+  <div class="stepper" id="check-stepper-counter" [class]="stepperClass">
+    <div class="step" *ngFor="let step of steps" [class.active]="step.id === activeStep"
+      [class.clickable]="step.id < activeStep" (click)="handleStepperClick(step)">
+      <span>{{ step.id }}</span>. <span>{{ step.title }}</span>
+    </div>
+  </div>
+</ng-template>

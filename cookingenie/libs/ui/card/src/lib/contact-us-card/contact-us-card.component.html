@@ -1,0 +1,8 @@
+<div class="tw-flex tw-flex-col tw-items-center tw-max-w-[355px] tw-min-h-full tw-relative tw-bg-white tw-rounded-2xl tw-border tw-border-stone-200 tw-text-center tw-py-9 tw-px-5">
+  <div class="tw-w-[190px] tw-h-[150px] tw-mx-auto tw-flex tw-items-center tw-justify-center tw-mb-2" *ngIf="image">
+    <img [src]="image" alt="{{title}}" class="tw-max-w-full tw-h-auto tw-block mx-auto">
+  </div>
+  <h3 class="tw-mb-1 tw-text-2xl !tw-leading-normal tw-font-semibold tw-text-gray-900 tw-dark:text-whitetw-mt-5">{{title}}</h3>
+  <p class="tw-text-base tw-text-gray-500 tw-dark:text-gray-400 tw-w-80 tw-text-center" [innerHTML]="description"></p>
+  <h6 class=" tw-w-80 tw-text-center tw-text-base tw-mt-2  tw-font-semibold" [innerHTML]="value"></h6>
+</div>

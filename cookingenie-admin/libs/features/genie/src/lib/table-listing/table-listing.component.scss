@@ -1,0 +1,104 @@
+@import './base';
+
+.genieTableWrap {
+  thead {
+    tr {
+      th {
+        vertical-align: middle;
+        font-weight: 600;
+        line-height: 1.2;
+
+        &:first-child {
+          @include radius(10px 0 0 0);
+        }
+
+        &:last-child {
+          @include radius(0 10px 0 0);
+        }
+      }
+    }
+  }
+
+  tbody {
+    & > tr {
+      &:hover {
+        & > td {
+          background-color: $theme-tint-grey;
+          cursor: pointer;
+        }
+      }
+
+      & > td {
+        @include media('<=1599px') {
+          font-size: 12px;
+        }
+
+        .cursorNotAllowed {
+          cursor: not-allowed;
+        }
+
+        ._agreementFlag {
+          font-size: 12px;
+        }
+
+        @include media('>1600px') {
+          font-size: 14px;
+        }
+
+        .userInfo {
+          &.noImage {
+            @include grid-template-columns(1fr);
+          }
+
+          .userInfoContent {
+            h6 {
+              @include media('<=1599px') {
+                font-size: 13px;
+              }
+            }
+          }
+        }
+
+        .text-underline {
+          text-decoration: underline;
+        }
+
+        ._interviewLink {
+          & > span {
+            max-width: 200px;
+          }
+        }
+
+        .statusColor {
+          &-success {
+            color: $theme-success-light;
+          }
+
+          &-danger {
+            color: $status-fail;
+          }
+
+          &-active {
+            color: $status-active;
+          }
+
+          &-pending {
+            color: $status-pending;
+          }
+
+          &-process {
+            color: $status-inprocess;
+          }
+
+          &-evaluated {
+            color: $status-evaluation;
+          }
+        }
+
+        .actionBlock {
+          margin-top: -10px;
+        }
+      }
+    }
+  }
+}

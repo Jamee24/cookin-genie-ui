@@ -1,0 +1,38 @@
+<ng-container
+  *ngIf="
+    (dishes | filterListing : searchTerm : keyToFilter).length > 0;
+    else noData
+  "
+>
+  <ng-container
+    *ngFor="
+      let dish of dishes | filterListing : searchTerm : keyToFilter;
+      let i = index;
+      let last = last
+    "
+  >
+    <div
+      class="d-flex align-items-start mealPrepDishItem"
+      [ngClass]="{ 'mb-3': !last }"
+    >
+      <label class="ch-checkbox ch-checkbox-bordered">
+        <input
+          type="checkbox"
+          [(ngModel)]="dish.isSelected"
+          [disabled]="disableCheckBoxes"
+          [ngModelOptions]="{ standalone: true }"
+          (change)="onSelectDish(dish)"
+          [id]="'dish'+index+'-'+i"
+        />
+        <span>&nbsp;</span>
+      </label>
+      <div class="_content">
+        <h5>{{ dish.name }}</h5>
+        <p class="textEllipsis">{{ dish.description }}</p>
+      </div>
+    </div>
+  </ng-container>
+</ng-container>
+<ng-template #noData>
+  <div class="mt-2">No dishes found</div>
+</ng-template>

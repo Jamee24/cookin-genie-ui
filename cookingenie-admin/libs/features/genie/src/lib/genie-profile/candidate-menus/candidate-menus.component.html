@@ -1,0 +1,297 @@
+<section class="cadidateMenusWrapper">
+  <div class="row gutters-5 align-items-center mb-3">
+    <div class="col">
+      <h2 class="mb-0 cardHeading">Menu</h2>
+    </div>
+    <div class="col-auto">
+      <a
+        href="javascript:void(0);"
+        class="fontsize-20 _linkHover p-1"
+        id="edit_dish"
+        (click)="openDishViewModal(null)"
+        ><em class="icon-edit-square"></em
+      ></a>
+    </div>
+  </div>
+
+  <div class="cadidateMenusWrapper__card">
+    <div class="mainTableWrapper" *ngIf="!noDataFound">
+      <div class="table-responsive">
+        <table class="table mb-0" aria-describedby="Genies Listing">
+          <thead>
+            <tr>
+              <th scope="col" class="w50">Image</th>
+              <th scope="col" class="">Dish name</th>
+              <th scope="col" class="">Description</th>
+              <th scope="col" class="">Ingredient</th>
+              <th scope="col" class="minW100">Cost per Portion</th>
+              <th scope="col" class="minW110">Portion Availability</th>
+              <th scope="col" class="">Preparation Time</th>
+              <th scope="col" class="">Menu type</th>
+              <th scope="col" class="w50">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container
+              *ngFor="let item of menusCollection?.collection; let i = index"
+            >
+              <tr>
+                <td>
+                  <div class="dishImageBlock">
+                    <img
+                      class="img-fluid"
+                      [src]="
+                        item?.filePath
+                          ? item?.filePath
+                          : './assets/default/dish_default.png'
+                      "
+                      [alt]="item.name"
+                    />
+                  </div>
+                </td>
+                <td>
+                  <h6 class="mb-2">{{ item.name }}</h6>
+                  <p class="small fw500 mb-2">
+                    {{ item.cuisine | titlecase }}
+                    <span class="color-orange"
+                      >| {{ item.categoryName | titlecase }}</span
+                    >
+                  </p>
+                  <div class="tags">
+                    <ng-container *ngFor="let tag of item.itemTag">
+                      <span tooltip="{{ tag.tagName }}">
+                        <img [src]="tag.filePath" alt="" class="img-fluid" />
+                      </span>
+                    </ng-container>
+                  </div>
+                </td>
+                <td>
+                  <ng-container
+                    *ngIf="item.description != null; else nullDescription"
+                  >
+                    <p class="mb-2 color-grey" [title]="item.description">
+                      {{ item.description | slice : 0 : 50
+                      }}<ng-container *ngIf="item?.description?.length > 50"
+                        >...</ng-container
+                      >
+                      <a
+                        href="javascript:void(0);"
+                        class="color-orange fw500 d-inline-block"
+                        *ngIf="item?.description?.length > 50"
+                        [popover]="item?.description"
+                        triggers="focus"
+                      >
+                        View More</a
+                      >
+                    </p>
+                  </ng-container>
+                  <ng-template #nullDescription>
+                    <span> - </span>
+                  </ng-template>
+                </td>
+                <td>
+                  <ng-container
+                    *ngIf="
+                      item.ingredients && isJson(item?.ingredients);
+                      else elseIngredientsTemp
+                    "
+                  >
+                    <div class="ingredientsChips">
+                      <ng-container
+                        *ngFor="
+                          let ing of parseIngredients(item?.ingredients)
+                            | slice : 0 : 2
+                        "
+                      >
+                        <label>{{ ing }}</label>
+                      </ng-container>
+                      <ng-container
+                        *ngIf="parseIngredients(item?.ingredients)?.length > 2"
+                      >
+                        <label
+                          class="cursorPointer"
+                          [popover]="ingredientsPopoverTemplate"
+                          triggers="mouseenter:mouseleave"
+                          placement="left top"
+                          >+{{
+                            parseIngredients(item.ingredients).length - 2
+                          }}</label
+                        >
+                      </ng-container>
+                    </div>
+                  </ng-container>
+                  <ng-template #elseIngredientsTemp>
+                    <p>N/A</p>
+                  </ng-template>
+                  <ng-template #ingredientsPopoverTemplate>
+                    <div class="ingredientsChips">
+                      <ng-container
+                        *ngFor="
+                          let ing of parseIngredients(item?.ingredients)
+                            | slice : 2
+                        "
+                      >
+                        <label>{{ ing }}</label>
+                      </ng-container>
+                    </div>
+                  </ng-template>
+                </td>
+                <td>
+                  <span class="text-nowrap">{{ item.price | currency }}</span>
+                </td>
+                <td>
+                  <ng-container *ngIf="item?.portionPriceList">
+                    <span
+                      class="_portion"
+                      *ngFor="
+                        let p of item?.portionPriceList | slice : 0 : 2;
+                        let last = last
+                      "
+                      >{{ p.portion }}
+                    </span>
+                    <span
+                      class="_portion cursorPointer"
+                      *ngIf="item?.portionPriceList.length > 2"
+                      [popover]="popPortionTemplate"
+                      triggers="mouseenter:mouseleave"
+                      >+{{ item?.portionPriceList.length - 2 }}</span
+                    >
+                    <ng-template #popPortionTemplate>
+                      <ng-container
+                        *ngFor="
+                          let p of item?.portionPriceList | slice : 2;
+                          let last = last
+                        "
+                      >
+                        <span class="fw600 fontsize-14"
+                          >{{ p.portion
+                          }}<ng-container *ngIf="!last">, </ng-container></span
+                        >
+                      </ng-container>
+                    </ng-template>
+                  </ng-container>
+                  <ng-container *ngIf="!item?.portionPriceList"
+                    >N/A</ng-container
+                  >
+                </td>
+                <td>{{ item.prepTime ? item.prepTime + ' Min' : 'N/A' }}</td>
+                <td>
+                  <span *ngIf="item.isAlaCart" class="d-block text-nowrap"
+                    >A La carte only</span
+                  >
+                  <span *ngIf="item.isCombo" class="d-block text-nowrap"
+                    >Chef's special</span
+                  >
+                </td>
+                <td>
+                  <div class="text-center">
+                    <a
+                      href="javascript:void(0);"
+                      class="_editIcon"
+                      (click)="openDishViewModal(item.id)"
+                    >
+                      <em class="icon-edit-square"></em>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="menusCollection?.collection?.length == 0">
+              <tr>
+                <td class="p-0" colspan="9">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img
+                      src="./assets/images/no-data-found.png"
+                      alt=""
+                      class="img-fluid mx-auto max220"
+                    />
+                    <h5 class="mb-0 mt-4">No Menu Items Found!</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablePaginationBlock">
+        <div class="row justify-content-end align-items-center gutters-10">
+          <div class="col-auto d-flex align-items-center">
+            <h6 class="mb-0">Rows per page:</h6>
+            <div class="form-control-select">
+              <select
+                class="form-control"
+                name="pageSize"
+                [(ngModel)]="pagingModel.pageSize"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onChangePageSize($event)"
+              >
+                <option [value]="10">10</option>
+                <option [value]="20">20</option>
+                <option [value]="30">30</option>
+                <option [value]="40">40</option>
+                <option [value]="50">50</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-auto">
+            <div class="d-flex align-items-center">
+              <app-total-records-display
+                [pagingModel]="pagingModel"
+                [Type]="2"
+              ></app-total-records-display>
+
+              <div class="ms-3">
+                <pagination
+                  [totalItems]="menusCollection?.totalRecords"
+                  [(ngModel)]="pagingModel.currentPage"
+                  (pageChanged)="loadPage($event.page)"
+                  [customPreviousTemplate]="prevPaginationTemplate" 
+                  [customNextTemplate]="nextPaginationTemplate"
+                  [disabled]="pagingDisabled"
+                  [maxSize]="0"
+                  [rotate]="true"
+                  class="paginationNextPrevButton"
+                >
+                </pagination>
+                <ng-template #prevPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                  <em class="icon-arrow-angle-left"></em>
+                </ng-template>
+                <ng-template #nextPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                  <em class="icon-arrow-angle-right"></em>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="noDataFound">
+      <div class="text-center py-5 my-3">
+        <img
+          src="./assets/images/illustrations/healthy-eating.png"
+          alt="food"
+          class="mx-auto mb-3"
+        />
+        <h6 class="p-0 fontsize-16">No dish is added</h6>
+      </div>
+    </ng-container>
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasGenieMenuModalVisible"
+  [ngClass]="{ open: hasGenieMenuModalVisible }"
+  [@slideInOut]
+>
+  <div class="asideLayoutWrap p-0">
+    <app-genie-dish
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [genieId]="genieId"
+      [menuId]="menuModelId"
+      [HasViewOnlyMode]="dishModalViewOnlyMode"
+    ></app-genie-dish>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

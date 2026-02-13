@@ -1,0 +1,67 @@
+<!-- <div class="chat_count" dropdown (onShown)="handlerOnChatVisible('shown')" >
+  <a href="javascript:void(0);" dropdownToggle>
+    <span class="position-relative d-block">
+      <img src="./assets/images/icons/chat.svg" alt="email_cookingenie" width="30px">
+      <span class="position-absolute top-0 start-100 badge_count border border-light rounded-circle" *ngIf="totalunreadchatcount > 0">{{totalunreadchatcount}}</span>
+    </span>
+  </a>
+  <div *dropdownMenu class="dropdown-menu dropdown-menu-right chatcountwrap">
+    <h5 class="mb-3 fw600 px-3">Chats</h5>
+    <div class="chatNotificationBlock">
+      <ng-container *ngIf="!hasDataLoading">
+        <ng-container *ngIf="chatList.length > 0">
+          <div class="listItem" *ngFor="let item of chatList" (click)="openChat(item)">
+            <div class="itemImageBlock">
+              <span class="imageBlock">
+                <img [src]="item?.imagePath ? item?.imagePath : './assets/images/default/user.jpg'" [alt]="item.name" class="img-fluid">
+              </span>
+              <span class="status" containerClass="fontsize-11">&nbsp;</span>
+            </div>
+            <div class="itemContent text-truncate">
+              <h6 class="mb-0 fw600">{{item.userName}} <span class="rating ms-1" *ngIf="item.rating"> <em class="icon-star"></em>
+                  {{item.rating}}</span>
+              </h6>
+              <ng-container *ngIf="item?.recentMessage">
+                <p class="mb-0 text-truncate">{{item.recentMessage.body ==='' ? 'Sent a file' : item.recentMessage.body}}</p>
+              </ng-container>
+              <ng-container *ngIf="!item?.recentMessage">
+                <p class="mb-0 text-truncate" *ngIf="item?.orderStatusId === OrderStatusTypeIds?.upcoming">{{'Say Hi 👋 to ' + item.userName}}</p>
+                    <p class="mb-0 text-truncate" *ngIf="item?.orderStatusId === OrderStatusTypeIds?.completed">Order completed. View past messages. You are unable to send or receive new messages.</p>
+                    <p class="mb-0 text-truncate" *ngIf="item?.orderStatusId === OrderStatusTypeIds?.cancelled">Order cancelled. You are unable to send or receive new messages</p>
+              </ng-container>
+            </div>
+            <div class="itemStatus text-end">
+              <label class="fw400 mb-0 timedur">{{item.orderByDate}}</label>
+              <span class="count" *ngIf="item.totalUnreadChats > 0">{{item.totalUnreadChats}}</span>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container>
+          <div class="noRecordFoundWrapper text-center mb-3">
+            <img src="./assets/images/illustrations/no-data-found.png" alt="no-data-found_cookingenie" class="img-fluid mx-auto max160">
+            <h5 class="mb-0 mt-4">No recent Chats found!</h5>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="hasDataLoading">
+        <ng-container *ngFor="let item of [].constructor(3)">
+          <div class="px-2 mb-1">
+            <div class="row align-items-center gutters-5">
+              <div class="col-auto">
+                <app-skeleton-loader [radius]="'50%'" [height]="'45px'" [width]="'45px'"></app-skeleton-loader>
+              </div>
+              <div class="col">
+                <app-skeleton-loader></app-skeleton-loader>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+    <div class="viewall text-center pt-2">
+      <a href="javascript:void(0)" class="fw500" (click)="gotoChats();">View all chats</a>
+    </div>
+  </div>
+</div>
+
+ -->

@@ -1,0 +1,77 @@
+// THEME AND COLOR
+$black: #000000 !default;
+$white: #ffffff !default;
+$base-grey-dark: #777777 !default;
+$theme: #444f34 !default;
+$theme-grey: #cecece !default;
+$theme-gray: #999999 !default;
+$theme-grey2: #dadcd7 !default;
+$theme-dark-grey: #404040 !default;
+$theme-light-grey: #f0f0f0 !default;
+$theme-light-grey2: #fcfcfc !default;
+$theme-success: #20933a !default;
+$theme-success-alt: #468504 !default;
+$theme-success-light: #6dd400 !default;
+$theme-primary: #157bf4 !default;
+$theme-danger: #ff0033 !default;
+$theme-warning: #f7b500 !default;
+$theme-shadow-blue: #6c8aab !default;
+
+$base-green: #10a37f !default;
+$base-green-medium: #adb2a6 !default;
+$base-green-medium2: #adadad !default;
+$base-green-light: #f3f4f2 !default;
+$base-orange: #ab4d21 !default;
+$base-orange-light: #ece7e2 !default;
+$base-umber: #480500 !default;
+$base-umber-light: #fffcfb !default;
+$base-tan: #ece7e2 !default;
+$base-blue-light: #4b6584 !default;
+$base-danger: #fc5c65 !default;
+$base-danger-light: #fa6400 !default;
+$base-grey: #dbdbdb !default;
+
+$status-active: #4786ff !default;
+$status-evaluation: #f7b500 !default;
+$status-pending: #efcc4f !default;
+$status-inprocess: #687f99 !default;
+$status-fail: #de6e6e !default;
+$status-success: #9fd281 !default;
+
+// COLOR TINTS
+$theme-tint-grey: #f6f6f6 !default;
+$theme-tint-green: #f7fbef !default;
+$theme-tint-fawn: #fcf7f3 !default;
+$theme-tint-space-blue: #f0f2f5 !default;
+$theme-tint-sky-blue: #eefbff !default;
+$theme-tint-purple: #f4f0f7 !default;
+$theme-platinum: #e8e8e8 !default;
+
+// PATH & FONT NAME
+$font: 'Poppins' !default;
+$font-alternative: 'Butler' !default;
+$fontSpaceGrotesk: 'Space Grotesk' !default;
+$font-awesome: 'Font Awesome 5 Free' !default;
+$imgpath: '~src/assets/images/' !default;
+$font-path: '~assets/fonts' !default;
+$icon-font-path: '~assets/fonts/icons' !default;
+$url: $imgpath !default;
+$urlPath: '~apps/cookingenie-admin/src/assets/images/' !default;
+
+// FONTS and TEXT STYLE
+$fontnormal: 14px !default;
+$fontsmall: 12px !default;
+$lineheight: 1.5 !default;
+
+// Display
+$in: inline !default;
+$ib: inline-block !default;
+$b: block !default;
+$t: table !default;
+$cell: table-cell !default;
+$n: none !default;
+
+// Margin
+$a: auto !default;
+$auto: auto auto !default;
+$za: 0 auto !default;

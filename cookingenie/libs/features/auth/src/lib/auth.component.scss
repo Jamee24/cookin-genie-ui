@@ -1,0 +1,6 @@
+.authWrapper {
+  @apply tw-py-[clamp(1.75rem,15vh,7rem)] tw-px-4 tw-relative tw-flex tw-justify-center;
+  .authInner {
+    @apply tw-max-w-[480px] tw-w-full;
+  }
+}

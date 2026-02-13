@@ -1,0 +1,261 @@
+<section class="gProfileMenuWrapper" *ngIf="layoutType == 1">
+  <div class="row mb-4 gutters-10">
+    <div class="col-12 col-md-5 col-lg-4"></div>
+    <div class="col-12 col-md-7 col-lg-8" *ngIf="manageGenieTabId != 3">
+      <div class="row justify-content-end gutters-10">
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-orange button-sm"
+            (click)="openAddGenieBankDetail()"
+            id="add_new_btn"
+          >
+            <em class="icon-plus-rounded me-2 p-t2 fontSize15"></em> Add New
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="geniePayoutList.length > 0">
+    <div class="row">
+      <div
+        class="col-12 col-md-6 col-xl-4 py-3"
+        *ngFor="let item of geniePayoutList;let i=index"
+      >
+        <div *ngIf="item.payoutType == 'ach'">
+          <div class="cardBlk">
+            <img
+              src="./assets/images/icons/bank.png"
+              alt="bank"
+              class="_cardImg"
+              id="bankImg_{{i}}"
+            />
+            <div class="_content">
+              <div class="text-start">
+                <h5 class="mb-1" id="bankName_{{i}}">{{ item.bankName }}</h5>
+                <p id="accNum_{{i}}">•••• •••• •••• {{ item.last4Digit }}</p>
+              </div>
+              <label class="ch-switch mb-0" *ngIf="manageGenieTabId != 3">
+                <input
+                  type="checkbox"
+                  name="primary"
+                  [checked]="item.isDefault"
+                  (click)="setPrimary(item.payoutAccountId, $event)"
+                  [disabled]="item.isDefault || makesetprimaryDisable"
+                  id="bank_primary_{{i}}"
+                />
+                <span>&nbsp;</span>
+              </label>
+              <a
+                href="javascript:void(0);"
+                (click)="deletePayoutMethod(item.payoutAccountId)"
+                class="_deleteBtn ms-3"
+                *ngIf="manageGenieTabId != 3"
+                id="bank_del_{{i}}"
+              >
+                <ng-container *ngIf="!item.isDefault">
+                  <em class="icon-trash-o p-t2"></em>
+                </ng-container>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="item.payoutType == 'venmo'">
+          <div class="cardBlk">
+            <img
+              src="./assets/images/icons/venmo.png"
+              alt="venmo"
+              class="_cardImg"
+              id="venmoImg_{{i}}"
+            />
+            <div class="_content">
+              <div class="text-start">
+                <h5 class="mb-1" id="venmoPhone_{{i}}">
+                  {{ item?.phone | mask : '(000) 000-0000' }}
+                </h5>
+              </div>
+              <label class="ch-switch mb-0" *ngIf="manageGenieTabId != 3">
+                <input
+                  type="checkbox"
+                  name="primary"
+                  [checked]="item.isDefault"
+                  (click)="setPrimary(item.payoutAccountId, $event)"
+                  [disabled]="item.isDefault || makesetprimaryDisable"
+                  id="venmo_primary_{{i}}"
+                />
+                <span>&nbsp;</span>
+              </label>
+              <a
+                href="javascript:void(0);"
+                (click)="deletePayoutMethod(item.payoutAccountId)"
+                class="_deleteBtn ms-3"
+                *ngIf="manageGenieTabId != 3"
+                id="venmo_del_{{i}}"
+              >
+                <ng-container *ngIf="!item.isDefault">
+                  <em class="icon-trash-o p-t2"></em>
+                </ng-container>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="item.payoutType == 'paypal'">
+          <div class="cardBlk">
+            <img
+              src="./assets/images/icons/paypal.png"
+              alt="paypal"
+              class="_cardImg"
+              id="paypalImg_{{i}}"
+            />
+            <div class="_content">
+              <div class="text-start">
+                <h5 class="mb-1" id="paypalEmail_{{i}}">{{ item?.email }}</h5>
+              </div>
+              <label class="ch-switch mb-0" *ngIf="manageGenieTabId != 3">
+                <!--[disabled]="onlyPaymentMethod"-->
+                <!--onlyPaymentMethod ||-->
+                <input
+                  type="checkbox"
+                  name="primary"
+                  [checked]="item.isDefault"
+                  (click)="setPrimary(item.payoutAccountId, $event)"
+                  [disabled]="item.isDefault || makesetprimaryDisable"
+                  id="paypal_primary_{{i}}"
+                />
+                <span>&nbsp;</span>
+              </label>
+              <a
+                href="javascript:void(0);"
+                (click)="deletePayoutMethod(item.payoutAccountId)"
+                class="_deleteBtn ms-3"
+                *ngIf="manageGenieTabId != 3"
+                id="paypal_del_{{i}}"
+              >
+                <ng-container *ngIf="!item.isDefault">
+                  <em class="icon-trash-o p-t2"></em>
+                </ng-container>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="geniePayoutList.length == 0">
+    <div class="noRecordFoundWrapper text-center">
+      <img
+        src="./assets/images/no-data-found.png"
+        alt=""
+        class="img-fluid mx-auto max220"
+      />
+      <h5 class="mb-0 mt-4">No Payout Method Found!</h5>
+    </div>
+  </ng-container>
+</section>
+
+<section class="geniePayment" *ngIf="layoutType == 2">
+  <div class="row gutters-5 mb-3">
+    <div class="col">
+      <h2 class="mb-0 geniePayment__title">Payment</h2>
+    </div>
+    <div class="col-auto">
+      <a
+        href="javascript:void(0);"
+        class="_add p-1 fontsize-18 _linkHover"
+        (click)="openAddGenieBankDetail()"
+        id="edit_btn"
+      >
+        <em class="icon-edit-square"></em>
+      </a>
+    </div>
+  </div>
+  <div class="geniePayment__card">
+    <div class="row" *ngIf="geniePayoutList.length > 0">
+      <ng-container *ngFor="let item of geniePayoutList;let i=index">
+        <div class="col-12 col-xl-6" *ngIf="item.payoutType == 'ach'">
+          <label class="my-1 ccBlock">
+            <input
+              type="radio"
+              name="payment"
+              [checked]="item.isDefault"
+              (click)="setPrimary(item.payoutAccountId, $event)"
+              [disabled]="item.isDefault"
+              id="bankPrimary_{{i}}"
+            />
+            <span>
+              <img src="./assets/images/icons/building-office.svg" alt="" />
+              <h6 class="mb-0 fontsize-13" id="bankName_{{i}}">{{ item.bankName }}</h6>
+              <p class="mb-0 fontsize-12 fw500" id="accountNum_{{i}}">
+                **** **** **** {{ item.last4Digit }}
+              </p>
+            </span>
+          </label>
+        </div>
+        <div class="col-12 col-xl-6" *ngIf="item.payoutType == 'venmo'">
+          <label class="my-1 ccBlock">
+            <input
+              type="radio"
+              name="payment"
+              [checked]="item.isDefault"
+              (click)="setPrimary(item.payoutAccountId, $event)"
+              [disabled]="item.isDefault"
+              id="venmo_primary_{{i}}"
+            />
+            <span>
+              <img src="./assets/images/icons/building-office.svg" alt="" />
+              <h6 class="mb-0 fontsize-13" id="venmo_phoneNum_{{i}}">
+                {{ item?.phone | mask : '(000) 000-0000' }}
+              </h6>
+              <!-- <p class="mb-0 fontsize-12 fw500">**** **** **** 456</p> -->
+            </span>
+          </label>
+        </div>
+        <div class="col-12 col-xl-6" *ngIf="item.payoutType == 'paypal'">
+          <label class="my-1 ccBlock">
+            <input
+              type="radio"
+              name="payment"
+              [disabled]="onlyPaymentMethod"
+              [checked]="item.isDefault"
+              (click)="setPrimary(item.payoutAccountId, $event)"
+              [disabled]="item.isDefault"
+              id="paypal_primary_{{item.payoutAccountId}}"
+            />
+            <span>
+              <img src="./assets/images/icons/building-office.svg" alt="" />
+              <h6 class="mb-0 fontsize-13" id="paypal_email_{{i}}">{{ item?.email }}</h6>
+              <!-- <p class="mb-0 fontsize-12 fw500">**** **** **** 456</p> -->
+            </span>
+          </label>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="row" *ngIf="geniePayoutList.length == 0">
+      <div class="col-12 text-center">
+        <img
+          src="./assets/images/illustrations/pay.png"
+          alt="pay"
+          class="mx-auto mb-3"
+        />
+        <h6 class="p-0 fontsize-16">No payment is added</h6>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasGenieBankModalVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasGenieBankModalVisible }"
+>
+  <div class="asideLayoutWrap">
+    <app-add-genie-bank-account
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [geniePayoutList]="geniePayoutList"
+      [genieId]="genieId"
+    ></app-add-genie-bank-account>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

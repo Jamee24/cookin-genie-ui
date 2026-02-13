@@ -1,0 +1,35 @@
+.cgTooltip{
+  @apply tw-absolute tw-max-w-[200px] tw-text-xs tw-text-center tw-text-white tw-bg-black tw-bg-opacity-90 tw-z-[1000] tw-rounded-md tw-py-1.5 tw-px-2 tw-opacity-0;
+
+  &:after {
+    @apply tw-content-[''] tw-absolute tw-border-solid;
+  }
+
+  &.cgTooltip-top{
+    &:after{
+      @apply tw-top-full tw-left-1/2 -tw-mr-[5px] tw-border-[5px] tw-border-t-black tw-border-b-transparent tw-border-r-transparent tw-border-l-transparent;
+    }
+  }
+
+  &.cgTooltip-bottom{
+    &:after{
+      @apply tw-bottom-full tw-left-1/2 -tw-mr-[5px] tw-border-[5px] tw-border-b-black tw-border-t-transparent tw-border-r-transparent tw-border-l-transparent;
+    }
+  }
+
+  &.cgTooltip-left{
+    &:after{
+      @apply tw-top-1/2 tw-left-full -tw-mt-[5px] tw-border-[5px] tw-border-l-black tw-border-t-transparent tw-border-r-transparent tw-border-b-transparent;
+    }
+  }
+
+  &.cgTooltip-right{
+    &:after{
+      @apply tw-top-1/2 tw-right-full -tw-mt-[5px] tw-border-[5px] tw-border-r-black tw-border-t-transparent tw-border-l-transparent tw-border-b-transparent;
+    }
+  }
+
+  &.cgTooltip-show {
+    @apply tw-opacity-100;
+  }
+}

@@ -1,0 +1,53 @@
+<div class="uploaderWrap tw-pt-8">
+  <label class="uploaderBlock tw-mb-7">
+    <input type="file" accept="image/jpg, image/png, image/jpeg" #fileInput class="tw-absolute tw-opacity-0 tw-h-full tw-w-full tw-z-10" ondrop="onFileUpload($event);" (change)="onFileUpload($event)" id="addImages">
+    <div class="tw-flex tw-items-center tw-gap-3">
+      <i-icon name="image-outline" height="tw-h-20" width="tw-w-20" class="tw-text-secondary-900"></i-icon>
+      <div class="tw-w-48">
+        <h4 class="tw-text-stone-900 tw-text-base tw-font-semibold tw-leading-normal tw-mb-2">Drag & drop images here or browse images!</h4>
+        <p class="tw-text-stone-500 tw-text-xs tw-font-normal tw-leading-normal">File accepted: png, jpg, jpeg<br />Max. file size: 20 MB</p>
+      </div>
+    </div>
+  </label>
+
+  <div class="uploadedBlock tw-grid tw-grid-cols-12 tw-gap-4">
+    <ng-container *ngFor="let item of data; let i = index;">
+      <div class="tw-col-span-6">
+        <div class="tw-bg-white tw-rounded-xl tw-border tw-border-stone-200 tw-py-3 tw-px-4 tw-pr-6 tw-flex tw-items-center tw-gap-2 tw-relative tw-overflow-hidden tw-min-h-[48px]" id="photo_{{i}}">
+          <ng-container *ngIf="!item.isUploading">
+            <i-icon name="file" height="tw-h-4" width="tw-w-4"></i-icon>
+            <label class="tw-text-stone-900 tw-text-xs tw-font-medium tw-leading-normal tw-block tw-flex-1 tw-whitespace-nowrap tw-overflow-hidden tw-text-ellipsis">
+              {{item?.filePath}}
+            </label>
+            <button type="button" class="tw-absolute tw-top-3 tw-right-2 hover:tw-text-alert-600" (click)="deleteImage(item, i)" id="delPhoto_{{i}}">
+              <i-icon name="delete" height="tw-h-4" width="tw-w-4"></i-icon>
+            </button>
+          </ng-container>
+          <ng-container *ngIf="item.isUploading">
+            <div class="tw-absolute tw-top-0 tw-left-0 tw-bottom-0 tw-w-full tw-flex tw-items-center tw-justify-between tw-py-3 tw-px-4">
+              <div class="tw-absolute tw-top-0 tw-left-0 tw-bottom-0 tw-bg-secondary-100 tw-opacity-50 tw-transition-all" [style.width]="item?.progress + '%'">&nbsp;</div>
+              <label class="tw-text-stone-900 tw-text-xs tw-font-medium tw-leading-normal tw-block tw-flex-1 tw-whitespace-nowrap tw-overflow-hidden tw-text-ellipsis tw-relative tw-z-10">
+                Uploading... {{item?.progress}}%
+              </label>
+              <button type="button" class="tw-absolute tw-z-10 tw-top-3 tw-right-2 hover:tw-text-alert-600" *ngIf="item?.progress != 100" (click)="deleteImage(item, i)" id="cancelUpload_{{i}}">
+                <i-icon name="close" height="tw-h-4" width="tw-w-4"></i-icon>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+      
+    </ng-container>
+  </div>
+</div>
+
+
+<cg-dialog #imageCropModalRef [dialogTitle]="'Crop Image'">
+  <image-cropper class="imageCropper" [imageChangedEvent]="orignalImage" [maintainAspectRatio]="true" [aspectRatio]="AspectImageRatio" format="jpeg"
+    [cropperMinWidth]="CropedImageWidth" [resizeToWidth]="ResizeImageMinWidth" [imageQuality]="70" [output]="'base64'" (imageCropped)="imageCropped($event)"></image-cropper>
+  <ng-container footer>
+    <div class="tw-text-center ">
+      <button type="button" cgButton class="tw-w-44" (click)="confirmImageCropped()">Confirm</button>
+    </div>
+  </ng-container>
+</cg-dialog>

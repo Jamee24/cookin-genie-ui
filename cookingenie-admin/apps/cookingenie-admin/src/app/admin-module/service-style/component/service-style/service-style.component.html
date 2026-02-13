@@ -1,0 +1,135 @@
+<section class="cgcWrapper">
+  <h1 class="cgcWrapper__heading mb-5">Service Style</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="row justify-content-between mb-3">
+        <div class="col-12 col-md-auto">
+          <div class="cgcWrapper__totalRecords text-md-end">
+            <p class="fw500 records">
+              <ng-container class="br fw600"> 3</ng-container> Records Found
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col">Service Style</th>
+              <th scope="col">Serivce Type</th>
+              <th scope="col">Updated On</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container>
+              <tr>
+                <td><span>$0</span></td>
+                <td><span>Family Style</span></td>
+                <td><span>1/8/23, 1:02 PM</span></td>
+
+                <td>
+                  <a
+                    href="javascript:void(0);"
+                    class="actionsButtons editButton"
+                    tooltip="Edit Tip"
+                  >
+                    <em class="icon-edit-alt"></em>
+                  </a>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #noRecordFound>
+              <tr [hidden]="!hasNoDataFound">
+                <td colspan="2" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img
+                      src="./assets/images/no-data-found.png"
+                      alt=""
+                      class="img-fluid mx-auto max220"
+                    />
+                    <h5 class="mb-0 mt-4">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="cgcWrapper__headingSub mb-4">Add Service Style</h2>
+      <form name="form" #f="ngForm" (ngSubmit)="(f.form.valid)" novalidate>
+        <div class="cgcWrapper__formWrap">
+          <div class="form-group mb-3 pb-3">
+            <label class="control-label fw500"
+              >Service Style <span class="text-danger">*</span></label
+            >
+
+            <div class="row gutters-10 align-items-center">
+              <div class="col">
+                <div class="input-group mb-1">
+                  <ng-container>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter Service Style"
+                      required
+                    />
+                  </ng-container>
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="input-group mb-1">
+                  <ng-container>
+                    <span class="input-group-text fw600">($)</span>
+                    <input
+                      type="text"
+                      appNumeric
+                      max="100"
+                      min="1"
+                      name="price"
+                      [(ngModel)]="insertmodel.Price"
+                      class="form-control"
+                      placeholder="Per Person"
+                      #priceValue="ngModel"
+                      required
+                    />
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button
+                type="reset"
+                class="button button-orange button-transparent button-sm button-text-sm fw500"
+                (click)="resetForm()"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button
+                type="submit"
+                [disabled]="f.invalid"
+                class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+                (click)="onSubmit()"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

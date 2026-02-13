@@ -1,0 +1,85 @@
+<div class="genieAvailabilitySection">
+  <nav class="_nav mb-4" *ngIf="isNav">
+    <button
+      type="button"
+      [ngClass]="{ active: availabilityView === 1 }"
+      (click)="onChangeAvailabilityView(1)"
+      id="calendar_view"
+    >
+      Calendar View
+    </button>
+    <button
+      type="button"
+      [ngClass]="{ active: availabilityView === 2 }"
+      (click)="onChangeAvailabilityView(2)"
+      id="list_view"
+    >
+      List View
+    </button>
+    <span class="_buttonBgOverlay"></span>
+  </nav>
+  <ng-container [ngSwitch]="availabilityView">
+    <ng-container *ngSwitchCase="2">
+      <app-manage-weekly-availability
+        #appManageWeeklyAvailability
+        [genieId]="genieId"
+        [minimumSlotGap]="minimumSlotGap"
+        (emitOpenOverrideCalendar)="onCalendarActionChange($event)"
+      ></app-manage-weekly-availability>
+    </ng-container>
+    <ng-container *ngSwitchDefault>
+      <app-full-calendar
+        [weekStartIndex]="0"
+        [monthIndex]="monthStartIndex"
+        [minimumSlotGap]="minimumSlotGap"
+        [availabilites]="monthlyAvailabilities"
+        [ordersData]="orderData"
+        (handleMonthChange)="onMonthChange($event)"
+        (emitCalendarOverlayAction)="onCalendarActionChange($event)"
+      ></app-full-calendar>
+    </ng-container>
+  </ng-container>
+</div>
+
+<div class="overrideCalendarOverlay" *ngIf="overrideCalendarOverlay">
+  <div class="overlayWrap">
+    <div class="overlayHeader">
+      <h2>{{ overlayTitle }}</h2>
+    </div>
+    <div class="overlayBody">
+      <div class="overlayCalendar" *ngIf="isOverrideDate">
+        <app-datepicker-calendar
+          [multiSelection]="true"
+          [selectedOverrideDate]="selectedOverrideDate"
+          (emitAllSelectedDates)="getAllSelectedDates($event)"
+        ></app-datepicker-calendar>
+      </div>
+      <div class="overlayAvailability">
+        <h5>What hours are you available?</h5>
+        <app-range-selection-dropdown
+          [minimumSlotGap]="minimumSlotGap"
+          [slotsCollection]="slotsCollection"
+          (emitCheckSlotError)="onCheckSlotErrorHandler($event)"
+          (emitSlots)="onHandleSlotChange($event)"
+          (emitSlotsCollection)="onHandleSlotChange($event)"
+        ></app-range-selection-dropdown>
+      </div>
+    </div>
+    <div class="overlayFooter">
+      <div class="overlayActions">
+        <button type="button" class="cancelButton" (click)="closeOverlay()" id="cancel_btn">
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="saveButton"
+          [disabled]="isDisabledAdd"
+          (click)="saveAvailabilities()"
+          id="save_btn"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

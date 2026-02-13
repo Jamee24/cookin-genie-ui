@@ -1,0 +1,506 @@
+.container {
+  max-width: 1570px;
+
+  @include media('<=1599px') {
+    max-width: 1200px;
+  }
+}
+
+.disable {
+  pointer-events: none;
+  cursor: not-allowed !important;
+}
+
+.button {
+  display: $ib;
+  border: 1px solid transparent;
+  background-color: $theme-grey;
+  color: $theme;
+  outline: $n !important;
+  height: 46px;
+  line-height: 44px;
+  text-align: center;
+  white-space: nowrap;
+  @include radius(5px);
+  @include padding(0 22);
+  // @include box-shadow(0 12px 15px rgba($theme, 0.25));
+  @include fontsize(14);
+  @include transition(all 0.5s cubic-bezier(0.19, 1, 0.22, 1));
+
+  &:hover {
+    background-color: lighten($theme-grey, 10%);
+    color: $white;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    @include opacity(0.6);
+  }
+
+  &-border {
+    background-color: transparent;
+    border-color: $base-green-medium;
+    color: $base-green-medium;
+
+    &:hover {
+      background-color: $base-green-medium;
+      color: $white;
+    }
+  }
+
+  &-theme {
+    background-color: $theme;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($theme, 12%);
+      color: $white;
+    }
+
+    &.button-border {
+      border-color: $theme;
+      color: $theme;
+      background-color: transparent;
+
+      &:hover {
+        background-color: $theme;
+        color: $white;
+      }
+    }
+
+    &.button-transparent {
+      color: $theme;
+    }
+  }
+
+  &-success {
+    background-color: $theme-success-alt;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($theme-success-alt, 12%);
+      color: $white;
+    }
+  }
+
+  &-warning {
+    background-color: $theme-warning;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($theme-warning, 12%);
+      color: $white;
+    }
+  }
+
+  &-umber {
+    background-color: $base-umber;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($base-umber, 12%);
+      color: $white;
+    }
+
+    &.button-border {
+      border-color: $base-umber;
+      color: $base-umber;
+      background-color: transparent;
+
+      &:hover {
+        background-color: $base-umber;
+        color: $white;
+      }
+    }
+
+    &.button-transparent {
+      color: $base-umber;
+    }
+  }
+
+  &-grey {
+    background-color: $theme-grey;
+    color: $white;
+
+    &:hover {
+      background-color: darken($theme-grey, 12%);
+      color: $white;
+    }
+
+    &.button-border {
+      border-color: $theme-grey;
+      color: $theme-grey;
+      background-color: transparent;
+
+      &:hover {
+        background-color: $theme-grey;
+        color: $white;
+      }
+    }
+  }
+
+  &-orange {
+    background-color: $base-orange;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($base-orange, 12%);
+      color: $white;
+    }
+
+    &.button-border {
+      border-color: $base-orange;
+      color: $base-orange;
+      background-color: transparent;
+
+      &:hover {
+        background-color: $base-orange;
+        color: $white;
+      }
+    }
+
+    &.button-transparent {
+      &:hover {
+        color: $base-orange;
+      }
+    }
+
+    &.button-colored {
+      color: $base-orange;
+    }
+  }
+
+  &-danger {
+    background-color: $base-danger;
+    color: $white;
+
+    &:hover {
+      background-color: lighten($base-danger, 12%);
+      color: $white;
+    }
+
+    &.button-border {
+      border-color: $base-danger;
+      color: $base-danger;
+      background-color: transparent;
+
+      &:hover {
+        background-color: $base-danger;
+        color: $white;
+      }
+    }
+
+    &.button-transparent {
+      &:hover {
+        color: $base-danger;
+      }
+    }
+
+    &.button-colored {
+      color: $base-danger;
+    }
+  }
+
+  &-light {
+    background-color: $base-green-light;
+    color: $base-green-medium2;
+
+    &:hover,
+    &.active {
+      background-color: darken($base-green-light, 15%);
+      color: $theme;
+    }
+
+    &.button-theme-border {
+      border-color: $theme;
+      color: $theme;
+
+      &:hover {
+        background-color: $theme;
+        color: $white;
+      }
+    }
+  }
+
+  &-transparent {
+    background-color: transparent;
+    border-color: transparent;
+    color: $theme-grey;
+
+    &:hover {
+      background-color: transparent;
+      border-color: transparent;
+      color: $theme;
+    }
+
+    &.hover-theme {
+      &:hover {
+        background-color: $theme;
+        border-color: $theme;
+        color: $white;
+      }
+    }
+  }
+
+  &-no-background {
+    background-color: transparent;
+  }
+
+  &-borderless {
+    border-color: transparent;
+  }
+
+  &-lg {
+    height: 58px;
+    line-height: 56px;
+    @include fontsize(16);
+  }
+
+  &-lg-2 {
+    height: 55px;
+    line-height: 53px;
+    @include fontsize(16);
+  }
+
+  &-md {
+    height: 44px;
+    line-height: 32px;
+    @include fontsize(12);
+    @include padding(0 15);
+  }
+
+  &-sm {
+    height: 40px;
+    line-height: 38px;
+    @include fontsize(12);
+    @include padding(0 15);
+  }
+
+  &-xs {
+    height: 34px;
+    line-height: 32px;
+    @include fontsize(12);
+    @include padding(0 10);
+  }
+
+  &-no-shadow {
+    @include box-shadow-none;
+  }
+
+  &-block {
+    display: $b;
+    width: 100%;
+  }
+
+  &-min-100 {
+    min-width: 100px;
+  }
+
+  &-min-130 {
+    min-width: 130px;
+  }
+
+  &-min-140 {
+    min-width: 140px;
+  }
+
+  &-min-150 {
+    min-width: 150px;
+  }
+
+  &-min-170 {
+    min-width: 170px;
+  }
+
+  &-min-175 {
+    min-width: 175px;
+  }
+
+  &-min-180 {
+    min-width: 180px;
+  }
+
+  &-min-190 {
+    min-width: 190px;
+  }
+
+  &-min-200 {
+    min-width: 200px;
+  }
+
+  &-min-250 {
+    min-width: 250px;
+  }
+
+  &-text-md {
+    @include fontsize(16);
+  }
+
+  &-text-sm {
+    @include fontsize(14);
+  }
+
+  &-pill {
+    @include radius(30px);
+  }
+
+  &-rounded {
+    @include radius(8px);
+  }
+}
+
+input,
+select {
+  &.form-control, &.form-select {
+    height: 46px;
+    @include radius(6px);
+
+    &.form-control-base,
+    &.form-control-dark {
+      height: 44px;
+    }
+
+    &.form-control-sm {
+      height: 34px;
+      @include fontsize(13);
+    }
+
+    &.form-control-md {
+      height: 40px;
+      @include fontsize(14);
+    }
+
+    &.form-control-lg {
+      height: 54px;
+      @include fontsize(16);
+    }
+
+    &.form-control-filled {
+      height: 55px;
+    }
+  }
+}
+
+.form-control, .form-select {
+  font-weight: 400;
+  color: $black;
+  @include radius(4px);
+
+  &:focus {
+    border-color: $theme;
+    @include box-shadow(0 0 7px rgba($theme, 0.5));
+  }
+
+  @include input-placeholder {
+    color: darken($white, 25%);
+  }
+
+  &.form-control-filled {
+    background-color: darken($white, 5%);
+    border-color: darken($white, 5%);
+
+    &:focus {
+      border-color: $theme;
+      background-color: $white;
+      @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+    }
+  }
+}
+
+.form-control-select {
+  display: $b;
+  cursor: pointer;
+  @include margin-bottom(0);
+  @include pos(r, null);
+
+  .form-control {
+    cursor: pointer;
+    background-image: url('/assets/images/icons/angle-down.png');
+    background-size: 11px;
+    background-repeat: no-repeat;
+    background-position: calc(100% - 11px) center;
+    @include appearance($n);
+    @include padding-right(35);
+  }
+}
+
+textarea {
+  &.form-control {
+    resize: $n;
+  }
+}
+
+select {
+  option {
+    font-weight: 500;
+
+    &:disabled {
+      color: darken($white, 25%);
+    }
+  }
+}
+
+.form-group {
+  &.required {
+    & > .control-label {
+      @include padding-right(10);
+      @include pos(r, null);
+
+      &:after {
+        content: '*';
+        color: $theme-danger;
+        @include pos(ab, 0 0 null null);
+      }
+    }
+  }
+}
+
+.errorMsg {
+  @include fontsize(12);
+  font-weight: 500;
+
+  &.text-danger {
+    color: $theme-danger !important;
+  }
+
+  & > p {
+    @include margin(0);
+    @include fontsize(12);
+    font-weight: 500;
+  }
+}
+
+// .isInvalidErrorMsg {
+//   font-size: 80%;
+//   margin-top: 2px;
+
+//   &.text-danger {
+//     color: $theme-danger !important;
+//   }
+
+//   &>p {
+//     @include margin(0);
+//   }
+// }
+
+@keyframes autofill {
+  to {
+    background: transparent;
+  }
+}
+
+@-webkit-keyframes autofill {
+  to {
+    background: transparent;
+  }
+}
+
+input {
+  &::-webkit-autofill {
+    animation-name: autofill;
+    animation-fill-mode: both;
+    -webkit-animation-name: autofill;
+    -webkit-animation-fill-mode: both;
+    background-color: transparent !important;
+  }
+}

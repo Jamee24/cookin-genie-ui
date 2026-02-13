@@ -1,0 +1,301 @@
+@import './base';
+.pass_showHide .ps_btnClick {
+  top: 15px;
+}
+.checkoutModalWrapper {
+  @include experimental-value(min-height, calc(100%));
+  @include display-flex;
+  @include flex-direction(column);
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      @include pos(r, null);
+    }
+  }
+
+  .cgWalletSectionWrap {
+    .ch-checkbox {
+      input[type='checkbox'] {
+        &:disabled {
+          & + span,
+          & ~ span {
+            cursor: not-allowed;
+
+            &:before {
+              background-color: $base-grey;
+              border-color: $base-grey;
+            }
+          }
+        }
+
+        &:checked {
+          & + span,
+          & ~ span {
+            &:before {
+              background-color: $theme;
+              border-color: $theme;
+            }
+          }
+        }
+      }
+
+      span {
+        @include opacity(1);
+      }
+    }
+
+    .cgWalletAmtBlock {
+      @include margin-left(30);
+
+      & > h6 {
+        background-color: $base-grey;
+        border: 1px solid $theme;
+        display: $ib;
+        min-width: 150px;
+        @include padding(10 20);
+      }
+    }
+  }
+
+  .giftCardSectionWrap {
+    .alert {
+      @include fontsize(12);
+      background-color: $theme;
+      border-color: $theme;
+      color: $white;
+    }
+
+    .giftCardValueTable {
+      .table {
+        tr {
+          th,
+          td {
+            @include fontsize(13);
+          }
+        }
+      }
+    }
+
+    .button {
+      // height: 50px;
+      // line-height: 48px;
+      @include fontsize(13);
+    }
+  }
+
+  .couponCodeBlock {
+    form {
+      button {
+        &:disabled {
+          cursor: not-allowed;
+          pointer-events: none;
+        }
+
+        &.active {
+          color: $theme;
+          border-color: $theme;
+
+          &:hover {
+            color: white;
+          }
+        }
+      }
+    }
+
+    .couponText {
+      @include fontsize(10);
+      font-weight: 500;
+
+      & > em {
+        @include fontsize(14);
+      }
+
+      &.active {
+        color: $theme-success;
+      }
+
+      &.inactive {
+        color: $theme-danger;
+      }
+    }
+  }
+
+  .couponCodeSectionWrap {
+    form {
+      button {
+        &:disabled {
+          cursor: not-allowed;
+          pointer-events: none;
+        }
+
+        &.active {
+          color: $theme;
+          border-color: $theme;
+
+          &:hover {
+            color: white;
+          }
+        }
+      }
+    }
+
+    .couponText {
+      @include fontsize(10);
+      font-weight: 500;
+
+      & > em {
+        @include fontsize(14);
+      }
+
+      &.active {
+        color: $theme-success;
+      }
+
+      &.inactive {
+        color: $theme-danger;
+      }
+    }
+  }
+
+  .payingOptionWrap {
+  }
+
+  .cardsSectionWrap {
+    h4 {
+      @include fontsize(16);
+      font-weight: 500;
+    }
+
+    .cards {
+      display: $b;
+      cursor: pointer;
+
+      input[type='radio'] {
+        @include pos(ab, null);
+        @include opacity(0);
+
+        &:checked {
+          & + .label,
+          & ~ .label {
+            border-color: $theme;
+
+            .checked {
+              @include opacity(1);
+              visibility: visible;
+            }
+          }
+        }
+      }
+
+      & > .label {
+        @include padding(15);
+        @include radius(5px);
+        @include pos(r, null);
+        @include display-flex;
+        @include align-items(flex-start);
+        border: 1px solid $base-orange-light;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $base-green-light;
+        }
+
+        & > img {
+          width: 50px;
+          @include flex(0 0 50px);
+          @include align-self(center);
+        }
+
+        h6 {
+          @include fontsize(14);
+          @include margin-bottom(5);
+          font-weight: 500;
+        }
+
+        p {
+          color: $base-green-medium;
+          @include fontsize(12);
+        }
+
+        .checked {
+          @include square(18px);
+          @include radius(50%);
+          @include pos(r, null);
+          @include transition(all 0.3s);
+          @include opacity(0);
+          visibility: hidden;
+          display: $b;
+          background-color: $theme;
+          cursor: pointer;
+
+          &:after {
+            content: '';
+            @include pos(ab, 5px null null 4px);
+            @include transform(rotate(-45deg));
+            @include transition(all 0.3s);
+            height: 5px;
+            width: 10px;
+            border-left: 2px solid $white;
+            border-bottom: 2px solid $white;
+          }
+        }
+      }
+    }
+
+    .addCardButton {
+      border: 1px solid $base-green-medium;
+      background-color: $base-green-light;
+      color: $theme;
+      @include fontsize(12);
+
+      &:hover {
+        background-color: $theme;
+        border-color: $theme;
+        color: $white;
+      }
+    }
+  }
+
+  .basketPriceWrap {
+    @include padding(20 0);
+
+    label {
+      @include fontsize(14);
+
+      &.control-label {
+        font-weight: 400;
+      }
+
+      &.price {
+        font-weight: 600;
+      }
+    }
+
+    .totalPay {
+      border-top: 2px solid $base-green-light;
+      @include padding-top(15);
+
+      h6 {
+        @include fontsize(15);
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+    }
+  }
+}

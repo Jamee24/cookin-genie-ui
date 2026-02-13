@@ -1,0 +1,144 @@
+.admin_profn {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 40px;
+  height: 100%;
+}
+
+.apg_info {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 30px;
+  p {
+    margin: 0px;
+  }
+}
+
+.ap_side11 {
+  img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #bccde2;
+  }
+}
+
+.alOrderBtn {
+  background: transparent;
+  border: 0px;
+  .fa {
+    color: #4bdfa9;
+    font-size: 20px;
+  }
+}
+
+.ap_side12 {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 15px 30px;
+}
+
+.ap_side121,
+.ap_side124,
+.ap_side125 {
+  grid-column: span 2;
+  h2 {
+    font-size: 20px;
+    color: #4f6886;
+    font-weight: 500;
+  }
+}
+
+.ap_style {
+  p:nth-child(1) {
+    color: #4b6584;
+    font-weight: 500;
+  }
+  p:nth-child(2) {
+    color: #93a6bc;
+    font-weight: 400;
+  }
+}
+
+.adm_pTabsB {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 20px;
+  justify-content: space-between;
+  position: relative;
+  bottom: -2px;
+  align-items: center;
+}
+
+.adm_pTabsB_c {
+  align-self: flex-end;
+  padding-bottom: 5px;
+}
+
+.adm_pTabsB_t {
+  > div {
+    display: inline-grid;
+    grid-auto-flow: column;
+    p {
+      padding: 15px 25px;
+      color: #90a9c7;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    p.pact_ts {
+      background: #fff;
+      color: #46607e;
+      border: 2px solid #e9f3ff;
+      border-bottom-width: 0px;
+      border-radius: 10px 10px 0 0;
+      -webkit-border-radius: 10px 10px 0 0;
+      -moz-border-radius: 10px 10px 0 0;
+      -ms-border-radius: 10px 10px 0 0;
+      -o-border-radius: 10px 10px 0 0;
+    }
+  }
+}
+
+.nAd_tblP.nAd_tblP_lb {
+  border-top-left-radius: 0px;
+}
+
+.ad_orderCheckbox {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 20px;
+  .custom-control-label {
+    color: #90a9c7;
+    font-weight: 400;
+    font-size: 14px;
+  }
+}
+
+.ads_b_tn {
+  background: transparent;
+  border: 0px;
+  color: #4b6584;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  cursor: pointer;
+  .fa {
+    margin-right: 3px;
+    vertical-align: sub;
+    font-size: 23px;
+  }
+}
+
+.editDel {
+  color: #4f657e;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+
+  i {
+    font-size: 15px;
+    margin-right: 5px;
+  }
+}

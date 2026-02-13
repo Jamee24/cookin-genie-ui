@@ -1,0 +1,12 @@
+:host {
+    input {
+        @apply tw-w-[100px] tw-h-[100px] tw-border tw-border-stone-200;
+        @apply tw-text-[36px] tw-leading-[56px] tw-text-stone-900 tw-font-semibold tw-text-center;
+        @apply hover:tw-border-primary-900;
+        @apply focus:tw-border-stone-900;
+
+        &.ng-dirty.ng-invalid, &.invalid-otp {
+            @apply tw-border-alert-900;
+        }
+    }
+}

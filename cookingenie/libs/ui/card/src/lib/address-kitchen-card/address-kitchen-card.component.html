@@ -1,0 +1,50 @@
+<label class="addressCard" [for]="'addressCard'">
+  <div class="addressCard_block">
+    <i-icon [name]="icon" height="tw-h-5" width="tw-w-5"></i-icon>
+    <div class="tw-flex-1">
+      <h5 class="tw-text-stone-900 tw-text-base tw-font-semibold tw-leading-tight tw-mb-2 tw-break-words">{{data.addressLine1}} {{data.addressLine2}}, {{data.city}},
+        {{data.stateCode}}- {{data.zipCode}}</h5>
+      <p class="tw-text-stone-400 tw-text-xs tw-font-medium tw-leading-snug tw-break-words" *ngIf="data.specialInstruction">{{data.specialInstruction}}</p>
+    </div>
+    <div class="tw-justify-end tw-items-start tw-gap-3 tw-inline-flex">
+      <a href="javascript:void(0);" cgButton="link" [iconButton]="true" [size]="'sm'" title="Edit" (click)="onAddressCardChange('edit')" id="address-card-edit-{{index}}">
+        <i-icon name="edit" height="tw-h-5" width="tw-w-5"></i-icon>
+      </a>
+      <a href="javascript:void(0);" cgButton="link" [iconButton]="true" [size]="'sm'" title="Delete" (click)="onAddressCardChange('delete')" id="address-card-remove-{{index}}">
+        <i-icon name="delete" height="tw-h-5" width="tw-w-5"></i-icon>
+      </a>
+    </div>
+  </div>
+  <div class="addressCard_kitchen">
+    <h6 class="tw-text-stone-900 tw-text-sm tw-font-medium tw-mb-2">Kitchen accessories</h6>
+    <div class="tw-flex tw-flex-wrap tw-gap-1 tw-mb-5" id="address-card-accessories-{{index}}">
+      <ng-container *ngIf="data.kitchenAccessoryList && data.kitchenAccessoryList?.length; else elseKitchenAccessoriesTemp">
+        <ng-container *ngFor="let item of data.kitchenAccessoryList | slice:0:maxNumber">
+          <cg-tag [label]="item" [theme]="'success'" size="xs" class="tw-p-1.5"></cg-tag>
+        </ng-container>
+        <div class="tw-relative" *ngIf="data.kitchenAccessoryList.length > maxNumber">
+          <cg-tag [label]="'+ ' + (data.kitchenAccessoryList.length - maxNumber) + ' More...'" [theme]="'success'" size="xs" class="tw-p-1.5 tw-cursor-pointer" (mouseenter)="showMore = true" (mouseleave)="showMore = false"></cg-tag>
+          <div class="tw-absolute tw-bg-white tw-top-full tw-right-0 tw-w-64 tw-rounded-2xl tw-shadow-lg tw-flex tw-flex-wrap tw-gap-2 tw-z-10 tw-p-3" *ngIf="showMore">
+            <ng-container *ngFor="let item of data.kitchenAccessoryList | slice:maxNumber">
+              <cg-tag [label]="item" [theme]="'success'" size="xs" class="tw-p-1.5"></cg-tag>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #elseKitchenAccessoriesTemp>
+        <span class="tw-text-sm tw-font-semibold tw-text-grey-400">N/A</span>
+      </ng-template>
+    </div>
+    <h6 class="tw-text-stone-900 tw-text-sm tw-font-medium tw-mb-2">Kitchen photos</h6>
+    <div class="tw-inline-flex tw-flex-wrap tw-gap-2" id="address-card-photos-{{index}}">
+      <ng-container *ngIf="data.kitchenImage && data.kitchenImage.length > 0; else elseKitchenImageTemp">
+        <span class="tw-w-[52px] tw-h-12 tw-rounded-lg tw-overflow-hidden tw-block" *ngFor="let item of data.kitchenImage; let i = index;">
+          <img [src]="item.filePath ? item.filePath : './assets/images/default/placeholder2.jpg'" alt="kitchen" class="tw-w-full tw-h-full tw-object-cover">
+        </span>
+      </ng-container>
+      <ng-template #elseKitchenImageTemp>
+        <span class="tw-text-sm tw-font-semibold tw-text-grey-400">N/A</span>
+      </ng-template>
+    </div>
+  </div>
+</label>

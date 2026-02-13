@@ -1,0 +1,14 @@
+<div class="userSettingWrapper">
+  <nav>
+    <ul class="tw-flex tw-flex-col tw-gap-4">
+      <ng-container *ngFor="let item of navigations; let i = index;">
+        <li>
+          <a href="javascript:void(0);" class="navLink" [routerLink]="[item.navLink]"  routerLinkActive="active">
+            <span>{{item.label}}</span>
+            <i-icon name="arrow-right"></i-icon>
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+  </nav>
+</div>

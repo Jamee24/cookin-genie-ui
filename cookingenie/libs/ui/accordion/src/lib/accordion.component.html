@@ -1,0 +1,17 @@
+<div class="tw-text-center tw-p-6 tw-bg-white tw-dark:bg-gray-800 max-lg:tw-p-0">
+  <div class="tw-border-b" *ngFor="let accordionData of itemList; let i=index">
+    <button class="tw-w-full tw-flex tw-justify-between tw-p-4 tw-focus:outline-none " [id]="'faq-'+i" (click)="toggleAccordion(i)">
+      <span
+      class="tw-text-left tw-text-lg max-lg:tw-text-base tw-font-semibold tw-leading-[26px] tw-text-black-700">{{accordionData.title}}</span>
+      <span class="tw-text-right tw-text-4xl tw-h-0 tw-leading-6" *ngIf="icon === 'plus' && isAccordionOpen[i]">
+        <i-icon name="close" class="tw-text-crayola-900"></i-icon>
+      </span>
+      <span class="tw-text-right tw-text-4xl tw-h-0 tw-leading-6" *ngIf="icon === 'plus' && !isAccordionOpen[i]">
+        <i-icon name="plus" class="tw-text-crayola-900"></i-icon>
+      </span>
+    </button>
+    <div class="tw-p-4" [hidden]="!isAccordionOpen[i]">
+      <p class="tw-text-left tw-max-w-3xl" [innerHTML]="accordionData.content"></p>
+    </div>
+  </div>
+</div>

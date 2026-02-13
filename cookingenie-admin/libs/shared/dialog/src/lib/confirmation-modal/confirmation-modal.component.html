@@ -1,0 +1,39 @@
+<div class="modal-body text-center">
+  <button
+    type="button"
+    class="close btn-close"
+    aria-label="Close"
+    #closebutton
+    (click)="close()"
+  >
+    <em class="icon-close-alt p-t1"></em>
+  </button>
+
+  <div class="mb-4" *ngIf="imagePath">
+    <img [src]="imagePath" alt="schedule" class="img-fluid mx-auto" />
+  </div>
+
+  <div [innerHTML]="data"></div>
+
+  <div class="row gutters-5 justify-content-between pt-4">
+    <div class="col-auto">
+      <button
+        type="button"
+        class="button button-theme button-border button-rounded button-block button-min-170 fw600 px-2"
+        (click)="close()"
+      >
+        {{ cancelButtonText }}
+      </button>
+    </div>
+    <div class="col-auto">
+      <button
+        type="button"
+        class="button button-theme button-block button-rounded button-min-170 fw600 px-2"
+        (click)="confirm()"
+        [disabled]="isDisabled"
+      >
+        {{ confirmButtonText }}
+      </button>
+    </div>
+  </div>
+</div>

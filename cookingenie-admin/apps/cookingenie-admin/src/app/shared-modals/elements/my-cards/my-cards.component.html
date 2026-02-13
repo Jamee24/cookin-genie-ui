@@ -1,0 +1,348 @@
+<section
+  class="myCardWrapper"
+  [ngClass]="{ myCardMobileWrapper: isMobileView }"
+>
+  <div class="myCardWrapper__header mb-4">
+    <div class="row gutters-5">
+      <div class="col">
+        <h4 class="mb-3 fw600">Payment</h4>
+        <p>Select card to pay and enjoy the delicoius home cooked food</p>
+      </div>
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="backButton mb-2 fw500"
+          (click)="goBack()"
+          id="back_to_order"
+        >
+          <em class="icon-arrow-prev p-t2 me-2"></em> Back to order
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="myCardWrapper__body">
+    <ng-container *ngIf="!hasAddNewCardFormVisible">
+      <div class="myCardWrapper__itemsWrap pb-4">
+        <div class="myCardWrapper__itemGrid">
+          <ng-container *ngFor="let item of cardCollection; let index = index">
+            <label class="myCardWrapper__cardItem">
+              <input
+                type="radio"
+                name="selectedCard"
+                (change)="selecteCard(item)"
+                [id]="'select_card_'+index"
+              />
+              <span class="radioButton">&nbsp;</span>
+              <div class="myCardWrapper__cardItemBox">
+                <div class="d-flex align-items-center">
+                  <span class="imgBlock">
+                    <img
+                      [src]="removeSpaceFromCardName(item.brand)"
+                      alt="removeSpaceFromCardName_cookingenie"
+                      class="img-fluid"
+                    />
+                  </span>
+                  <div class="ps-3">
+                    <p [id]="'card_number_'+index">XXXX-{{ item.number }}</p>
+                    <p class="expDate" [id]="'card_expiry_'+index">
+                      Valid till : {{ pad(item.expMonth) }}/{{ item.expYear }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </label>
+          </ng-container>
+        </div>
+        <div class="addNewCardGrid text-center mt-4">
+          <button
+            type="button"
+            class="button button-grey-light fw500"
+            [ngClass]="{ 'button-sm': isMobileView }"
+            (click)="toggleAddNewCardForm()"
+            id="add_new_card"
+          >
+            <em class="icon-plus-circle-o me-2 p-t2"></em> Add New Credit Card
+          </button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="hasAddNewCardFormVisible">
+      <div class="myCardWrapper__formWrap pb-4">
+        <form [formGroup]="addCardForm">
+          <div class="row gutters-5">
+          <div class="col form-group mb-1">
+            <mat-form-field appearance="outline" class="w-100 matField-md">
+              <mat-label>Name on Card</mat-label>
+              <input matInput formControlName="cardName" id="cardName"/>
+              <mat-error
+                *ngIf="submitted && addCardForm.get('cardName').errors"
+              >
+                <mat-error *ngIf="addCardForm.get('cardName').errors.required">
+                  Name on card is required.
+                </mat-error>
+              </mat-error>
+            </mat-form-field>
+          </div>
+          <div class="col form-group mb-1">
+            <mat-form-field appearance="outline" class="w-100 matField-md">
+              <mat-label>Card Number</mat-label>
+              <input
+                matInput
+                mask="0000 0000 0000 0000||0000 000000 00000"
+                type="text"
+                formControlName="number"
+                id="cardNumber"
+              />
+              <mat-error *ngIf="submitted && addCardForm.get('number').errors">
+                <mat-error *ngIf="addCardForm.get('number').errors.required">
+                  Card Number is required.
+                </mat-error>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+          <div class="row gutters-5">
+            <div class="col">
+              <div class="form-group mb-1">
+                <mat-form-field appearance="outline" class="w-100 matField-md">
+                  <mat-label>Expiry Month</mat-label>
+                  <select matNativeControl formControlName="expMonth" id="expMonth">
+                    <option value="" selected disabled></option>
+                    <option *ngFor="let item of months" [value]="item.value">
+                      {{ item.text }}
+                    </option>
+                  </select>
+                  <!-- <mat-select formControlName="expMonth">
+                    <mat-option *ngFor="let month of months" [value]="month.value">
+                      {{ month.text }}
+                    </mat-option>
+                  </mat-select> -->
+                  <mat-error
+                    *ngIf="submitted && addCardForm.get('expMonth').errors"
+                  >
+                    <mat-error
+                      *ngIf="addCardForm.get('expMonth').errors.required"
+                    >
+                      Expiry Month is required.
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group mb-1">
+                <mat-form-field appearance="outline" class="w-100 matField-md">
+                  <mat-label>Expiry Year</mat-label>
+                  <select matNativeControl formControlName="expYear" id="expYear">
+                    <option value="" selected disabled></option>
+                    <option *ngFor="let item of years" [value]="item.value">
+                      {{ item.text }}
+                    </option>
+                  </select>
+                  <!-- <mat-select formControlName="expYear">
+                    <mat-option *ngFor="let year of years" [value]="year.value">
+                      {{ year.text }}
+                    </mat-option>
+                  </mat-select> -->
+                  <mat-error
+                    *ngIf="submitted && addCardForm.get('expYear').errors"
+                  >
+                    <mat-error
+                      *ngIf="addCardForm.get('expYear').errors.required"
+                    >
+                      Expiry Year is required.
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="col">
+              <div class="form-group mb-1 pass_showHide">
+                <mat-form-field appearance="outline" class="w-100 matField-md">
+                  <mat-label>CVV</mat-label>
+                  <input
+                    [type]="nPass ? 'text' : 'password'"
+                    autocomplete="off"
+                    matInput
+                    appInputNumber
+                    formControlName="cvc"
+                    maxlength="4"
+                    id="cvc"
+                  />
+                  <mat-error *ngIf="submitted && addCardForm.get('cvc').errors">
+                    <mat-error *ngIf="addCardForm.get('cvc').errors.required">
+                      Cvv is required.
+                    </mat-error>
+                    <mat-error *ngIf="addCardForm.get('cvc').errors.minlength">
+                      Min. 3 digit is required.
+                    </mat-error>
+                    <mat-error *ngIf="addCardForm.get('cvc').errors.maxlength">
+                      Max. 4 digit is required.
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+                <button
+                  type="button"
+                  class="ps_btnClick"
+                  (click)="nPass = !nPass"
+                  id="eye_cvc"
+                >
+                  <img
+                    src="./assets/images/show.svg"
+                    alt="show_cookingenie"
+                    *ngIf="nPass"
+                  />
+                  <img
+                    src="./assets/images/hide.svg"
+                    alt="Hide_cookingenie"
+                    *ngIf="!nPass"
+                  />
+                </button>
+              </div>
+            </div>
+            <div class="col form-group mb-1">
+              <mat-form-field appearance="outline" class="w-100 matField-md">
+                <mat-label>Billing Zip Code</mat-label>
+                <input matInput formControlName="addressZipCode" maxlength=5 id="zipCode"/>
+                <mat-error
+                  *ngIf="submitted && addCardForm.get('addressZipCode').errors"
+                >
+                  <mat-error *ngIf="addCardForm.get('addressZipCode').errors.pattern">
+                    Enter valid zip code
+                  </mat-error>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+          <!-- <div class="row gutters-10 justify-content-end">
+            <div class="col-auto">
+              <button type="button" class="button button-theme button-block button-transparent fw600 mt-2">Cancel</button>
+            </div>
+            <div class="col-auto">
+              <button type="submit" class="button button-theme button-block fw600 mt-2">Save Card</button>
+            </div>
+          </div> -->
+        </form>
+
+        <div class="text-center mt-2">
+          <button
+            type="button"
+            class="button button-grey-light fw500"
+            [ngClass]="{ 'button-sm': isMobileView }"
+            (click)="toggleAddNewCardForm()"
+            id="select_existing_card"
+          >
+            <em class="icon-plus-circle-o me-2 p-t2"></em> Select from existing
+            list
+          </button>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="myCardWrapper__priceWrap pt-4">
+      <div class="row gutters-5 justify-content-end mb-4" id="orderTotal">
+        <div class="col col-lg-3">
+          <h6 id="order-total-title">Order Total:</h6>
+        </div>
+        <div class="col-auto col-lg-2 text-end">
+          <label class="myCardWrapper__price fw600" id="order-total-price">{{
+            DishesPriceTotal + ComboPriceTotal + serviceFee+ GiftPriceTotal | currency
+          }}</label>
+        </div>
+      </div>
+      <div
+        class="row gutters-5 justify-content-end mb-4"
+        *ngIf="_cgWalletRedeemAmount > 0" id="walletDiscount"
+      >
+        <div class="col col-lg-3">
+          <h6 id="wallet-title">CG Wallet:</h6>
+        </div>
+        <div class="col-auto col-lg-2 text-end">
+          <ng-container
+            *ngIf="
+              orderDetail?.cgWallet - _cgWalletRedeemAmount != 0 &&
+              orderDetail?.cgWallet
+            "
+          >
+            <del class="myCardWrapper__price--del fw500 me-2" id="wallet-amount">{{
+              orderDetail?.cgWallet | currency
+            }}</del>
+          </ng-container>
+          <label id="wallet-redeem-amount" class="myCardWrapper__price fw600">{{
+            _cgWalletRedeemAmount | currency
+          }}</label>
+        </div>
+      </div>
+      <div
+        class="row gutters-5 justify-content-end mb-4"
+        *ngIf="orderDetail?.giftCardDiscount" id="giftCardDiscount"
+      >
+        <div class="col col-lg-3">
+          <h6 id="gift-card-title">
+            Gift Card: <br />
+            ({{ orderDetail?.giftCode }})
+          </h6>
+        </div>
+        <div class="col-auto col-lg-2 text-end">
+          <label class="myCardWrapper__price fw600" id="gift-card-redeem-amount"
+            >-{{ _giftRedeemAmount | currency }}</label
+          >
+        </div>
+      </div>
+      <div
+        class="row gutters-5 justify-content-end mb-4"
+        *ngIf="orderDetail?.couponDiscount" id="couponDiscount"
+      >
+        <div class="col col-lg-3">
+          <h6 id="coupon-title">
+            Coupon Discount: <br />
+            ({{ orderDetail?.couponCode }})
+          </h6>
+        </div>
+        <div class="col-auto col-lg-2 text-end">
+          <label class="myCardWrapper__price fw600" id="coupon-redeem-amount"
+            >-{{ _couponRedeemAmount | currency }}</label
+          >
+        </div>
+      </div>
+      <div
+        class="row gutters-5 justify-content-end mb-4"
+        *ngIf="orderDetail?.cardNumber" id="cardPayment"
+      >
+        <div class="col col-lg-3">
+          <h6 id="card-payment-title">
+            Paid Via Credit Card <br />
+            (****-****-****-{{ orderDetail?.cardNumber }})
+          </h6>
+        </div>
+        <div class="col-auto col-lg-2 text-end">
+          <label class="editOrderModal__price fw600" id="card-payment-amount"
+            >-{{ orderDetail?.cardPayment | currency }}</label
+          >
+        </div>
+      </div>
+      <div class="totalBilling pt-4">
+        <div class="row gutters-5 justify-content-end mt-2" id="billTotal">
+          <div class="col col-lg-3">
+            <h6 class="color-orange fw700 mb-4" id="bill-total-title">Bill Total:</h6>
+          </div>
+          <div class="col-auto col-lg-2 text-end">
+            <label class="myCardWrapper__price fw700 color-orange" id="bill-total-amount">{{
+              DishesPriceTotal +
+                ComboPriceTotal +
+                serviceFee+
+                GiftPriceTotal -
+                (orderDetail?.cardPayment != null
+                  ? orderDetail?.cardPayment
+                  : 0) -
+                (_giftRedeemAmount +
+                  _couponRedeemAmount +
+                  _cgWalletRedeemAmount) | currency
+            }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

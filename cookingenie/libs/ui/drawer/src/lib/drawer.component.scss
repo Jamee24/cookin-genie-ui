@@ -1,0 +1,13 @@
+.drawerContainer {
+  @apply tw-bg-white tw-fixed tw-right-0 tw-top-0 tw-h-full tw-w-full tw-rounded-tl-[32px] tw-rounded-bl-[32px] tw-overflow-x-hidden tw-overflow-y-auto;
+
+  &-lg {
+    @apply tw-max-w-[890px] tw-p-10;
+  }
+  &-md {
+    @apply tw-max-w-[700px] tw-p-8;
+  }
+  &-sm {
+    @apply tw-max-w-[500px] tw-p-6;
+  }
+}

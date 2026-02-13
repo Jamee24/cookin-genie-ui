@@ -1,0 +1,207 @@
+<section class="tagsWrapper">
+  <h1 class="tagsWrapper__heading mb-5" id="header_tag_master">Tag Master</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="row justify-content-between mb-3">
+        <div class="col-12 col-md-5 col-xl-4">
+          <div class="tagsWrapper__searchBlock mb-3">
+            <input
+              type="text"
+              [(ngModel)]="filterModel.name"
+              placeholder="Search by name…"
+              class="form-control"
+              (ngModelChange)="searchByCode($event)"
+              id="search_tag"
+            />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="tagsWrapper__totalRecords text-md-end">
+            Total tag found
+            <span class="br fw600" id="tag_master_total_record">{{ totalRecords }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col">&nbsp;</th>
+              <th scope="col" class="minW130">Name</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="minW130">Date</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="dataList?.length > 0; else noRecordFound">
+              <tr *ngFor="let item of dataList; let i =index">
+                <td>
+                  <img
+                    [src]="item.filePath"
+                    [alt]="'Low carb'"
+                    class="img-fluid tagImage"
+                    [id]="'tag_img_'+i"
+                  />
+                </td>
+                <td>
+                  <span class="fw500" [id]="'tag_name_'+i">{{ item.name }}</span>
+                </td>
+                <td [id]="'tag_description_'+i">{{ item.description }}</td>
+                <td [id]="'tag_createdOn_'+i">{{ item.createdOn | date : 'longDate' }}</td>
+                <td>
+                  <div class="actions d-flex">
+                    <a
+                      href="javascript:void(0);"
+                      class="actionsButtons deleteButton me-3"
+                      (click)="deleteTag(item.tagId)"
+                      [id]="'del_tag_'+i"
+                    >
+                      <em class="icon-delete-alt"></em>
+                    </a>
+                    <a
+                      href="javascript:void(0);"
+                      class="actionsButtons editButton"
+                      (click)="update(item)"
+                      [id]="'edit_tag_'+i"
+                      tooltip="Edit Tag"
+                    >
+                      <em class="icon-edit-alt"></em>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #noRecordFound>
+              <tr [hidden]="!hasNoDataFound">
+                <td colspan="5" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img
+                      src="./assets/images/no-data-found.png"
+                      alt=""
+                      class="img-fluid mx-auto max220"
+                    />
+                    <h5 class="mb-0 mt-4" id="tag_master_no_record">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        *ngIf="totalRecords > 10"
+        class="d-flex justify-content-between flex-wrap align-items-center p-3 giftListWrap__paginationBlock"
+      >
+        <div class="d-flex py-1">
+          <pagination
+          id="tag-master-pagination"
+            [totalItems]="totalRecords"
+            [maxSize]="5"
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+            [disabled]="pagingDisabled"
+            [boundaryLinks]="true"
+            [rotate]="true"
+            [(ngModel)]="filterModel.page"
+            (pageChanged)="loadPage($event.page)"
+            class="ms-auto"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="tagsWrapper__headingSub mb-4">
+        <ng-container *ngIf="editId != null"> Edit </ng-container>
+        <ng-container *ngIf="editId == null"> Add </ng-container> New Tag
+      </h2>
+      <form name="form" #f="ngForm" novalidate>
+        <div class="tagsWrapper__formWrap">
+          <div class="form-group mb-4">
+            <label class="tagsWrapper__controlLabel">Tag Name</label>
+            <input
+              type="text"
+              placeholder=""
+              class="form-control form-control-filled"
+              name="name"
+              [(ngModel)]="itemTagModel.name"
+              #name="ngModel"
+              required
+              id="tag_name"
+            />
+          </div>
+          <div class="form-group mb-4">
+            <label class="tagsWrapper__controlLabel">Description</label>
+            <textarea
+              placeholder=""
+              class="form-control form-control-filled"
+              rows="8"
+              name="description"
+              [(ngModel)]="itemTagModel.description"
+              #name="ngModel"
+              required
+              id="tag_description"
+            ></textarea>
+          </div>
+          <div class="form-group mb-4">
+            <label class="tagsWrapper__uploadFile text-center">
+              <input
+                type="file"
+                accept="image/*"
+                class="form-control"
+                (change)="onFileChange($event)"
+                id="tag_img"
+              />
+              <span>
+                <img
+                  [src]="imagePath"
+                  alt="upload_image"
+                  class="img-fluid mx-auto"
+                />
+                <h6 class="mb-3">Drag and drop or click here</h6>
+                <p>Icon size should be 48x48px</p>
+              </span>
+              <div
+                class="text-center tagsWrapper__uploadFileOverlay"
+                *ngIf="spinnerVisible"
+              >
+                <em class="fa fa-spinner fa-spin fa-5x"></em>
+              </div>
+            </label>
+          </div>
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button
+                type="button"
+                (click)="cancel()"
+                class="button button-orange button-transparent button-sm button-text-sm fw500"
+                id="cancel_tag_form"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button
+                type="button"
+                [disabled]="f.invalid || fileDemensionNotMatch"
+                (click)="submit()"
+                class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+                id="save_tag"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

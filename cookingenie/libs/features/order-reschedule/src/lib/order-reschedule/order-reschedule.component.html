@@ -1,0 +1,71 @@
+<section class="orderRescheduleWrapper tw-flex tw-flex-col">
+  <div class="tw-flex-1 tw-py-8">
+    <div class="tw-container">
+      <!-- <div class="tw-items-start tw-gap-3 tw-flex tw-mb-5">
+        <a href="javascript:void(0);" [routerLink]="['/user/orders']">
+          <i-icon name="arrow-left" class="!tw-block"></i-icon>
+        </a>
+        <h6 class="tw-text-stone-500 tw-text-base tw-font-semibold">Modify your time & location</h6>
+      </div> -->
+
+      <div class="tw-mb-7">
+        <h1 class="text-stone-900 tw-text-lg md:tw-text-xl lg:tw-text-xl xl:tw-text-3xl 2xl:tw-text-4xl tw-font-semibold tw-leading-normal">Modify your cooking time &
+          location
+        </h1>
+        <!-- <p class="tw-text-stone-400 tw-text-base tw-font-normal tw-leading-normal">Prepare culinary wonders in the heart of a well-equipped kitchen sanctuary</p> -->
+      </div>
+
+      <div class="tw-flex tw-gap-6">
+        <div class="tw-flex-1">
+          <section class="tw-mb-4">
+            <cg-manage-address [selectedAddressId]="selectedAddressId" (emitSelectedAddress)="selectedAddress($event)"></cg-manage-address>
+          </section>
+
+          <section class="reschedulDateTimeBlock tw-p-5 tw-bg-surface-200 tw-rounded-3xl">
+            <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-lg tw-font-bold tw-leading-tight tw-mb-3">Select date and time</h5>
+
+            <div class="tw-flex tw-flex-start tw-gap-4">
+              <div class="tw-flex-1 tw-bg-white tw-rounded-3xl tw-overflow-hidden tw-p-6">
+                <cg-calendar [availability]="userAvailabilities" [isAvailabilityCheck]="true" (emitMonthChange)="onMonthChange($event)" [setSelectedDate]="prevSelectedDate" [orderScheduleDate]="selectedDate"
+                  (emitSelectDateEvent)="onDateSelection($event);"></cg-calendar>
+              </div>
+              <div class="tw-flex-1 tw-bg-white tw-rounded-3xl tw-overflow-hidden tw-p-6">
+                <div class="tw-text-center tw-text-stone-900 tw-text-base tw-font-semibold tw-leading-normal tw-mb-4 cgDatePickerWrap">I want my meal ready by</div>
+
+                <div class="tw-grid tw-grid-cols-12 tw-gap-5">
+                  <ng-container *ngIf="!isTimeSlotsLoading; else loadingTimeSlots">
+                    <div class="tw-col-span-4" *ngFor="let item of timeSlots;let i =index">
+                      <cg-toggle-tag [idPrefix]="'time-slot'" [index]="i" class="tw-w-full" [id]="item.id" [label]="item.id" [selectable]="true" [selected]="item.id === selectedHour || false"
+                        (tagClicked)="onTimeSlotSelected($event)">
+                      </cg-toggle-tag>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="tw-flex-[0_0_380px] tw-max-w-[380px]">
+          <cg-order-summary class="tw-sticky tw-top-[107px]" [address]="orderData?.customerAddress" [arrivalDate]="orderData?.scheduleDate | date:'mediumDate'"
+            [arrivalTime]="orderData?.fromTime" [mealReadyTime]="orderData?.toTime" [chefName]="orderData?.chefName || ''" [menuList]="orderData?.itemList || []"
+            [comboList]="orderData?.comboItemList || []" [mealPrepList]="orderData?.mealPrepItemList || []" [giftCardList]="orderData?.giftItemList || []" [price]="orderData?.totalAmount || 0" [showCheckout]="false" [isLoaded]="isSummaryLoaded" [isDisabled]="true" [isModifyOrder]="true" (cartChanges)="handleCartChanges($event)">
+          </cg-order-summary>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tw-sticky tw-bottom-0 tw-bg-white tw-py-5 tw-shadow-[2px_2px_50px_0px_rgba(46,46,46,0.08)] tw-z-10">
+    <div class="tw-container">
+      <div class="tw-flex tw-items-center tw-justify-between tw-gap-5">
+        <button type="button" cgButton="secondary" class="tw-min-w-[220px]" (click)="onBack()" id="rescheduleBack">Back</button>
+        <button type="button" cgButton="primary" class="tw-min-w-[220px]" (click)="saveTimeAndLocation()" id="rescheduleSaveUpdate" [disabled]="isDisabled">Save and update</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #loadingTimeSlots>
+  <div class="tw-col-span-4" *ngFor="let _ of [].constructor(9)">
+    <cg-skeleton-loader class="!tw-h-6 !tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+  </div>
+</ng-template>

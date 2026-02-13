@@ -1,0 +1,30 @@
+@import './base';
+
+$loaderColor: #dce2e5;
+$gList: $loaderColor, lighten($loaderColor, 5%), $loaderColor;
+
+.skeletonLoaderBlock {
+  @include pos(r, null);
+  @include gradient(100deg, $gList);
+  @include animation(skeletonAnimation 1s infinite reverse);
+  @include margin-bottom(10);
+  overflow: hidden;
+  background-size: 200%;
+  display: inline-block;
+  width: 100%;
+  // background: linear-gradient(90deg,
+  //     hsl(210, 15%, 88%),
+  //     hsl(210, 15%, 95%),
+  //     hsl(210, 15%, 88%));
+  // animation: loader 800ms infinite reverse;
+}
+
+@include keyframes(skeletonAnimation) {
+  from {
+    background-position: -100% 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  }
+}

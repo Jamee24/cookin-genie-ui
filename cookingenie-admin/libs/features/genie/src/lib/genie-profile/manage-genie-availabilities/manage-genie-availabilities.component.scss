@@ -1,0 +1,186 @@
+@import './base';
+
+.genieAvailabilitySection {
+  ._nav {
+    @include display-flex(inline-flex);
+    @include padding(5);
+    @include radius(10px);
+    @include pos(r, null);
+    background-color: $base-green-light;
+    & > button {
+      min-width: 150px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      outline: none;
+      // box-shadow: 0 0 5px rgba($black, 0.1);
+      height: 42px;
+      background-color: transparent;
+      color: lighten($theme, 30%);
+      z-index: 1;
+      @include transition(all 0.5s);
+      @include padding(0 5);
+      @include radius(10px);
+      @include pos(r, null);
+      &.active {
+        font-weight: 600;
+        color: $white;
+        &:nth-child(1) {
+          color: $white;
+          & + ._buttonBgOverlay {
+            left: 5px;
+          }
+        }
+        &:nth-child(2) {
+          & + ._buttonBgOverlay {
+            left: calc(5px + 150px);
+          }
+        }
+      }
+      // &:not(.active) {
+      //   &:hover {
+      //     font-weight: 600;
+      //     color: $white;
+      //     &:nth-child(1) {
+      //       & + ._buttonBgOverlay,
+      //       & ~ ._buttonBgOverlay {
+      //         left: 5px !important;
+      //       }
+      //     }
+      //     &:nth-child(2) {
+      //       color: $white;
+      //       & + ._buttonBgOverlay {
+      //         left: calc(5px + 150px);
+      //       }
+      //     }
+      //   }
+      // }
+    }
+    ._buttonBgOverlay {
+      background-color: $theme;
+      height: 42px;
+      min-width: 150px;
+      z-index: 0;
+      box-shadow: 0 0 5px rgba($black, 0.1);
+      @include radius(10px);
+      @include pos(ab, 5px null null 5px);
+      @include transition(all 0.4s);
+    }
+  }
+
+  &--mainContainer {
+    @include pos(r, null);
+    @include radius(12px);
+    border: 1px solid darken($theme-tint-grey, 3%);
+  }
+  &--container {
+    @include pos(r, null);
+    @include radius(12px);
+    border: 1px solid darken($theme-tint-grey, 3%);
+  }
+  &--containerColumn {
+    @include padding(20);
+    &:first-child {
+      border-right: 1px solid darken($theme-tint-grey, 3%);
+    }
+  }
+}
+
+.overrideCalendarOverlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1000;
+  background-color: rgba(#fff, 0.7);
+  backdrop-filter: blur(5px);
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+  .overlayWrap {
+    background-color: #fff;
+    max-width: 450px;
+    width: 100%;
+    margin: 20px auto;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(#000, 0.2);
+    border-radius: 12px;
+    .overlayHeader {
+      padding: 20px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 30px;
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+        line-height: 1.2;
+      }
+    }
+    .overlayBody {
+      .overlayCalendar {
+        padding: 0 20px;
+      }
+      .overlayAvailability {
+        padding: 20px;
+        h5 {
+          font-size: 16px;
+          font-weight: 600;
+          margin: 0 0 20px;
+        }
+      }
+    }
+    .overlayFooter {
+      padding: 20px;
+      .overlayActions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        & > button {
+          flex: 1;
+          font-size: 14px;
+          font-weight: 600;
+          transition: all 0.4s;
+        }
+        .cancelButton {
+          border: 1px solid #d8d5d3;
+          color: #555;
+          padding: 0 10px;
+          height: 48px;
+          border-radius: 12px;
+          background-color: #fff;
+          &:hover {
+            background-color: #fae9dc;
+            border-color: #fb923c;
+            color: #fb923c;
+          }
+          &:disabled {
+            cursor: not-allowed;
+          }
+        }
+        .saveButton {
+          border: none;
+          background-color: #f97316;
+          color: #fff;
+          padding: 0 10px;
+          border-radius: 12px;
+          height: 48px;
+          &hover {
+            background-color: darken(#f97316, 10%);
+          }
+          &:disabled {
+            background-color: #a6a5a4;
+            color: #ffffff;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+}

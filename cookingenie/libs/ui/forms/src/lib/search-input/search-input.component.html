@@ -1,0 +1,11 @@
+<div class="tw-relative">
+  <span class="tw-absolute tw-top-4 tw-left-5">
+    <i-icon [name]="'search'"></i-icon>
+  </span>
+  <input type="text" formControlName="search"
+    class="cg-floating-control tw-border tw-bg-white tw-h-14 tw-w-full tw-px-12 tw-rounded-xl focus:tw-outline-none hover:tw-cursor-pointer" name="" id="enterZipCode"
+    placeholder="Enter Zip code" #addressInputRef />
+  <button type="button" class="tw-absolute tw-bg-white tw-top-4 tw-right-5 tw-flex tw-items-center tw-text-green-700 tw-text-sm tw-font-semibold tw-leading-6" id="locateIPAddress" (click)="GetIPAddress()">
+    <i-icon [name]="'location'"></i-icon> Locate me
+  </button>
+</div>

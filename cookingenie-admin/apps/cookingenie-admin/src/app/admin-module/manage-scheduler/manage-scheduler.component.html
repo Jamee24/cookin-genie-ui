@@ -1,0 +1,287 @@
+<h2 class="admin_head">Notification</h2>
+<div class="nAd_tblP" [formGroup]="formGroupBuilder">
+  <div class="admin_body">
+    <div class="admin_row">
+      <div class="ag_filterBlock">
+        <div class="ag_allOrders"></div>
+      </div>
+      <table class="admin_BordTable">
+        <thead>
+          <tr>
+            <th class="ad_tw100">Description</th>
+            <th class="ad_tw140">Execution On</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody *ngFor="let item of dataList; let i = index">
+          <tr>
+            <td style="width: 60%">{{ item.description }}</td>
+            <td style="width: 20%">
+              <ng-container
+                *ngIf="item.notificationId == 32 && notificationType32 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 32 && notificationType32 == true"
+              >
+                <input
+                  type="text"
+                  formControlName="AvailablityDate"
+                  readonly="readonly"
+                  placeholder="Datepicker"
+                  class="form-control"
+                  bsDatepicker
+                  [bsConfig]="bsConfig"
+                />
+              </ng-container>
+
+              <ng-container
+                *ngIf="item.notificationId == 34 && notificationType34 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 34 && notificationType34 == true"
+              >
+                <input
+                  type="text"
+                  value="{{ item.executionOn }}"
+                  formControlName="OrderTips"
+                />
+              </ng-container>
+
+              <ng-container
+                *ngIf="item.notificationId == 38 && notificationType38 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 38 && notificationType38 == true"
+              >
+                <input
+                  type="text"
+                  value="{{ item.executionOn }}"
+                  formControlName="OrderReminder"
+                />
+              </ng-container>
+
+              <ng-container
+                *ngIf="item.notificationId == 36 && notificationType36 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 36 && notificationType36 == true"
+              >
+                <timepicker
+                  formControlName="TodayMorningOrder"
+                  [showMeridian]="false"
+                ></timepicker>
+              </ng-container>
+
+              <ng-container
+                *ngIf="item.notificationId == 29 && notificationType29 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 29 && notificationType29 == true"
+              >
+                <input
+                  type="text"
+                  value="{{ item.executionOn }}"
+                  formControlName="SurveryMonkey"
+                />
+              </ng-container>
+
+              <ng-container
+                *ngIf="item.notificationId == 40 && notificationType40 == false"
+              >
+                {{ item.executionOn }}
+              </ng-container>
+              <ng-container
+                *ngIf="item.notificationId == 40 && notificationType40 == true"
+              >
+                <input
+                  type="text"
+                  value="{{ item.executionOn }}"
+                  formControlName="OrderPrep"
+                />
+              </ng-container>
+            </td>
+            <td style="width: 20%">
+              <ng-container *ngIf="item.notificationId == 32">
+                <i
+                  *ngIf="notificationType32 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit32(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType32 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i
+                >&nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType32 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+
+              <ng-container *ngIf="item.notificationId == 34">
+                <i
+                  *ngIf="notificationType34 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit34(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType34 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i
+                >&nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType34 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+
+              <ng-container *ngIf="item.notificationId == 38">
+                <i
+                  *ngIf="notificationType38 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit38(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType38 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i
+                >&nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType38 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+
+              <ng-container *ngIf="item.notificationId == 36">
+                <i
+                  *ngIf="notificationType36 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit36(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType36 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i
+                >&nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType36 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+
+              <ng-container *ngIf="item.notificationId == 29">
+                <i
+                  *ngIf="notificationType29 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit29(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType29 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+                &nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType29 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+
+              <ng-container *ngIf="item.notificationId == 40">
+                <i
+                  *ngIf="notificationType40 == false"
+                  matTooltip="Edit"
+                  (click)="openToggleBarEdit40(item.id, item.notificationId)"
+                  aria-hidden="true"
+                  class="fa fa-pencil-square-o"
+                  style="padding-right: 15px; cursor: pointer"
+                ></i>
+                <i
+                  *ngIf="notificationType40 == true"
+                  class="fa fa-times"
+                  style="color: red; cursor: pointer"
+                  (click)="cancelEdit(item.notificationId)"
+                  aria-hidden="true"
+                ></i
+                >&nbsp;&nbsp;
+                <i
+                  *ngIf="notificationType40 == true"
+                  class="fa fa-check"
+                  style="color: green; cursor: pointer"
+                  (click)="updatevalue(item.notificationId)"
+                  aria-hidden="true"
+                ></i>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+        <ng-container *ngIf="dataList == null">
+          <tbody>
+            <tr>
+              <td colspan="2">No Record</td>
+            </tr>
+          </tbody>
+        </ng-container>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: flagBar == true }">
+  <div class="sideBar__Admin_block">
+    <app-edit-schedular *ngIf="flagBar"></app-edit-schedular>
+  </div>
+</div>

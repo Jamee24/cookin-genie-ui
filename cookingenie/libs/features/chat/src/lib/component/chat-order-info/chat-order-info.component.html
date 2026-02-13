@@ -1,0 +1,28 @@
+<div class="">
+  <div class="tw-flex tw-justify-between tw-items-center tw-px-4 tw-py-3">
+    <div class="tw-flex">
+      <span class="tw-w-[52px] tw-h-[52px] tw-rounded-full tw-overflow-hidden tw-bg-gray-400 tw-border tw-border-gray-100">
+        <img [src]="genieData?.genieImagePath ? genieData?.genieImagePath : './assets/images/default/profile.png'" [alt]="genieData?.genieName"
+          class="tw-h-full tw-w-full tw-object-cover">
+      </span>
+
+      <div class="tw-pl-4">
+        <h5 class="tw-text-2xl tw-leading-[38px] tw-font-semibold tw-text-stone-900 max-md:tw-text-base">
+          {{genieData?.genieName}}
+          <span class="rating tw-ms-1 tw-inline-flex tw-items-center tw-gap-1" *ngIf="genieData?.rating > 0">
+            <i-icon width="tw-w-3" height="tw-h-3" name="star"></i-icon>
+            <span class="tw-text-xs">{{genieData?.rating | number: '1.1-1'}}</span>
+          </span>
+        </h5>
+        <span class="tw-text-base tw-font-medium tw-leading-6 tw-text-stone-400 tw-pr-1.5 max-md:tw-text-xs">#
+          {{orderData?.orderNo}}
+        </span>
+        <span class="tw-text-base tw-font-medium tw-text-success-900 max-md:tw-text-xs" *ngIf="orderChatDetail?.orderStatusId===24"><span class="tw-mx-0.5">•</span>Completed</span>
+        <span class="tw-text-base tw-font-medium tw-text-red-900 max-md:tw-text-xs" *ngIf="orderChatDetail?.orderStatusId===25"><span class="tw-mx-0.5">•</span>Cancelled</span>
+        <span class="tw-text-base tw-font-medium tw-text-primary-900 max-md:tw-text-xs" *ngIf="orderChatDetail?.orderStatusId===22"><span class="tw-mx-0.5">•</span>Upcoming</span>
+        <span class="tw-text-base tw-font-medium tw-text-yellow-600 max-md:tw-text-xs" *ngIf="orderChatDetail?.orderStatusId===23"><span class="tw-mx-0.5">•</span>Ongoing</span>
+      </div>
+    </div>
+    <button type="button" cgButton="secondary" [size]="'sm'" [rounded]="'md'" class="tw-min-w-[140px] tw-font-medium" (click)="onViewOrder(orderData?.orderId)">View Order</button>
+  </div>
+</div>

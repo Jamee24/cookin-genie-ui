@@ -1,0 +1,172 @@
+@import './base';
+
+.homepage_item_lists {
+  display: grid;
+  grid-gap: 8px;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+
+.ag_filterBlock {
+  display: grid;
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  grid-column-gap: 20px;
+  align-items: center;
+  justify-items: flex-end;
+  margin-bottom: 20px;
+
+  p {
+    font-weight: 500;
+    color: #545e62;
+    font-size: 15px;
+  }
+}
+
+.ag_filterIn {
+  display: grid;
+  grid-template-columns: 1fr 200px auto auto auto;
+  grid-template-rows: auto;
+  grid-column-gap: 10px;
+  justify-content: flex-end;
+
+  button {
+    background: #1a6076;
+    border: 12px solid #1a6076;
+    border-radius: 5px;
+    color: #fff;
+    margin-top: 3px;
+  }
+
+  span {
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+}
+
+.homepage_food_item {
+  border: solid 2px #f0f7ff;
+  border-radius: 4px;
+  display: grid;
+  position: relative;
+  grid-template-rows: 112px 1fr;
+
+  .f_checked {
+    display: none;
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    right: -9px;
+    top: -8px;
+  }
+}
+
+.homepage_food_item.fActive {
+  border: solid 2px var(--dodger-blue);
+
+  .f_checked {
+    display: inline-block;
+    border: 0px;
+    background: url(/assets/images/check.svg) center top no-repeat;
+    transition: 0.1s linear;
+    -webkit-transition: 0.1s linear;
+    -moz-transition: 0.1s linear;
+    -ms-transition: 0.1s linear;
+    -o-transition: 0.1s linear;
+
+    &:hover {
+      background: url(/assets/images/close.svg) center top no-repeat;
+    }
+  }
+}
+
+.ad_fsearch {
+  background: #fff;
+  border: 1px solid #ebebeb;
+  padding: 0.3rem 1rem 0.3rem 1rem;
+  border-radius: 50px;
+  display: grid;
+  grid-template-columns: auto 1fr 30px;
+  grid-template-rows: 35px;
+  grid-column-gap: 10px;
+  align-items: center;
+
+  .fa {
+    color: #868686;
+    font-size: 16px;
+  }
+
+  input {
+    border: 0px;
+    border-bottom: 2px solid #ebebeb;
+  }
+
+  ::-webkit-input-placeholder {
+    font-size: 14px;
+  }
+
+  :-ms-input-placeholder {
+    font-size: 14px;
+  }
+
+  ::placeholder {
+    font-size: 14px;
+  }
+}
+
+.gfbb_10 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.gfbb_1 {
+  padding: 0px 0px;
+  display: grid;
+  align-content: stretch;
+}
+
+.gfbb_0 {
+  position: relative;
+
+  img {
+    border-radius: 2px 2px 0px 0px;
+    -webkit-border-radius: 2px 2px 0px 0px;
+    -moz-border-radius: 2px 2px 0px 0px;
+    -ms-border-radius: 2px 2px 0px 0px;
+    -o-border-radius: 2px 2px 0px 0px;
+    max-height: 100px;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  span {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+  }
+}
+
+.cuisineWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+  }
+}

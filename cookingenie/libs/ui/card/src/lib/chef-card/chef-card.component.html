@@ -1,0 +1,133 @@
+<ng-container *ngIf="!newExplorChefUI; else newExploreChefUITemp">
+  <img class="tw-w-[354px] tw-h-[250px] tw-rounded-tl-2xl tw-rounded-tr-2xl tw-object-cover tw-object-top" [src]="isImageError ? defaultChefImage : imagePath" [alt]="name"
+    (error)="onImageLoadFailure()" />
+  <cg-tag *ngIf="chefTag" class="tw-absolute tw-translate-x-4 tw-translate-y-[-42px]" [label]="chefTag" [icon]="'other-location-filled'" [theme]="'inverted'">
+  </cg-tag>
+  <div class="tw-flex tw-flex-col tw-px-4 tw-pt-3 tw-pb-5 tw-gap-2">
+    <div class="tw-flex tw-justify-between tw-items-center">
+      <div class="tw-text-grey-900 tw-text-lg tw-font-semibold tw-leading-relaxed">{{ name }}</div>
+      <div class="tw-items-center tw-gap-0.5 tw-inline-flex" *ngIf="rating > 0">
+        <i-icon name="star" width="tw-w-2.5" height="tw-h-2.5"></i-icon>
+        <div class="tw-text-stone-900 tw-text-[12px] tw-font-bold tw-leading-3">{{ rating | number : '1.1-2' }}</div>
+      </div>
+    </div>
+    <div class="tw-flex tw-gap-1 tw-mb-1">
+      <ng-container *ngFor="let cuisineName of visibleCuisines; index as i">
+        <cg-tag [label]="cuisineName"></cg-tag>
+      </ng-container>
+      <div class="tw-relative" *ngIf="hoverCuisines.length">
+        <cg-tag label="+{{hoverCuisines.length}}" (mouseenter)="showHoverCuisines = true" (mouseleave)="showHoverCuisines = false">
+        </cg-tag>
+        <ng-container *ngIf="showHoverCuisines" [ngTemplateOutlet]="moreCuisines"></ng-container>
+      </div>
+    </div>
+    <div class="tw-flex-col tw-gap-1 tw-inline-flex">
+      <div class="tw-pr-1 tw-py-1 tw-items-start tw-gap-1 tw-inline-flex">
+        <i-icon name="calendar-empty" width="tw-w-4" height="tw-h-4" class="tw-text-stone-500"></i-icon>
+        <div class="tw-text-grey-700 tw-text-sm tw-font-normal tw-leading-snug">
+          Available from
+          <span class="tw-font-semibold"> {{ nextAvailability | date: 'dd MMMM' }} </span>
+          onwards
+        </div>
+      </div>
+      <div class="tw-pr-1 tw-py-1 tw-items-start tw-gap-1 tw-inline-flex">
+        <i-icon name="database" width="tw-w-4" height="tw-h-4"></i-icon>
+        <div class="tw-text-grey-700 tw-text-sm tw-font-normal tw-leading-snug">
+          Minimum order of
+          <span class="tw-font-semibold">{{ minimumOrderValue | currency:'USD':'symbol':'1.2-2' }}</span>
+          to book this chef
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #newExploreChefUITemp>
+  <div class="tw-flex tw-flex-col tw-gap-5">
+    <div class="tw-flex tw-gap-5">
+      <div class="tw-rounded-3xl tw-overflow-hidden tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[170px] tw-w-[170px] tw-h-[170px] xl:tw-basis-[190px] xl:tw-w-[190px] xl:tw-h-[190px] 2xl:tw-basis-[230px] 2xl:tw-w-[230px] 2xl:tw-h-[230px]">
+        <img class="tw-w-full tw-h-full tw-object-cover" [id]="'chef-card-image-'+index" [src]="isImageError ? defaultChefImage : imagePath" [alt]="name" (error)="onImageLoadFailure()" />
+      </div>
+      <div class="tw-flex-1 tw-flex tw-flex-col tw-gap-5 tw-relative">
+        <div class="tw-flex-1">
+          <button type="button" class="tw-absolute tw-right-0 tw-top-0" [id]="'chef-card-favourite-button-'+index" (click)="handleChefFav($event)" [ngClass]="{'tw-text-secondary-900': isChefFav}" [disabled]="isFavDisabled" *ngIf="showFavourite">
+            <i-icon [name]="'heart-outline'" *ngIf="!isChefFav"></i-icon>
+            <i-icon [name]="'heart'" *ngIf="isChefFav"></i-icon>
+          </button>
+          <cg-tag *ngIf="chefLocation" id="chef-card-location-{{index}}" [label]="chefLocation" [icon]="'other-location-filled'" [theme]="'plain'" [iconColor]="'secondary-900'" [size]="'sm'" [fontWeight]="'bold'"
+            class="!tw-p-0 !tw-gap-1.5 !tw-font-medium"></cg-tag>
+          <h3 class="tw-text-grey-900 tw-text-lg xl:tw-text-xl 2xl:tw-text-2xl tw-font-semibold !tw-leading-normal tw-mt-2" [id]="'chef-card-name-'+index">{{ name }}</h3>
+          <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2 tw-mb-1 tw-text-xs xl:tw-text-sm 2xl:tw-text-base tw-font-medium tw-text-stone-900">
+            <ng-container *ngFor="let cuisineName of visibleCuisines; index as i; last as last;">
+              <span [id]="'chef-card-cuisine-name-'+index+'-'+i">{{cuisineName}}</span>
+              <span class="tw-h-1 tw-w-1 tw-rounded-full tw-bg-stone-200" *ngIf="!last || hoverCuisines.length">&nbsp;</span>
+            </ng-container>
+            <div class="tw-relative" *ngIf="hoverCuisines.length">
+              <span class="tw-font-semibold" [id]="'chef-card-cuisine-name-'+index+'-last'" (mouseenter)="showHoverCuisines = true" (mouseleave)="showHoverCuisines = false">+{{hoverCuisines.length}}</span>
+              <ng-container *ngIf="showHoverCuisines" [ngTemplateOutlet]="moreCuisines"></ng-container>
+            </div>
+          </div>
+          <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2 tw-mt-3">
+            <cg-star-rating [(rating)]="rating" [readyOnly]="true" roundingMethod="floor"></cg-star-rating>
+            <span class="tw-text-stone-400 tw-text-xs" *ngIf="reviewCount" [id]="'chef-card-rating-count-'+index">({{reviewCount}} review<ng-container *ngIf="reviewCount > 1">s</ng-container>)</span>
+          </div>
+        </div>
+        <div>
+          <button type="button" [cgButton]="'primary'" [id]="'chef-card-view-menu-button-'+index" (click)="handleViewMenu(); $event.stopPropagation();">View Menu <i-icon [name]="'arrow-right'"></i-icon></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="coverImage">
+    <img [src]="coverImage" alt="" class="tw-h-full tw-w-full tw-object-cover tw-transition-all tw-duration-300">
+    <div class="tw-absolute tw-bottom-4 tw-right-4 tw-flex tw-flex-wrap tw-gap-3 tw-font-bold">
+      <cg-tag *ngIf="chefLocation" [label]="chefLocation" [icon]="'other-location-filled'" [theme]="'plain'" [iconColor]="'secondary-900'" [size]="'xs'"
+        [fontWeight]="'bold'"></cg-tag>
+      <cg-tag *ngIf="rating" label="{{rating | number : '1.1-2'}}" [icon]="'star'" [theme]="'plain'" [iconColor]="'secondary-900'" [size]="'xs'" [fontWeight]="'bold'"></cg-tag>
+    </div>
+  </div>
+  <div class="tw-flex tw-flex-col tw-px-4 tw-pb-4 tw-gap-2">
+    <div class="-tw-mt-[44px] tw-relative tw-z-10">
+      <div class="tw-inline-flex tw-rounded-full tw-border-4 tw-border-transparent tw-bg-white">
+        <cg-avatar [imagePath]="imagePath || ''" [size]="'lg'" [altText]="name"></cg-avatar>
+      </div>
+    </div>
+    <div>
+      <h3 class="tw-text-grey-900 tw-text-2xl tw-font-semibold tw-leading-normal">{{ name }}</h3>
+    </div>
+    <div class="tw-flex tw-flex-wrap tw-gap-1 tw-mb-1">
+      <ng-container *ngFor="let cuisineName of visibleCuisines; index as i">
+        <cg-tag [label]="cuisineName"></cg-tag>
+      </ng-container>
+      <div class="tw-relative" *ngIf="hoverCuisines.length">
+        <cg-tag label="+{{hoverCuisines.length}}" (mouseenter)="showHoverCuisines = true" (mouseleave)="showHoverCuisines = false" [fontWeight]="'medium'"></cg-tag>
+        <ng-container *ngIf="showHoverCuisines" [ngTemplateOutlet]="moreCuisines"></ng-container>
+      </div>
+    </div>
+    <div class="tw-flex-col tw-gap-1 tw-inline-flex">
+      <div class="tw-pr-1 tw-py-1 tw-items-start tw-gap-1 tw-inline-flex">
+        <i-icon name="calendar-empty" width="tw-w-4" height="tw-h-4" class="tw-text-stone-500"></i-icon>
+        <div class="tw-text-grey-700 tw-text-sm tw-font-normal tw-leading-snug">
+          Available from
+          <span class="tw-font-semibold"> {{ nextAvailability | date: 'dd MMMM' }} ({{ nextAvailability | date: 'EEE' }}) </span>
+        </div>
+      </div>
+      <div class="tw-pr-1 tw-py-1 tw-items-start tw-gap-1 tw-inline-flex">
+        <i-icon name="database" width="tw-w-4" height="tw-h-4"></i-icon>
+        <div class="tw-text-grey-700 tw-text-sm tw-font-normal tw-leading-snug">
+          Minimum order
+          <span class="tw-font-semibold">{{ minimumOrderValue | currency: 'USD': 'symbol':'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+  </div> -->
+</ng-template>
+
+
+<ng-template #moreCuisines>
+  <div class="tw-absolute tw-rounded-xl tw-top-10 tw-right-0 tw-p-2 tw-flex tw-flex-col tw-justify-end tw-gap-3 tw-bg-white tw-z-10 tw-shadow">
+    <ng-container *ngFor="let cuisineName of hoverCuisines; index as i">
+      <cg-tag class="tw-whitespace-nowrap" [label]="cuisineName" [id]="'chef-card-more-cuisine-'+index+'-'+i"></cg-tag>
+    </ng-container>
+  </div>
+</ng-template>

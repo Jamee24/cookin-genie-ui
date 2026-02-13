@@ -1,0 +1,13 @@
+<div class="radioGroup {{direction}}" [formGroup]="radioGroupFrom">
+  <ng-container *ngFor="let option of options; let i = index;">
+    <label class="cgRadioLabel {{labelClasses}}" [id]="labelIdPrefix+i">
+      <input [id]="option.value" type="radio" formControlName="value" [value]="option.value" />
+      <span class="_circle">
+        <span>&nbsp;</span>
+      </span>
+      <span class="_label">
+        {{ option.label }}
+      </span>
+    </label>
+  </ng-container>
+</div>

@@ -1,0 +1,342 @@
+<section class="genieDetailCard">
+  <h2 *ngIf="cardTitle" class="genieDetailCard__cardTitle mb-3">
+    {{ cardTitle }}
+  </h2>
+  <ng-container *ngIf="hasCulinaryCard">
+    <div class="genieDetailCard__card">
+      <ng-container *ngIf="isInactiveTab">
+        <a
+          href="javascript:void(0);"
+          class="genieDetailCard__cardEditButton _linkHover"
+          (click)="openCulinaryModal()"
+          id="edit_genie_culinary"
+        >
+          <em class="icon-edit-square"></em>
+        </a>
+      </ng-container>
+      <div class="row">
+        <div class="col-4 col-xl-3">
+          <h6 class="title-sm mb-1 text-nowrap">Resume</h6>
+          <p class="meta-info">
+            <a
+              href="javascript:void(0);"
+              (click)="openResume(culinaryDetails?.filepath)"
+              id="genie_resume"
+              ><span class="text-underline"
+                >{{ culinaryDetails?.displayName
+                }}{{ culinaryDetails?.extension }}</span
+              ></a
+            >
+          </p>
+          <p class="meta-info" *ngIf="culinaryDetails?.filepath == null">N/A</p>
+        </div>
+        <div class="col-4 col-xl-3">
+          <h6 class="title-sm mb-1 text-nowrap">Culinary experience</h6>
+          <p class="meta-info" id="genie_culinary_experience">
+            {{
+              culinaryDetails?.experienceName != null
+                ? culinaryDetails?.experienceName
+                : 'N/A'
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="hasTaxInformationCard">
+    <div class="genieDetailCard__card">
+      <div class="row" *ngIf="taxInformation != null && taxInformation != ''">
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6 class="title-sm mb-1 text-nowrap" >Full Name</h6>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 1" id="tax_info_fullName">
+            {{ taxInformation.firstName }} {{ taxInformation.lastName }}
+          </p>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 2">
+            N/A
+          </p>
+        </div>
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6 class="title-sm mb-1 text-nowrap">Federal tax classification</h6>
+          <p class="meta-info" id="tax_info_num">XXX-XXX-{{ taxInformation.federalTaxNumber }}</p>
+        </div>
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6 class="title-sm mb-1 text-nowrap">Federal Tax Type</h6>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 1" id="tax_type_ssn">
+            SSN
+          </p>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 2" id="tax_type_ein">
+            EIN
+          </p>
+        </div>
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6 class="title-sm mb-1 text-nowrap">Address</h6>
+          <p class="meta-info" id="tax_info_addressline1">{{ taxInformation.addressLine1 }}</p>
+          <p class="meta-info" id="tax_info_addressline2">{{ taxInformation.addressLine2 }}</p>
+          <p class="meta-info" id="tax_info_addressline3">
+            {{ taxInformation.city }}, {{ taxInformation.state }} -
+            {{ taxInformation.zipCode }}
+          </p>
+        </div>
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6
+            class="title-sm mb-1 text-nowrap"
+            *ngIf="taxInformation.federalTaxType == 1"
+            
+          >
+            Date of Birth
+          </h6>
+          <h6
+            class="title-sm mb-1 text-nowrap"
+            *ngIf="taxInformation.federalTaxType == 2"
+            
+          >
+            Business origin date
+          </h6>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType != null" id="tax_info_dob">
+            {{ taxInformation.dateOfBirth | date : 'longDate' }}
+          </p>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == null">
+            N/A
+          </p>
+        </div>
+        <div class="col-6 col-xxl-4 mb-4">
+          <h6 class="title-sm mb-1 text-nowrap">Business Name</h6>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 2" id="tax_info_business_name">
+            {{ taxInformation.businessName }}
+          </p>
+          <p class="meta-info" *ngIf="taxInformation.federalTaxType == 1">
+            N/A
+          </p>
+        </div>
+      </div>
+
+      <ng-container *ngIf="taxInformation == null || taxInformation == ''">
+        <div class="text-center">
+          <img
+            src="./assets/images/illustrations/tax.png"
+            alt="pay"
+            class="mx-auto mb-3"
+          />
+          <h6 class="p-0 fontsize-16">No tax information is added</h6>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="hasCertificationCard">
+    <ng-container *ngIf="certificateDetails?.length > 0">
+      <div class="table-responsive genieDetailCard__table">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Certification name</th>
+              <th>Expire date</th>
+              <th>Status</th>
+              <ng-container *ngIf="isInactiveTab">
+                <th>Action</th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let certificate of certificateDetails;let i = index">
+              <td class="fw600" id="tax_info_business_name" id="genie_certificateName_{{i}}">{{ certificate.certificateName }}</td>
+              <td id="genie_certificateExpiry_{{i}}">
+                {{
+                  certificate.certificateExpiryDate != null
+                    ? (certificate.certificateExpiryDate | date : 'dd MMM yyyy')
+                    : 'N/A'
+                }}
+              </td>
+              <td *ngIf="certificate.certificateStatus == true" id="genie_certificateStatus_verified_{{i}}">Verified</td>
+              <td *ngIf="certificate.certificateStatus == false" id="genie_certificateStatus_rejected_{{i}}">Rejected</td>
+              <td *ngIf="certificate.certificateStatus == null" id="genie_certificateStatus_pending_{{i}}">Pending</td>
+              <ng-container *ngIf="isInactiveTab">
+                <td>
+                  <a
+                    href="javascript:void(0);"
+                    class="_edit"
+                    (click)="openCertificationModal(i + 1, certificate)"
+                    id="open_genie_certification_{{i}}"
+                  >
+                    <em class="icon-edit-square"></em>
+                  </a>
+                </td>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="certificateDetails?.length === 0">
+      <div class="genieDetailCard__card">
+        <div class="text-center py-5">
+          <img
+            src="./assets/images/illustrations/checkout.png"
+            alt="certification"
+            class="mx-auto mb-3"
+          />
+          <h6 class="p-0 fontsize-16">No certification is added</h6>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="hasIntroVideoCard">
+    <div class="genieDetailCard__card">
+      <ng-container *ngIf="isInactiveTab">
+        <a
+          href="javascript:void(0);"
+          class="genieDetailCard__cardEditButton _linkHover"
+          (click)="openAddIntroVideoModal()"
+          id="intro_vid_dialog"
+        >
+          <em class="icon-edit-square"></em>
+        </a>
+      </ng-container>
+      <ng-container *ngIf="IntroVideoData?.length > 0">
+        <h6 class="title-sm mb-1 text-nowrap">Intro video</h6>
+        <ng-container
+          *ngFor="let item of IntroVideoData; let i = index; let first = first"
+        >
+          <div class="d-flex align-items-center" *ngIf="first">
+            <p class="meta-info text-truncate" [ngClass]="{ 'mt-1': !first }">
+              <a
+                href="javascript:void(0);"
+                class="text-truncate _linkHover text-underline"
+                (click)="openAddIntroVideoModal()"
+                id="intro_vidLink_{{i}}"
+                >{{ item.link }}</a
+              >
+            </p>
+            <span
+              class="meta-info fw700 ps-2"
+              *ngIf="IntroVideoData?.length > 1"
+              >+{{ IntroVideoData?.length - 1 }}</span
+            >
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="IntroVideoData?.length === 0">
+        <div class="text-center">
+          <img
+            src="./assets/images/illustrations/video.png"
+            alt="intro video"
+            class="mx-auto mb-3"
+            width="50"
+          />
+          <h6 class="p-0 fontsize-16">No Intro Video is Added</h6>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="hasCoverImageCard">
+    <div class="genieDetailCard__card">
+      <ng-container *ngIf="isInactiveTab">
+        <a
+          href="javascript:void(0);"
+          class="genieDetailCard__cardEditButton _linkHover"
+          (click)="openCoverImageModal()"
+          id="edit_cover_img"
+        >
+          <em class="icon-edit-square"></em>
+        </a>
+      </ng-container>
+      <ng-container *ngIf="CoverImageData?.length > 0">
+        <h6 class="title-sm mb-1 text-nowrap">Cover image</h6>
+        <ng-container
+          *ngFor="let item of CoverImageData; let i = index; let first = first"
+        >
+          <div class="d-flex align-items-center" *ngIf="first">
+            <p class="meta-info text-truncate" [ngClass]="{ 'mt-1': !first }">
+              <a
+                href="javascript:void(0);"
+                class="text-truncate _linkHover text-underline"
+                (click)="openCoverImageModal()"
+                id="cover_img_modal_{{i}}"
+              >
+                <em class="icon-upload p-t2"></em> {{ item.displayName }}
+              </a>
+            </p>
+            <span
+              class="meta-info fw700 ps-2"
+              *ngIf="CoverImageData?.length > 1"
+              >+{{ CoverImageData?.length - 1 }}</span
+            >
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="CoverImageData?.length === 0">
+        <div class="text-center">
+          <img
+            src="./assets/images/illustrations/image.png"
+            alt="Cover Image"
+            class="mx-auto mb-3"
+            width="50"
+          />
+          <h6 class="p-0 fontsize-16">No Cover Image is Added</h6>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="hasConfigurationCard">
+    <div class="genieDetailCard__card">
+      <ng-container *ngIf="isInactiveTab">
+        <a
+          href="javascript:void(0);"
+          class="genieDetailCard__cardEditButton _linkHover"
+          (click)="openConfigurationModal()"
+          id="configuration"
+        >
+          <em class="icon-edit-square"></em>
+        </a>
+      </ng-container>
+      <div class="row" *ngIf="configuration">
+        <div class="col-6 col-xl-4 mb-4 pb-2">
+          <h6 class="title-sm mb-1 text-nowrap">Dish per category</h6>
+          <p class="meta-info" id="dish_per_category">{{ configuration?.dishPerCategory }}</p>
+        </div>
+        <div class="col-6 col-xl-4 mb-4 pb-2">
+          <h6 class="title-sm mb-1 text-nowrap">Categories per order</h6>
+          <p class="meta-info" id="category_per_order">{{ configuration?.categoryPerOrder }}</p>
+        </div>
+        <div class="col-6 col-xl-4 mb-4 pb-2">
+          <h6 class="title-sm mb-1 text-nowrap">Min order value</h6>
+          <p class="meta-info" id="min_order_val">
+            {{ configuration?.minimumOrderValue | currency }}
+          </p>
+        </div>
+        <div class="col-6 col-xl-4">
+          <h6 class="title-sm mb-1 text-nowrap">Lead time</h6>
+          <p class="meta-info" *ngIf="configuration.leadTime >= 2" id="lead_time">
+            {{ configuration?.leadTime }} Days
+          </p>
+          <p class="meta-info" *ngIf="configuration.leadTime === 1" id="lead_time">
+            {{ configuration?.leadTime }} Day
+          </p>
+        </div>
+        <div class="col-6 col-xl-4">
+          <h6 class="title-sm mb-1 text-nowrap">CG commission type</h6>
+          <p class="meta-info" *ngIf="configuration.commissionType === 1" id="cgCommission_type_flat">
+            Flat
+          </p>
+          <p class="meta-info" *ngIf="configuration.commissionType === 2" id="cgCommission_type_percent">
+            Percentage
+          </p>
+        </div>
+        <div class="col-6 col-xl-4">
+          <h6 class="title-sm mb-1 text-nowrap">CG commission</h6>
+          <p class="meta-info" *ngIf="configuration.commissionType === 1" id="cgCommission">
+            ${{ configuration?.commission }}
+          </p>
+          <p class="meta-info" *ngIf="configuration.commissionType === 2" id="cgCommission">
+            {{ configuration?.commission }}%
+          </p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>

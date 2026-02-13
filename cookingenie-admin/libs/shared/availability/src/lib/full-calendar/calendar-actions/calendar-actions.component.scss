@@ -1,0 +1,42 @@
+.calendarActionOverlay {
+  width: 210px;
+  background-color: #fff;
+  padding: 10px 0;
+  position: absolute;
+  top: 10px;
+  left: 40px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  font-size: 12px;
+  border-radius: 10px;
+  & > button {
+    display: flex;
+    align-items: center;
+    border: none;
+    width: 100%;
+    box-shadow: none;
+    background-color: transparent;
+    padding: 10px 15px;
+    gap: 5px;
+    font-weight: 400;
+    font-size: 12px;
+    transition: all 0.4s;
+    ._icon {
+      height: 18px;
+      width: 18px;
+      flex-basis: 18px;
+      display: flex;
+      & > svg {
+        height: 100%;
+        width: 100%;
+      }
+    }
+    strong {
+      font-weight: 600;
+    }
+
+    &:hover {
+      color: #10a37f;
+    }
+  }
+}

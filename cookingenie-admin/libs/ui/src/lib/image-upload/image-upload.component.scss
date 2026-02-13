@@ -1,0 +1,318 @@
+@import './base';
+
+.cropperModalWrapper {
+  &.modal-dialog {
+    max-width: 600px;
+  }
+  .imgPreview {
+    @include pos(ab, 0 0 null null);
+    @include padding(5);
+    @include radius(8px);
+    @include box-shadow(0 0 10px #eee);
+    background-color: $white;
+    width: 120px;
+  }
+
+  .ch-radio {
+    & > input[type='radio'] {
+      &:checked {
+        & + span {
+          background-color: $status-success;
+          border-color: $status-success;
+          color: $white;
+        }
+      }
+    }
+    span {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #eee;
+      background-color: $white;
+      font-size: 14px;
+      font-weight: 600;
+      color: $theme;
+      text-align: center;
+      min-width: 70px;
+      &:after,
+      &:before {
+        display: none;
+      }
+    }
+  }
+}
+
+.coverImageBlock {
+  @include radius(12px);
+  @include pos(r, null);
+  border: 1px solid $theme-platinum;
+
+  &.coverImageBlockUpload {
+    .coverImageBlockInner {
+      border: 1.5px dashed $theme;
+      background-color: lighten($theme-tint-grey, 2%);
+
+      &:before {
+        padding-bottom: 31.25%;
+      }
+    }
+  }
+
+  .coverImageBlockInner {
+    background-color: $theme-tint-grey;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    @include radius(12px);
+    @include fluid-ratio(16 6, '.block');
+
+    &.disabled {
+      cursor: not-allowed;
+    }
+
+    & > .coverImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include pos(ab, 0);
+    }
+
+    &:hover {
+      .overlay {
+        @include opacity(1);
+        @include scale(1);
+      }
+    }
+
+    .overlay {
+      @include pos(ab, 0);
+      @include transition(all 0.3s);
+      @include scale(0);
+      @include opacity(0);
+      background-color: rgba($black, 0.35);
+      border-radius: 12px;
+      color: $white;
+    }
+
+    &.ratio_1_1{
+      &:before{
+        padding-bottom: 100%;
+      }
+    }
+
+    &.ratio_4_3{
+      &:before{
+        padding-bottom: 75%;
+      }
+    }
+    &.ratio_16_9{
+      &:before{
+        padding-bottom: 56.25%;
+      }
+    }
+    &.ratio_3_2{
+      &:before{
+        padding-bottom: 66.66%;
+      }
+    }
+  }
+
+  .coverImageInfo {
+    @include padding(10 15);
+    @include display-flex;
+    @include align-items(center);
+
+    h6 {
+      @include fontsize(13);
+
+      span {
+        color: $theme-gray;
+      }
+    }
+
+    a {
+      @include fontsize(20);
+    }
+  }
+}
+
+.roudedFileUploadWrap {
+  @include square(80px);
+  @include pos(r, null);
+  display: $b;
+  cursor: pointer;
+
+  &.fileUploadBox {
+    @include square(110px);
+
+    .innerWrap {
+      @include square(110px);
+      @include radius(12px);
+    }
+  }
+
+  &:hover {
+    .overlay {
+      @include opacity(1);
+      @include scale(1);
+    }
+  }
+
+  .innerWrap {
+    @include square(80px);
+    @include radius(50%);
+    background-color: $base-green-light;
+    border: 1px solid $theme-platinum;
+    overflow: hidden;
+    display: $b;
+
+    input[type='file'] {
+      @include pos(ab, 0 null null 0);
+      @include opacity(0);
+      @include square(100%);
+      z-index: 1;
+    }
+
+    & > img {
+      @include square(100%);
+      object-fit: cover;
+    }
+  }
+
+  .overlay {
+    @include pos(ab, 0);
+    @include transition(all 0.5s);
+    @include scale(0);
+    @include opacity(0);
+    background-color: rgba($black, 0.35);
+    border-radius: 12px;
+    color: $white;
+  }
+
+  .button {
+    @include padding(0);
+    @include square(20px);
+    @include pos(ab, null 3px 3px null);
+    @include radius(50%);
+    @include fontsize(10);
+    line-height: 20px;
+
+    &.button-dark {
+      @include square(34px);
+      @include translate(50%, 30%);
+      right: 0;
+      background-color: $black;
+      color: $white;
+      line-height: 34px;
+    }
+  }
+
+  &.thumbnail_200{
+    @include square(200px);
+    .innerWrap {
+      @include square(200px);
+    }
+  }
+  &.ratio_1_1{
+    @include square(auto);
+    @include fluid-ratio(1 1, '.innerWrap');
+    .innerWrap {
+      @include square(auto);
+    }
+  }
+
+  &.w-230{
+    width: 230px;
+  }
+  &.w-235{
+    width: 235;
+  }
+}
+
+.upload_Type_2_Wrapper {
+  display: $b;
+  // border: 2px dashed darken($white, 20%);
+  background-color: darken($white, 5%);
+  overflow: hidden;
+  cursor: pointer;
+  @include radius(10px);
+  @include pos(r, null);
+  @include padding(20 15);
+  border: 2px dashed darken($white, 20%);
+
+  // &:before {
+  //   content: "";
+  //   border: 6px dashed darken($white, 20%);
+  //   @include radius(14px);
+  //   @include pos(ab, -4px);
+  // }
+
+  input[type='file'] {
+    @include opacity(0);
+    @include pos(ab, null);
+    @include square(100%);
+  }
+
+  & > span {
+    display: $b;
+  }
+
+  h6 {
+    @include fontsize(18);
+    @include margin(30 0 0);
+    font-weight: 700;
+    color: $theme;
+  }
+
+  p {
+    @include fontsize(12);
+    font-style: italic;
+  }
+}
+
+
+.upload_Type_3_Wrapper{
+  display: $b;
+  background-color: darken($white, 5%);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px dashed darken($white, 20%);
+  @include radius(10px);
+  @include fluid-ratio(1 1, ".upContent");
+
+  .upContent{
+    @include padding(15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  // &:before {
+  //   content: "";
+  //   border: 6px dashed darken($white, 20%);
+  //   @include radius(14px);
+  //   @include pos(ab, -4px);
+  // }
+
+  input[type='file'] {
+    @include opacity(0);
+    @include pos(ab, null);
+    @include square(100%);
+  }
+
+  & > span {
+    display: $b;
+  }
+
+  h6 {
+    @include fontsize(18);
+    @include margin(30 0 0);
+    font-weight: 700;
+    color: $theme;
+  }
+
+  p {
+    @include fontsize(12);
+    font-style: italic;
+  }
+}

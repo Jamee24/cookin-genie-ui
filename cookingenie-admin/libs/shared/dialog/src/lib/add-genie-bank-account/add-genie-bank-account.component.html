@@ -1,0 +1,355 @@
+<div class="gProfileModal">
+  <div class="gProfileModal__header">
+    <div class="row">
+      <div class="col">
+        <h2>
+          <a
+            href="javascript:void(0);"
+            class="closeButton me-3"
+            (click)="closeComponent()"
+            id="close_dialog"
+          >
+            <em class="icon-x-mark p-t2"></em>
+          </a>
+          <ng-container>{{ headingText }} Payment Method</ng-container>
+        </h2>
+      </div>
+      <div class="col"></div>
+    </div>
+
+    <div class="gProfileModal__body">
+      <div class="row gutters-10 align-items-center mb-4">
+        <div class="col-auto">
+          <button class="button button-transparent" (click)="toggleBank()" id="type_bank">
+            <img src="./assets/images/icons/bank.png" alt="bank" />
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="button button-transparent" (click)="toggleVenmo()" id="type_venmo">
+            <img src="./assets/images/icons/venmo.png" alt="venmo" />
+          </button>
+        </div>
+        <div class="col-auto">
+          <button class="button button-transparent" (click)="togglePayPal()" id="type_paypal">
+            <img src="./assets/images/icons/paypal.png" alt="paypal" />
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="isBankAccount">
+        <form novalidate #fb="ngForm">
+          <div class="row gutters-10">
+            <div class="col-12">
+              <div class="form-group mb-4">
+                <h5>Please enter your bank account details.</h5>
+              </div>
+              <div class="form-group mb-4"></div>
+              <div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Bank Name <span style="color: red">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-filled"
+                  placeholder="Enter Bank Name"
+                  maxlength="50"
+                  [(ngModel)]="addPaymentModel.payoutDetails.bankName"
+                  name="bankName"
+                  #bankName="ngModel"
+                  required
+                  id="bank_name"
+                />
+                <div
+                  *ngIf="fb.submitted && bankName.invalid"
+                  class="errorMsg text-danger"
+                >
+                  <div *ngIf="bankName.errors.required">
+                    Bank name is required
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Routing Number <span style="color: red">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-filled"
+                  placeholder="Enter Routing Number"
+                  mask="000000000"
+                  [(ngModel)]="addPaymentModel.payoutDetails.achRoutingNumber"
+                  name="routingNumber"
+                  #routingNumber="ngModel"
+                  required
+                  id="routing_no"
+                />
+                <div
+                  *ngIf="fb.submitted && routingNumber.invalid"
+                  class="errorMsg text-danger"
+                >
+                  <div *ngIf="routingNumber.errors.required">
+                    Routing Number is required
+                  </div>
+                  <div *ngIf="routingNumber.errors.mask">
+                    Valid Routing Number is required
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Account Number <span style="color: red">*</span></label
+                >
+                <input
+                  type="text"
+                  appInputNumber
+                  class="form-control form-control-filled"
+                  placeholder="Enter Account Number"
+                  maxlength="17"
+                  minlength="8"
+                  [(ngModel)]="addPaymentModel.payoutDetails.achAccountNumber"
+                  name="accountNumber"
+                  #accountNumber="ngModel"
+                  required
+                  id="account_no"
+                />
+                <div
+                  *ngIf="fb.submitted && accountNumber.invalid"
+                  class="errorMsg text-danger"
+                >
+                  <div *ngIf="accountNumber.errors.required">
+                    Account Number is required
+                  </div>
+                  <div *ngIf="accountNumber.errors.minlength">
+                    Valid Account Number is required
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group pb-3">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Account Type <span style="color: red">*</span>
+                </label>
+                <div class="row gutters-10 align-items-center">
+                  <div class="col-auto">
+                    <label class="ch-radio fw500 me-2 mb-2">
+                      <input
+                        type="radio"
+                        name="lkValueType"
+                        [(ngModel)]="
+                          addPaymentModel.payoutDetails.achAccountType
+                        "
+                        [value]="'savings'"
+                        (change)="handleAccountType(1)"
+                        id="savings"
+                      />
+                      <span>Saving</span>
+                    </label>
+                  </div>
+                  <div class="col-auto">
+                    <label class="ch-radio fw500 me-2 mb-2">
+                      <input
+                        type="radio"
+                        name="lkValueType"
+                        [(ngModel)]="
+                          addPaymentModel.payoutDetails.achAccountType
+                        "
+                        [value]="'checking'"
+                        (change)="handleAccountType(2)"
+                        id="checking"
+                      />
+                      <span>Checking</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row gutters-10 justify-content-end">
+            <div class="col-auto">
+              <button
+                type="button"
+                class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3"
+                (click)="closeComponent()"
+                id="cancel_btn"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-auto">
+              <button
+                type="submit"
+                class="button button-orange button-sm button-min-150 button-text-sm mt-3"
+                [disabled]="isButtonDisabled"
+                (click)="onSubmit(fb)"
+                id="submit_btn"
+              >
+                {{ buttonText }}
+                <span
+                  *ngIf="buttonText == 'Please Wait'"
+                  class="spinner-border spinner-border-sm"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="isVenmo">
+        <form novalidate #fv="ngForm">
+          <div class="row gutters-10">
+            <div class="col-8">
+              <div class="form-group mb-4">
+                <h5>
+                  Please enter mobile number linked to your Venmo account.
+                </h5>
+              </div>
+              <div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Mobile Number <span style="color: red">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-filled"
+                  placeholder="Enter Mobile Number"
+                  mask="(000) 000 0000"
+                  [(ngModel)]="addPaymentModel.payoutDetails.phoneNo"
+                  name="phoneNo"
+                  #phoneNo="ngModel"
+                  required
+                  id="mobile_no"
+                />
+                <div
+                  *ngIf="fv.submitted && phoneNo.invalid"
+                  class="errorMsg text-danger"
+                >
+                  <div *ngIf="phoneNo.errors.required && !result">
+                    Mobile Number is required
+                  </div>
+                  <div *ngIf="phoneNo.errors.mask && !result">
+                    Valid mobile number is required
+                  </div>
+                  <div *ngIf="result">VoIP number is not allowed.</div>
+                </div>
+              </div>
+              <!--<div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500">Bank Name <span style="color:red">*</span></label>
+                <input type="text" class="form-control form-control-filled" placeholder="Enter Bank Name" maxlength="50" [(ngModel)]="addPaymentModel.payoutDetails.bankName" name="bankName" #bankName="ngModel" required>
+                <div *ngIf="fv.submitted && bankName.invalid" class="errorMsg text-danger">
+                  <div *ngIf="bankName.errors.required">Bank name is required</div>
+                </div>
+              </div>-->
+            </div>
+          </div>
+          <div class="row gutters-10 justify-content-end">
+            <div class="col-auto">
+              <button
+                type="button"
+                class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3"
+                (click)="closeComponent()"
+                id="cancel_btn"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-auto">
+              <button
+                type="submit"
+                class="button button-orange button-sm button-min-150 button-text-sm mt-3"
+                [disabled]="isButtonDisabled"
+                (click)="onSubmit(fv)"
+                id="submit_btn"
+              >
+                {{ buttonText }}
+                <span
+                  *ngIf="buttonText == 'Please Wait'"
+                  class="spinner-border spinner-border-sm"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div *ngIf="isPayPal">
+        <form novalidate #fp="ngForm">
+          <div class="row gutters-10">
+            <div class="col-8">
+              <div class="form-group mb-4">
+                <h5>
+                  Please enter email address linked to your Paypal account.
+                </h5>
+              </div>
+              <div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500"
+                  >Email Address <span style="color: red">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control form-control-filled"
+                  placeholder="Enter Email Address"
+                  [pattern]="emailPattern"
+                  [(ngModel)]="addPaymentModel.payoutDetails.emailId"
+                  name="emailId"
+                  #emailId="ngModel"
+                  required
+                  id="email_address"
+                />
+                <div
+                  *ngIf="fp.submitted && emailId.invalid"
+                  class="errorMsg text-danger"
+                >
+                  <div *ngIf="emailId.errors.required">
+                    Email Address is required
+                  </div>
+                  <div *ngIf="emailId.errors.pattern">
+                    Valid email address is required
+                  </div>
+                </div>
+              </div>
+              <!--<div class="form-group mb-4">
+                <label class="gProfileModal__label mb-2 fw500">Bank Name <span style="color:red">*</span></label>
+                <input type="text" class="form-control form-control-filled" placeholder="Enter Bank Name" maxlength="50" [(ngModel)]="addPaymentModel.payoutDetails.bankName" name="bankName" #bankName="ngModel" required>
+                <div *ngIf="fp.submitted && bankName.invalid" class="errorMsg text-danger">
+                  <div *ngIf="bankName.errors.required">Bank name is required</div>
+                </div>
+              </div>-->
+            </div>
+          </div>
+          <div class="row gutters-10 justify-content-end">
+            <div class="col-auto">
+              <button
+                type="button"
+                class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3"
+                (click)="closeComponent()"
+                id="cancel_btn"
+              >
+                Cancel
+              </button>
+            </div>
+            <div class="col-auto">
+              <button
+                type="submit"
+                class="button button-orange button-sm button-min-150 button-text-sm mt-3"
+                [disabled]="isButtonDisabled"
+                (click)="onSubmit(fp)"
+                id="submit_btn"
+              >
+                {{ buttonText }}
+                <span
+                  *ngIf="buttonText == 'Please Wait'"
+                  class="spinner-border spinner-border-sm"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

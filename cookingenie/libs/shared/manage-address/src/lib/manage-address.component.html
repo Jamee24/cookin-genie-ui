@@ -1,0 +1,51 @@
+<section class="manageAddressWrapper" [ngClass]="{'manageAddressWrapper--card': hasCardType}">
+  <ng-container *ngIf="!showSkeletonLoaderOnInIt; else loaderTemplate">
+
+    <div [@fadeIn] *ngIf="!isAddresFormVisible">
+      <h5 class="tw-text-stone-900 tw-text-base max-lg:tw-text-lg tw-font-bold tw-leading-tight tw-mb-5" *ngIf="title">{{title}}</h5>
+
+      <ng-container *ngIf="addressList.length > 0; else noDataFoundTemp">
+        <form [formGroup]="addressSelectionForm" (ngSubmit)="onAddressSelectionFormSubmit()">
+          <div class="tw-grid tw-grid-cols-12 tw-gap-x-4 tw-gap-y-3">
+            <div class="tw-col-span-6 max-md:tw-col-span-12" *ngFor="let address of addressList; let i = index;">
+              <cg-address-card
+                [selectedAddressId]="selectedAddressId || orderAddressId"
+                [controlValue]="address"
+                [name]="'selectedAddress'"
+                [id]="address.addressId"
+                [index]="i"
+                (changeAddress$)="onChangeAddress($event)">
+              </cg-address-card>
+            </div>
+          </div>
+        </form>
+      </ng-container>
+
+      <div class="tw-flex tw-justify-end tw-mt-7" *ngIf="!showSkeletonLoaderOnInIt">
+        <button type="button" cgButton="success" id="checkoutAddAddress" [link]="true" (click)="openAddNewCardForm();"><i-icon name="plus"></i-icon> Add new address</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <div [@fadeIn] *ngIf="isAddresFormVisible">
+    <cg-add-address-form [currentUserId]="userId" (emitCancelAddAddress)="closeAddAddress($event)" (emitSaveAddressEvent)="getAddressFormData($event)"></cg-add-address-form>
+  </div>
+
+</section>
+
+
+<ng-template #noDataFoundTemp>
+  <div class="noRecordFoundWrapper tw-text-center">
+    <img src="./assets/images/illustrations/no_chefs.png" alt="no-data-found_cookingenie" class="tw-mx-auto tw-max-w-[100px]">
+    <h5 class="tw-mb-0 tw-mt-5 tw-text-base tw-font-bold">No Address Found!</h5>
+  </div>
+</ng-template>
+
+
+<ng-template #loaderTemplate>
+  <div class="tw-grid tw-grid-cols-12 tw-gap-x-4 tw-gap-y-3">
+    <div class="tw-col-span-6 max-md:tw-col-span-12" *ngFor="let item of [].constructor(2)">
+      <cg-skeleton-loader [height]="'85px'"></cg-skeleton-loader>
+    </div>
+  </div>
+</ng-template>

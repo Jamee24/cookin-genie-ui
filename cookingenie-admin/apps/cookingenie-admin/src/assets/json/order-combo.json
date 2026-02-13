@@ -1,0 +1,928 @@
+[
+  {
+    "selectedPortion": 4,
+    "additionalCost": 0,
+    "isUpdateMode": false,
+    "city": null,
+    "state": null,
+    "totalDish": 0,
+    "comboId": "dc3ee614-772a-4d58-a20b-a796236ae68b",
+    "genieId": "c017b076-99f4-4326-8dca-9b115675aeff",
+    "genieImagePath": "http://localhost/media/GenieImage/9393d14a-d257-4e44-b3dd-267651a375f8.jpeg",
+    "comboName": "Diwali",
+    "comboDescription": "Think outside the bowl.  Lemon-Rosemary chicken breast shredded then layered in a romaine lettuce with butter homemade croutons, parmesan cheese, and drizzled with a creamy Caesar dressing.",
+    "portionSize": 4,
+    "price": 10,
+    "estimatedSaving": 0,
+    "genieName": "Alicia Alleyne",
+    "bannerImagePath": "http://localhost/media/DishComboImage/cf0e9976-1be6-4433-b336-7824a2fef297.png",
+    "rating": 0,
+    "review": 0,
+    "genieLocation": null,
+    "minimumPortionSize": 4,
+    "comboViewCategoriesDto": [
+      {
+        "sequenceNo": 0,
+        "categoryId": "d1a4b4b4-9bce-4241-b7f2-a8d094841022",
+        "categoryName": "Appetizer",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "255d3883-edec-407d-be64-1ed4d5000204",
+        "categoryName": "Package",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "9000f18f-bbe3-4e04-a81c-396b922b8994",
+        "categoryName": "Beverage",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "3c93e598-3f65-4dd5-a969-d5285334b68e",
+            "dishName": "Coda Colca",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/1e4e6a4e-b36d-4fed-818e-3e9686e65761.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "f1362e17-9933-44e9-83e8-ecf8006dce8c",
+        "categoryName": "Soup",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      }
+    ],
+    "genieOtherComboViewDto": null,
+    "portionPriceJson": [
+      {
+        "portion": 4,
+        "price": 40,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 5,
+        "price": 50,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 6,
+        "price": 60,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 7,
+        "price": 70,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 8,
+        "price": 80,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 9,
+        "price": 90,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 10,
+        "price": 100,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 11,
+        "price": 110,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 12,
+        "price": 120,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 13,
+        "price": 130,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 14,
+        "price": 140,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 15,
+        "price": 150,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 16,
+        "price": 160,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      }
+    ]
+  },
+  {
+    "selectedPortion": 4,
+    "additionalCost": 0,
+    "isUpdateMode": false,
+    "city": null,
+    "state": null,
+    "totalDish": 0,
+    "comboId": "ee782d2a-74e0-4826-a85f-edc51325dcb6",
+    "genieId": "c017b076-99f4-4326-8dca-9b115675aeff",
+    "genieImagePath": "http://localhost/media/GenieImage/9393d14a-d257-4e44-b3dd-267651a375f8.jpeg",
+    "comboName": "New Year Eve",
+    "comboDescription": "Think outside the bowl. Lemon-Rosemary chicken breast shredded then layered in a romaine lettuce with butter homemade croutons, parmesan cheese, and drizzled with a creamy Caesar dressing.",
+    "portionSize": 2,
+    "price": 15,
+    "estimatedSaving": 0,
+    "genieName": "Alicia Alleyne",
+    "bannerImagePath": "http://localhost/media/DishComboImage/0fd3caa5-50e0-4258-addf-b31263065eec.png",
+    "rating": 0,
+    "review": 0,
+    "genieLocation": null,
+    "minimumPortionSize": 2,
+    "comboViewCategoriesDto": [
+      {
+        "sequenceNo": 0,
+        "categoryId": "d1a4b4b4-9bce-4241-b7f2-a8d094841022",
+        "categoryName": "Appetizer",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "255d3883-edec-407d-be64-1ed4d5000204",
+        "categoryName": "Package",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "9000f18f-bbe3-4e04-a81c-396b922b8994",
+        "categoryName": "Beverage",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "3c93e598-3f65-4dd5-a969-d5285334b68e",
+            "dishName": "Coda Colca",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/1e4e6a4e-b36d-4fed-818e-3e9686e65761.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "f1362e17-9933-44e9-83e8-ecf8006dce8c",
+        "categoryName": "Soup",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      }
+    ],
+    "genieOtherComboViewDto": null,
+    "portionPriceJson": [
+      {
+        "portion": 2,
+        "price": 30,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 3,
+        "price": 45,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 4,
+        "price": 60,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 5,
+        "price": 75,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 6,
+        "price": 90,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 7,
+        "price": 105,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 8,
+        "price": 120,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 9,
+        "price": 135,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 10,
+        "price": 150,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 11,
+        "price": 165,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 12,
+        "price": 180,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 13,
+        "price": 195,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 14,
+        "price": 210,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 15,
+        "price": 225,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 16,
+        "price": 240,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      }
+    ]
+  },
+  {
+    "selectedPortion": 4,
+    "additionalCost": 0,
+    "isUpdateMode": false,
+    "city": null,
+    "state": null,
+    "totalDish": 0,
+    "comboId": "31f1912b-bd22-4782-a3df-6d1c648fab8f",
+    "genieId": "c017b076-99f4-4326-8dca-9b115675aeff",
+    "genieImagePath": "http://localhost/media/GenieImage/9393d14a-d257-4e44-b3dd-267651a375f8.jpeg",
+    "comboName": "Christmas",
+    "comboDescription": "Think outside the bowl. Lemon-Rosemary chicken breast shredded then layered in a romaine lettuce with butter homemade croutons, parmesan cheese, and drizzled with a creamy Caesar dressing.",
+    "portionSize": 10,
+    "price": 1,
+    "estimatedSaving": 0,
+    "genieName": "Alicia Alleyne",
+    "bannerImagePath": "http://localhost/media/DishComboImage/a94e09f9-90c1-4ec0-907e-c23ea8ee24ca.png",
+    "rating": 0,
+    "review": 0,
+    "genieLocation": null,
+    "minimumPortionSize": 10,
+    "comboViewCategoriesDto": [
+      {
+        "sequenceNo": 0,
+        "categoryId": "d1a4b4b4-9bce-4241-b7f2-a8d094841022",
+        "categoryName": "Appetizer",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "9f8cf00e-c98d-47a1-aaa3-6b926bf9ce92",
+            "dishName": "Chicken Caesar Lettuce Boat",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/8ac6bf76-5a68-41a9-bf9d-8bb148d06911.png",
+            "description": null,
+            "price": 3,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "255d3883-edec-407d-be64-1ed4d5000204",
+        "categoryName": "Package",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "6cb7fa0b-51a4-4aca-a2f7-495882634601",
+            "dishName": "Avacoda",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/68867cad-cb86-48a1-b248-24c4fc94a4c4.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "be1221b9-71ef-4806-a6b8-e39e22200438",
+            "dishName": "Avocado Corn Salad",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/da673878-53ef-461a-b8d8-5b4e5e0275e1.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "9000f18f-bbe3-4e04-a81c-396b922b8994",
+        "categoryName": "Beverage",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "2e2ecd4a-1771-4c98-8bd2-cd0e10e041e9",
+            "dishName": "Blackened Shrimp Po'Boys",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/9a242ad5-a741-499c-a1e2-97aa6b735203.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "3c93e598-3f65-4dd5-a969-d5285334b68e",
+            "dishName": "Coda Colca",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/1e4e6a4e-b36d-4fed-818e-3e9686e65761.png",
+            "description": null,
+            "price": 2,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      },
+      {
+        "sequenceNo": 0,
+        "categoryId": "f1362e17-9933-44e9-83e8-ecf8006dce8c",
+        "categoryName": "Soup",
+        "noOfItemAllowed": 1,
+        "comboViewDishesDto": [
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          },
+          {
+            "isExtraCost": false,
+            "dishId": "af672fa2-457b-467f-9bd3-7312b2b92066",
+            "dishName": "Blueberry Crisp",
+            "sequenceNo": 0,
+            "dishImage": "http://localhost/media/DishImage/674f5489-18e1-474a-b43b-326224d19f8c.png",
+            "description": null,
+            "price": 5,
+            "tagName": null,
+            "isAlreadyInCart": false,
+            "instruction": null
+          }
+        ]
+      }
+    ],
+    "genieOtherComboViewDto": null,
+    "portionPriceJson": [
+      {
+        "portion": 10,
+        "price": 10,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 11,
+        "price": 11,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 12,
+        "price": 12,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 13,
+        "price": 13,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 14,
+        "price": 14,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 15,
+        "price": 15,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      },
+      {
+        "portion": 16,
+        "price": 16,
+        "ingredients": null,
+        "isFilteredPortion": false,
+        "isCartPortion": false
+      }
+    ]
+  }
+]

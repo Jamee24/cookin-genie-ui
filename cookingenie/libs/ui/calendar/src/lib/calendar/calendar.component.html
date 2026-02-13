@@ -1,0 +1,97 @@
+<div class="cgCalendarWrapper">
+  <div class="cgDatePickerWrap">
+
+    <ng-container *ngIf="!showYears">      
+    <div class="cgDatePicker-Nav">
+      <div class="tw-justify-between tw-items-center tw-flex tw-gap-1">
+        <button type="button" class="cg-icon-button cg-icon-button-default cg-icon-button--sm" [disabled]="isCurrentMonth && !allowPreviousData  || (isMaxYear)" (click)="prevMonth()" id="calendar-prev-button">
+          <i-icon name="arrow-left-sm" width="tw-w-2.5" height="tw-w-2.5"></i-icon>
+        </button>
+        <div class="tw-grow tw-shrink tw-basis-0 tw-text-center tw-text-stone-900  tw-text-base tw-font-semibold tw-font-['Plus Jakarta Sans'] tw-leading-normal">
+          <span id="cal-header-month" class="cal-header-month">{{calendarMonth}}</span>, <span class="cal-header-year" id="cal-header-year" [ngClass]="{'tw-cursor-pointer tw-p-1 tw-rounded-lg hover:tw-bg-stone-200':showYearPicker}"
+          (click)="toggleYearPicker($event)">{{calendarYear}}</span>
+        </div>
+        <button type="button" class="cg-icon-button cg-icon-button-default cg-icon-button--sm"
+        [disabled]="isCurrentMonth && !allowFutureDates" id="calendar-next-button"
+         (click)="nextMonth()">
+          <i-icon name="arrow-right-sm" width="tw-w-2.5" height="tw-w-2.5"></i-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="cgDatePicker-Body">
+      <table class="cgDatePicker-Table tw-w-full tw-border-0 tw-outline-none" cellPadding="none" cellSpacing="none" border="none">
+        <thead class="cgDatePicker-WeekdaysRow">
+          <tr>
+            <ng-container *ngFor="let day of calendarHeader; let i = index;">
+              <th class="cgDatePicker-Weekday" [id]="'week-day-'+i">
+                <abbr [title]="day">{{day}}</abbr>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody class="cgDatePicker-TBody">
+          <ng-container *ngFor="let calRow of calendarBodyRow; let i = index;">
+            <tr class="cgDatePicker-Week">
+              <ng-container *ngFor="let item of calRow">
+                <td class="cgDatePicker-DayCell">
+                  <button type="button" class="cgDatePicker-Day"
+                    [ngClass]="{'cgDatePicker-Day--Disabled': allowPreviousData ? (!item.isSameMonth||(!allowFutureDates && item.isFuture)) : (item.isPast || !item.isSameMonth || (isAvailabilityCheck && item?.avilableDate !== item.date)),'cgDatePicker-Day--Today': item.isToday, 'cgDatePicker-Day--Selected': formatSelectedDate === item.date}"
+                    (click)="onDateSelection(item.calenderDate)" [id]="'day-'+item.month+'-'+item.day">
+                    {{item.day}}
+                  </button>
+                </td>
+              </ng-container>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+      <!-- {{formatSelectedDate}} <br><br>
+      {{selectedDate}} <br><br>
+      {{calendarBodyRow | json}} -->
+    </div>
+
+    <div class="cgDatePicker-Footer tw-flex tw-gap-2 tw-pt-3" *ngIf="showDateDiff">
+      <ng-container *ngFor="let item of dateVariation; let i = index">
+        <label class="variationLabel">
+          <input type="radio" name="date_variations" [value]="item.value" [(ngModel)]="variationsModel" (change)="onSelectDateDiff()" [id]="'date-variation-'+i">
+          <span class="">
+            <ng-container *ngIf="item.value > 0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" role="presentation" focusable="false"
+                style="display: block; fill: none; height: 12px; width: 12px; stroke: currentcolor; stroke-width: 2.66667; overflow: visible;">
+                <path fill="none" d="M16 4v16m-8-8h16M8 26h16"></path>
+              </svg>
+            </ng-container>
+            {{item.label}}
+          </span>
+        </label>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="showYears">
+    <div class="tw-mb-6">
+      <div class="tw-justify-between tw-items-center tw-flex tw-gap-10">
+        <button type="button" class="cg-icon-button cg-icon-button-default cg-icon-button--sm" [disabled]="disablePrevYear" (click)="prevYear()" id="calendar-prev-button">
+          <i-icon name="arrow-left-sm" width="tw-w-2.5" height="tw-w-2.5"></i-icon>
+        </button>
+        <div class="tw-grow tw-shrink tw-basis-0 tw-text-center tw-text-stone-900  tw-text-base tw-font-semibold tw-font-['Plus Jakarta Sans'] tw-leading-normal">
+          <span id="cal-year-start" class="cal-header-month">{{yearList[0].year}}</span> - <span id="cal-year-end" class="cal-header-year">{{yearList[yearList.length-1].year}}</span>
+        </div>
+        <button type="button" class="cg-icon-button cg-icon-button-default cg-icon-button--sm"
+        [disabled]="disableFutureYear" id="calendar-next-button"
+         (click)="nextYear()">
+          <i-icon name="arrow-right-sm" width="tw-w-2.5" height="tw-w-2.5"></i-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="tw-grid tw-grid-cols-4 tw-gap-4">
+        <ng-container *ngFor="let year of generateYearList(calendarYear); let i = index;">
+          <button [id]="'cal-year-'+i"  class="cgDatePicker-Day" (click)="selectYear(year.year); $event.stopPropagation();"
+          [ngClass]="{'cgDatePicker-Day--Disabled': year.isDisabled ,'cgDatePicker-Day--Today': year.isCurrentYear, 'cgDatePicker-Day--Selected': year.isSelected}" >{{year.year}}</button>
+        </ng-container>
+    </div>
+  </ng-container>
+  </div>
+</div>

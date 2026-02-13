@@ -1,0 +1,517 @@
+@import './base';
+
+.rescheduleModalWrapper {
+  @include pos(r, null);
+  @include display-flex;
+  @include flex-direction(column);
+  min-height: 100%;
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &dateTimeWrap {
+      @include pos(r, null);
+    }
+
+    &subHeading {
+      @include margin-bottom(10);
+      @include fontsize(15);
+      font-weight: 500;
+    }
+
+    &sliderItem {
+      @include margin(11);
+
+      & > label {
+        display: $b;
+        cursor: pointer;
+
+        input[type='checkbox'],
+        input[type='radio'] {
+          @include pos(ab, null);
+          @include opacity(0);
+
+          &:checked {
+            & ~ .labelItem,
+            & + .labelItem {
+              border-color: $theme;
+
+              &:before,
+              &:after {
+                @include opacity(1);
+                visibility: visible;
+              }
+            }
+          }
+        }
+      }
+
+      .labelItem {
+        @include padding(15);
+        @include radius(2px);
+        @include pos(r, null);
+        border: 1px solid $base-orange-light;
+
+        &:hover {
+          background-color: $base-green-light;
+        }
+
+        &:before {
+          content: '';
+          @include square(18px);
+          @include radius(50%);
+          @include pos(ab, 0 0 null null);
+          @include translate(50%, -50%);
+          @include transition(all 0.3s);
+          @include opacity(0);
+          visibility: hidden;
+          background-color: $theme;
+        }
+
+        &:after {
+          content: '';
+          @include pos(ab, -1px 0 null null);
+          @include transform(translate(50%, -50%) rotate(-45deg));
+          @include transition(all 0.3s);
+          @include opacity(0);
+          visibility: hidden;
+          height: 5px;
+          width: 9px;
+          border-left: 2px solid $white;
+          border-bottom: 2px solid $white;
+        }
+
+        p {
+          text-transform: uppercase;
+          color: $base-green-medium;
+        }
+
+        h6 {
+          font-weight: 600;
+        }
+
+        .badge {
+          border: 1px solid $base-orange;
+          color: $base-orange;
+          font-weight: 500;
+          @include padding(5 10);
+          @include fontsize(12);
+          @include radius(2px);
+
+          &.low {
+            border-color: $base-danger;
+            color: $base-danger;
+          }
+
+          &.medium {
+            border-color: $theme-warning;
+            color: $theme-warning;
+          }
+
+          &.high {
+            border-color: $theme-success;
+            color: $theme-success;
+          }
+        }
+      }
+    }
+
+    &timeSlots {
+      @include display-grid;
+      @include grid-template-columns(1fr 1fr 1fr);
+      gap: 15px;
+
+      @include media('<=550px') {
+        @include grid-template-columns(1fr 1fr);
+      }
+
+      @include media('<=380px') {
+        @include grid-template-columns(1fr);
+      }
+    }
+
+    &timeSlotItem {
+      @include pos(r, null);
+      cursor: pointer;
+
+      &:hover {
+        .timeSlotItem {
+          background-color: $base-green-light;
+        }
+      }
+
+      input[type='checkbox'],
+      input[type='radio'] {
+        @include pos(ab, null);
+        @include opacity(0);
+
+        &:checked {
+          & ~ .timeSlotItem,
+          & + .timeSlotItem {
+            border-color: $theme;
+
+            &:before,
+            &:after {
+              @include opacity(1);
+              visibility: visible;
+            }
+          }
+        }
+      }
+
+      .timeSlotItem {
+        border: 1px solid $base-orange-light;
+        @include padding(10 10 10 30);
+        @include radius(5px);
+        @include pos(r, null);
+
+        &:before {
+          content: '';
+          @include square(18px);
+          @include radius(50%);
+          @include pos(ab, 0 0 null null);
+          @include translate(50%, -50%);
+          @include transition(all 0.3s);
+          @include opacity(0);
+          visibility: hidden;
+          background-color: $theme;
+        }
+
+        &:after {
+          content: '';
+          @include pos(ab, -1px 0 null null);
+          @include transform(translate(50%, -50%) rotate(-45deg));
+          @include transition(all 0.3s);
+          @include opacity(0);
+          visibility: hidden;
+          height: 5px;
+          width: 9px;
+          border-left: 2px solid $white;
+          border-bottom: 2px solid $white;
+        }
+
+        .icon {
+          @include pos(ab, null null null 7px);
+          @include fontsize(16);
+          color: $theme;
+        }
+
+        h6 {
+          font-weight: 600;
+          color: $base-green-medium;
+          @include margin-bottom(10);
+          @include display-flex;
+          @include align-items(center);
+        }
+
+        p {
+          font-weight: 500;
+          @include display-flex;
+          @include align-items(center);
+
+          sub {
+            font-weight: 400;
+          }
+
+          em {
+            font-size: 75%;
+          }
+        }
+      }
+    }
+  }
+}
+
+#cookingDate {
+  display: grid;
+  grid-gap: 120px;
+  justify-content: space-between;
+}
+
+.av__date {
+}
+
+.line {
+  margin: 15px 0 25px 0;
+}
+
+.gFont_16 {
+  font-weight: 500;
+}
+
+.pcrrr {
+  color: #f44336;
+}
+
+.read_tac {
+  background: transparent;
+  border: 0px;
+  font-size: 18px;
+  margin-left: 5px;
+  color: red !important;
+}
+
+.adate_btnCal {
+  position: relative;
+  max-width: 540px;
+  width: auto;
+  padding: 0 30px;
+  margin: 0 auto;
+
+  > button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 5px 5px 15px 0 rgba(0, 0, 0, 0.05);
+    border: solid 1px #e1efff;
+    background-color: #ffffff;
+    position: absolute;
+    right: -18px;
+    top: -18px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+  }
+
+  .cook_datepicker {
+    position: absolute;
+    right: 120px;
+    top: 40px;
+  }
+}
+
+.orange_btn {
+  width: auto;
+  width: 180px;
+}
+
+.cook_time_slot {
+  gap: 10px;
+  margin-top: 10px;
+
+  label {
+    margin: 0px;
+    padding: 5px 15px;
+  }
+}
+
+.line_bottom {
+  margin: 100px 0;
+}
+
+.top_orange_bor_shadow {
+  height: 100%;
+}
+
+@media only screen and (max-width: 1170px) {
+  #cookingDate {
+    grid-template-columns: 1fr 460px;
+    grid-gap: 50px;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  .adate_btnCal {
+    width: auto;
+    // max-width: 600px;
+  }
+
+  #cookingDate {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 20px;
+
+    .sigup_cart {
+      display: none;
+    }
+
+    h3 {
+      color: #4b6584;
+      font-weight: 700px;
+      font-size: 16px;
+      letter-spacing: 0;
+      line-height: 25px;
+      text-align: justify;
+    }
+  }
+
+  .top_orange_bor_shadow {
+    background: transparent;
+    border-top: 5px solid #ff6700;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  .cook_time_slot {
+    grid-template-columns: 1fr;
+  }
+
+  .adate_btnCal {
+    .cook_datepicker {
+      right: 150px;
+    }
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .a_Slot {
+    font-size: 11px;
+  }
+
+  .adate_btnCal {
+    width: auto;
+    max-width: calc(100vw - 38px);
+    padding: 0px;
+    margin: 0px;
+  }
+
+  .av__date {
+    margin: 5px !important;
+  }
+
+  .av__date label {
+    padding: 5px;
+
+    .gFont_14 {
+      color: #586e89;
+      font-size: 8px;
+      letter-spacing: 0;
+      line-height: 12px;
+      margin: 0px;
+    }
+
+    .gFont_16 {
+      color: #586e89;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0;
+      line-height: 17px;
+      margin: 0px !important;
+    }
+
+    .a_Slot {
+      font-weight: 600;
+      font-size: 8px;
+      letter-spacing: 0;
+      line-height: 20px;
+    }
+  }
+
+  .av__date [type='radio']:checked + label {
+    border: none;
+    position: relative;
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+
+    &:after {
+      content: '\f058';
+      position: absolute;
+      right: -5px;
+      top: -7px;
+      color: #5ace6a;
+    }
+
+    & > * {
+      font-family: var(--popins-fonts);
+    }
+  }
+
+  #cookingDate {
+    h3 {
+      color: #4b6584;
+      font-weight: 700px;
+      font-size: 16px;
+      letter-spacing: 0;
+      line-height: 25px;
+      text-align: justify;
+    }
+  }
+
+  .cook_time_slot {
+    grid-template-columns: 1fr 1fr;
+
+    .gFont_16G {
+      color: #93a6bc;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: 18px;
+      text-align: justify;
+    }
+
+    .gFont_22B {
+      color: #4b6584;
+      font-size: 10px;
+      letter-spacing: 0;
+      line-height: 16px;
+      text-align: justify;
+    }
+  }
+
+  .address_grn_l input[type='radio']:checked + label {
+    border-color: #5ace6a;
+  }
+}
+
+.mobile-only {
+  .line {
+    margin: 25px 0px;
+  }
+}
+
+::ng-deep .slick-prev:before,
+::ng-deep .slick-next:before {
+  color: #22657b;
+}
+
+::ng-deep .slick-slide {
+  margin: 0 5px;
+}
+
+::ng-deep .slick-list {
+  margin: 0 -5px;
+}
+
+::ng-deep .slider {
+  height: 100%;
+}
+
+::ng-deep .slider .item {
+  width: 100%;
+  height: 100%;
+}
+
+.back-button {
+  background: transparent;
+  border: 0px;
+  float: left;
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: var(--bluey-grey);
+
+  img {
+    margin-right: 7px;
+  }
+}

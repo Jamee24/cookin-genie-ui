@@ -1,0 +1,133 @@
+<div class="gProfileModal asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="d-block _close"
+          (click)="closeComponent()"
+          id="close_dialog"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0">Intro Video</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="gProfileModal__body asideModalContainer__body flex-fill">
+    <form autocomplete="off" [formGroup]="formGroup">
+      <div formArrayName="GenieIntroductionVideoEditModel">
+        <div
+          class="form-group mb-4"
+          *ngFor="
+            let item of DynamicRawMaterials.controls;
+            let last = last;
+            let first = first;
+            let i = index
+          "
+          [formGroupName]="i"
+        >
+          <label class="control-label mb-1">Intro video link</label>
+          <div class="inputBlock">
+            <input type="hidden" formControlName="Id" />
+            <input type="hidden" formControlName="GenieId" />
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Intro video link"
+              formControlName="Link"
+              autofocus
+              autocomplete="off"
+              [ngClass]="{
+                'is-invalid':
+                  (submitted || item.get('Link').touched) &&
+                  item.get('Link').hasError('required')
+              }"
+              id="vid_link_{{i}}"
+            />
+
+            <a
+              href="javascript:void(0);"
+              (click)="
+                removeItemFormArray(
+                  i,
+                  DynamicRawMaterials.controls[i].get('Id').value
+                )
+              "
+              id="delete_vid_{{i}}"
+              class="deleteLinkButton"
+              *ngIf="DynamicRawMaterials.controls.length > 1"
+            >
+              <em class="icon-delete-alt"></em>
+            </a>
+          </div>
+          <!-- <div class="row gutters-10 align-items-center">
+            <div class="col">
+              <input type="hidden" formControlName="Id" />
+              <input type="hidden" formControlName="GenieId" />
+              <input type="text" class="form-control form-control-filled" placeholder="Video Link" formControlName="Link" autofocus autocomplete="off">
+            </div>
+            <div class="col-auto">
+              <div class="itemActions d-flex align-items-center justify-content-end">
+                <a href="javascript:void(0);" (click)="removeItemFormArray(i, DynamicRawMaterials.controls[i].get('Id').value)" class="delete" *ngIf="DynamicRawMaterials.controls.length > 1">
+                  <em class="icon-delete-alt"></em>
+                </a>
+                <a href="javascript:void(0);" (click)="addNewLink()" class="ms-2" *ngIf="last">
+                  <em class="icon-plus-rounded"></em>
+                </a>
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+      <div class="text-center">
+        <a
+          href="javascript:void(0);"
+          class="fontsize-16 fw600 addLinkButton"
+          (click)="addNewLink()"
+          id="add_new_vid"
+        >
+          <em class="icon-plus ibv fontsize-12 me-2"></em>
+          <span class="ibv">Intro video</span>
+        </a>
+      </div>
+      <!-- <div class="row gutters-10 justify-content-end">
+        <div class="col-auto">
+          <button type="button" class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3" (click)="closeComponent()">Cancel</button>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="button button-orange button-sm button-min-150 button-text-sm mt-3" (click)="submit()">Save</button>
+        </div>
+      </div> -->
+    </form>
+  </div>
+  <div class="asideModalContainer__footer" *ngIf="genieTypeId != 3">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+          id="cancel_dialog"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="submit()"
+          id="update_dialog"
+        >
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

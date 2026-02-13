@@ -1,0 +1,68 @@
+.modal_bot {
+  padding: 10px 20px 10px 20px;
+}
+
+.modal_pop_h {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-bottom: solid 1px #e1efff;
+  align-items: center;
+  padding-bottom: 8px;
+  > p {
+    font-size: 24px;
+    font-weight: 600;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: var(--metallic-blue);
+  }
+  @media screen and (max-width: 1000px) {
+    > p {
+      font-size: 18px;
+    }
+  }
+  > img {
+    width: 13px;
+  }
+}
+
+.modal_pop_b {
+  padding: 20px 5% 10px 5%;
+  > p {
+    font-size: 16px;
+    font-weight: 500;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: 1.63;
+    letter-spacing: normal;
+    text-align: center;
+    color: var(--bluey-grey);
+  }
+}
+
+.modal_pop_f {
+  text-align: center;
+  padding: 10px 0 10px 0;
+  button {
+    min-width: 120px;
+    margin: 0 10px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn.active:focus,
+.btn.focus,
+.btn:active.focus,
+.btn.active.focus {
+  outline: none;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary {
+  border: solid 1px #e1efff;
+  background-color: #f2f8ff;
+  color: var(--metallic-blue);
+}

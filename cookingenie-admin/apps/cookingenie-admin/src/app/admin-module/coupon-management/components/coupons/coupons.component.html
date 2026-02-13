@@ -1,0 +1,521 @@
+<section class="couponsWrapper">
+  <h2 id="coupon-header">Coupon Management</h2>
+  <div class="couponsWrapper__header mb-4">
+    <div class="filterLeftColumn">
+      <div class="row gutters-10">
+        <div class="col-12 col-md">
+          <div class="_searchBlock">
+            <input type="text" [(ngModel)]="searchCode" placeholder="Search by coupon code …" class="form-control"
+              (ngModelChange)="searchByCode($event)" id="search_coupon" />
+            <em class="icon-search"></em>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <div class="_filterDropdown position-relative" dropdown [insideClick]="true" [autoClose]="false"
+            #dropdown="bs-dropdown">
+            <a href="javascript:void(0);" dropdownToggle id="coupon_filter">
+              Filter <em class="icon-settings-slide ms-3 p-t2"></em>
+            </a>
+            <div *dropdownMenu class="dropdown-menu px-3 py-4">
+              <div class="row">
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Discount Type</label>
+                    <select class="form-select" [(ngModel)]="discountype" id="filter_discount_type">
+                      <option [ngValue]="null">Select Discount Type</option>
+                      <option [ngValue]="discount.id" *ngFor="let discount of discountTypes">
+                        {{ discount.value }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Coupon Applicability</label>
+                    <select class="form-select" [(ngModel)]="couponAvaliblity" id="filter_applicability">
+                      <option [ngValue]="null">
+                        Select Coupon Applicability
+                      </option>
+                      <option [ngValue]="rule.id" *ngFor="let rule of applicationRuleType">
+                        {{ rule.value }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Date Range (Coupon Utilization Date)</label>
+                    <div class="_dataPick drpContainerWrap bsDrpContainer1 bsDrpClearButtonContainer">
+                      <input class="form-control" placeholder="Pick Date" [(ngModel)]="utilizationDate"
+                        #dp1="bsDaterangepicker" bsDaterangepicker [container]="'.bsDrpContainer1'"
+                        [bsConfig]="bsConfig" id="filter_utilization_date"/>
+                      <em class="icon-calendar" (click)="dp1.show()"></em>
+                      <a href="javascript:void(0);" class="button button-orange button-xs clearDateButton"
+                        *ngIf="dp1.isOpen" (click)="clearDateFilter(1)" id="clear_utilization_date">Clear</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xxl-3">
+                  <div class="form-group">
+                    <label class="control-label">Date Range (Coupon creation Date)</label>
+                    <div class="_dataPick drpContainerWrap bsDrpContainer2 bsDrpClearButtonContainer">
+                      <input class="form-control" placeholder="Pick Date" [(ngModel)]="creationDate"
+                        #dp2="bsDaterangepicker" bsDaterangepicker [container]="'.bsDrpContainer2'"
+                        [bsConfig]="bsConfig" id="filter_creation_date"/>
+                      <em class="icon-calendar" (click)="dp2.show()"></em>
+                      <a href="javascript:void(0);" class="button button-orange button-xs clearDateButton"
+                        *ngIf="dp2.isOpen" (click)="clearDateFilter(2)" id="clear_creation_date">Clear</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                  <div class="form-group mb-0">
+                    <ng-select [(ngModel)]="customer" [trackByFn]="trackByFn" class="ngSelectDefaultLg"
+                      [items]="people$ | async" [multiple]="true" bindLabel="text" id="filter_customer_name"
+                      placeholder="Search by customer name…" [minTermLength]="2" [typeahead]="peopleInput$"
+                      [hideSelected]="false">
+                      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+                        <div class="ng-value" *ngFor="let item of items | slice : 0 : 2;let i=index">
+                          <span class="ng-value-label">{{ item.text }}</span>
+                          <span class="ng-value-icon right ms-1" (click)="clear(item); $event.stopPropagation()"
+                            aria-hidden="true" id="remove_customer_{{i}}">×</span>
+                        </div>
+                        <div class="ng-value" *ngIf="items.length > 2">
+                          <span class="ng-value-label">{{ items.length - 2 }} more...</span>
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="row gutters-5 justify-content-end">
+                    <div class="col-auto">
+                      <button type="reset" class="button button-orange button-transparent fw600 filterButton"
+                        (click)="clearFilter(); dropdown.hide()" id="clear_all_filter">
+                        Cancel
+                      </button>
+                    </div>
+                    <div class="col-auto">
+                      <button type="button" class="button button-orange button-min-175 fw600 filterButton"
+                        (click)="searchParam(); dropdown.hide()" id="apply_filter">
+                        Apply Filter
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filterRightColumn">
+      <div class="row justify-content-end gutters-10">
+        <div class="col" *ngIf="
+            filters.ApplicationRuleType.length > 0 ||
+            filters.DiscountType.length > 0 ||
+            filters.PersonId.length > 0 ||
+            filters.CreationToDate != null ||
+            filters.UtilizationFromDate != null
+          ">
+          <div class="_appliedFilter">
+            <h6 class="mb-0">Filters Applied</h6>
+            <div class="ibv me-2">
+              <span *ngIf="filters.DiscountType.length > 0" id="applied_filter_discount_type">
+                <ng-container *ngIf="discountype == 1">Fixed</ng-container>
+                <ng-container *ngIf="discountype == 2">Percentage</ng-container>
+                <a href="javascript:void(0);" (click)="removeDiscountType()" id="remove_discount_type" class="ms-2"><em
+                    class="icon-close"></em></a>
+              </span>
+              <span *ngIf="filters.ApplicationRuleType.length > 0" id="applied_filter_availability">
+                <ng-container *ngIf="couponAvaliblity == 1">No Restriction</ng-container>
+                <ng-container *ngIf="couponAvaliblity == 2">Specific Dish</ng-container>
+                <ng-container *ngIf="couponAvaliblity == 3">Specific Genie</ng-container>
+                <a href="javascript:void(0);" (click)="removeCouponAvaliblity()" id="remove_availability" class="ms-2"><em
+                    class="icon-close"></em></a>
+              </span>
+              <span *ngIf="filters.CreationToDate != null" id="applied_filter_creation_date">
+                {{ creationDate[0] | date }} - {{ creationDate[1] | date }}
+                <a href="javascript:void(0);" class="ms-2" (click)="removeCouponCreationDateFilter()" id="remove_creation_date"><em
+                    class="icon-close"></em></a>
+              </span>
+              <span *ngIf="filters.UtilizationFromDate != null" id="applied_filter_utilization_date">
+                {{ utilizationDate[0] | date }} -
+                {{ utilizationDate[1] | date }}
+                <a href="javascript:void(0);" class="ms-2" (click)="removeCouponUtilizationDateFilter()" id="remove_utilization_date"><em
+                    class="icon-close"></em></a>
+              </span>
+              <ng-container *ngIf="filters.PersonId.length > 0">
+                <span *ngFor="let cus of customer;let j=index" id="applied_filter_customer_{{j}}">
+                  {{ cus.text }}
+                  <a href="javascript:void(0);" class="ms-2" (click)="removeCustomerFilter(cus.value)" id="remove_customer_filter_{{j}}"><em
+                      class="icon-close"></em></a>
+                </span>
+              </ng-container>
+            </div>
+            <a (click)="clearFilter()" href="javascript:void(0);" class="clearFilterButton" id="remove_filters"><em
+                class="icon-cancel p-t2 me-2"></em> Clear Filter</a>
+          </div>
+        </div>
+        <div class="col-auto">
+          <div class="_totalCoupons text-end">
+            Total coupon found
+            <span class="br fw600" id="coupon-total-record">{{ totalRecords }}</span>
+          </div>
+        </div>
+        <div class="col-auto">
+          <button type="button" class="button button-orange" (click)="addNewCoupon('')" id="add_new_coupon">
+            <em class="icon-plus-rounded me-2 p-t2"></em> Create New Coupon
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <ng-container *ngIf="couponList.length == 0">
+        <div class="noRecordFoundWrapper text-center" [hidden]="!hasNoCouponFound">
+          <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+          <h5 class="mb-0 mt-4" id="coupon-no-data-found">No Coupons Found.</h5>
+        </div>
+      </ng-container>
+      <!-- <div class="alert alert-warning text-center" *ngIf="couponList.length == 0">
+        No Coupons Found.
+      </div> -->
+      <div class="couponsWrapper__main" *ngIf="couponList.length > 0">
+        <div class="couponsListWrap">
+          <div [ngClass]="{ active: coupon.id == couponId }" class="couponsListWrap__listItem"
+            *ngFor="let coupon of couponList;let i =index" (click)="getCouponDetail(coupon); $event.stopPropagation()" [id]="'coupon_'+i">
+            <h3 [id]="'coupon_code_'+i">
+              {{ coupon.code }} &nbsp;<span [id]="'coupon_discount_price_'+i" class="_off _percent" [ngClass]="{
+                  _price: coupon.discountType === 1,
+                  _percent: coupon.discountType == 2
+                }">
+                <ng-container *ngIf="coupon.discountType === 1">
+                  {{ coupon.discountValue | currency:'USD':'symbol':'1.2-2' }}
+                </ng-container>
+                <ng-container *ngIf="coupon.discountType === 2">
+                  {{ coupon.discountValue | number:'1.2-2' }}%
+                </ng-container>
+                off
+              </span>
+            </h3>
+            <div class="_item mb-1">
+              <span><em class="icon-calendar p-t2 me-2"></em>
+                <strong [id]="'coupon_validity_date'+i">{{ coupon.validFrom | date }} -
+                  {{ coupon.validTill | date }}</strong>
+              </span>
+              <span [id]="'coupon_applicability_'+i">
+                Applicability:
+                <strong *ngIf="coupon.applicationRuleType === 1">No Restriction</strong>
+                <strong *ngIf="coupon.applicationRuleType === 2">Dish ({{ coupon.itemCount }})</strong>
+                <strong *ngIf="coupon.applicationRuleType === 3">Genie ({{ coupon.genieCount }})</strong>
+              </span>
+            </div>
+            <div class="_item">
+              <span [ngClass]="{
+                  'text-green': coupon.utilizedCount > 0,
+                  'text-orange': coupon.utilizedCount <= 0
+                }" class="text-green">
+                Utilized by:
+                <strong [id]="'coupon_utilizedCount_'+i">{{ coupon.utilizedCount }}</strong>
+              </span>
+              <span>Min Order:
+                <strong [id]="'coupon_minOrderValue_'+i">{{ coupon.minOrderValue | currency }}</strong></span>
+              <label *ngIf="coupon.isActive" class="_status active" [id]="'coupon_status_'+i">Active</label>
+              <label *ngIf="!coupon.isActive" class="_status inactive" [id]="'coupon_status_'+i">InActive</label>
+            </div>
+          </div>
+
+          <div *ngIf="couponList.length > 0"
+            class="d-flex justify-content-between flex-wrap align-items-center p-3 couponsListWrap__paginationBlock">
+            <app-total-records-display [pagingModel]="pagingModel" class="totalRecord py-1" [prefix]="'coupon-'"></app-total-records-display>
+            <div class="d-flex py-1">
+              <pagination [totalItems]="totalRecords" [maxSize]="5" previousText="&lsaquo;" nextText="&rsaquo;"
+                firstText="&laquo;" lastText="&raquo;" [disabled]="pagingDisabled" [boundaryLinks]="true"
+                [rotate]="true" [(ngModel)]="pagingModel.currentPage" (pageChanged)="loadPage($event.page)"
+                class="ms-auto" *ngIf="couponList.length > 0" id="coupon-pagination">
+              </pagination>
+            </div>
+          </div>
+        </div>
+        <div class="couponsMainWrap" *ngIf="couponHeader">
+          <div class="couponsMainWrap__header">
+            <div class="row gutters-10">
+              <div class="col-12 col-xl">
+                <div class="row gutters-5">
+                  <div class="col-12 col-md-4">
+                    <h3 class="mb-2" [id]="'coupon_code'">{{ couponHeader?.code }}</h3>
+                    <p class="mb-0">
+                      <em class="icon-calendar p-t2 me-2"></em>
+                      <strong [id]="'coupon_validity'">{{ couponHeader?.validFrom | date }} -
+                        {{ couponHeader?.validTill | date }}</strong>
+                    </p>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <p class="mb-3">
+                      Max Usage Count:
+                      <strong [id]="'coupon_maxUseCount'">{{ couponHeader?.maxUseCount }}</strong>
+                    </p>
+                    <p class="mb-0">
+                      Max usage per Customer:
+                      <strong [id]="'coupon_usePerCustomer'">{{ couponHeader?.maxUserCount }}</strong>
+                    </p>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <p class="mb-3" *ngIf="couponHeader?.applicationRuleType === 1">
+                      Applicability:
+                      <strong [id]="'coupon_applicability'">No Restriction</strong>
+                    </p>
+
+                    <div class="dropdown position-relative mb-3 ibv" dropdown #appdropdown="bs-dropdown"
+                      [autoClose]="true" placement="bottom right" (isOpenChange)="onOpenChange($event)" id="coupon_applicable_list"
+                      *ngIf="couponHeader?.applicationRuleType != 1">
+                      Applicability:
+                      <a *ngIf="couponHeader?.applicationRuleType === 2" href="javascript:void(0);" dropdownToggle
+                        class="dropdown-toggle fw600" (click)="getCouponApplicableList(couponHeader)" id="coupon_applicable_dish">
+                        Dish ({{ couponHeader?.itemCount }})
+                      </a>
+                      <a *ngIf="couponHeader?.applicationRuleType === 3" href="javascript:void(0);" dropdownToggle
+                        class="dropdown-toggle fw600" (click)="getCouponApplicableList(couponHeader)" id="coupon_applicable_genie">
+                        Genie ({{ couponHeader?.genieCount }})
+                      </a>
+                      <ul *dropdownMenu class="dropdown-menu dropdown-menu-right">
+                        <li *ngIf="couponAppList.length == 0">
+                          <em class="fa fa-spinner fa-spin me-2"></em>
+                          loading...
+                        </li>
+                        <li role="menuitem" *ngFor="let item of couponAppList; let i = index">
+                          <span class="_imgBlock">
+                            <img [src]="couponApplicabilityImages[i]" alt="user" class="img-fluid" />
+                          </span>
+                          <h6>{{ item.text }}</h6>
+                        </li>
+                      </ul>
+                    </div>
+                    <p class="mb-0">
+                      Minimum order value:
+                      <strong [id]="'coupon_minOrderVal'">{{
+                        couponHeader?.minOrderValue | currency
+                        }}</strong>
+                    </p>
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <p class="mt-2 url me-3">
+                        <span class="fw500">Url: </span>
+                        <a href="javascript:void(0);" [id]="'coupon_url'">{{ webUIPath }}c/{{ couponHeader?.code }}</a>
+                      </p>
+                      <span class="qrCodeButton" (click)="downloadQRCode(couponHeader?.code)" [id]="'download_qr'">
+                        <qrcode [elementType]="'url'" [qrdata]="qrCode" [width]="256" [cssClass]="'qrcode'"
+                          [errorCorrectionLevel]="'M'"></qrcode>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-xl-auto">
+                <div class="couponsMainWrap__actions">
+                  <div class="_status">
+                    <div>Status:</div>
+                    <label class="ch-switch mb-0">
+                      <input type="checkbox" (change)="changeStatus(couponHeader?.id)" [(ngModel)]="isActive" id="coupon_status"
+                        [ngModelOptions]="{ standalone: true }" />
+                      <span>&nbsp;</span>
+                    </label>
+                  </div>
+
+                  <ng-container *ngIf="couponHeader?.utilizedCount !== 0">
+                    <button [id]="'coupon_edit'" type="button" href="javascript:void(0);" class="_edit iconButton disabled" [tooltip]="
+                        'Utilisation has already been started for this coupon.'
+                      ">
+                      <em class="icon-edit-alt"></em>
+                    </button>
+                    <button [id]="'coupon_delete'" type="button" href="javascript:void(0);" class="_trash iconButton disabled" [tooltip]="
+                        'Utilisation has already been started for this coupon.'
+                      ">
+                      <em class="icon-delete-alt"></em>
+                    </button>
+                  </ng-container>
+
+                  <ng-container *ngIf="couponHeader?.utilizedCount === 0">
+                    <button type="button" (click)="addNewCoupon(couponHeader?.id)" href="javascript:void(0);"
+                      class="_edit iconButton" id="edit_coupon">
+                      <em class="icon-edit-alt"></em>
+                    </button>
+                    <button type="button" (click)="deleteCoupon(couponHeader?.id)" href="javascript:void(0);"
+                      class="_trash iconButton" id="delete_coupon">
+                      <em class="icon-delete-alt"></em>
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="couponsMainWrap__widget" *ngIf="couponDetailList?.length > 0">
+            <div class="row">
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g1">
+                    <em class="icon-discount p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Overall Discounted Amount</p>
+                    <h6 [id]="'coupon_overallDiscountedAmount'">{{ overallDiscountedAmount | currency }}</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g2">
+                    <em class="icon-users-o p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Utilized By</p>
+                    <h6 [id]="'coupon_utilisedBy'">{{ utilizedBy }}</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g3">
+                    <em class="icon-order p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Total Orders</p>
+                    <h6 [id]="'coupon_totalOrders'">{{ totalOrders }}</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="couponsMainWrap__widget" *ngIf="couponDetailList?.length == 0">
+            <div class="row">
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g1">
+                    <em class="icon-discount p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Overall Discounted Amount</p>
+                    <h6 [id]="'coupon_overallDiscountedAmount'">$0.00</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g2">
+                    <em class="icon-users-o p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Utilized By</p>
+                    <h6 [id]="'coupon_utilisedBy'">0</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="widgetBlock">
+                  <span class="widgetIcon g3">
+                    <em class="icon-order p-t2"></em>
+                  </span>
+                  <div class="widgetBlock_content">
+                    <p>Total Orders</p>
+                    <h6  [id]="'coupon_totalOrders'">0</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="couponsMainWrap__tableWrap">
+            <div class="couponsMainWrap__tableItem pb-3" *ngFor="
+                let couponDetail of couponDetailList;
+                let i = index;
+                let first = first
+              ">
+              <h4>{{ couponDetail.createdOn | date : 'fullDate' }}</h4>
+              <div class="table-responsive">
+                <table class="table" aria-describedby="table list">
+                  <thead>
+                    <tr>
+                      <th scope="col">Order No</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Genie</th>
+                      <th scope="col">Order Total</th>
+                      <th scope="col">Discounted</th>
+                      <th scope="col">Paid Amount</th>
+                      <th scope="col">City/State</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="
+                        let detail of couponDetail.couponUtilizationDetails
+                      ">
+                      <td>
+                        <p class="small" (click)="
+                            viewOrderDetail(detail?.personId, detail?.orderId)
+                          " [id]="'coupon_order_'+i">
+                          <a href="javascript:void(0);" class="fw500">{{
+                            detail.orderNo
+                            }}</a>
+                        </p>
+                      </td>
+                      <td>
+                        <div class="userInfo">
+                          <span class="initials" [id]="'coupon_order_customer_initials_'+i">
+                            {{ getShortName(detail.personName) }}
+                          </span>
+                          <div class="userInfoContent">
+                            <h6 class="mb-0" [id]="'coupon_order_customer_'+i">{{ detail.personName }}</h6>
+                            <p class="small mt-1" [id]="'coupon_customer_email_'+i">{{ detail.personEmailId }}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="userInfo">
+                          <span class="initials" [id]="'coupon_order_genie_initials'+i">
+                            {{ getShortName(detail.genieName) }}
+                          </span>
+                          <div class="userInfoContent">
+                            <h6 class="mb-0" [id]="'coupon_order_genie_'+i">{{ detail.genieName }}</h6>
+                          </div>
+                        </div>
+                      </td>
+                      <td [id]="'coupon_orderValue_'+i">{{ detail.orderValue | currency }}</td>
+                      <td [id]="'coupon_order_discountValue_'+i">{{ detail.discountValue | currency }}</td>
+                      <td [id]="'coupon_order_paidValue_'+i">
+                        {{
+                        detail.orderValue - detail.discountValue | currency
+                        }}
+                      </td>
+                      <td>
+                        <p><span [innerHTML]="detail.address" [id]="'coupon_order_address_'+i"></span></p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasAddCouponVisible" [@slideInOut] [ngClass]="{ open: hasAddCouponVisible }">
+  <div class="asideLayoutWrap">
+    <app-add-coupon (emitCloseEvent)="closeAsideComponent($event)" [couponEditId]="couponEditId"
+      [couponDetail]="couponHeader"></app-add-coupon>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>

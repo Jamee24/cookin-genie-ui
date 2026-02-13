@@ -1,0 +1,73 @@
+<div class="cgDatePickerCalendar">
+  <div class="cgDatePickerCalendar__header">
+    <h4>{{ calendarMonth }} {{ calendarYear }}</h4>
+    <div class="cgDatePickerCalendar__header--actions">
+      <button type="button" [disabled]="isCurrentMonth" (click)="prevMonth()" id="prev_month">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.75 19.5 8.25 12l7.5-7.5"
+          />
+        </svg>
+      </button>
+      <button type="button" (click)="nextMonth()" id="next_month">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m8.25 4.5 7.5 7.5-7.5 7.5"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="cgDatePickerCalendar__body">
+    <table class="cgMonthCalendar">
+      <thead class="cgMonthCalendar-header">
+        <tr>
+          <ng-container *ngFor="let day of calendarHeader">
+            <th class="cgMonthCalendar-weekName">
+              <abbr [title]="day">{{ day }}</abbr>
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody class="cgMonthCalendar-body">
+        <ng-container *ngFor="let calRow of calendarDays">
+          <tr class="cgMonthCalendar-week">
+            <ng-container *ngFor="let item of calRow">
+              <td class="cgMonthCalendar-dayCell">
+                <button
+                  type="button"
+                  class="cgMonthCalendar-day"
+                  [ngClass]="{
+                    activeMonth: item.isSameMonth,
+                    today: item.isToday,
+                    selected: item.isSelected || getSelectedDate(item.date)
+                  }"
+                  [disabled]="item.isPast || !item.isSameMonth"
+                  (click)="onDateSelection(item.date)"
+                >
+                  {{ item.day }}
+                </button>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

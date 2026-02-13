@@ -1,0 +1,34 @@
+.cg-modal {
+  @apply tw-fixed tw-top-0 tw-left-0 tw-h-full tw-w-full tw-z-[999] tw-overflow-x-hidden tw-overflow-y-auto tw-outline-none tw-transition-all tw-duration-300 tw-bg-black tw-bg-opacity-20 tw-invisible tw-opacity-0;
+
+  &.cg-modal-show {
+    @apply tw-block tw-visible tw-opacity-100;
+
+    .cg-modal-dialog {
+      @apply tw-scale-100 tw-delay-500;
+    }
+  }
+
+  .cg-modal-dialog {
+    @apply tw-max-w-[520px] tw-w-auto tw-mx-auto tw-my-4 tw-min-h-[calc(100vh-32px)] tw-relative tw-pointer-events-none tw-items-center tw-flex tw-transition-all tw-scale-0;
+    &.cg-modal-sm {
+      @apply tw-max-w-[454px];
+    }
+    &.cg-modal-lg {
+      @apply tw-max-w-[790px];
+    }
+  }
+
+  .cg-modal-content {
+    @apply tw-bg-white tw-rounded-3xl tw-flex tw-flex-col tw-w-full tw-pointer-events-auto tw-relative tw-shadow-md tw-p-7 tw-gap-6 tw-transition-all;
+  }
+
+  .cg-modal-header {
+    // @apply tw-px-7 tw-py-7;
+    @apply tw-gap-5;
+  }
+  .cg-modal-body {
+    // @apply tw-px-7 tw-py-7;
+  }
+
+}

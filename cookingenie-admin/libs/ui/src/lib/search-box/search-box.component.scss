@@ -1,0 +1,13 @@
+@import './base';
+
+.adminCustomerPageSearch {
+  @include pos(r, null);
+
+  .form-control {
+    @include padding-left(35);
+  }
+
+  em {
+    @include pos(ab, 15px null null 10px);
+  }
+}

@@ -1,0 +1,4 @@
+<h2 class="tw-text-stone-900 tw-text-4xl tw-font-semibold tw-mb-3 max-xl:tw-text-2xl max-lg:tw-text-xl">Update your kitchen photos</h2>
+<p class="tw-text-stone-500 tw-text-base tw-font-normal">Capture and upload photos of your kitchen space to get started.</p>
+
+<cg-image-uploader [data]="kitchenImages" [showGlobalSpinner]="true" (deleteImage$)="onDeleteImage($event)" (emitFileCollection)="onUploadFiles($event)"></cg-image-uploader>

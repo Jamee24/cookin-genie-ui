@@ -1,0 +1,180 @@
+<section class="manageGeniesWrapper">
+  <h1 class="pageTitle mb-4" id="header_genie">Manage Genie</h1>
+
+  <div class="row align-items-center mb-4">
+    <div class="col-12 col-lg">
+      <nav class="mb-4 mb-lg-0 navTabsWrap">
+        <a
+          href="javascript:void(0);"
+          [ngClass]="{ active: activeTab == 'reviewed' }"
+          (click)="toggleTab('reviewed')"
+          id="review_genies"
+        >
+          To be reviewed <span class="ms-2">{{ reviewedTabCount }}</span>
+        </a>
+        <a
+          href="javascript:void(0);"
+          [ngClass]="{ active: activeTab == 'active' }"
+          (click)="toggleTab('active')"
+          id="active_genies"
+        >
+          Active <span class="ms-2">{{ activeCount }}</span>
+        </a>
+        <a
+          href="javascript:void(0);"
+          [ngClass]="{ active: activeTab == 'inactive' }"
+          (click)="toggleTab('inactive')"
+          id="inactive_genies"
+        >
+          Inactive <span class="ms-2">{{ inactiveCount }}</span>
+        </a>
+      </nav>
+    </div>
+    <div class="col-12 col-lg-auto">
+      <div class="row gutters-10">
+        <div class="col">
+          <app-filter-search #filterSearchComponent (emitSearchValue)="searchByCode($event)" [placeholder]="'Search genie by name'"></app-filter-search>
+          <!-- <div class="pageSearchBlock">
+            <input
+              type="text"
+              [(ngModel)]="filterModel.Name"
+              placeholder="Search genie"
+              class="form-control"
+              (ngModelChange)="searchByCode($event)"
+            />
+            <em class="icon-search"></em>
+          </div> -->
+        </div>
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-theme"
+            (click)="addEditGenie(emptyGuid, null)"
+            id="add_genie"
+          >
+            Add Genie
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="showlistloader">
+    <div class="mt-5">
+      <div class="row my-4" *ngFor="let item of [].constructor(5)">
+        <div class="col-1">
+          <app-skeleton-loader
+            [height]="'85px'"
+            [width]="'85px'"
+            [radius]="'50%'"
+          ></app-skeleton-loader>
+        </div>
+        <div class="col-3">
+          <div>
+            <app-skeleton-loader
+              [height]="'15px'"
+              [width]="'50%'"
+            ></app-skeleton-loader>
+            <app-skeleton-loader
+              [height]="'15px'"
+              [width]="'60%'"
+            ></app-skeleton-loader>
+            <app-skeleton-loader
+              [height]="'15px'"
+              [width]="'80%'"
+            ></app-skeleton-loader>
+          </div>
+        </div>
+        <div class="col" style="margin: auto 0">
+          <app-skeleton-loader
+            [height]="'15px'"
+            [width]="'20%'"
+          ></app-skeleton-loader>
+        </div>
+        <div class="col" style="margin: auto 0">
+          <app-skeleton-loader
+            [height]="'15px'"
+            [width]="'20%'"
+          ></app-skeleton-loader>
+        </div>
+        <div class="col" style="margin: auto 0">
+          <app-skeleton-loader
+            [height]="'15px'"
+            [width]="'60%'"
+          ></app-skeleton-loader>
+        </div>
+        <div class="col" style="margin: auto 0">
+          <app-skeleton-loader
+            [height]="'15px'"
+            [width]="'20%'"
+          ></app-skeleton-loader>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="mainTableWrapper" *ngIf="!showlistloader">
+        <ng-container *ngIf="activeTab == 'reviewed'">
+          <app-table-listing
+            [headerColumns]="headerColumns"
+            [manageTabs]="manageTabs"
+            [collection]="reviewedData?.collection"
+            [currentPage]="filterModel.Page"
+            [hasReviewedTab]="true"
+            [totalRecords]="reviewedData?.totalRecords"
+            [pagingModel]="pagingModel"
+            (emitPageNumber)="onPagingChange($event)"
+            (emitChangePageSize)="onPagingSizeChange($event)"
+          ></app-table-listing>
+        </ng-container>
+
+        <ng-container *ngIf="activeTab == 'active'">
+          <app-table-listing
+            [headerColumns]="headerColumns"
+            [manageTabs]="manageTabs"
+            [collection]="reviewedData?.collection"
+            [currentPage]="filterModel.Page"
+            [hasActiveTab]="true"
+            [totalRecords]="reviewedData?.totalRecords"
+            [pagingModel]="pagingModel"
+            (emitPageNumber)="onPagingChange($event)"
+            (emitChangePageSize)="onPagingSizeChange($event)"
+          ></app-table-listing>
+        </ng-container>
+
+        <ng-container *ngIf="activeTab == 'inactive'">
+          <app-table-listing
+            [manageTabs]="manageTabs"
+            [headerColumns]="headerColumns"
+            [collection]="reviewedData?.collection"
+            [currentPage]="filterModel.Page"
+            [hasInActiveTab]="true"
+            [totalRecords]="reviewedData?.totalRecords"
+            [pagingModel]="pagingModel"
+            (emitPageNumber)="onPagingChange($event)"
+            (emitChangePageSize)="onPagingSizeChange($event)"
+          ></app-table-listing>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="asideLayoutWrapper"
+  *ngIf="hasGenieProfileVisible"
+  [@slideInOut]
+  [ngClass]="{ open: hasGenieProfileVisible }"
+>
+  <div class="asideLayoutWrap p-0">
+    <app-add-genie-dialog
+      (emitCloseEvent)="closeAsideComponent($event)"
+      [genieId]="genieModelId"
+      [genieData]="genieModelData"
+      [manageTabs]="manageTabs"
+    ></app-add-genie-dialog>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

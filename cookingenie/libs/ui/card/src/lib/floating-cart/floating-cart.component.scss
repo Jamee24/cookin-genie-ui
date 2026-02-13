@@ -1,0 +1,12 @@
+:host {
+    position: relative;
+    .floating-cart {
+        @apply tw-inline-flex tw-items-center tw-gap-2 tw-px-4 tw-py-2 tw-w-[450px] tw-h-[66px] tw-bg-white tw-rounded-xl tw-shadow tw-border tw-border-orange-500 tw-backdrop-blur-sm;
+        @apply tw-fixed tw-bottom-20 tw-left-1/2 tw-translate-x-[-50%] tw-z-[900];
+        @apply tw-cursor-grab;
+
+        &:active {
+            @apply tw-cursor-grabbing;
+        }
+    }
+}

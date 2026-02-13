@@ -1,0 +1,110 @@
+<cg-dialog
+    [isOpen]="isLocationNeeded"
+    size="sm"
+    dialogTitle="Select location"
+    dialogHeaderContent="Please choose the location your meal will be cooked to check your chefs' availability"
+    (closed)="dialogClosed()"
+>
+    <ng-container *ngIf="isLocationNeeded">
+        <cg-search-input (emitData)="onSearchData($event)"></cg-search-input>
+
+        <p class="tw-flex tw-gap-1 tw-text-alert-900 tw-mt-2" *ngIf="isGenieOutOfCoverage">
+            <i-icon name="info-filled"></i-icon>
+            <span class="tw-text-[14px]">
+                Sorry!! {{ overlayInfo.item.genieName }} is not serving as of now at your location.
+            </span>
+        </p>
+    </ng-container>
+
+    <div footer>
+        <button
+            cgButton="primary"
+            [block]="true"
+            id="confirmLocation"
+            [disabled]="locationCtrl.invalid || isCheckingCoverage"
+            (click)="checkGenieCoverage()">
+            Confirm location
+        </button>
+    </div>
+</cg-dialog>
+
+<cg-dialog
+    [isOpen]="isDateNeeded && !isLocationNeeded"
+    size="sm"
+    dialogTitle="Schedule my order"
+    dialogHeaderContent="Select the date and time your meal should be ready by.  The chef will arrive 2+ hours ahead of your meal time."
+    (closed)="dialogClosed()"
+>
+    <ng-container *ngIf="isDateNeeded">
+        <cg-calendar
+            [isAvailabilityCheck]="true"
+            [selectedDate]="selectedDate"
+            [availability]="availableDates"
+            (emitSelectDateEvent)="onDateSelection($event)" (emitMonthChange)="onCalendarMonthChange($event)">
+        </cg-calendar>
+        <div class="tw-flex tw-flex-wrap tw-gap-4 tw-mt-6">
+            <ng-container *ngIf="!isTimeSlotsLoading; else loadingTimeSlots">
+                <ng-container *ngIf="timeSlots.length">
+                    <ng-container *ngFor="let item of timeSlots;let i=index">
+                        <cg-toggle-tag
+                        [idPrefix]="'time-slot'" [index]="i"
+                            class="tw-w-[120px]"
+                            [id]="item.id"
+                            [label]="item.id"
+                            [selectable]="true"
+                            [selected]="item.isSelected || false"
+                            (tagClicked)="onTimeSlotSelected($event)"
+                        >
+                        </cg-toggle-tag>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+        </div>
+    </ng-container>
+
+    <div footer>
+        <button
+            cgButton="primary"
+            [block]="true"
+            [disabled]="dateTimeForm.invalid || saveDateLoading"
+            (click)="saveDate()"
+            id="Confirm-date-time-button">
+            <i-icon [name]="'spinner'" class="tw-animate-spin tw-mr-2 tw-h-5 tw-w-5" *ngIf="saveDateLoading"></i-icon>
+            {{!saveDateLoading ? 'Confirm date and time' : 'Loading'}}
+        </button>
+    </div>
+</cg-dialog>
+
+<cg-dialog
+    [isOpen]="isSwapGenie"
+    size="md"
+    dialogTitle="Override cart?"
+    dialogHeaderContent="Order from {{ cartGenieInfo?.genieName }} or swap to {{ swapGenieInfo?.genieName }}"
+    (closed)="dialogClosed()"
+>
+    <div *ngIf="isSwapGenie" class="tw-flex tw-justify-evenly tw-items-center">
+        <cg-avatar [imagePath]="cartGenieInfo?.genieImagePath || ''" size="lg"></cg-avatar>
+        <i-icon width="tw-w-6" height="tw-h-6" name="swap-circle" ></i-icon>
+        <cg-avatar [imagePath]="swapGenieInfo?.genieImagePath || ''" size="lg"></cg-avatar>
+    </div>
+    <div class="tw-flex tw-gap-6" footer>
+      <button cgButton="secondary"
+              [block]="true"
+              id="swapChef"
+              (click)="swapGenie()">
+        Swap Chef
+      </button>
+      <button cgButton="primary"
+              [block]="true"
+              id="stayWithCurrentChef"
+              (click)="stayWithChef()">
+        Stay with current Chef
+      </button>
+    </div>
+</cg-dialog>
+
+<ng-template #loadingTimeSlots>
+    <ng-container *ngFor="let _ of [].constructor(6)">
+        <cg-skeleton-loader class="!tw-h-6 !tw-w-[120px] !tw-rounded-full"></cg-skeleton-loader>
+    </ng-container>
+</ng-template>

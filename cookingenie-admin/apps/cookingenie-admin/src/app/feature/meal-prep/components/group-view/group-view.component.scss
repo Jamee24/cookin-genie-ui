@@ -1,0 +1,122 @@
+@import './base';
+
+.mealPrepGroupViewWrapper {
+  font-family: $fontSpaceGrotesk;
+
+  .mainTableWrapper {
+    .table {
+      thead {
+        tr {
+          th {
+            @include fontsize(14);
+            background-color: $theme-platinum;
+
+            &:first-child {
+              border-bottom-left-radius: 0;
+            }
+
+            &:last-child {
+              border-bottom-right-radius: 0;
+            }
+          }
+        }
+      }
+
+      tbody {
+        & + tbody {
+          border-top: none;
+        }
+
+        tr {
+          &.groupRow {
+            td {
+              background-color: $theme-tint-grey;
+            }
+          }
+
+          td {
+            vertical-align: middle;
+            @include padding-top(10);
+            @include padding-bottom(10);
+
+            &:first-child {
+              border-left: 1px solid darken($white, 7%);
+            }
+
+            &:last-child {
+              border-right: 1px solid darken($white, 7%);
+            }
+
+            .toggleButton {
+              color: $base-orange;
+              display: inline-block;
+              @include padding(3 5);
+              @include fontsize(16);
+
+              &.active {
+                @include rotate(180deg);
+              }
+            }
+
+            .userInfo {
+              @include grid-template-columns(24px 1fr);
+
+              .initials {
+                @include square(24px);
+                line-height: 1;
+
+                & > img {
+                  min-height: 24px;
+                }
+              }
+            }
+
+            .coverImage {
+              width: 52px;
+              overflow: hidden;
+              @include radius(4px);
+              @include fluid-ratio(16 9, img);
+
+              & > img {
+                height: 100%;
+                object-fit: cover;
+              }
+            }
+
+            .tDish {
+              display: inline-block;
+              vertical-align: middle;
+
+              &.tDishCount {
+                @include padding(2 5);
+                @include radius(4px);
+                @include fontsize(10);
+                background-color: $theme;
+                color: $white;
+                font-weight: 600;
+              }
+            }
+
+            .actionButtons {
+              @include display-flex;
+              @include align-items(center);
+              @include justify-content(flex-end);
+
+              & > a {
+                text-decoration: underline;
+              }
+            }
+
+            .viewPriceRange {
+              display: inline-block;
+              color: $base-orange;
+              font-weight: 600;
+              font-size: 12px;
+              @include pos(r, null);
+            }
+          }
+        }
+      }
+    }
+  }
+}

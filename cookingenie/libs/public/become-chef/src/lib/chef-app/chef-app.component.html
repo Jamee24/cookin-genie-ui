@@ -1,0 +1,60 @@
+<section class="tw-container tw-mx-auto">
+  <div class="tw-pt-[clamp(3rem,6vw,6.25rem)] tw-pb-[120px] max-md:tw-pb-5 max-md:tw-pt-2" >
+    <div class="tw-flex tw-gap-2 max-md:tw-flex-wrap">
+      <div class="content tw-basis-3/5  max-md:tw-basis-full">
+        <div>
+          <a (click)="backClicked()" class="tw-text-base tw-font-semibold tw-text-stone-500 tw-flex max-lg:tw-text-sm max-lg:tw-font-medium max-md:tw-text-base max-md:tw-font-semibold tw-cursor-pointer"> <i-icon [name]="'arrow-left'" class="tw-mr-3 max-md:tw-mr-[86px]"></i-icon> Back to exploring</a>
+          <div class="tw-block tw-border-b tw--mx-8 tw-pt-2 tw-border-stone-100 md:tw-hidden"></div>
+          <div class="tw-pt-5 max-lg:tw-pt-3 max-md:tw-pt-6">
+            <h1 class="tw-text-5xl tw-font-semibold tw-leading-[76px] tw-text-stone-900 max-lg:tw-text-2xl max-lg:tw-leading-[38px] max-md:tw-text-[26px] max-md:tw-leading-[42px]">Get the chef app</h1>
+
+            <div>
+              <p class="tw-text-lg tw-leading-[26px] tw-font-medium tw-text-stone-900 tw-pb-4 max-lg:tw-text-base max-lg:tw-leading-5 max-md:tw-text-sm max-md:tw-leading-[22px] max-md:tw-font-normal">Download from</p>
+              <div class="tw-flex tw-items-center tw-gap-3">
+
+                <div class="tw-flex tw-items-center tw-border tw-border-stone-100 tw-gap-[9px] tw-px-3 tw-py-[5px]">
+                    <div><i-icon [name]="'google-play'" class="tw-w-8 tw-h-[34px]  max-lg:tw-w-[18px]  max-lg:tw-h-5 max-md:tw-w-8 max-md:tw-h-[34px] "></i-icon></div>
+                    <div>
+                      <p class="tw-text-xs tw-leading-[18px] tw-font-medium tw-text-stone-900 max-lg:tw-text-[7px] max-lg:tw-leading-[10px] max-md:tw-text-xs">GET IT ON</p>
+                      <p class="tw-text-sm tw-leading-[22px] tw-font-bold tw-text-stone-900  max-lg:tw-text-[8px] max-lg:tw-leading-[13px] max-md:tw-text-base">Google Play</p>
+                    </div>
+                </div>
+
+                <div class="tw-flex tw-items-center tw-border tw-border-stone-100 tw-gap-[9px] tw-px-3 tw-py-[5px]">
+                  <div><i-icon [name]="'app-store'" class="tw-w-[26px] tw-h-8 max-lg:tw-w-4  max-lg:tw-h-[18px] max-md:tw-w-[26px] max-md:tw-h-8 "></i-icon></div>
+                  <div>
+                    <p class="tw-text-xs tw-leading-[18px] tw-font-medium tw-text-stone-900  max-lg:tw-text-[7px] max-lg:tw-leading-[10px] max-md:tw-text-xs">GET IT ON</p>
+                    <p class="tw-text-sm tw-leading-[22px] tw-font-bold tw-text-stone-900 max-lg:tw-text-[8px] max-lg:tw-leading-[13px] max-md:tw-text-base">App Store</p>
+                  </div>
+              </div>
+
+              <div (click)="dialogOpen()" class="tw-cursor-pointer tw-flex tw-items-center tw-border tw-border-stone-100 tw-gap-[9px] tw-px-3 tw-py-[5px] max-md:tw-hidden">
+                <div><div class="tw-scan-qr tw-w-[31px] tw-h-[31px] tw-bg-no-repeat max-lg:tw-w-[18px]  max-lg:tw-h-[18px]"></div></div>
+                <div>
+                  <p class="tw-text-xs tw-leading-[18px] tw-font-medium tw-text-stone-900  max-lg:tw-text-[7px] max-lg:tw-leading-[10px]">GET IT ON</p>
+                  <p class="tw-text-sm tw-leading-[22px] tw-font-bold tw-text-stone-900 max-lg:tw-text-[8px] max-lg:tw-leading-[13px]">Scan QR code</p>
+                </div>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content tw-basis-2/5  max-md:tw-basis-full">
+        <div class="tw-h-[629px] max-lg:tw-h-[315px] tw-pt-0 max-md:tw-pt-[45px] max-md:tw-h-[430px]">
+          <div class="tw-chef-app tw-bg-no-repeat tw-bg-contain tw-w-full tw-h-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<cg-dialog
+  [isOpen]="isLocationNeeded"
+  size="md"
+  dialogTitle="Scan the QR Code"
+  dialogHeaderContent=""
+  (closed)="dialogClosed()">
+  <ng-container class="tw-items-center">
+    <div class="tw-qr tw-w-[475px] tw-h-[475px] tw-bg-no-repeat"></div>
+  </ng-container>
+</cg-dialog>

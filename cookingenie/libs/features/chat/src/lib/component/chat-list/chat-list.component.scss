@@ -1,0 +1,35 @@
+.chatGroupSection {
+  max-height: calc(100vh - 250px);
+  .userItem{
+    @apply tw-flex tw-justify-between tw-items-center tw-px-4 tw-py-3 tw-cursor-pointer tw-transition-all hover:tw-bg-secondary-50 active:tw-bg-secondary-50;
+
+    &.active{
+      @apply tw-bg-secondary-50;
+    }
+  }
+}
+
+
+/* width */
+.chatGroupSection::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Track */
+.chatGroupSection::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey;
+  border-radius: 10px;
+}
+
+/* Handle */
+.chatGroupSection::-webkit-scrollbar-thumb {
+  background: #F6C8B1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+.chatGroupSection::-webkit-scrollbar-thumb:hover {
+  background: #F6C8B1;
+}
+
+

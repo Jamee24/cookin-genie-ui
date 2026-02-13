@@ -1,0 +1,39 @@
+<section class="customerWrapper">
+  <h1 class="pageTitle mb-4">SMS to Customer</h1>
+  <div class="nAd_tblP mt-4">
+    <form autocomplete="off" [formGroup]="smsDynamicForm" #formDir="ngForm">
+      <div class="row mb-4">
+        <div class="col-12 col-lg-7 col-xxl-8">
+          <div class="exitSurveyWrapper__pageSearch mb-2">
+            <textarea
+              type="text"
+              rows="6"
+              class="form-control"
+              required
+              formControlName="customsms"
+              placeholder="Enter Text"
+              autocomplete="off"
+            ></textarea>
+            <div
+              *ngIf="submittedSMSForm && fsms.customsms.errors"
+              class="errorMsg text-danger"
+            >
+              <div *ngIf="fsms.customsms.errors.required">
+                Message is required
+              </div>
+            </div>
+          </div>
+          <div class="text-end">
+            <button
+              type="button"
+              class="button button-orange"
+              (click)="submitCustomSMS()"
+            >
+              Submit
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,707 @@
+<section class="checkoutModalWrapper" *ngIf="orderData">
+  <div class="checkoutModalWrapper__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_payment_dialog"
+      >
+        <em class="icon-x-mark p-t2"></em>
+      </a>
+      Proceed To Payment
+    </h2>
+  </div>
+  <div class="checkoutModalWrapper__body flex-fill">
+    <div class="cgWalletSectionWrap mt-4">
+      <label class="ch-checkbox ch-checkbox-bordered mb-0">
+        <input type="checkbox" [(ngModel)]="cgWalletModel" [disabled]="true" id="cg_wallet" />
+        <span class="pl30 fw500"
+          ><em class="icon-wallet me-2"></em> My Wallet</span
+        > </label
+      ><br />
+
+      <div class="cgWalletAmtBlock mb-4" *ngIf="cgWalletModel">
+        <div class="table-responsive mt-1">
+          <table
+            class="table table-bordered mb-0"
+            aria-describedby="gift discount table"
+          >
+            <tbody>
+              <tr>
+                <th scope="col" class="fw500" id="wallet_available_amount_title">Available Amount</th>
+                <td class="text-end fw600" id="wallet_available_amount">
+                  {{
+                    walletStatsModel?.cashWallet + orderData.cgWallet | currency
+                  }}
+                </td>
+              </tr>
+              <tr>
+                <th scope="col" class="fw500" id="wallet_redeem_amount_title">Redeemed Amount</th>
+                <td class="text-end fw600" id="wallet_redeem_amount">
+                  {{ getCGWalletAmount | currency }}
+                </td>
+              </tr>
+              <tr>
+                <th scope="col" class="fw500" id="wallet_remaining_amount_title">Remaining Amount</th>
+                <td class="text-end fw600" id="wallet_remaining_amount">
+                  {{
+                    walletStatsModel?.cashWallet +
+                      orderData.cgWallet -
+                      getCGWalletAmount | currency
+                  }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="!orderData.giftCardDiscount">
+      <div class="giftCardSectionWrap mt-4" *ngIf="!hideGiftCertificateHtml">
+        <label class="ch-checkbox ch-checkbox-bordered mb-0">
+          <input
+            type="checkbox"
+            [(ngModel)]="giftCardModal"
+            (change)="giftCardSelect($event)"
+            id="gift_card"
+          />
+          <span class="pl30 fw500">I have a Gift Card</span>
+        </label>
+        <ng-container *ngIf="giftCardModal">
+          <form [formGroup]="dynamicGiftForm" class="pt-2">
+            <div class="row gutters-10">
+              <div class="col">
+                <mat-form-field
+                  appearance="outline"
+                  class="w-100 matField-md matField-pb-5"
+                >
+                  <mat-label>Enter Gift Card</mat-label>
+                  <input
+                    matInput
+                    maxlength="14"
+                    mask="0000-0000-0000"
+                    formControlName="GiftCode"
+                    id="gift_code"
+                  />
+                  <mat-error *ngIf="dynamicGiftForm.get('GiftCode').errors">
+                    <mat-error
+                      *ngIf="dynamicGiftForm.get('GiftCode').errors.required"
+                    >
+                      Please enter gift card
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-auto">
+                <button
+                  type="button"
+                  *ngIf="!showGiftDetail"
+                  class="button button-light button-theme-border button-block button-min-100 fw600 mt-1"
+                  (click)="validateGift()"
+                  id="apply_gift"
+                >
+                  Apply
+                </button>
+                <button
+                  type="button"
+                  *ngIf="showGiftDetail"
+                  class="button button-orange button-theme-border button-block button-min-100 fw600 mt-1"
+                  (click)="removeGiftCard()"
+                  id="remove_gift"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="couponCodeBlock pb-2">
+            <div class="row gutters-10">
+              <div class="col-12">
+                <p class="couponText active" *ngIf="giftCartMessage != ''" id="giftCard_successMessage">
+                  <em class="icon-check-circle p-t2 me-2"></em>
+                  {{ giftCartMessage }}
+                </p>
+                <p
+                  *ngIf="giftCartFailedMessage != ''"
+                  class="couponText inactive" id="giftCard_errorMessage"
+                >
+                  <em class="icon-cancel p-t2 me-2"></em
+                  >{{ giftCartFailedMessage }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="showGiftDetail">
+          <div class="giftCardValueTable mb-4 pb-2">
+            <table
+              class="table table-bordered mb-0"
+              aria-describedby="gift discount table"
+            >
+              <tbody>
+                <tr>
+                  <th scope="col" class="fw500" id="giftCard_value_title">Gift Card Value</th>
+                  <td class="text-end" id="giftCard_value_amount">
+                    {{ giftDataModel?.giftPrice | currency }}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="col" class="fw500" id="giftCard_order_value_title">Order Price</th>
+                  <td class="text-end" id="giftCard_order_value_amount">{{ totalAmount | currency }}</td>
+                </tr>
+                <tr>
+                  <th scope="col" class="fw500" id="giftCard_redeem_title">Gift Card Value Redeem</th>
+                  <td class="text-end" id="giftCard_redeem_amount">
+                    {{ giftDataModel?.giftredemptamt | currency }}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="col" class="fw500" id="giftCard_value_left_title">Gift Card Value Left</th>
+                  <td class="text-end" id="giftCard_value_left_amount">
+                    {{ giftDataModel?.remainingAmount | currency }}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="col" class="fw600" id="giftCard_remaining_orderAmount_title">Remaining Order amount:</th>
+                  <td class="fw600 text-end" id="giftCard_remaining_orderAmount">
+                    {{
+                      totalAmount - (couponCodeDiscount + giftCardAmount)
+                        | currency
+                    }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="!orderData.couponDiscount">
+      <div class="couponCodeSectionWrap mt-4" *ngIf="!hideCouponHtml">
+        <label class="ch-checkbox ch-checkbox-bordered mb-0">
+          <input
+            type="checkbox"
+            [(ngModel)]="couponCodeModel"
+            (change)="onCouponCodeSelect($event)"
+            id="coupon_modal"
+          />
+          <span class="pl30 fw500">I have a Coupon Code</span>
+        </label>
+
+        <ng-container *ngIf="couponCodeModel">
+          <form [formGroup]="dynamicCouponForm" class="pt-2">
+            <div class="row gutters-10">
+              <div class="col">
+                <mat-form-field
+                  appearance="outline"
+                  class="w-100 matField-md matField-pb-5"
+                >
+                  <mat-label>Enter Coupon Code</mat-label>
+                  <input
+                    matInput
+                    formControlName="CouponCode"
+                    maxlength="20"
+                    [readonly]="couponApplied"
+                    id="coupon_code"
+                  />
+                  <mat-error
+                    style="margin-top: 10px"
+                    *ngIf="dynamicCouponForm.get('CouponCode').errors"
+                  >
+                    <mat-error
+                      *ngIf="
+                        dynamicCouponForm.get('CouponCode').errors.required
+                      "
+                    >
+                      Please enter coupon code
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-auto">
+                <button
+                  type="button"
+                  class="button button-light button-theme-border button-block button-min-100 fw600 mt-1"
+                  *ngIf="!couponApplied"
+                  (click)="checkCouponCodeExists(true)"
+                  id="apply_coupon"
+                >
+                  Apply
+                </button>
+                <button
+                  type="button"
+                  class="button button-orange button-block button-min-100 fw500 mt-1"
+                  *ngIf="couponApplied"
+                  (click)="removeAppliedCoupon()"
+                  id="remove_coupon"
+                >
+                  Remove
+                </button>
+              </div>
+              <div class="col-12">
+                <p
+                  class="couponText active"
+                  *ngIf="
+                    applicateRuleCouponType == 1 || applicateRuleCouponType == 3
+                  "
+                >
+                  <em class="icon-check-circle p-t2 me-2"></em> The discount
+                  coupon has been applied successfully to get
+                  <ng-container *ngIf="discountType == 1">
+                    {{ couponDiscountValue | currency }}</ng-container
+                  >
+                  <ng-container *ngIf="discountType == 2">
+                    {{ couponDiscountValue }}%</ng-container
+                  >
+                  <ng-container *ngIf="applicateRuleCouponType == 1">
+                    discount on your order</ng-container
+                  >
+                  <ng-container *ngIf="applicateRuleCouponType == 3">
+                    discount on {{ baseketViewData.genieName }}</ng-container
+                  >
+                </p>
+                <p
+                  class="couponText active"
+                  *ngIf="applicateRuleCouponType == 2"
+                >
+                  <em class="icon-check-circle p-t2 me-2"></em> The discount
+                  coupon has been applied successfully to get
+                  <ng-container *ngIf="discountType == 1">
+                    {{ couponDiscountValue | currency }}</ng-container
+                  >
+                  <ng-container *ngIf="discountType == 2">
+                    {{ couponDiscountValue }}%</ng-container
+                  >
+                  discount on {{ appliedmenuItemNames }}
+                </p>
+                <p class="couponText inactive" *ngIf="notApplicable">
+                  <em class="icon-cancel p-t2 me-2"></em>
+                  {{ notApplicableMessage }}.
+                </p>
+              </div>
+            </div>
+          </form>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="showOtherPaymentOption">
+      <!-- <div class="payingOptionWrap mt-4 pt-2">
+        <div class="row">
+          <div class="col-auto">
+            <label class="ch-radio">
+              <input type="radio" name="paymentType" [(ngModel)]="paymentType" [value]="0">
+              <span>Pay Now (Credit Card)</span>
+            </label>
+          </div>
+          <div class="col-auto">
+            <label class="ch-radio">
+              <input type="radio" name="paymentType" [(ngModel)]="paymentType" [value]="1">
+              <span>Pay Later</span>
+            </label>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="cardsSectionWrap mt-4">
+        <ng-container *ngIf="!addNewCardToggle">
+          <h4 class="mb-3">Select Card</h4>
+          <form [formGroup]="dynamicSelectedCardForm">
+            <div class="row gutters-10">
+              <div
+                class="col-12 col-xl-6"
+                *ngFor="let item of cardCollection; let i = index"
+              >
+                <label class="cards mb-3">
+                  <input
+                    formControlName="selectedCard"
+                    type="radio"
+                    id="card_{{ i }}"
+                    [value]="item"
+                  />
+                  <div class="label">
+                    <img
+                      [src]="removeSpaceFromCardName(item.brand)"
+                      [alt]="item.brand_cookingenie"
+                      class="img-fluid"
+                      id="card_img_{{i}}"
+                    />
+                    <div class="px-2 px-md-3 flex-fill">
+                      <h6 id="card_number_{{i}}">XXXX-{{ item.number }}</h6>
+                      <p class="text-uppercase" id="card_validity_{{i}}">
+                        Valid till {{ item.expMonth }}/{{ item.expYear }}
+                      </p>
+                    </div>
+                    <span class="checked">&nbsp;</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </form>
+          <div class="py-2">
+            <button
+              type="button"
+              class="button button-md button-min-200 addCardButton fw600"
+              (click)="toggleAddNewCardForm()"
+              id="add_new_card"
+            >
+              <em class="icon-plus-circle-o me-1"></em> Add New Card
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- Months==== {{months | json}}== <br>
+        Years==== {{years | json}} -->
+        <ng-container *ngIf="addNewCardToggle">
+          <div class="formWrap">
+            <h4 class="mb-3">Add new card</h4>
+            <div class="card">
+              <div class="card-body">
+                <form [formGroup]="dynamicCardForm">
+                  <div class="row gutters-5">
+                    <div class=" col form-group mb-1">
+                      <mat-form-field
+                        appearance="outline"
+                        class="w-100 matField-md"
+                      >
+                        <mat-label>Name on Card *</mat-label>
+                        <input matInput formControlName="cardName" id="card_name" />
+                        <mat-error
+                          *ngIf="
+                            submitted && dynamicCardForm.get('cardName').errors
+                          "
+                        >
+                          <mat-error
+                            *ngIf="
+                              dynamicCardForm.get('cardName').errors.required
+                            "
+                          >
+                            Name on card is required.
+                          </mat-error>
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col form-group mb-1">
+                      <mat-form-field
+                        appearance="outline"
+                        class="w-100 matField-md"
+                      >
+                        <mat-label>Card Number *</mat-label>
+                        <input
+                          matInput
+                          mask="0000 0000 0000 0000||0000 000000 00000"
+                          type="text"
+                          formControlName="number"
+                          id="card_num"
+                        />
+                        <mat-error
+                          *ngIf="
+                            submitted && dynamicCardForm.get('number').errors
+                          "
+                        >
+                          <mat-error
+                            *ngIf="dynamicCardForm.get('number').errors.required"
+                          >
+                            Card Number is required.
+                          </mat-error>
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  
+                  <div class="row gutters-5">
+                    <div class="col">
+                      <div class="form-group mb-1">
+                        <mat-form-field
+                          appearance="outline"
+                          class="w-100 matField-md"
+                        >
+                          <mat-label>Expiry Month *</mat-label>
+                          <mat-select formControlName="expMonth" id="expMonth">
+                            <mat-option
+                              *ngFor="let month of months"
+                              [value]="month.value"
+                            >
+                              {{ month.text }}
+                            </mat-option>
+                          </mat-select>
+                          <mat-error
+                            *ngIf="
+                              submitted &&
+                              dynamicCardForm.get('expMonth').errors
+                            "
+                          >
+                            <mat-error
+                              *ngIf="
+                                dynamicCardForm.get('expMonth').errors.required
+                              "
+                            >
+                              Expiry Month is required.
+                            </mat-error>
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="form-group mb-1">
+                        <mat-form-field
+                          appearance="outline"
+                          class="w-100 matField-md"
+                        >
+                          <mat-label>Expiry Year *</mat-label>
+                          <mat-select formControlName="expYear" id="expYear">
+                            <mat-option
+                              *ngFor="let year of years"
+                              [value]="year.value"
+                            >
+                              {{ year.text }}
+                            </mat-option>
+                          </mat-select>
+                          <mat-error
+                            *ngIf="
+                              submitted && dynamicCardForm.get('expYear').errors
+                            "
+                          >
+                            <mat-error
+                              *ngIf="
+                                dynamicCardForm.get('expYear').errors.required
+                              "
+                            >
+                              Expiry Year is required.
+                            </mat-error>
+                          </mat-error>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="form-group mb-1 pass_showHide">
+                        <mat-form-field
+                          appearance="outline"
+                          class="w-100 matField-md"
+                        >
+                          <mat-label>CVV *</mat-label>
+                          <input
+                            [type]="nPass ? 'text' : 'password'"
+                            autocomplete="off"
+                            matInput
+                            appInputNumber
+                            formControlName="cvc"
+                            maxlength="4"
+                            id="cvv"
+                          />
+                          <mat-error
+                            *ngIf="
+                              submitted && dynamicCardForm.get('cvc').errors
+                            "
+                          >
+                            <mat-error
+                              *ngIf="dynamicCardForm.get('cvc').errors.required"
+                            >
+                              Cvv is required.
+                            </mat-error>
+                            <mat-error
+                              *ngIf="
+                                dynamicCardForm.get('cvc').errors.minlength
+                              "
+                            >
+                              Min. 3 digit is required.
+                            </mat-error>
+                            <mat-error
+                              *ngIf="
+                                dynamicCardForm.get('cvc').errors.maxlength
+                              "
+                            >
+                              Max. 4 digit is required.
+                            </mat-error>
+                          </mat-error>
+                        </mat-form-field>
+                        <button
+                          type="button"
+                          class="ps_btnClick"
+                          (click)="nPass = !nPass"
+                        >
+                          <img
+                            src="./assets/images/show.svg"
+                            alt="show_cookingenie"
+                            *ngIf="nPass"
+                            id="showCvv"
+                          />
+                          <img
+                            src="./assets/images/hide.svg"
+                            alt="Hide_cookingenie"
+                            *ngIf="!nPass"
+                            id="hideCvv"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                    <div class=" col form-group mb-1">
+                      <mat-form-field appearance="outline" class="w-100 matField-md">
+                        <mat-label>Billing Zip Code</mat-label>
+                        <input matInput type="text" formControlName="addressZipCode" id="billing_zip_code" maxlength=5 />
+                        <mat-error *ngIf="submitted && dynamicCardForm.get('addressZipCode').errors">
+                          <mat-error *ngIf="dynamicCardForm.get('addressZipCode').errors.pattern">
+                            Enter a valid zip code
+                          </mat-error>
+                        </mat-error>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <div class="row gutters-10 justify-content-end">
+                    <div class="col-auto">
+                      <button
+                        type="button"
+                        class="button button-theme button-block button-transparent fw600 px-0"
+                        (click)="toggleAddNewCardForm()"
+                        id="cancel_new_card"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+
+    <div class="basketPriceWrap p-0 mt-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="mb-3 fw600">Payment Information</h5>
+          <div class="row gutters-5 mb-3" id="orderTotal">
+            <div class="col">
+              <label class="control-label mb-0" id="orderTotal_title">Order Total</label>
+            </div>
+            <div class="col-auto">
+              <label class="price mb-0" id="orderTotal_amount">{{
+                orderModel.amount | currency
+              }}</label>
+            </div>
+          </div>
+          <div
+            class="row gutters-5 mb-3"
+            *ngIf="
+              walletStatsModel?.cashWallet > 0 ||
+              _cgWalletRedeemAmount > 0 ||
+              orderData?.cgWallet
+            "
+          >
+            <div class="col">
+              <label class="control-label mb-0" id="walletDiscount_title">My Wallet</label>
+            </div>
+            <div class="col-auto">
+              <ng-container
+                *ngIf="
+                  orderData?.cgWallet - _cgWalletRedeemAmount != 0 &&
+                  orderData?.cgWallet
+                "
+              >
+                <del class="price-del fw500 me-2"  id="wallet_amount">{{
+                  orderData?.cgWallet | currency
+                }}</del>
+              </ng-container>
+              <label class="price mb-0" id="walletDiscount_redeemAmount">{{
+                _cgWalletRedeemAmount | currency
+              }}</label>
+            </div>
+          </div>
+
+          <div class="row gutters-5 mb-3" *ngIf="couponCodeDiscount > 0" id="couponDiscount">
+            <div class="col">
+              <label class="control-label mb-0" id="couponDiscount_title">Discount</label>
+            </div>
+            <div class="col-auto">
+              <label class="price mb-0" id="couponDiscount_amount">{{
+                couponCodeDiscount | currency
+              }}</label>
+            </div>
+          </div>
+
+          <div class="row gutters-5 mb-3" *ngIf="giftCardAmount > 0" id="giftCardDiscount">
+            <div class="col">
+              <label class="control-label mb-0" id="giftCardDiscount_title">Gift Card</label>
+            </div>
+            <div class="col-auto">
+              <label class="price mb-0" id="giftCardDiscount_amount">{{ giftCardAmount | currency }}</label>
+            </div>
+          </div>
+
+          <div class="totalPay">
+            <div class="row gutters-5" id="toPay">
+              <div class="col">
+                <h6 class="mb-0" id="toPay_title">TO PAY</h6>
+              </div>
+
+              <div class="col-auto" id="toPay_amount">
+                <label
+                  class="price mb-0"
+                  *ngIf="
+                    giftCardAmount > 0 ||
+                    couponCodeDiscount > 0 ||
+                    _cgWalletRedeemAmount > 0
+                  "
+                  >{{
+                    orderModel.amount -
+                      (couponCodeDiscount +
+                        giftCardAmount +
+                        _cgWalletRedeemAmount) | currency
+                  }}</label
+                >
+                <label
+                  class="price mb-0"
+                  *ngIf="
+                    giftCardAmount == 0 &&
+                    couponCodeDiscount == 0 &&
+                    _cgWalletRedeemAmount == 0
+                  "
+                  >{{ orderModel.amount | currency }}</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="checkoutModalWrapper__footer">
+    <div class="text-end mt-3">
+      <button
+        type="button"
+        class="button button-theme fw600"
+        (click)="createOrder()"
+        [disabled]="payButtonDisabled"
+        id="pay_btn"
+      >
+        <ng-container
+          *ngIf="
+            giftCardAmount > 0 ||
+            couponCodeDiscount > 0 ||
+            _cgWalletRedeemAmount > 0
+          "
+        >
+          Pay
+          {{
+            orderModel.amount -
+              (couponCodeDiscount + giftCardAmount + _cgWalletRedeemAmount)
+              | currency
+          }}
+        </ng-container>
+        <ng-container
+          *ngIf="
+            giftCardAmount == 0 &&
+            couponCodeDiscount == 0 &&
+            _cgWalletRedeemAmount == 0
+          "
+        >
+          Pay {{ orderModel.amount | currency }}
+        </ng-container>
+      </button>
+    </div>
+  </div>
+</section>

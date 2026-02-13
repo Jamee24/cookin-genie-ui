@@ -1,0 +1,11 @@
+<div class="ad_fsearch">
+  <i class="fa fa-search" aria-hidden="true"></i>
+  <input
+    type="text"
+    placeholder="Search by name/order No"
+    [(ngModel)]="OrderSearch" (keydown.enter)="orderSearchFun()"
+    id="search_order"
+  />
+  <button (click)="orderSearchFun()" id="go_btn">Go</button>
+  <!--[disabled]="!filterValue"-->
+</div>

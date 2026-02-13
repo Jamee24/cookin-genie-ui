@@ -1,0 +1,329 @@
+<div class="admin_body">
+  <div class="dashBoard_filter">
+    <h2 class="admin_head" id="header_dashboard">Dashboard</h2>
+    <div>
+      <app-dashboard-filter (dboardFilter)="getDataFilter($event)"></app-dashboard-filter>
+    </div>
+  </div>
+  <div class="admin_das">
+    <div class="dBlock shadow-sm rounded-sm">
+      <img src="./assets/images/admin/NRVaEp.tif.svg" alt="" />
+      <div>
+        <p id="dashboard-widget-orders">{{ nonCancelledRecords }}</p>
+        <span>Order<ng-container *ngIf="nonCancelledRecords > 1">s</ng-container></span>
+      </div>
+    </div>
+    <div class="dBlock shadow-sm rounded-sm">
+      <img src="./assets/images/admin/NRVaEp.tif.svg" alt="" />
+      <div>
+        <p id="dashboard-widget-orders-marketing">{{ marketingChannelCount }}</p>
+        <span>Order<ng-container *ngIf="marketingChannelCount > 1">'s</ng-container>
+          Marketing Channel</span>
+      </div>
+    </div>
+    <div class="dBlock shadow-sm rounded-sm">
+      <img src="./assets/images/admin/URrJVP.tif.svg" alt="" />
+      <div>
+        <p id="dashboard-widget-total-revenue">{{ totalRevenue | currency }}</p>
+        <span>Revenue</span>
+      </div>
+    </div>
+    <div class="dBlock shadow-sm rounded-sm">
+      <img src="./assets/images/admin/91N6Th.tif.svg" alt="" />
+      <div>
+        <p id="dashboard-widget-genies">{{ genieCount }}</p>
+        <span>Genie<ng-container *ngIf="genieCount > 1">s</ng-container></span>
+      </div>
+    </div>
+    <div class="dBlock shadow-sm rounded-sm">
+      <img src="./assets/images/admin/2ttW2m.tif.svg" alt="" />
+      <div>
+        <p id="dashboard-widget-dishes">{{ dishCount }}</p>
+        <span>Dish<ng-container *ngIf="dishCount > 1">es</ng-container></span>
+      </div>
+    </div>
+    <a href="https://bi.cookingenie.com/superset/dashboard/13/" target="_blank" class="dBlock shadow-sm rounded-sm" id="data_dashboard">
+      <img src="./assets/images/icons/dashboard.svg" alt="" />
+      <div>
+        <h5 class="mb-0">Data Dashboard</h5>
+      </div>
+    </a>
+  </div>
+
+  <div class="nAd_tblP mt-4">
+    <div class="ag_filterBlock">
+      <div class="adh_block">
+        <p>Upcoming Interview</p>
+        <button type="button" [routerLink]="['/genie/list/1']" id="view_genie_interview">View Interview</button>
+      </div>
+    </div>
+    <table class="admin_BordTable" aria-describedby="Dashboard New Genies">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone Number</th>
+          <th scope="col">Applied Date</th>
+          <th scope="col">Calendly Link</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let item of interviewList; let i = index;">
+        <tr>
+          <td>
+            <a href="javascript:void(0);" (click)="genieProfile(item.genieId)" class="_columnLink" [id]="'genie_interview_name_'+i">{{ item.genieName }}</a>
+          </td>
+          <td [id]="'genie_interview_email_'+i">{{ item.email }}</td>
+          <td [id]="'genie_interview_phone_'+i">{{ item.phoneNumber | mask : '(000) 000-0000' }}</td>
+          <td [id]="'genie_interview_applieddate_'+i">{{ item.appliedDate | date : 'longDate' }}</td>
+          <td>
+            <a href="https://calendly.com/app/scheduled_events/user/me" target="_blank" class="_columnLink" [id]="'calendly_link_'+i">View on Calendly</a>
+          </td>
+        </tr>
+      </tbody>
+      <ng-container *ngIf="genieList == null">
+        <tbody>
+          <tr>
+            <td colspan="5" id="genie_interview_no_record">No Record</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+  </div>
+
+  <div class="nAd_tblP mt-4">
+    <div class="ag_filterBlock">
+      <div class="adh_block">
+        <p>New Genie's</p>
+        <button routerLink="/genie/list/2" id="new_genie_btn">View Genies</button>
+      </div>
+    </div>
+    <table class="admin_BordTable" aria-describedby="Dashboard New Genies">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Address</th>
+          <th scope="col">Created On</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let item of genieList; let i = index;">
+        <tr>
+          <td>
+            <a href="javascript:void(0);" (click)="genieProfileActive(item)" class="_columnLink" [id]="'new_genie_'+i">{{ item.fullName }}</a>
+          </td>
+          <td [id]="'new_genie_email_'+i">{{ item.email }}</td>
+          <td [id]="'new_genie_phone_'+i">{{ item.phoneNumber | mask : '(000) 000-0000' }}</td>
+          <td [id]="'new_genie_location_'+i">{{ item.city }} {{ item.stateCode }} {{ item.zipCode }}</td>
+          <td [id]="'new_genie_date_'+i">{{ item.createdOn | date : 'longDate' }}</td>
+        </tr>
+      </tbody>
+      <ng-container *ngIf="genieList?.length == 0">
+        <tbody>
+          <tr>
+            <td colspan="5" id="new_genie_no_record">No Record</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+    <div class="row">
+      <div class="col-12 mb-2">
+        <div *ngIf="genieList?.length > 0" class="d-flex justify-content-end align-items-center mt-3">
+          <app-total-records-display [pagingModel]="geniePagingModel" [prefix]="'new-genie-'" *ngIf="genieList?.length > 0">
+          </app-total-records-display>
+          <div class="d-flex ms-3">
+            <pagination [totalItems]="geniePagingModel.totalRecords" [maxSize]="5" [boundaryLinks]="true" (pageChanged)="loadGeniePage($event.page)" previousText="&lsaquo;"
+              nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;" [disabled]="geniePagingDisabled" class="ms-auto">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nAd_tblP mt-4" *ngIf="!hasNewOrderSectionHide">
+    <div class="ag_filterBlock">
+      <div class="adh_block">
+        <p>New Order's</p>
+        <button routerLink="/orders">View Orders</button>
+      </div>
+    </div>
+    <table class="admin_BordTable" aria-describedby="Dashboard New Orders">
+      <thead>
+        <tr>
+          <th scope="col">Order No</th>
+          <th scope="col">Name</th>
+          <th scope="col">Genie</th>
+          <th scope="col">Logged Date</th>
+          <th scope="col">Genie Visit On</th>
+          <th scope="col">Time Slot</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Marketing Channel</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let item of returnedOrdersArrary; let i = index;">
+        <tr>
+          <td>
+            <a href="javascript:void(0);" (click)="viewOrderDetail(item.customerId, item.orderId)" class="_columnLink" [id]="'new_order_no_'+i">{{ item.orderNo }}</a>
+          </td>
+          <td>
+            <a href="javascript:void(0);" (click)="customerProfile(item.customerId)" class="_columnLink" [id]="'new_order_customer_name_'+i">{{ item.customerName }}</a>
+          </td>
+          <td>
+            <a href="javascript:void(0);" (click)="genieProfile(item.genieId)" class="_columnLink" [id]="'new_order_genie_name_'+i">{{ item.genieName }}</a>
+          </td>
+          <td [id]="'new_order_created_'+i">{{ item.createdOn | date : 'longDate' }}</td>
+          <td [id]="'new_order_availabilitydate_'+i">{{ item.avaliablityDate | date : 'longDate' }}</td>
+          <td [id]="'new_order_time_'+i">{{ item.fromTime }} To {{ item.toTime }}</td>
+          <td [id]="'new_order_amount_'+i">{{ item.orderAmount | currency }}</td>
+          <td [id]="'new_order_mode_'+i">{{ item.modeType | titlecase }}</td>
+          <td>
+            <button class="order_btnA" [ngClass]="item.orderStatus" [id]="'new_order_status_'+i">
+              {{ item.orderStatus }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <ng-container *ngIf="!dashBoard">
+        <tbody>
+          <tr>
+            <td colspan="9" id="new_order_no_record">No Record</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+    <div class="row">
+      <div class="col-12 mb-2">
+        <div *ngIf="orders != null" class="d-flex justify-content-end align-items-center mt-3">
+          <app-total-records-display [prefix]="'new-orders-'" [pagingModel]="orderPagingModel" *ngIf="orders.length > 0">
+          </app-total-records-display>
+          <div class="d-flex ms-3">
+            <pagination [totalItems]="orderPagingModel.totalRecords" [maxSize]="5" [boundaryLinks]="true" (pageChanged)="loadPage($event.page)" previousText="&lsaquo;"
+              nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;" [disabled]="pagingDisabled" class="ms-auto" *ngIf="orders != null">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nAd_tblP mt-4">
+    <div class="ag_filterBlock">
+      <div class="adh_block">
+        <p>Flyers</p>
+      </div>
+    </div>
+    <table class="admin_BordTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody *ngFor="let item of flyers; let i = index;">
+        <tr>
+          <td [id]="'flyers_name_'+i">{{ item.flyerName }}</td>
+          <td [id]="'flyers_date_'+i">{{ item.websiteVisitDate | date : 'longDate' }}</td>
+          <td [id]="'flyers_count_'+i">{{ item.count }}</td>
+        </tr>
+      </tbody>
+      <ng-container *ngIf="flyers?.length == 0">
+        <tbody>
+          <tr>
+            <td colspan="2" id="flyers_no_record">No Record</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+  </div>
+
+  <div class="mt-4 d-flex">
+    <div class="col-4 nAd_tblP me-1">
+      <div class="ag_filterBlock">
+        <div class="adh_block">
+          <p>Global configuration for genie's minimum order</p>
+        </div>
+      </div>
+      <form autocomplete="off" [formGroup]="dynamicForm" #formDir="ngForm">
+        <div class="row mb-4 gutters-10 justify-content-between">
+          <div class="col-12">
+            <div class="row gutters-10 justify-content-between">
+              <div class="col-12">
+                <div class="d-flex align-items-center">
+                  <div class="exitSurveyWrapper__pageSearch me-2">
+                    <input type="text" class="form-control" required formControlName="minimumorder" appInputNumber placeholder="Amount" autocomplete="off" id="min_order_amt" />
+                    <div *ngIf="submitted && f['minimumorder'].errors" class="errorMsg text-danger">
+                      <div *ngIf="f['minimumorder'].errors.required">
+                        Subject is required
+                      </div>
+                      <div *ngIf="f['minimumorder'].errors.min">
+                        Amount should be greater then $50.00.
+                      </div>
+                      <div *ngIf="f['minimumorder'].errors.max">
+                        Amount should not be greater then $999.00.
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="button button-orange" (click)="submit()" id="order_amt_btn">
+                    Submit
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="col-8 nAd_tblP">
+      <div class="row">
+        <div class="col-12">
+          <div class="ag_filterBlock">
+            <div class="adh_block">
+              <p>Global configuration for dish restriction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form autocomplete="off" [formGroup]="dishRestriction">
+        <div class="row m-0">
+          <div class="col-5">
+            <div class="adh_block">
+              <p><small>Maximum category allowed</small></p>
+            </div>
+            <div class="exitSurveyWrapper__pageSearch me-2">
+              <input type="text" class="form-control" required name="maxcategory" formControlName="maxCategory" appInputNumber min="1" ngModel id="max_category" />
+            </div>
+          </div>
+          <div class="col-7">
+            <div class="row">
+              <div class="col-12">
+                <div class="adh_block">
+                  <p><small>Maximum dishes per category allowed</small></p>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-8">
+                <div class="exitSurveyWrapper__pageSearch">
+                  <input type="text" class="form-control" required name="maxdishpercategory" formControlName="maxDish" appInputNumber min="1" ngModel id="min_dishes" />
+                </div>
+              </div>
+              <div class="col-4">
+                <button type="submit" class="button button-orange" [disabled]="dishRestriction.invalid" (click)="submitDishrestriction()" id="dish_restriction_btn">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<section class="tipsWrapper">
+  <h1 class="tipsWrapper__heading mb-5"  id="header_tip_of_day">Tip of the Day</h1>
+
+  <div class="row">
+    <div class="col-12 col-md-7 col-lg-8 col-xxl-9">
+      <div class="mainTableWrapper table-responsive">
+        <table class="table" aria-describedby="table list">
+          <thead>
+            <tr>
+              <th scope="col" class="minW130">Tip</th>
+              <th scope="col" class="minW130">Date</th>
+              <th scope="col">&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="dataList?.length > 0; else noRecordFound">
+              <tr *ngFor="let item of dataList;let i=index">
+                <td>
+                  <span class="fw500">{{ item.tip }}</span>
+                </td>
+                <td>{{ item.createdOn | date : 'longDate' }}</td>
+                <td>
+                  <div class="actions d-flex">
+                    <a href="javascript:void(0);" class="actionsButtons deleteButton me-3" (click)="deleteTag(item.tipOfTheDayId)" 
+                    [id]="'del_tipOfTheDay'+i">
+                      <em class="icon-delete-alt"></em>
+                    </a>
+                    <a *ngIf="item.isActive" href="javascript:void(0);" class="actionsButtons editButton" (click)="update(item)" tooltip="Edit Tip Statement" [id]="'edit_tipOfTheDay'+i">
+                      <em class="icon-edit-alt"></em>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+            <ng-template #noRecordFound>
+              <tr [hidden]="!hasNoDataFound">
+                <td colspan="5" class="px-0">
+                  <div class="noRecordFoundWrapper text-center">
+                    <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                    <h5 class="mb-0 mt-4" id="tip_of_day_no_record">No Data Found</h5>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="totalRecords > 10" class="d-flex justify-content-between flex-wrap align-items-center p-3 giftListWrap__paginationBlock">
+        <div class="d-flex py-1">
+          <pagination 
+            [totalItems]="totalRecords" 
+            [(ngModel)]="filterModel.page" 
+            (pageChanged)="loadPage($event.page)" 
+            [maxSize]="5" 
+            [rotate]="true" 
+            [boundaryLinks]="true" 
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;" 
+            [disabled]="pagingDisabled"
+            class="ms-auto"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-5 col-lg-4 col-xxl-3">
+      <h2 class="tipsWrapper__headingSub mb-4">
+        <ng-container *ngIf="editId != null"> Edit </ng-container>
+        <ng-container *ngIf="editId == null"> Add </ng-container> Tip of the Day
+      </h2>
+      <form name="form" #f="ngForm" novalidate>
+        <div class="tipsWrapper__formWrap">
+          <div class="form-group mb-4">
+            <label class="tipsWrapper__controlLabel mb-2">Tip</label>
+            <textarea placeholder="" class="form-control form-control-filled" rows="8" maxlength="100" name="tip" [(ngModel)]="itemTipOfTheDayModel.tip" #name="ngModel"
+              required id="input_tipOfTheDay"></textarea>
+          </div>
+          <div class="row gutters-5 justify-content-end mt-4">
+            <div class="col-12 col-sm-auto">
+              <button type="button" (click)="cancel()" id="cancel_tipOfTheDay_btn" class="button button-orange button-transparent button-sm button-text-sm fw500">
+                Cancel
+              </button>
+            </div>
+            <div class="col-12 col-sm-auto">
+              <button type="button" [disabled]="f.invalid" (click)="submit()" id="save_tipOfTheDay_btn" class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

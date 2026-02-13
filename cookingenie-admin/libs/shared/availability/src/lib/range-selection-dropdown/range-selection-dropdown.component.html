@@ -1,0 +1,160 @@
+<form #AvailabilityForm="ngForm">
+  <div class="rangeDropdownWrapper">
+    <ng-container
+      *ngIf="slotsCollection && slotsCollection.length > 0; else temp"
+    >
+      <ng-container *ngFor="let slot of slotsCollection; let i = index">
+        <div class="rangePickerRow">
+          <div class="rangePicker">
+            <div class="selectBox">
+              <select
+                class="selectDropdown"
+                id="startSlot_{{ i }}"
+                name="startSlot_{{ i }}"
+                #sSlot="ngModel"
+                [(ngModel)]="slot.startTime"
+                (change)="onSlotTimeChange('start', slot)"
+                [ngClass]="{ 'is-invalid': sSlot.invalid && sSlot.touched }"
+                required
+              >
+                <option
+                  [value]="time.value"
+                  *ngFor="let time of timeDropdownSlots"
+                >
+                  {{ time.label }}
+                </option>
+              </select>
+              <label class="selectArrow" for="startSlot_{{ i }}">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M4.875 8.625L11.625 15.375L18.375 8.625"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </label>
+            </div>
+            <span class="_sep">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 12h14"
+                />
+              </svg>
+            </span>
+            <div class="selectBox">
+              <select
+                class="selectDropdown"
+                id="endSlot_{{ i }}"
+                name="endSlot_{{ i }}"
+                #eSlot="ngModel"
+                [(ngModel)]="slot.endTime"
+                (change)="onSlotTimeChange('end', slot)"
+                [ngClass]="{ 'is-invalid': eSlot.invalid && eSlot.touched }"
+                required
+              >
+                <option
+                  [value]="time.value"
+                  *ngFor="let time of timeDropdownSlots"
+                >
+                  {{ time.label }}
+                </option>
+              </select>
+              <label class="selectArrow" for="endSlot_{{ i }}">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M4.875 8.625L11.625 15.375L18.375 8.625"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </label>
+            </div>
+            <div class="_close _cgTooltipHover">
+              <button type="button" (click)="removeTimeSlot(slot, i)">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18 18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+              <span class="_cgToolTip">
+                {{ removeSlotTooltipMessage }} {{ i + 1 }}
+              </span>
+            </div>
+          </div>
+          <p
+            class="isInvalid"
+            *ngIf="slot.isInvalid && !slot.isMinimumGapRequired"
+          >
+            Choose an end time later than the start time.
+          </p>
+          <p class="isInvalid" *ngIf="slot.isOverlap">
+            Times overlap with another set of times.
+          </p>
+          <p
+            class="isInvalid"
+            *ngIf="!slot.isInvalid && slot.isMinimumGapRequired"
+          >
+            A time slot must consist of at least a two-hour interval.
+          </p>
+        </div>
+      </ng-container>
+    </ng-container>
+    <div class="rangeAdd _cgTooltipHover">
+      <button type="button" class="rangeAddButton" (click)="addNewTimeSlot()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 4.5v15m7.5-7.5h-15"
+          />
+        </svg>
+      </button>
+      <span class="_cgToolTip">
+        {{ addSlotTooltipMessage }}
+      </span>
+    </div>
+  </div>
+</form>
+
+<ng-template #temp>
+  <p class="_unavailabile">Unavailable</p>
+</ng-template>

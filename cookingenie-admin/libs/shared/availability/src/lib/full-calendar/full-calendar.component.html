@@ -1,0 +1,216 @@
+<section class="cgFullCalendar">
+  <div class="cgCalendarHeader">
+    <h4>{{ displayMonth }} {{ displayYear }}</h4>
+    <div class="cgCalendarActions">
+      <button
+        type="button"
+        class="_prev"
+        (click)="prevMonth()"
+        [disabled]="
+          currentMonth === displayMonth && currentYear === displayYear
+        "
+        id="prev_month"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.75 19.5 8.25 12l7.5-7.5"
+          />
+        </svg>
+      </button>
+      <button type="button" class="_next" (click)="nextMonth()" id="next_month">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m8.25 4.5 7.5 7.5-7.5 7.5"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="cgFullCalendarTableWrap" (appOutsideEvent)="onOutsideClick()">
+    <table class="cgCalendarTable">
+      <thead>
+        <tr>
+          <ng-container *ngFor="let week of calendarWeeks; let i = index">
+            <th>{{ week }}</th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="isLoaded; else loadingTemplateRef">
+          <tr *ngFor="let week of calendarDays | Chunk : 7; let i = index">
+            <ng-container *ngFor="let day of week; let j = index">
+              <td
+                class="cgDaysColumn"
+                [ngClass]="{
+                  'past-date': day.isPastDate,
+                  today: day.isToday,
+                  'other-month': !day.isCalendarMonth
+                }"
+              >
+                <div
+                  class="cgDay"
+                  (click)="
+                    day.isCalendarMonth && !day.isPastDate
+                      ? showCalendarActions(i + '' + j, day)
+                      : (calendarOverlayIndex = '')
+                  "
+                  [id]="day.date.getMonth()+'_'+day.date.getDate()"
+                >
+                  <div class="cgDayHeader" [ngClass]="{ today: day.isToday }">
+                    <span class="cgDate">{{ day.date.getDate() }}</span>
+                    <span
+                      class="cgRepeatAvailability cgIconBlock"
+                      *ngIf="day.availability && !day.availability.isOverride"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="1.5"
+                        stroke="currentColor"
+                        width="100%"
+                        height="100%"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 0 0-3.7-3.7 48.678 48.678 0 0 0-7.324 0 4.006 4.006 0 0 0-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 0 0 3.7 3.7 48.656 48.656 0 0 0 7.324 0 4.006 4.006 0 0 0 3.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3-3 3"
+                        />
+                      </svg>
+                      <span class="_cgToolTip">
+                        Your availability for this day repeats weekly
+                      </span>
+                    </span>
+                    <span
+                      class="cgAvailabilityOverride cgIconBlock"
+                      *ngIf="day.availability && day.availability.isOverride"
+                    >
+                      <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%">
+                        <path fill-rule="evenodd"
+                          d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                          clip-rule="evenodd" />
+                      </svg> -->
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        width="100%"
+                        height="100%"
+                      >
+                        <path
+                          d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+                        />
+                        <path
+                          fill-rule="evenodd"
+                          d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span class="_cgToolTip">
+                        Your availability for this specific date
+                      </span>
+                    </span>
+                  </div>
+                  <div
+                    class="cgDayMain"
+                    *ngIf="day?.availability || day?.orders"
+                  >
+                    <ng-container *ngIf="day?.availability">
+                      <ng-container
+                        *ngIf="
+                          day?.availability.interval &&
+                          day?.availability.interval.length > 0
+                        "
+                      >
+                        <div
+                          class="_cgMeta"
+                          *ngFor="
+                            let av of day.availability.interval | slice : 0 : 3
+                          "
+                        >
+                          <span>{{ av.startTime | Time24To12Format }}</span>
+                          &nbsp; &#8212; &nbsp;
+                          <span>{{ av.endTime | Time24To12Format }}</span>
+                        </div>
+                        <div
+                          class="_cgMeta"
+                          *ngIf="day.availability.interval.length > 3"
+                        >
+                          <span class="fw600"
+                            >+ {{ day.availability.interval.length - 3 }} more
+                            slots</span
+                          >
+                        </div>
+                      </ng-container>
+                    </ng-container>
+
+                    <ng-container *ngIf="day?.orders">
+                      <div
+                        class="_cgMeta _booked"
+                        *ngFor="let or of day?.orders.orderDetails"
+                      >
+                        <div class="_no">Order #{{ or.orderNo }}</div>
+                        <span>{{ or.orderStartTime | Time24To12Format }}</span>
+                        &nbsp; &#8212; &nbsp;
+                        <span>{{ or.orderEndTime | Time24To12Format }}</span>
+                      </div>
+                    </ng-container>
+                    <div
+                      class="_cgMeta _unavailable"
+                      *ngIf="day?.availability?.isUnavailable"
+                    >
+                      <span>Unavailable</span>
+                    </div>
+                  </div>
+                </div>
+                <ng-container *ngIf="calendarOverlayIndex === i + '' + j">
+                  <app-calendar-actions
+                    [weekDayName]="weekdayNames_full[day.date.getDay()]"
+                    [weekDay]="day.weekDay"
+                    [selectedDate]="day.date"
+                    [isOverride]="day?.availability?.isOverride"
+                    [isUnavailable]="day?.availability?.isUnavailable"
+                    [interval]="day?.availability?.interval"
+                    (emitUpdateDate)="onDateOverride($event)"
+                  ></app-calendar-actions>
+                </ng-container>
+              </td>
+            </ng-container>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<ng-template #loadingTemplateRef>
+  <!-- <ng-container *ngFor="let item of [].constructor(6)">
+    <tr>
+      <ng-container *ngFor="let item of [].constructor(7)">
+        <td class="cgDaysColumn">
+          <app-skeleton-loader
+            [height]="'140px'"
+            [width]="'100%'"
+            [class]="'mb-0'"
+          ></app-skeleton-loader>
+        </td>
+      </ng-container>
+    </tr>
+  </ng-container> -->
+</ng-template>

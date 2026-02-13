@@ -1,0 +1,16 @@
+@import './base';
+.manageWeeklyAvailability {
+  @include pos(r, null);
+  @include radius(12px);
+  border: 1px solid darken($theme-tint-grey, 4%);
+  &--column {
+    @include padding(20);
+    &:first-child {
+      border-right: 1px solid darken($theme-tint-grey, 4%);
+    }
+  }
+}
+
+._sl_container {
+  max-width: 500px;
+}

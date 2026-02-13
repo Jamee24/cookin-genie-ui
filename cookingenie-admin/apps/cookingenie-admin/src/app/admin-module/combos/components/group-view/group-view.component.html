@@ -1,0 +1,300 @@
+<div class="comboListViewWrapper">
+  <div class="mainTableWrapper table-responsive">
+    <table aria-describedby="table list" class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="w40">&nbsp;</th>
+          <th scope="col" class="minW150">Genie</th>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Dishes</th>
+          <th scope="col">Chef Specials</th>
+          <th scope="col">Amount</th>
+          <th scope="col">
+            <ng-container *ngIf="activeTab == 2">Status</ng-container>
+          </th>
+          <th scope="col" class="minW250">&nbsp;</th>
+        </tr>
+      </thead>
+      <ng-container
+        *ngFor="let groupItem of comboData?.genieCollection; let i = index"
+      >
+        <tbody *ngIf="groupItem?.comboCollection.length > 0">
+          <tr class="groupRow">
+            <td>
+              <a
+                href="javascript:void(0);"
+                class="toggleButton"
+                (click)="toggleGenieGroup(i)"
+                [ngClass]="{ active: activeGroupIndex == i }"
+                [id]="'toggle_genie_'+i"
+              >
+                <em class="icon-angle-down p-t2"></em>
+              </a>
+            </td>
+            <td>
+              <div class="userInfo align-items-center">
+                <span class="initials">
+                  <img
+                    class="img-fluid"
+                    *ngIf="groupItem.genieImagePath"
+                    [src]="groupItem.genieImagePath"
+                    alt="Abdul Rehman"
+                  />
+                  <img
+                    class="img-fluid"
+                    *ngIf="!groupItem.genieImagePath"
+                    src="./assets/images/defaul_user.jpg"
+                    alt="Abdul Rehman"
+                  />
+                </span>
+                <div class="userInfoContent">
+                  <h6 class="mb-0" [id]="'genie_'+i">{{ groupItem.genieName }}</h6>
+                </div>
+              </div>
+            </td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>&nbsp;</td>
+          </tr>
+          <ng-container *ngIf="activeGroupIndex == i">
+            <tr *ngFor="let item of groupItem.comboCollection;let j = index">
+              <td></td>
+              <td>-</td>
+              <td>
+                <div class="coverImage">
+                  <img [id]="'genie_'+i+'_combo_Img_'+j" src="{{ item.bannerImage }}" alt="" class="img-fluid" />
+                </div>
+              </td>
+              <td [id]="'genie_'+i+'_combo_name_'+j">{{ item.name }}</td>
+              <td>
+                <div
+                  *ngIf="
+                    item.description != null && item.description.length > 0
+                  "
+                  title="{{ item.description }}" [id]="'genie_'+i+'_combo_description_'+j"
+                >
+                  {{
+                    item.description.length > 25
+                      ? (item.description | slice : 0 : 25) + '...'
+                      : item.description
+                  }}
+                </div>
+              </td>
+
+              <td>
+                <ng-container
+                  *ngIf="
+                    item.dishName != null && item.dishName.length > 0;
+                    else nullDish
+                  "
+                >
+                  <ng-container
+                    *ngFor="
+                      let items of getDishes(item.dishName);
+                      let first = first;
+                      let last = last;
+                      let count = count
+                    "
+                  >
+                    <span class="tDish" *ngIf="first" [id]="'genie_'+i+'_combo_dish_1'">{{ items }}</span>
+                    <span
+                      class="tDish tDishCount ms-2"
+                      *ngIf="last && count > 1"
+                      [tooltip]="tolTemplate"
+                      >+{{ count - 1 }}</span
+                    >
+                  </ng-container>
+                  <ng-template #tolTemplate>
+                    {{ getDishes(item.dishName) | slice : 1 : end }}
+                  </ng-template>
+                </ng-container>
+                <ng-template #nullDish>
+                  <span> - </span>
+                </ng-template>
+              </td>
+              <td [id]="'genie_'+i+'_combo_person_'+j">
+                <ng-container
+                  *ngIf="item.portionSize > 0 && !item.comboPriceRange"
+                >
+                  {{ item.portionSize }} persons
+                </ng-container>
+                <ng-container
+                  *ngIf="
+                    item.portionSize == 0 && item.comboPriceRange?.length > 0
+                  "
+                >
+                  <a
+                    class="viewPriceRange text-nowrap"
+                    container="body"
+                    [popover]="comboPriceRangePopTemplate"
+                    #instructionPop="bs-popover"
+                    [outsideClick]="true"
+                    [adaptivePosition]="true"
+                    placement="left"
+                    containerClass="rangePricePopover"
+                    [id]="'genie_'+i+'_combo_priceRange_'+j"
+                  >
+                    View Price Range
+                  </a>
+                  <ng-template #comboPriceRangePopTemplate>
+                    <table class="table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Person Range</th>
+                          <th>Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let r of item.comboPriceRange">
+                          <td>{{ r.minPortion }} - {{ r.maxPortion }}</td>
+                          <td>{{ r.price | currency }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ng-template>
+                </ng-container>
+              </td>
+              <td [id]="'genie_'+i+'_combo_price_'+j">
+                {{
+                  item.price > 0
+                    ? (item.price * item.portionSize | currency)
+                    : '-'
+                }}
+              </td>
+              <td [id]="'genie_'+i+'_combo_status_'+j">
+                <span *ngIf="item.statusId == 1" class="text-nowrap"
+                  >Online</span
+                >
+                <span *ngIf="item.statusId == 5" class="text-nowrap"
+                  >Offline</span
+                >
+                <!--<ng-container *ngIf="item.statusId==1">Online</ng-container><ng-container *ngIf="item.statusId==5">Offline</ng-container>-->
+              </td>
+              <td>
+                <div class="actionButtons">
+                  <a
+                    href="javascript:void(0);"
+                    class="fw600 text-underline"
+                    (click)="redirectToDetail(item.comboId)"
+                    [id]="'genie_'+i+'_combo_details_'+j"
+                    >View Full Details</a
+                  >
+                  <ng-container *ngIf="!hasApprovedTab">
+                    <button
+                      type="button"
+                      class="button button-theme button-xs fw500 ms-3"
+                      (click)="changeStatus(groupItem.genieId, item.comboId)"
+                      [id]="'genie_'+i+'_combo_approve_'+j"
+                    >
+                      Approve
+                    </button>
+                  </ng-container>
+                  <div class="ms-1">
+                    <button
+                      mat-icon-button
+                      [matMenuTriggerFor]="menu"
+                      class="mtMinus5"
+                      [id]="'genie_'+i+'_combo_options_'+j"
+                    >
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <ng-container *ngIf="!hasDraftTab">
+                        <button
+                          mat-menu-item
+                          class="fw500"
+                          (click)="resumeDraft(item.comboId)"
+                          [id]="'genie_'+i+'_combo_resume_'+j"
+                        >
+                          <img
+                            src="./assets/images/icons/edit-pencil.svg"
+                            alt="edit"
+                            class="me-3"
+                          />
+                          <span>Resume Chef Specials Creation</span>
+                        </button>
+                      </ng-container>
+                      <ng-container *ngIf="hasDraftTab">
+                        <button mat-menu-item (click)="edit(item.comboId)" [id]="'genie_'+i+'_combo_edit_'+j">
+                          <!--passing the whole item-->
+                          <img
+                            src="./assets/images/icons/edit-pencil.svg"
+                            alt="edit"
+                            class="me-3"
+                          />
+                          <span>Edit</span>
+                        </button>
+                      </ng-container>
+
+                      <button
+                        mat-menu-item
+                        (click)="delete(groupItem, item.comboId)"
+                        [id]="'genie_'+i+'_combo_delete_'+j"
+                      >
+                        <!--passing the whole item-->
+                        <img
+                          src="./assets/images/icons/delete.svg"
+                          alt="delete"
+                          class="me-3"
+                        />
+                        <span>Delete</span>
+                      </button>
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        *ngIf="item.statusId == 1"
+                        (click)="changeStatusToOffline(item.comboId)"
+                        [id]="'genie_'+i+'_combo_offline_'+j"
+                      >
+                        <mat-icon>highlight_off</mat-icon>
+                        <span>Offline</span>
+                      </button>
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        *ngIf="item.statusId == 5"
+                        (click)="changeStatusToOnline(item.comboId)"
+                        [id]="'genie_'+i+'_combo_online_'+j"
+                      >
+                        <mat-icon>check_circle_outline</mat-icon>
+                        <span>Online</span>
+                      </button>
+                    </mat-menu>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+        <!--<tbody *ngIf ="groupItem?.comboCollection.length == 0">
+          <tr>
+            <td colspan="9">No Record Found</td>
+          </tr>
+        </tbody>-->
+      </ng-container>
+      <ng-container *ngIf="!comboData?.genieCollection">
+        <tbody>
+          <tr>
+            <td colspan="9">
+              <div class="noRecordFoundWrapper text-center">
+                <img
+                  src="./assets/images/no-data-found.png"
+                  alt=""
+                  class="img-fluid mx-auto max220"
+                />
+                <h5 class="mb-0 mt-4">No Data Found.</h5>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+  </div>
+</div>

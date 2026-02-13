@@ -1,0 +1,20 @@
+.billingCard {
+  @apply tw-relative tw-block;
+  &_block {
+    @apply tw-relative tw-bg-white tw-rounded-xl tw-border tw-border-stone-100 tw-flex tw-gap-[10px] tw-items-start tw-py-5 tw-px-4 tw-cursor-pointer;
+  }
+  & > input[type='radio'] {
+    &:checked {
+      & + .billingCard_block,
+      & ~ .billingCard_block {
+        @apply tw-border-secondary-900 tw-bg-secondary-50;
+      }
+    }
+    &:disabled{
+      & + .billingCard_block,
+      & ~ .billingCard_block {
+        @apply tw-pointer-events-none tw-cursor-default;
+      }
+    }
+  }
+}

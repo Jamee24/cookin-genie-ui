@@ -1,0 +1,417 @@
+@import './base';
+
+.genieCoverImageWrapper {
+  @include pos(r, null);
+  min-height: 100%;
+
+  // &:before {
+  //   content: '';
+  //   @include pos(ab, -40px null -40px 50%);
+  //   background-color: darken($white, 5%);
+  //   width: 100%;
+  // }
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          @include rotate(45deg);
+
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+
+    &body {
+      .coverImagesWrap {
+        .itemImage {
+          @include fluid-ratio(16 4, img);
+          @include radius(12px);
+          overflow: hidden;
+          background-color: $theme-tint-fawn;
+
+          &:hover {
+            .overlay {
+              @include opacity(1);
+              @include scale(1);
+            }
+          }
+
+          .overlay {
+            @include pos(ab, 0);
+            @include transition(all 0.3s);
+            @include scale(0);
+            @include opacity(0);
+            background-color: rgba($black, 0.35);
+            border-radius: 12px;
+            color: $white;
+            display: inline-block;
+
+            a {
+              color: $white;
+              line-height: 50px;
+              text-align: center;
+              @include square(50px);
+              @include radius(50%);
+
+              &:hover {
+                background-color: $white;
+                color: $theme-danger;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .genieCoverCollection {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+
+        a {
+          color: inherit;
+        }
+      }
+
+      &catSlider {
+        @include pos(r, null);
+        // @include padding(0 30);
+
+        .swipperArrows {
+          @include pos(ab, 50% null null);
+          @include square(20px);
+          @include radius(50%);
+          @include box-shadow(1px 1px 10px rgba($theme, 0.2));
+          @include translateY(-50%);
+          @include fontsize(9);
+          line-height: 22px;
+          text-align: center;
+          background-color: $white;
+          z-index: 10;
+
+          &:hover {
+            color: $white;
+            background-color: $theme;
+          }
+
+          &.swiperPrev {
+            left: 0;
+          }
+
+          &.swiperNext {
+            right: 0;
+          }
+        }
+      }
+
+      &catSliderItem {
+        text-align: center;
+        // display: $ib;
+        white-space: nowrap;
+        @include margin(10 0);
+
+        &.slick-current,
+        &.active {
+          a {
+            border-bottom-color: $base-orange;
+            color: $base-orange;
+            font-weight: 500;
+          }
+        }
+
+        a {
+          display: $b;
+          border-bottom: 2px solid transparent;
+          @include padding(7 15);
+        }
+      }
+
+      &item {
+        @include padding(15 20);
+        @include radius(4px);
+        @include box-shadow(0 0 10px rgba($black, 0.15));
+        @include margin-bottom(15);
+        background-color: $white;
+      }
+
+      &itemImage {
+        @include square(50px);
+        @include flex(0 0 50px);
+        overflow: hidden;
+
+        & > img {
+          min-height: 50px;
+          object-fit: cover;
+        }
+      }
+
+      &itemName {
+        @include fontsize(16);
+        @include margin(5 0);
+        font-weight: 500;
+        word-break: break-word;
+      }
+
+      &itemButton {
+        @include fontsize(20);
+        @include square(25px);
+        line-height: 25px;
+        text-align: center;
+        color: $theme;
+        display: $b;
+
+        &--delete {
+          color: $base-orange;
+        }
+      }
+
+      &noResult {
+        border: 2px dashed $base-green-light;
+        @include padding(50 15);
+        @include radius(5px);
+
+        & > img {
+          @include opacity(0.4);
+          max-width: 100px;
+        }
+
+        & > h5 {
+          color: $base-orange;
+        }
+      }
+    }
+  }
+
+  .genieCoverImageFormWrap {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+      }
+
+      &uploadFile {
+        display: $b;
+        // border: 2px dashed darken($white, 20%);
+        background-color: darken($white, 5%);
+        overflow: hidden;
+        cursor: pointer;
+        @include radius(10px);
+        @include pos(r, null);
+        @include padding(20 15);
+
+        &:before {
+          content: '';
+          border: 6px dashed darken($white, 20%);
+          @include radius(14px);
+          @include pos(ab, -4px);
+        }
+
+        input[type='file'] {
+          @include opacity(0);
+          @include pos(ab, null);
+        }
+
+        & > span {
+          display: $b;
+        }
+
+        h6 {
+          @include fontsize(18);
+          @include margin(30 0 0);
+          font-weight: 700;
+          color: $theme-dark-grey;
+        }
+      }
+
+      &uploadFileOverlay {
+        @include pos(ab, 0);
+        @include display-flex;
+        @include align-items(center);
+        @include justify-content(center);
+        background-color: rgba($white, 0.4);
+        color: $theme;
+        z-index: 2;
+      }
+    }
+
+    .form-group {
+      .control-label {
+        @include fontsize(14);
+        @include margin-bottom(7);
+        font-weight: 500;
+        display: $b;
+
+        &.small {
+          @include fontsize(12);
+        }
+      }
+
+      .form-control {
+        height: 55px;
+        background-color: darken($white, 5%);
+        border-color: darken($white, 5%);
+
+        &:focus {
+          border-color: $theme;
+          background-color: $white;
+          @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+        }
+      }
+    }
+
+    .button {
+      &:disabled {
+        @include opacity(0.7);
+      }
+    }
+  }
+
+  .coverImageSliderWrap {
+    @include pos(r, null);
+
+    .navArrow {
+      @include pos(ab, 50% null null);
+      @include square(26px);
+      @include radius(50%);
+      @include translateY(-50%);
+      background-color: $white;
+      z-index: 10;
+      text-align: center;
+      font-size: 10px;
+      color: $theme;
+      line-height: 26px;
+
+      &-next {
+        right: -13px;
+      }
+
+      &-prev {
+        left: -13px;
+      }
+
+      &:hover {
+        background-color: $base-orange;
+        color: white;
+      }
+    }
+  }
+
+  .templatePreview {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+      }
+
+      &slider {
+        @include margin-left(-10);
+        @include margin-right(-10);
+      }
+
+      &sliderItem {
+        @include pos(r, null);
+        padding: 4px;
+        cursor: pointer;
+
+        &:before {
+          content: '';
+          @include pos(ab, 0);
+          @include radius(6px);
+          border: 2px solid transparent;
+          z-index: -1;
+        }
+
+        &.slick-current,
+        &.active {
+          &:before {
+            border-color: $theme;
+          }
+        }
+      }
+
+      &sliderImage {
+        overflow: hidden;
+        // @include margin(10);
+        cursor: pointer;
+        @include radius(6px);
+        @include fluid-ratio(16 9, img);
+
+        & > img {
+          @include square(100%);
+          object-fit: cover;
+        }
+      }
+
+      &noResult {
+        border: 2px dashed $base-green-medium;
+        @include padding(20 15);
+        @include radius(6px);
+
+        & > h5 {
+          color: $base-orange;
+        }
+      }
+    }
+
+    .card {
+      border: none;
+      @include box-shadow(0 4px 15px rgba($black, 0.15));
+      @include margin(20 0);
+      @include radius(10px);
+
+      .cardImage {
+        overflow: hidden;
+        @include radius(10px 10px 0 0);
+        @include fluid-ratio(16 8, img);
+
+        & > img {
+          @include square(100%);
+          object-fit: cover;
+        }
+      }
+
+      .card-body {
+        @include padding(30);
+        color: $theme;
+
+        h4 {
+          @include fontsize(18);
+          font-weight: 400;
+        }
+
+        h3 {
+          font-weight: 600;
+          @include fontsize(34);
+        }
+
+        h6 {
+          @include fontsize(14);
+          font-weight: 400;
+        }
+
+        .cardBrand {
+          width: 50px;
+        }
+      }
+
+      .card-footer {
+        background-color: $white;
+        @include radius(0 0 10px 10px);
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+<!-- <div class="cgToasterWrapper" *ngIf="showToaster">
+  <div class="cgToaster">
+    <div class="tw-flex-1">
+      <h5 *ngIf="toastTitle">{{toastTitle}}</h5>
+      <div class="cgToaster--content" *ngIf="toastMessage" [innerHTML]="toastMessage"></div>
+    </div>
+    <button type="button" class="tw-w-6 tw-h-6 tw-basis-5" *ngIf="showCloseButton" (click)="closeToaster()">
+      <i-icon name="close"></i-icon>
+    </button>
+  </div>
+</div> -->
+
+<div class="cgToastrContainer {{positionClass}}">
+  <div class="cgToastrWrapper">
+    <div *ngFor="let alert of alerts; let i = index" [@anim]="alert.isVisible ? windowPosition : null">
+      <div class="{{cssClass(alert)}}" *ngIf="alert.isVisible">
+        <div *ngIf="icon">
+          <i-icon [name]="icon"></i-icon>
+        </div>
+        <div class="cgToastrContent tw-break-words">
+          <div *ngIf="alert.title" class="tw-font-semibold tw-text-xl">{{alert.title}}</div>
+          <div class="cgToastrMessage tw-text-sm tw-font-sans tw-font-medium">{{alert.message}}</div>
+        </div>
+        <div class="cgToastrClose">
+          <a href="javascript:void(0);" class="tw-block" (click)="removeAlert(alert)">
+            <i-icon name="close" class="!tw-block"></i-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="alert-container {{positionClass}}">
+  <div class="alert-wrapper">
+    <div *ngFor="let alert of alerts; let i = index" [@anim]="alert.isVisible ? windowPosition : null">
+      <div class="{{cssClass(alert)}}" *ngIf="alert.isVisible">
+        {{alert | json}}
+        <div *ngIf="alert.title" class="alert-title">{{alert.title}}</div>
+        <div class="alert-content-container">
+          <div class="alert-icon-container">
+            <div *ngIf="iconTemplate !== null; else contentIconTemplate">
+              <ng-container [ngTemplateOutlet]="iconTemplate" [ngTemplateOutletContext]="{data:alert}">
+              </ng-container>
+            </div>
+            <ng-template #contentIconTemplate>
+              <div class="{{iconClass(alert.type)}}"></div>
+            </ng-template>
+          </div>
+          <div class="alert-content">
+            <div class="content-text-container" *ngIf="alert.message">{{alert.message}}</div>
+            <div *ngIf="contentTemplate !== null; else contentTextTemplate">
+              <ng-container [ngTemplateOutlet]="contentTemplate" [ngTemplateOutletContext]="{data:alert}"></ng-container>
+            </div>
+            <ng-template #contentTextTemplate>
+              <div class="content-text-container">{{alert.message}}</div>
+            </ng-template>
+          </div>
+          <div class="alert-close-button">
+            <a (click)="removeAlert(alert)">&times;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

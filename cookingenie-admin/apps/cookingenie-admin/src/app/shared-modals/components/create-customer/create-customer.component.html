@@ -1,0 +1,136 @@
+<div class="gProfileModal">
+  <div class="gProfileModal__header">
+    <div class="row">
+      <div class="col">
+        <h2>
+          <a href="javascript:void(0);" class="closeButton me-3" (click)="closeComponent()" id="close_dialog">
+            <em class="icon-x-mark p-t2"></em>
+          </a>
+          <span id="header_create_customer">
+          Create Customer </span>
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="gProfileModal__body">
+    <form class="formWrap" novalidate #f="ngForm">
+      <div class="row gutters-10">
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">First Name<sup>*</sup></label>
+            <input type="text" id="first_name" class="form-control form-control-filled" [(ngModel)]="customerModel.firstName" name="firstName" #firstName="ngModel" required />
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Last Name</label>
+            <input type="text"  class="form-control form-control-filled" id="last_name" [(ngModel)]="customerModel.lastName" name="lastName" #lastName="ngModel" />
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Phone<sup>*</sup></label>
+            <input type="text" class="form-control form-control-filled" mask="(000) 000 0000" id="phone_num" [(ngModel)]="customerModel.phoneNumber" required name="phoneNumber"
+              #phoneNumber="ngModel" (blur)="onCheckPhoneUnique()" />
+            <div *ngIf="f.submitted && phoneNumber.invalid" class="errorMsg text-danger">
+              <div *ngIf="phoneNumber.errors.required">
+                Phone number is required
+              </div>
+              <div *ngIf="phoneNumber.errors.mask">
+                Phone number must be of 10 digits
+              </div>
+            </div>
+            <div *ngIf="!phoneNumber.invalid && isPhoneExist" class="errorMsg text-danger">
+              Phone number already exist.
+            </div>
+            <div *ngIf="!phoneNumber.invalid && isNumberVOIP" class="errorMsg text-danger">
+              VoIP number is not allowed.
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Email</label>
+            <input type="text" class="form-control form-control-filled" [(ngModel)]="customerModel.email" [pattern]="emailPattern" required name="email" #email="ngModel" id="email"
+              (blur)="onCheckEmailExist()" />
+            <div *ngIf="f.submitted && email.invalid" class="errorMsg text-danger">
+              <div *ngIf="email.errors.required">Email is required</div>
+              <div *ngIf="email.errors.pattern">
+                Email must be a valid email address
+              </div>
+            </div>
+            <div *ngIf="!email.invalid && isEmailExist" class="errorMsg text-danger">
+              Email already exist.
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Address Line 1<sup>*</sup></label>
+            <app-google-location-search [class]="'form-control form-control-filled'" [value]="customerModel.addressModel.addressLine1" [name]="'addressLine1'"
+              (emitValue)="handleAddressValue($event)" (emitData)="getGoogleSearchData($event)" #googleSearchComp></app-google-location-search>
+            <input type="text" class="form-control form-control-filled" [(ngModel)]="customerModel.addressModel.addressLine1" name="addressLine1" #addressLine1="ngModel" required id="address_line_1"
+              hidden>
+            <!-- <input type="text" class="form-control form-control-filled" required [(ngModel)]="customerModel.addressModel.addressLine1" name="addressLine1" #addressLine1="ngModel"
+              [options]='options' ngx-google-places-autocomplete #placesRef="ngx-places" (keyup.enter)="setZipCode()" (onAddressChange)="handleAddressChange($event)"> -->
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Address Line 2</label>
+            <input type="text" class="form-control form-control-filled" [(ngModel)]="customerModel.addressModel.addressLine2" name="addressLine2" #addressLine2="ngModel" id="address_line_2" />
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">State<sup>*</sup></label>
+            <input type="text" class="form-control form-control-filled" required [(ngModel)]="customerModel.addressModel.StateName" style="cursor: not-allowed" name="StateName" id="state"
+              #StateName="ngModel" readonly />
+            <div *ngIf="f.submitted && StateName.invalid" class="errorMsg text-danger">
+              <div *ngIf="StateName.errors.required">State is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">City<sup>*</sup></label>
+            <input type="text" class="form-control form-control-filled" required [(ngModel)]="customerModel.addressModel.CityName" style="cursor: not-allowed" name="CityName" id="city"
+              #CityName="ngModel" readonly />
+            <div *ngIf="f.submitted && CityName.invalid" class="errorMsg text-danger">
+              <div *ngIf="CityName.errors.required">City is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Zip Code<sup>*</sup></label>
+            <input type="text" class="form-control form-control-filled" required [(ngModel)]="customerModel.addressModel.zipCode" style="cursor: not-allowed" name="zipCode" id="zipcode"
+              #zipCode="ngModel" readonly />
+            <div *ngIf="f.submitted && zipCode.invalid" class="errorMsg text-danger">
+              <div *ngIf="zipCode.errors.required">ZIP Code is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-1 fw500">Referral Code</label>
+            <input type="text" class="form-control form-control-filled" [(ngModel)]="customerModel.referralCode" name="referralCode" #referralCode="ngModel" id="referral_code"/>
+          </div>
+        </div>
+      </div>
+      <div class="row gutters-10 justify-content-end">
+        <div class="col-auto">
+          <button type="button" class="button button-orange button-transparent button-sm button-text-sm fw500 mt-3" (click)="closeComponent()" id="cancel_btn">
+            Cancel
+          </button>
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="button button-orange button-sm button-min-150 button-text-sm mt-3" [disabled]="f.invalid" (click)="onSubmit()" id="save_btn">
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

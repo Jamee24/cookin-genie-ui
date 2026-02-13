@@ -1,0 +1,37 @@
+<section class="chatPageWrapper" [ngClass]="{'pt-0': hasMobileView}">
+  <div class="tw-container">
+    <div class="chatPageInner" *ngIf="hasChatsAvailabile; else noChatDataTemplate">
+      <div class="tw-basis-1/4 tw-max-w-[25%] tw-grow-0 tw-shrink-0 tw-border-r tw-border-stone-100" [hidden]="!hasChatList">
+        <cg-chat-list (hasChatData)="checkHasChatsAvailabile($event)" (emitChatData)="openChatComponent($event)" (hasNoSearchData)="checkHasNoSearchData($event)"></cg-chat-list>
+      </div>
+      <div class="tw-basis-3/4 tw-max-w-[75%] tw-grow-0 tw-shrink-0 tw-relative">
+        <ng-container *ngIf="!showUserChangeLoader">
+          <div class="welcome_page d-flex align-items-center justify-content-between text-center g-0" *ngIf="!startconversation">
+            <cg-chat-welcome-page></cg-chat-welcome-page>
+          </div>
+          <cg-chat-window [chatDetail]="chatDetail" [hasSearchData]="!hasNoSearchData" *ngIf="startconversation"></cg-chat-window>
+        </ng-container>
+        <div class="tw-absolute tw-flex tw-items-center tw-justify-center tw-top-0 tw-left-0 tw-h-full tw-w-full tw-z-10" *ngIf="startconversation && !chatDetail && !hasNoSearchData">
+          <div class="ngxUILoaderTemplate">
+            <div class="loader-circle"></div>
+            <div class="loader-line-mask">
+              <div class="loader-line"></div>
+            </div><img src="./assets/images/brand/cookingenie_logo.svg" alt="cookingenie" class="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #noChatDataTemplate>
+  <div class="tw-flex tw-flex-col tw-gap-5 tw-items-center tw-my-10">
+    <div class="tw-w-[320px]">
+      <img src="./assets/images/illustrations/no_chat.png" alt="no_chat" class="tw-max-w-full tw-h-auto tw-block" />
+    </div>
+    <h5 class="tw-text-center tw-text-stone-900 tw-text-xl tw-font-semibold tw-leading-relaxed">Excited to chat with the chef. <span class="tw-block">Placing an order first</span>
+    </h5>
+    <button type="button" cgButton="success" class="tw-min-w-[210px]" [routerLink]="['/explore/chef']" routerLinkActive="router-link-active"><i-icon
+        name="kitchen-outline"></i-icon> Explore Chef</button>
+  </div>
+</ng-template>

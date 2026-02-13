@@ -1,0 +1,163 @@
+<section class="genieCoverImageWrapper asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="d-block _close"
+          (click)="closeComponent()"
+          id="close_dialog"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0">Cover image</h4>
+      </div>
+    </div>
+  </div>
+  <div class="genieCoverImageWrapper__body asideModalContainer__body flex-fill">
+    <div class="coverImagesWrap">
+      <ng-container *ngFor="let slide of genieCoverImageList; let i = index">
+        <div class="itemImage mb-3">
+          <img src="{{ slide.filePath }}" alt="" class="img-fluid" />
+          <span
+            class="d-flex align-items-center justify-content-center overlay"
+            *ngIf="genieTypeId != 3"
+          >
+            <a
+              href="javascript:void(0);"
+              class="fontsize-28"
+              (click)="delete(slide?.fileId)"
+              id="del_img"
+            >
+              <em class="icon-trash p-t2"></em>
+            </a>
+          </span>
+        </div>
+      </ng-container>
+
+      <div
+        class="templatePreview__noResult text-center mb-3"
+        *ngIf="genieCoverImageList.length == 0"
+      >
+        <img
+          src="./assets/images/illustrations/genie.png"
+          alt="genie"
+          class="img-fluid mx-auto d-block"
+          width="80"
+        />
+        <h5 class="mb-0 mt-4">No Genie Cover Image found!</h5>
+      </div>
+
+      <div class="imageUploadBlock" *ngIf="genieCoverImageList?.length < 5">
+        <app-image-upload
+          #ImageUplodadComponent
+          [ResizeImageMinWidth]="1200"
+          [MinImageWidth]="1200"
+          [CropedImageWidth]="1200"
+          [inputImagePath]="imagePath"
+          [hasCoverImage]="true"
+          [coverImageType]="2"
+          [AspectImageRatio]="16 / 4"
+          (emitOutput)="processToUploadServer($event)"
+        ></app-image-upload>
+      </div>
+    </div>
+    <!-- <div class="row">
+      <div class="col-12 col-md-6">
+        <ng-container>
+          <form name="form" #f="ngForm" novalidate>
+            <div class="genieCoverImageFormWrap">
+              <div class="form-group pb-3">
+                <app-image-upload #ImageUplodadComponent [MinImageWidth]="100" [inputImagePath]="imagePath" [hasCoverImage]="true" (emitOutput)="processToUploadServer($event)"></app-image-upload>
+              </div>
+              <div class="row gutters-5 justify-content-end mt-4">
+                <div class="col-12 col-sm-auto">
+                  <button type="button" [disabled]="isButtonDisabled || fileDemensionNotMatch" (click)="submit()"
+                    class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </ng-container>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="templatePreview">
+          <h5 class="templatePreview__title mb-4">Preview</h5>
+          <div class="coverImageSliderWrap" [hidden]="!genieCoverImageList">
+            <swiper [slidesPerView]="2" [spaceBetween]="7" (activeIndexChange)="onIndexChange($event)" #swiper>
+              <ng-template swiperSlide *ngFor="let slide of genieCoverImageList; let i = index">
+                <div class="templatePreview__sliderItem" (click)="currentSlide(slide)" [ngClass]="{'active': selectedSlideData.fileId == slide.fileId}">
+                  <div class="templatePreview__sliderImage">
+                    <img src="{{slide.filePath}}" alt="" class="img-fluid">
+                  </div>
+                </div>
+              </ng-template>
+            </swiper>
+            <ng-container *ngIf="genieCoverImageList.length > 2">
+              <a class="navArrow navArrow-prev" (click)="prevSlide()"><em class="icon-arrow-prev"></em></a>
+              <a class="navArrow navArrow-next" (click)="nextSlide()"><em class="icon-arrow-next"></em></a>
+            </ng-container>
+          </div>
+
+          <ng-container *ngIf="selectedSlideData">
+            <div class="card">
+              <div class="cardImage">
+                <img src="{{selectedSlideData?.filePath}}" alt="" class="img-fluid">
+              </div>
+              <div class="card-footer p-2">
+                <a href="javascript:void(0);" (click)="delete(selectedSlideData?.fileId)" class="genieCoverCollection__itemButton ms-3 genieCoverCollection__itemButton--delete">
+                  <em class="icon-delete-alt"></em>
+                </a>
+              </div>
+            </div>
+          </ng-container>
+
+          <div class="templatePreview__noResult text-center" *ngIf="genieCoverImageList.length == 0 ">
+            <h5 class="mb-0 mt-4">No Genie Cover Image found!</h5>
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </div>
+  <div class="asideModalContainer__footer" *ngIf="genieTypeId != 3">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+          id="cancel_btn"
+        >
+          Close
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+          id="update_btn"
+          *ngIf="showUpdateButton"
+        >
+          Update
+        </button>
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          [disabled]="isButtonDisabled || fileDemensionNotMatch"
+          (click)="submit()"
+          id="upload_img"
+          *ngIf="showUploadButton"
+        >
+          Upload Image
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

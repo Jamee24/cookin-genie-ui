@@ -1,0 +1,20 @@
+@import './base';
+
+.reviewFormWrap {
+  ._formLabel {
+    color: #404040;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .formText{
+    .form-control{
+      border-radius: 12px;
+    }
+  }
+  ._noteText{
+    color: $base-green-medium;
+    font-size: 11px;
+  }
+}

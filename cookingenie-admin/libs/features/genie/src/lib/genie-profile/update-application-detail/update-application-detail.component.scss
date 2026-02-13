@@ -1,0 +1,39 @@
+@import './base';
+
+.updateDocModalWrapper {
+  form {
+    .prefixControl {
+      @include pos(r, null);
+
+      ._icon {
+        @include pos(ab, 0 0 null null);
+        @include square(40px);
+        text-align: center;
+        line-height: 40px;
+        cursor: pointer;
+      }
+
+      .form-control {
+        @include padding-right(45);
+        background-color: $white;
+      }
+    }
+
+    ._removeButton {
+      color: $theme-danger;
+      display: inline-block;
+      margin-top: 33px;
+    }
+
+    ._addMore {
+      color: $theme;
+      font-weight: 600;
+      font-size: 12px;
+      text-decoration: underline;
+
+      &:hover {
+        color: $theme-primary;
+      }
+    }
+  }
+}

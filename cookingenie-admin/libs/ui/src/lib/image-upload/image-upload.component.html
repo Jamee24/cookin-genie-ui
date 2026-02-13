@@ -1,0 +1,211 @@
+<ng-container *ngIf="uploadUIType === 1">
+  <ng-container *ngIf="!hasCoverImage">
+    <label
+      class="roudedFileUploadWrap mb-0 {{thumnailFileBlockSizeClass}}"
+      for="input-file-now"
+      [ngClass]="{ fileUploadBox: HasRoundedBox }"
+    >
+      <span class="innerWrap">
+        <input
+          type="file"
+          id="input-file-now"
+          class="file-upload"
+          accept="image/*"
+          #fileInput
+          (change)="fileModelChange($event, cropImageModaltemplate)"
+        />
+        <img [src]="imagePath" alt="upload_image" class="img-fluid mx-auto" />
+      </span>
+      <a
+        href="javascript:void(0);"
+        class="button button-orange"
+        *ngIf="!HasRoundedBox"
+        id="add-img"
+        ><em class="icon-plus"></em
+      ></a>
+      <span
+        class="d-flex align-items-center justify-content-center overlay"
+        *ngIf="HasRoundedBox"
+      >
+        <span class="material-icons fontsize-28"> photo_camera </span>
+      </span>
+    </label>
+  </ng-container>
+
+  <ng-container *ngIf="hasCoverImage">
+    <div
+      class="coverImageBlock"
+      [ngClass]="{ coverImageBlockUpload: coverImageType === 2 }"
+    >
+      <label
+        class="coverImageBlockInner mb-0 {{getRatioClass()}}"
+        [ngClass]="{ disabled: HasViewOnlyMode }"
+      >
+        <input
+        id="input-img"
+          type="file"
+          accept="image/*"
+          #fileInput
+          (change)="fileModelChange($event, cropImageModaltemplate)"
+          [disabled]="HasViewOnlyMode"
+          hidden
+        />
+        <ng-container *ngIf="!hasImageFound">
+          <span
+            class="block d-flex align-items-center justify-content-center"
+            [ngClass]="{ 'flex-column': coverImageType === 2 }"
+          >
+            <img
+              [src]="
+                coverImageType === 1
+                  ? './assets/images/icons/upload.png'
+                  : './assets/images/icons/paper-upload.svg'
+              "
+              alt="upload"
+              class="img-fluid"
+              [ngClass]="coverImageType === 2 ? 'mb-2' : 'me-3'"
+            />
+            <h6
+              class="fw600 mb-0"
+              [ngClass]="{ 'fontsize-16': coverImageType === 2 }"
+            >
+              {{
+                coverImageType === 1
+                  ? 'Add a Cover Photo'
+                  : 'Upload a file or drag and drop here'
+              }}
+            </h6>
+          </span>
+        </ng-container>
+        <ng-container *ngIf="hasImageFound">
+          <img [src]="imagePath" alt="" class="img-fluid coverImage" />
+          <ng-container *ngIf="!HasViewOnlyMode">
+            <span
+              class="d-flex align-items-center justify-content-center overlay"
+            >
+              <span class="material-icons fontsize-32"> photo_camera </span>
+            </span>
+          </ng-container>
+        </ng-container>
+      </label>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-container *ngIf="uploadUIType === 2">
+  <label class="upload_Type_2_Wrapper text-center d-flex flex-column align-items-center justify-content-center">
+    <input
+    id="input-file-now"
+      #fileInput
+      type="file"
+      accept="image/*"
+      (change)="fileModelChange($event, cropImageModaltemplate)"
+    />
+    <span>
+      <img [src]="imagePath" alt="upload_image" class="img-fluid mx-auto" />
+      <h6 class="mb-3">Drag and drop or click here</h6>
+    </span>
+    <div
+      class="text-center tagsWrapper__uploadFileOverlay"
+      *ngIf="showInlineSpinner"
+    >
+      <em class="fa fa-spinner fa-spin fa-5x"></em>
+    </div>
+  </label>
+</ng-container>
+
+
+<ng-container *ngIf="uploadUIType === 3">
+  <label class="upload_Type_3_Wrapper text-center d-flex flex-column align-items-center justify-content-center">
+    <input
+      #fileInput
+      id="input-file-now"
+      type="file"
+      accept="image/*"
+      (change)="fileModelChange($event, cropImageModaltemplate)"
+    />
+    <div class="upContent">
+      <span>
+        <img [src]="imagePath" alt="upload_image" class="img-fluid mx-auto" />
+        <h6 class="mb-3">{{uploadImageText}}</h6>
+      </span>
+      <div
+        class="text-center tagsWrapper__uploadFileOverlay"
+        *ngIf="showInlineSpinner"
+      >
+        <em class="fa fa-spinner fa-spin fa-5x"></em>
+      </div>
+    </div>
+  </label>
+</ng-container>
+
+<ng-template #cropImageModaltemplate>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Crop Image</h4>
+    <button
+      type="button"
+      class="btn-close close pull-right"
+      aria-label="Close"
+      (click)="bsModalRef?.hide(); cancelUpload()"
+      id="cancel-img-crop"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <image-cropper
+      [imageChangedEvent]="orignalImage"
+      [maintainAspectRatio]="true"
+      [aspectRatio]="AspectImageRatio"
+      format="png"
+      [cropperMinWidth]="CropedImageWidth"
+      [resizeToWidth]="ResizeImageMinWidth"
+      (imageCropped)="imageCropped($event)"
+    ></image-cropper>
+    <div class="imgPreview">
+      <img [src]="croppedImage" class="img-fluid" />
+    </div>
+
+    <div class="row gutters-5 justify-content-center align-items-center mt-3">
+      <div class="col" *ngIf="showRatioOption">
+        <h6 class="mb-2">Select Aspect Ratio:</h6>
+        <div class="row gutters-10">
+          <div class="col-auto">
+            <label class="ch-radio">
+              <input
+              id="aspect-ratio-1"
+                type="radio"
+                name="aspectRatio"
+                [value]="1 / 1"
+                [(ngModel)]="AspectImageRatio"
+              />
+              <span>1/1</span>
+            </label>
+          </div>
+          <div class="col-auto">
+            <label class="ch-radio">
+              <input
+              id="aspect-ratio-2"
+                type="radio"
+                name="aspectRatio"
+                [value]="16 / 10"
+                [(ngModel)]="AspectImageRatio"
+              />
+              <span>16/9</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-min-150 fw500"
+          (click)="confirmImageCropped()"
+          id="confirm-crop-img"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

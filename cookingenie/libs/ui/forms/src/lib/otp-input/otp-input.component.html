@@ -1,0 +1,15 @@
+<form [formGroup]="inputGroup">
+    <div #inputBox formArrayName="inputs" class="tw-inline-flex tw-gap-6">
+        <ng-container *ngFor="let input of inputs.controls; index as i">
+            <input
+                [class.invalid-otp]="isOtpInvalid"
+                type="tel"
+                [formControl]="input"
+                maxlength="1"
+                autofocus
+                (keydown)="onInput($event, i)"
+                id="input_{{i}}"
+            />
+        </ng-container>
+    </div>
+</form>

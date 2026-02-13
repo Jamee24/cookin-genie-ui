@@ -1,0 +1,16 @@
+<div class="tw-flex tw-justify-end tw-items-center tw-gap-5">
+  <div class="tw-text-sm tw-font-semibold tw-text-stone-400">
+    Record
+    <span id="paging-record-start">{{currentPage === 1 ? currentPage : (pageSize * (currentPage - 1) + 1)}}</span> - <span id="paging-record-end">{{(currentPage * pageSize) > totalRecords ? totalRecords : (currentPage * pageSize) }}</span>
+    of
+    <span id="pagin-total-records">{{totalRecords}}</span>
+  </div>
+  <div class="tw-flex tw-items-center tw-gap-2">
+    <button type="button" cgIconButton="default" size="lg" [disabled]="currentPage === 1 || totalRecords < pageSize" (click)="prevPage()" id="pagin-prev-button">
+      <i-icon name="angle-left" class="tw-block" width="tw-w-5" height="tw-h-5"></i-icon>
+    </button>
+    <button type="button" cgIconButton="default" size="lg" [disabled]="currentPage === totalPages.length" (click)="nextPage()" id="pagin-next-button">
+      <i-icon name="angle-right" class="tw-block" width="tw-w-5" height="tw-h-5"></i-icon>
+    </button>
+  </div>
+</div>

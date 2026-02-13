@@ -1,0 +1,41 @@
+:host {
+  h4 {
+    @apply tw-text-[28px] tw-leading-[1.6] tw-font-semibold;
+  }
+  h5 {
+    @apply tw-text-[18px] tw-leading-[1.6] tw-font-semibold;
+  }
+  h6 {
+    @apply tw-text-[12px] tw-leading-[1.6] tw-font-semibold;
+  }
+  .categories {
+    @apply tw-flex tw-flex-col tw-gap-3;
+    .category {
+      @apply tw-flex tw-flex-col tw-gap-2;
+      .menu-item {
+        @apply tw-p-4 tw-border tw-border-stone-100  tw-bg-surface-100 tw-rounded-2xl;
+        &-header {
+          @apply tw-flex tw-justify-between tw-items-center;
+        }
+        &-name {
+          @apply tw-text-[14px] tw-leading-[1.6];
+        }
+        &-gift-text {
+          @apply tw-text-[12px] tw-leading-[18px] tw-text-stone-900;
+        }
+        &-text {
+          @apply tw-text-[12px] tw-leading-[16px] tw-text-stone-500;
+        }
+      }
+    }
+  }
+  .payment {
+    @apply tw-flex tw-flex-col tw-gap-3 tw-pt-2 tw-pb-5;
+    &-item {
+      @apply tw-flex tw-justify-between;
+      &:not(h5) {
+        @apply tw-text-[16px] tw-leading-[20px] tw-font-medium;
+      }
+    }
+  }
+}

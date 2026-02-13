@@ -1,0 +1,641 @@
+<section class="gProfileMenuWrapper">
+  <div class="row mb-4 gutters-10 gProfileMenuWrapper_nav align-items-center">
+    <div class="col-12 col-md">
+      <nav class="nav">
+        <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex == 1 }" (click)="navTabChange(1)" value="2" id="dishes">Dishes</a>
+        <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex == 2 }" (click)="navTabChange(2)" id="chef_specials">Chef Specials</a>
+        <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex == 4 }" (click)="navTabChange(4)" id="meal_prep">Meal Prep</a>
+        <a href="javascript:void(0);" [ngClass]="{ active: hasActiveTabIndex == 3 }" (click)="navTabChange(3)" id="category">Category</a>
+      </nav>
+    </div>
+    <div class="col-12 col-md-auto filter-dropdown" *ngIf="hasActiveTabIndex == 1">
+      <div class="row justify-content-end gutters-10" [hidden]="noMenus">
+        <div class="col-auto">
+          <button type="button" class="button h-100 button-orange button-sm" id="add_new" (click)="openAddEditGenieDishModal(null)">
+            <em class="icon-plus-rounded me-2 p-t2 fontSize15"></em> Add New
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="gProfileMenuWrapper__tableWrap mainTableWrapper">
+        <ng-container [ngSwitch]="hasActiveTabIndex">
+          <ng-container *ngSwitchCase="2">
+            <div class="table-responsive px-1">
+              <table class="table mb-0" aria-describedby="Genies Listing">
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col" class="w300">Description</th>
+                    <th scope="col" class="text-nowrap">Chef Specials</th>
+                    <th scope="col" class="w120">Total Amount</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="w50" *ngIf="manageGenieTabId != 3">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="
+                      let item of comboCollection.comboCollection;
+                      let i = index
+                    ">
+                    <tr>
+                      <td>
+                        <a href="javascript:void(0)" target="_self" routerLink="/combo/detail/{{ item.comboId }}" routerLinkActive="active" id="combo_{{i}}">
+                          <div class="userInfo userInfo-sm pointer align-items-start mb-3">
+                            <span class="initials roundedCorners">
+                              <img class="img-fluid" [src]="
+                                  item?.src
+                                    ? item?.src
+                                    : './assets/default/dish_default.png'
+                                " alt="" [id]="'combo_img_'+i"/>
+                            </span>
+                            <div class="userInfoContent">
+                              <h6 class="mb-1" [id]="'combo_name_'+i">{{ item.comboName }}</h6>
+                            </div>
+                          </div>
+                        </a>
+                      </td>
+                      <td>
+                        <ng-container *ngIf="item.description != null; else nullDescription">
+                          <p class="mb-2 color-grey" [title]="item.description" [id]="'combo_description_'+i">
+                            {{ item.description | slice : 0 : 70 }}
+                            <a href="javascript:void(0);" class="color-orange fw500 d-inline-block" *ngIf="item.description.length > 70" [popover]="item.description" [id]="'combo_description_viewMore_'+i"
+                              triggers="focus">...View More</a>
+                          </p>
+                        </ng-container>
+                        <ng-template #nullDescription>
+                          <span>N/A</span>
+                        </ng-template>
+                      </td>
+                      <!--<td> <p>{{item.portionSize}} persons</p></td>-->
+                      <td>
+                        <ng-container *ngIf="item.portionSize > 0 && !item.comboPriceRange">
+                          {{ item.portionSize }} persons
+                        </ng-container>
+                        <ng-container *ngIf="
+                            item.portionSize == 0 &&
+                            item.comboPriceRange?.length > 0
+                          ">
+                          <a id="price_range_combo_{{i}}" class="viewPriceRange text-nowrap color-orange fw700" container="body" [popover]="comboPriceRangePopTemplate" #instructionPop="bs-popover"
+                            [outsideClick]="true" [adaptivePosition]="true" placement="left" containerClass="rangePricePopover">
+                            View Price Range
+                          </a>
+                          <ng-template #comboPriceRangePopTemplate>
+                            <table class="table mb-0">
+                              <thead>
+                                <tr>
+                                  <th>Person Range</th>
+                                  <th>Price</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let r of item.comboPriceRange;let index = index">
+                                  <td [id]="'combo_'+i+'_portion_'+index">
+                                    {{ r.minPortion }} - {{ r.maxPortion }}
+                                  </td>
+                                  <td [id]="'combo_'+i+'_price_'+index">{{ r.price | currency }}</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </ng-template>
+                        </ng-container>
+                      </td>
+                      <td>
+                        {{
+                        item.price > 0
+                        ? (item.price * item.portionSize | currency)
+                        : 'N/A'
+                        }}
+                      </td>
+
+                      <td>
+                        <div *ngIf="item.statusId == 1">
+                          <span class="status text-success" [id]="'combo_status_'+i">Online </span>
+                        </div>
+                        <div *ngIf="item.statusId == 2">
+                          <span class="status" [id]="'combo_status_'+i"> Pending </span>
+                        </div>
+                        <div *ngIf="item.statusId == 4">
+                          <span class="status text-warning" [id]="'combo_status_'+i"> Draft </span>
+                        </div>
+                        <div *ngIf="item.statusId == 5">
+                          <span class="status text-danger" [id]="'combo_status_'+i"> Offline </span>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="d-flex align-items-center actionsButtons" *ngIf="manageGenieTabId != 3">
+                          <button mat-icon-button [matMenuTriggerFor]="menu" id="combo_options_{{i}}">
+                            <mat-icon>more_vert</mat-icon>
+                          </button>
+                          <mat-menu #menu="matMenu">
+                            <a href="javascript:void(0)" mat-menu-item target="_self" id="edit_combo_{{i}}" routerLink="/combo/update/{{ item.comboId }}" routerLinkActive="active">
+                              <mat-icon>edit</mat-icon>
+                              <span>Edit</span>
+                            </a>
+                            <button mat-menu-item (click)="delete(item)" id="delete_combo_{{i}}">
+                              <mat-icon>delete</mat-icon>
+                              <span>Delete</span>
+                            </button>
+                            <button mat-menu-item class="fw500" id="offline_combo_{{i}}" *ngIf="item.statusId == 1" (click)="changeStatusToOffline(item.comboId)">
+                              <mat-icon class="text-danger">highlight_off</mat-icon>
+                              <span class="text-danger">Keep Offline</span>
+                            </button>
+                            <button mat-menu-item class="fw500" id="online_combo_{{i}}" *ngIf="item.statusId == 5" (click)="changeStatusToOnline(item.comboId)">
+                              <mat-icon class="text-success">check_circle_outline</mat-icon>
+                              <span class="text-success">Keep Online</span>
+                            </button>
+                          </mat-menu>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <ng-container *ngIf="
+                      comboCollection?.comboCollection?.length == 0 ||
+                      noDataFound
+                    ">
+                    <tr>
+                      <td class="p-0" colspan="9">
+                        <div class="noRecordFoundWrapper text-center">
+                          <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                          <h5 class="mb-0 mt-4">No Menu Items Found!</h5>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+            <div class="tablePaginationBlock">
+              <div class="row justify-content-end align-items-center gutters-10">
+                <div class="col-auto d-flex align-items-center">
+                  <h6 class="mb-0">Rows per page:</h6>
+                  <div class="form-control-select">
+                    <select class="form-control" name="pageSize" [(ngModel)]="comboPagingModel.pageSize" [ngModelOptions]="{ standalone: true }" id="row_per_page"
+                      (ngModelChange)="onChangeComboPageSize($event)">
+                      <option [value]="10">10</option>
+                      <option [value]="20">20</option>
+                      <option [value]="30">30</option>
+                      <option [value]="40">40</option>
+                      <option [value]="50">50</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="d-flex align-items-center">
+                    <app-total-records-display [pagingModel]="comboPagingModel" [prefix]="'chef-specials-'" *ngIf="comboCollection?.totalRecords > 0" [Type]="2"></app-total-records-display>
+
+                    <div class="ms-2">
+                      <pagination [totalItems]="comboCollection?.totalRecords" [(ngModel)]="comboPagingModel.currentPage" [maxSize]="0" [customPreviousTemplate]="prevPaginationTemplate" [customNextTemplate]="nextPaginationTemplate"
+                        [rotate]="true" class="paginationNextPrevButton" *ngIf="menusCollection?.collection?.length > 0" [disabled]="comboPagingDisabled" (pageChanged)="loadPageCombo($event.page)" id="chef-specials-pagination">
+                      </pagination>
+                      <ng-template #prevPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                        <em class="icon-arrow-angle-left"></em>
+                      </ng-template>
+                      <ng-template #nextPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                        <em class="icon-arrow-angle-right"></em>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="3">
+            <div class="table-responsive pb-4 px-1">
+              <div class="table-responsive pb-4 px-1">
+                <table class="table" aria-describedby="Genies Listing">
+                  <thead>
+                    <tr>
+                      <th scope="col" width="20%">Categories Name</th>
+                      <th scope="col" width="10%"># Dishes</th>
+                      <th scope="col"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of categoryName; let index = index">
+                      <td>
+                        <h6 class="mb-1" id="category_name_{{index}}">{{ item.categoryName }}</h6>
+                      </td>
+                      <td>
+                        <div
+                          class="inputReorderGroup"
+                          [ngClass]="{ active: !editDishperCategoryFlag }"
+                        >
+                          <div
+                            class="input-group"
+                            style="flex-wrap: nowrap"
+                            (click)="editDishperCategory(false, index)"
+                            id="edit_dish_count_{{index}}"
+                          >
+                            <input
+                              type="text"
+                              pattern="^[1-9][0-9]*$"
+                              class="form-control"
+                              placeholder="update dish per category"
+                              appInputNumber
+                              [(ngModel)]="item.maxDishAllowed"
+                              oninput="if(!this.value.match('^[1-9][0-9]*$'))this.value='';"
+                              id="dish_count_{{index}}"
+                            />
+                              <span class="input-group-text material-icons" id="edit_dish_count_icon_{{index}}" [ngClass]="{ 'd-none': !editDishperCategoryFlag }" *ngIf="manageGenieTabId != 3">edit</span>
+                          </div>
+                          <div class="btn-group" *ngIf="IsEditMaxDishVisibleId == index && manageGenieTabId != 3">
+                            <button type="button" id="cancel_{{index}}" class="btn btn-sm btn-light" (click)="editDishperCategory(true, index)">
+                              <mat-icon aria-hidden="false">close</mat-icon>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light" id="save_{{index}}" (click)="updateDishPerCategory(item)">
+                              <mat-icon aria-hidden="false">check</mat-icon>
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+                      <td></td>
+                    </tr>
+                    <ng-container *ngIf="categoryName?.length == 0">
+                      <tr>
+                        <td class="p-0" colspan="9">
+                          <div class="noRecordFoundWrapper text-center">
+                            <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                            <h5 class="mb-0 mt-4">No Categories Found!</h5>
+                          </div>
+                        </td>
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="4">
+            <app-genie-meal-prep-list [genieId]="genieId"></app-genie-meal-prep-list>
+          </ng-container>
+
+          <ng-container *ngSwitchDefault>
+            <div class="table-responsive px-1">
+              <table class="table mb-0" aria-describedby="Genies Listing">
+                <thead>
+                  <tr>
+                    <th scope="col" class="minW260 position-relative _dishSearchDropdown">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span>Menu Item</span>
+                        <div class="_dishSearchDropdownBlock d-flex justify-content-end" (appClickOutside)="showSearch = false">
+                          <a href="javascript:void(0);" class="_dishSearchDropdownButton" (click)="showSearch = true"  [ngClass]="{'invisible': showSearch}" id="search_dish">
+                            <em class="icon-search"></em>
+                          </a>
+                          <div class="_dishSearchDropdownMenu" [ngClass]="{'open': showSearch}">
+                            <input type="text" class="form-control search-field" placeholder="Search Menu..." [(ngModel)]="query" (ngModelChange)="onSearchChange($event)" id="search_menu" />
+                            <a href="javascript:void(0);" class="_clear" (click)="onSearchClose()" id="close_search">
+                              <em class="icon-close"></em>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="minW200">Description</th>
+                    <th scope="col" class="minW200">Cost Per Person</th>
+                    <th scope="col" class="minW150">Prep Time</th>
+                    <th scope="col" class="minW150">
+                      <div class="d-flex align-items-center">
+                        <span> Menu Type</span>
+                        <div class="ms-2 colFilterDropdownWrap" (appClickOutside)="onMenuTypeDropdownClose()">
+                          <a (click)="showMenuTypeFilter = !showMenuTypeFilter" id="filter_menu" class="ms-2" [ngClass]="{ active: showMenuTypeFilter }">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="22px" height="22px">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                            </svg>
+                          </a>
+                          <div class="colFilterDropdown" *ngIf="showMenuTypeFilter" [@slideUpDown]>
+                            <h5 class="text-stone-900 font-weight-bold small mb-2" style="line-height: 1.25">
+                              Menu Type
+                            </h5>
+                            <app-checkbox-group [namePrefix]="'orderMenuType_'" [options]="filterGenieMenuTypeList" [direction]="'vertical'" [checkBoxAlignment]="'end'"
+                              [spaceBetween]="true" [labelClasses]="'d-flex flex-row-reverse justify-content-between'" [optionSelectAll]="'All'"
+                              [state]="genieMenuTypeAllOptionInItState" (checkboxGroupValues)="onFilterGenieMenuTypeChange($event)"></app-checkbox-group>
+                            <button type="button" id="menu-type-apply-btn" class="mt-4 button w-100 button-orange button-sm" (click)="applyMenuTypeFilter()" >
+                              Apply
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="w120">Dish Count</th>
+                    <th scope="col" class="w180">
+                      <div class="d-flex align-items-center">
+                        <span>Status</span>
+                        <div class="ms-2 colFilterDropdownWrap" (appClickOutside)="onStatusDropdownClose()">
+                          <a (click)="showStatusFilter = !showStatusFilter" id="status_filter" class="ms-2" [ngClass]="{ active: showStatusFilter }">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="22px" height="22px">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                            </svg>
+                          </a>
+                          <div class="colFilterDropdown"
+                            *ngIf="showStatusFilter" [@slideUpDown]>
+                            <h5 class="text-stone-900 font-weight-bold small mb-2" style="line-height: 1.25">
+                              Status
+                            </h5>
+                            <app-checkbox-group [namePrefix]="'genieStatus_'" [options]="filterGenieStatusList" [direction]="'vertical'" [checkBoxAlignment]="'end'"
+                              [spaceBetween]="true" [labelClasses]="'d-flex flex-row-reverse justify-content-between'" [optionSelectAll]="'All'"
+                              [state]="genieStatusAllOptionInItState" (checkboxGroupValues)="onFilterGenieStatusChange($event)"></app-checkbox-group>
+                            <button type="button" id="status-apply-btn" class="mt-4 button w-100 button-orange button-sm" (click)="applyStatusFilter()">
+                              Apply
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th scope="col" class="w50">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container *ngFor="
+                      let item of menusCollection.collection;
+                      let i = index
+                    ">
+                    <tr [ngClass]="{ active: menuItemToggleFlag == i }">
+                      <td>
+                        <div class="userInfo userInfo-sm pointer align-items-start mb-3">
+                          <span class="initials roundedCorners">
+                            <img class="img-fluid" id="dish_img_{{i}}" [src]="
+                                item?.filePath
+                                  ? item?.filePath
+                                  : './assets/default/dish_default.png'
+                              " alt="" />
+                          </span>
+                          <div class="userInfoContent">
+                            <h6 class="mb-1" id="dish_name_{{i}}">{{ item.name }}</h6>
+                            <p class="small fw500" id="dish_cuisine_{{i}}">
+                              {{ item.cuisine }} &nbsp;|&nbsp;
+                              <span class="_category" id="dish_categoryName_{{i}}">{{
+                                item.categoryName
+                                }}</span>
+                            </p>
+                          </div>
+                        </div>
+                        <div class="tags">
+                          <ng-container *ngFor="let tag of item.itemTag;let tindex=index">
+                            <span id="dish_{{i}}_tag_{{tindex}}" tooltip="{{ tag.tagName }}">
+                              <img [src]="tag.filePath" alt="" class="img-fluid" />
+                            </span>
+                          </ng-container>
+                        </div>
+                      </td>
+                      <td>
+                        <ng-container *ngIf="item.description != null; else nullDescription">
+                          <p class="mb-2 color-grey" [title]="item.description" id="dish_description_{{i}}">
+                            {{ item.description | slice : 0 : 70 }}
+                            <a href="javascript:void(0);" class="color-orange fw500 d-inline-block" *ngIf="item.description.length > 70" [popover]="item.description" id="view_more_description_{{i}}"
+                              triggers="focus">...View More</a>
+                          </p>
+                          <!--<p>{{(item.description | slice:0:100) + '...' }}</p>-->
+                        </ng-container>
+                        <ng-template #nullDescription>
+                          <span> - </span>
+                        </ng-template>
+                      </td>
+                      <td id="dish_portionPrice_{{i}}">
+                        {{ item.minPortionPrice ? '$' + (item.minPortionPrice).toFixed(2) : 'N/A'}}
+                      </td>
+                      <td id="dish_prepTime_{{i}}">
+                        {{ item.prepTime ? convertMinutesToTimeFormat(item.prepTime) : 'N/A' }}
+                      </td>
+                      <td>
+                        <div class="mb-1">
+                          <label class="ch-checkbox ch-checkbox-bordered mb-0">
+                            <input type="checkbox" [disabled]="true" [(ngModel)]="item.isAlaCart" id="is_alacarte_{{i}}"/>
+                            <span class="pl30">A La carte</span>
+                          </label>
+                        </div>
+                        <div class="mb-0">
+                          <label class="ch-checkbox ch-checkbox-bordered mb-0">
+                            <input type="checkbox" [disabled]="true" [(ngModel)]="item.isCombo" id="is_combo_{{i}}"/>
+                            <span class="pl30">Is this a Chef Special Dish</span>
+                          </label>
+                        </div>
+                        <div class="mb-0">
+                          <label class="ch-checkbox ch-checkbox-bordered mb-0">
+                            <input type="checkbox" [disabled]="true" [(ngModel)]="item.isMealPrep" id="is_mealprep_{{i}}"/>
+                            <span class="pl30">Is this a Meal Prep Dish</span>
+                          </label>
+                        </div>
+                      </td>
+                      <td id="dish_count_{{i}}">
+                        {{ item.dishCount }}
+                      </td>
+                      <!--<td>
+    <div class="inputReorderGroup" [ngClass]="{'active': relativeOrderFlag == i}">
+      <div class="input-group" style="flex-wrap: nowrap;" (click)="editRelativeOrder(i)">
+        <input type="text" appNumeric maxlength="3" class="form-control" [(ngModel)]="item.sequenceNo">
+        <div class="input-group-append" [ngClass]="{'d-none': relativeOrderFlag == i}" *ngIf="manageGenieTabId != 3">
+          <span class="input-group-text material-icons">edit</span>
+        </div>
+      </div>
+      <div class="btn-group" *ngIf="manageGenieTabId != 3">
+        <button type="button" class="btn btn-sm btn-light" (click)="editRelativeOrder(-1,item)">
+          <mat-icon aria-hidden="false">close</mat-icon>
+        </button>
+        <button type="button" class="btn btn-sm btn-light" (click)="updateRelativeOrder(item)">
+          <mat-icon aria-hidden="false">check</mat-icon>
+        </button>
+      </div>
+    </div>
+  </td>-->
+                      <td>
+                        <span id="dish_status_{{i}}" class="status" [ngClass]="{
+                            active: item.dishStatus == 1,
+                            inReview: item.dishStatus == 3
+                          }">{{
+                          item.dishStatus == 1
+                          ? 'Online'
+                          : item.dishStatus == 2
+                          ? 'Offline'
+                          : 'In Review'
+                          }}</span>
+                      </td>
+                      <td>
+                        <div class="d-flex align-items-center actionsButtons">
+                          <div *ngIf="manageGenieTabId != 3">
+                            <button mat-icon-button [matMenuTriggerFor]="menu" id="options_{{i}}">
+                              <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                              <button mat-menu-item (click)="changemenuItemStatus(item.id, 2)" *ngIf="item.dishStatus != 2" 
+                              id="dish_offline_{{i}}">
+                                <mat-icon>highlight_off</mat-icon>
+                                <span>Keep Offline</span>
+                              </button>
+                              <button id="dish_online_{{i}}" mat-menu-item (click)="changemenuItemStatus(item.id, 1)" 
+                              *ngIf="item.dishStatus != 1">
+                                <mat-icon>check_circle_outline</mat-icon>
+                                <span>Keep Online</span>
+                              </button>
+                              <button mat-menu-item id="dish_review_{{i}}" (click)="changemenuItemStatus(item.id, 3)" disabled="{{
+                                  item.isComboDish || item.isMealPrepDish
+                                }}" *ngIf="item.dishStatus != 3" [matTooltip]="
+                                  item.isComboDish
+                                    ? 'Dish cannot be in review as it is part of a Chef Special'
+                                    : item.isMealPrepDish
+                                    ? 'Dish cannot be in review as it is part of a Meal Prep'
+                                    : ''
+                                " [matTooltipClass]="'custom-tooltip'" [matTooltipPosition]="'left'" [matTooltipDisabled]="
+                                  !item.isComboDish && !item.isMealPrepDish
+                                ">
+                                <mat-icon>error_outline</mat-icon>
+                                <span>Keep In Review</span>
+                              </button>
+                              <button mat-menu-item (click)="openAddEditGenieDishModal(item.id)" id="edit_dish_{{i}}">
+                                <mat-icon>edit</mat-icon>
+                                <span>Edit</span>
+                              </button>
+                              <button *ngIf="item.dishStatus == 2" mat-menu-item (click)="deleteDishItem(item)" id="delete_dish_{{i}}">
+                                <mat-icon>delete</mat-icon>
+                                <span>Delete</span>
+                              </button>
+                            </mat-menu>
+                          </div>
+                          <button mat-icon-button (click)="toggleMenuDetail(i)" id="show_more_dish_{{i}}" *ngIf="menuItemToggleFlag != i" >
+                            <mat-icon>add</mat-icon>
+                          </button>
+                          <button mat-icon-button (click)="toggleMenuDetail(-1)" id="show_less_dish_{{i}}" *ngIf="menuItemToggleFlag == i">
+                            <mat-icon>remove</mat-icon>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr [ngClass]="{ active: menuItemToggleFlag == i }" *ngIf="menuItemToggleFlag == i">
+                      <td colspan="3">
+                        <table class="table table-bordered bg-white">
+                          <thead>
+                            <tr>
+                              <th class="p-2 w80">Portion</th>
+                              <th class="p-2 w80">Price</th>
+                              <th class="p-2">Ingredients</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="
+                                let portionDetail of item.portionPriceList;
+                                let index = index
+                              ">
+                              <td class="p-2">
+                                <p id="dish_{{i}}_portion_{{index}}">{{ portionDetail.portion }} Portion</p>
+                              </td>
+                              <td class="p-2">
+                                <p id="dish_{{i}}_price_{{index}}">{{ portionDetail.price | currency }}</p>
+                              </td>
+                              <td class="p-2">
+                                <p id="dish_{{i}}_ingredients_{{index}}">
+                                  {{
+                                  portionDetail.ingredients
+                                  ? portionDetail.ingredients
+                                  : 'N/A'
+                                  }}
+                                </p>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                      <td colspan="3">
+                        <div class="row gutters-10 itemOtherInfo">
+                          <div class="col-12 col-md-3 col-xl-auto">
+                            <label class="mb-1">Cook Time (In Min)</label>
+                            <p id="dish_cookTime_{{i}}">{{ item.cookTime ? item.cookTime : 'N/A' }}</p>
+                          </div>
+                          <div class="col-12 col-md-12 col-xxl pt-xxl-0 pt-xl-3">
+                            <label class="mb-2">Ingredients</label>
+                            <div class="ingredientsChips" *ngIf="
+                                item.ingredients;
+                                eles: elseIngredientsTemp
+                              ">
+                              <ng-container *ngFor="
+                                  let ing of parseIngredients(item.ingredients); let j = index
+                                ">
+                                <label id="dish_{{i}}_Ingredients_{{j}}">{{ ing }}</label>
+                              </ng-container>
+                            </div>
+                            <ng-template #elseIngredientsTemp>
+                              <p>N/A</p>
+                            </ng-template>
+                            <!-- <p>{{item.ingredients ? item.ingredients : 'N/A'}}</p> -->
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                  <ng-container *ngIf="
+                      menusCollection?.collection?.length == 0 || noDataFound
+                    ">
+                    <tr>
+                      <td class="p-0" colspan="9">
+                        <div class="noRecordFoundWrapper text-center">
+                          <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+                          <h5 class="mb-0 mt-4">No Menu Items Found!</h5>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+            <div class="tablePaginationBlock">
+              <div class="row justify-content-end align-items-center gutters-10">
+                <div class="col-auto d-flex align-items-center">
+                  <h6 class="mb-0">Rows per page:</h6>
+                  <div class="form-control-select">
+                    <select class="form-control" name="pageSize" [(ngModel)]="dishPagingModel.pageSize" [ngModelOptions]="{ standalone: true }" id="row_per_page"
+                      (ngModelChange)="onChangeDishPageSize($event)">
+                      <option [value]="10">10</option>
+                      <option [value]="20">20</option>
+                      <option [value]="30">30</option>
+                      <option [value]="40">40</option>
+                      <option [value]="50">50</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="d-flex align-items-center">
+                    <app-total-records-display [prefix]="'dishes-'" [pagingModel]="dishPagingModel" *ngIf="menusCollection?.totalRecords > 0" [Type]="2"></app-total-records-display>
+
+                    <div class="ms-2">
+                      <pagination id="dishes-pagination" [totalItems]="menusCollection?.totalRecords" [(ngModel)]="dishPagingModel.currentPage" [maxSize]="0"
+                      [disabled]="pagingDisabled" [customPreviousTemplate]="prevPaginationTemplate" [customNextTemplate]="nextPaginationTemplate"[rotate]="true" class="paginationNextPrevButton" *ngIf="menusCollection?.collection?.length > 0" (pageChanged)="loadPage($event.page)">
+                      </pagination>
+                      <ng-template #prevPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                        <em class="icon-arrow-angle-left"></em>
+                      </ng-template>
+                      <ng-template #nextPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+                        <em class="icon-arrow-angle-right"></em>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasGenieMenuModalVisible" [@slideInOut] [ngClass]="{ open: hasGenieMenuModalVisible }">
+  <div class="asideLayoutWrap p-0">
+    <app-genie-dish (emitCloseEvent)="closeAsideComponent($event)" [genieId]="genieId" [menuId]="menuModelId" [HasViewOnlyMode]="dishModalViewOnlyMode"
+      [manageGenieTabId]="manageGenieTabId"></app-genie-dish>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasMenuRawMaterialModalVisible" [@slideInOut] [ngClass]="{ open: hasMenuRawMaterialModalVisible }">
+  <div class="asideLayoutWrap p-md-30 size-lg">
+    <app-dish-rawmaterial (emitCloseEvent)="closeAsideComponent($event)" [portion4]="price4" [portion8]="price8" [menuId]="menuModelId"></app-dish-rawmaterial>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

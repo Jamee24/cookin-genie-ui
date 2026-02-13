@@ -1,0 +1,48 @@
+
+<section class="tw-pb-[clamp(3rem,6vw,6rem)]">
+  <div class="tw-container tw-mx-auto tw-px-3 xl:tw-px-5 2xl:tw-px-3">
+    <div class="tw-text-center tw-mb-5">
+      <h2
+        class="tw-text-center tw-text-stone-900 tw-text-[clamp(1.5rem,10vw,2.25rem)] tw-font-bold tw-leading-tight tw-mb-3">
+        Popular gift collection</h2>
+    </div>
+    <ng-container *ngIf="isLoaded; else loadingCard">
+    <div class="tw-grid tw-grid-cols-12 max-lg:tw-grid-cols-2 max-[767px]:tw-grid-cols-1 tw-justify-start tw-gap-6 tw-mt-10">
+      <ng-container *ngFor="let data of popularGiftCards; let first = first">
+        <div class="lg:tw-col-span-6 xl:tw-col-span-4" [ngClass]="{'tw-col-start-1': first}">
+            <cg-gift-card
+              [title]="data.giftName"
+              [imagePath]="data.giftImagePath"
+              (cardAction)="btnGiftPurchase(data.giftName, data.giftId)">
+            </cg-gift-card>
+        </div>
+    </ng-container>
+    </div>
+  </ng-container>
+    <div class="tw-mt-8 tw-text-center">
+      <a [routerLink]="['/gift-experience/all']" cgButton="primary" class="tw-w-[214px]" id="explore-all-gift-link">
+        Explore All
+      </a>
+    </div>
+  </div>
+</section>
+<ng-template #loadingCard>
+  <section class="tw-pb-[clamp(3rem,6vw,3rem)] first:tw-pt-[clamp(3rem,6vw,3rem)]" >
+    <div class="tw-container tw-mx-auto tw-px-3 xl:tw-px-5 2xl:tw-px-3">
+
+        <div class="tw-grid tw-grid-cols-12 max-lg:tw-grid-cols-2 max-[767px]:tw-grid-cols-1 tw-justify-start tw-gap-6 tw-mt-10">
+            <ng-container *ngFor="let item of [].constructor(6);">
+                <div class="lg:tw-col-span-6 xl:tw-col-span-4" >
+                  <cg-skeleton-loader class="!tw-h-[249px] !tw-w-[486px]"></cg-skeleton-loader>
+                  <div class="">
+                    <div class="tw-flex tw-py-4 tw-justify-between">
+                        <cg-skeleton-loader class="!tw-h-4 !tw-w-[100px] !tw-rounded-full"></cg-skeleton-loader>
+                        <cg-skeleton-loader class="!tw-h-4 !tw-w-[50px] !tw-rounded-full"></cg-skeleton-loader>
+                    </div>
+                </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+  </section>
+  </ng-template>

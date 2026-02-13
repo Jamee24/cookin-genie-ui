@@ -1,0 +1,102 @@
+<div class="nAd_tblP">
+  <div class="ag_filterBlock">
+    <div class="ag_allOrders">
+      <p>
+        <ng-container>25 Records Found</ng-container>
+      </p>
+    </div>
+  </div>
+  <table class="admin_BordTable" aria-describedby="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Genie</th>
+        <th scope="col">Order#</th>
+        <!--<th scope="col" >Order Amt.</th>-->
+        <th scope="col">Tip Amt.</th>
+        <th scope="col">Tip to Pay</th>
+        <th scope="col" class="w100">
+          <button
+            style="margin-top: 10px; margin-left: 10px"
+            type="button"
+            [disabled]="isMultipleDisburement"
+            class="button button-success button-sm mb-2 btnPayments"
+          >
+            Pay Selected
+          </button>
+        </th>
+      </tr>
+    </thead>
+    <ng-container>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td>
+            <div class="userInfo pointer align-items-start">
+              <div class="userInfoContent">
+                <a class="mb-0" href="javascript:void(0);" class="_columnLink"
+                  >Genie name</a
+                >
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="userInfo pointer align-items-start">
+              <div class="userInfoContent">
+                <a class="mb-0" href="javascript:void(0);" class="_columnLink"
+                  >101</a
+                >
+              </div>
+            </div>
+          </td>
+          <!--<td>$580.00</td>-->
+          <td>$58.00</td>
+          <td>$522.00</td>
+          <td class="text-center">
+            <div class="btn-group">
+              <button
+                type="button"
+                [disabled]="singlePay"
+                class="button button-success button-sm mb-2 btnPayments"
+              >
+                Pay
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </ng-container>
+    <!-- <ng-container>
+          <tbody>
+            <tr>
+              <td colspan="10" class="text-center">No Record</td>
+            </tr>
+          </tbody>
+        </ng-container> -->
+  </table>
+
+  <div class="row">
+    <div class="col-12 mb-2">
+      <div class="d-flex justify-content-end align-items-center mt-4">
+        <!-- <app-total-records-display> </app-total-records-display> -->
+        <div class="d-flex ms-3">
+          <pagination [totalItems]="70" [(ngModel)]="page" class="ms-auto">
+          </pagination>
+          <!-- dynamic pagination for future
+          <pagination
+            [totalItems]="70" 
+            [maxSize]="5" 
+            previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+            [disabled]="pagingDisabled"
+            [boundaryLinks]="true"
+            [rotate]="true"
+            [(ngModel)]="page" 
+            (pageChanged)="loadPage($event.page)"
+            class="ms-auto" 
+          >
+          </pagination> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

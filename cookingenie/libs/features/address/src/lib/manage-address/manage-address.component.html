@@ -1,0 +1,37 @@
+<div class="tw-flex tw-items-center tw-gap-3 tw-mb-2">
+  <a href="javascript:void(0);" [routerLink]="['/user/address']">
+    <i-icon name="arrow-left" class="!tw-block"></i-icon>
+  </a>
+  <h6 class="tw-text-stone-500 tw-text-base tw-font-semibold tw-leading-normal"><span *ngIf="isUpdateAddress">Edit</span><span *ngIf="!isUpdateAddress">Add</span> your address and
+    kitchen</h6>
+</div>
+
+<nav class="addressNav tw-my-6">
+  <button type="button" id="addressNav" class="navItem" (click)="goToStep(1)" [ngClass]="{'active': activeStep === 1}">Address</button>
+  <button type="button" class="navItem" id="kitchenAccessoriesNav" [disabled]="hasDisabledNavs" (click)="goToStep(2)" [ngClass]="{'active': activeStep === 2}">Kitchen
+    accessories</button>
+  <button type="button" class="navItem" id="kitchenPhotosNav" [disabled]="hasDisabledNavs" (click)="goToStep(3)" [ngClass]="{'active': activeStep === 3}">Kitchen photos</button>
+</nav>
+
+<div class="manageAddressBlock">
+  <div class="tw-max-w-[1230px] tw-pt-3">
+    <div *ngIf="activeStep === 2">
+      <cg-add-kitchen-accessories #kitchenAccessoriesRef [kitchenAccessories]="KitchenAccessModel" [additionalInfo]="kitchenAdditionalInfoModel"
+        (emitOnAddKitchenAccess)="addKitchenAccessories($event)"></cg-add-kitchen-accessories>
+    </div>
+    <div *ngIf="activeStep === 3">
+      <cg-add-kitchen-images [kitchenImages]="kitchenImages" (emitOnUploadKitchenImage)="addKitchenImages($event)"
+        (emitOnDeleteKitchenImage)="deleteKitchenImage($event)"></cg-add-kitchen-images>
+    </div>
+    <div [hidden]="activeStep !== 1">
+      <cg-add-address-form [saveButtonVisible]="false" [addressList]="addressList" [KitchenFileModel]="KitchenFileModel" [KitchenAccessModel]="KitchenAccessModel"
+        [kitchenAdditionalInfoModel]="kitchenAdditionalInfoModel" [isUpdateAddress]="isUpdateAddress" [isCheckout]="isCheckout" [currentUserId]="currentUserId"
+        [addressData]="addressData" (emitSaveAddressEvent)="addAddressDetail($event)" (emitOnSuccess)="onSuccess($event)" #addAddressFormRef></cg-add-address-form>
+    </div>
+  </div>
+</div>
+
+<div class="addressAction max-md:tw-flex-col max-md:tw-gap-4">
+  <button type="button" cgButton="secondary" (click)="onBackButton()" id="back-address" class="tw-min-w-[220px] tw-mt-0 max-md:tw-mt-7">Back</button>
+  <button type="button" (click)="onSubmit()" cgButton="primary" class="tw-min-w-[220px]" [disabled]="isDisabled" id="save-update-address">Save and update</button>
+</div>

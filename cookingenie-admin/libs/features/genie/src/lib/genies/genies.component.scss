@@ -1,0 +1,96 @@
+@import './base';
+
+.manageGeniesWrapper {
+  @include pos(r, null);
+
+  .pageTitle {
+    font-size: 24px;
+  }
+
+  .navTabsWrap {
+    border: none;
+
+    & > a {
+      font-size: 14px;
+      min-height: 40px;
+      line-height: 40px;
+      color: lighten($black, 33.5%);
+      border: none;
+      background-color: $white;
+      @include radius(8px);
+      @include padding(0 15);
+
+      &.active {
+        background-color: $theme;
+        color: $white;
+
+        span {
+          background-color: $white;
+          color: $theme;
+        }
+      }
+
+      span {
+        background-color: lighten($black, 33.5%);
+        color: $white;
+      }
+    }
+  }
+
+  .pageSearchBlock {
+    @include pos(r, null);
+    min-width: 235px;
+
+    .form-control {
+      @include padding-left(30);
+    }
+
+    em {
+      @include pos(ab, 17px null null 10px);
+    }
+  }
+
+  .pageFilterDropdown {
+    display: $ib;
+    @include pos(r, null);
+
+    & > a {
+      display: $b;
+      border: 1px solid darken($white, 20%);
+      line-height: 44px;
+      background-color: $white;
+      @include padding(0 10);
+      @include radius(5px);
+    }
+
+    .dropdown-menu {
+      min-width: 380px;
+    }
+  }
+
+  .pageFilterDropdown {
+    display: $ib;
+    @include pos(r, null);
+
+    & > a {
+      display: $b;
+      border: 1px solid darken($white, 20%);
+      line-height: 44px;
+      background-color: $white;
+      @include padding(0 10);
+      @include radius(5px);
+    }
+
+    .dropdown-menu {
+      min-width: 380px;
+    }
+  }
+
+  .totalRecords {
+    @include fontsize(10);
+
+    span {
+      @include fontsize(20);
+    }
+  }
+}

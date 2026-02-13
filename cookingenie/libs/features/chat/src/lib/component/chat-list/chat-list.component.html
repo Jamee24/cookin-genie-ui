@@ -1,0 +1,77 @@
+<div class="chat-list-wrapper ">
+  <div class="chat-list-header tw-py-3 tw-pb-1 tw-px-4">
+    <h5 class="tw-text-xl tw-font-semibold tw-leading-8">Chats ({{totalChat}})</h5>
+    <div class="search-input tw-mt-2">
+      <label for="default-search" class="tw-mb-2 tw-text-sm tw-font-medium tw-text-gray-900 tw-sr-only dark:tw-text-white">Search</label>
+      <div class="tw-relative">
+        <div class="tw-absolute tw-inset-y-0 tw-left-0 tw-flex tw-items-center tw-pl-3 tw-pointer-events-none">
+          <svg class="tw-w-4 tw-h-4 tw-text-gray-500 dark:tw-text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+          </svg>
+        </div>
+        <input type="search" id="default-search" class="tw-block tw-p-2.5 tw-pl-8 tw-text-sm tw-w-full tw-text-gray-900 tw-border tw-border-gray-300 tw-rounded-xl"
+               [ngModel]="searchValue" (ngModelChange)="searchByString($event)"
+          placeholder="Search" required />
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngFor="let chat of chatList; let i = index;">
+    <div class="chatGroupSection tw-overflow-y-auto tw-overflow-x-hidden" *ngIf="chat.chatListForUser && chat.chatListForUser.length > 0">
+      <div class="header tw-flex tw-justify-between tw-items-center tw-py-3 tw-px-4">
+        <h6 class="filter_list mb-0 tw-text-sm tw-font-semibold	">{{chat.orderStatusId === 22 ? 'UPCOMING' : (chat.orderStatusId === 24 ? 'PAST' : 'ONGOING' )}}</h6>
+        <i-icon [name]="chat.isOpen ? 'angle-up' : 'angle-down'" class="tw-cursor-pointer" (click)="toggleChatSection(chat)"></i-icon>
+      </div>
+      <ng-container *ngFor="let item of chat.chatListForUser; let j = index;">
+        <div class="userItem" [ngClass]="{'unread_msg':item.totalUnreadChats > 0, 'read_msg':item.totalUnreadChats === 0, 'active': activeItem === item.chatSessionId}"
+          *ngIf="chat.isOpen" (click)="openChat(item, true)">
+          <div class="tw-flex tw-min-w-0 tw-items-center">
+            <span class="tw-w-12 tw-h-12 tw-grow-0 tw-shrink-0 tw-basis-12 tw-max-w-[48px] tw-rounded-full tw-bg-gray-100 tw-overflow-hidden">
+              <img [src]="item.imagePath ? item.imagePath : userImage" alt="" class="tw-h-full tw-w-full tw-object-cover">
+            </span>
+            <!-- <i-icon width="tw-w-12" height="tw-h-12" class="tw-rounded-full" name="user"></i-icon> -->
+            <div class="tw-flex-1 tw-min-w-0 tw-px-2">
+              <h6 class="tw-text-base tw-font-semibold tw-pb-1 tw-leading-tight tw-overflow-ellipsis tw-overflow-hidden tw-whitespace-nowrap">{{(item.userName.length>17)?
+                (item.userName | slice:0:17)+'...':(item.userName )}}
+                <!-- <span *ngIf="item.orderDate !== null"> | {{item?.orderDate | date:'mediumDate'}}</span>   -->
+              </h6>
+              <label class="tw-mb-0 tw-block tw-truncate tw-text-xs">
+                <ng-container *ngIf="item?.recentMessage === null">
+                  <span class="_msgText tw-font-normal tw-cursor-pointer tw-message tw-text-truncate tw-overflow-ellipsis tw-overflow-hidden tw-whitespace-nowrap tw-block"
+                    *ngIf="item?.orderStatusId === OrderStatusTypeIds?.upcoming">{{'Say Hi 👋 to ' +
+                    item.userName}}</span>
+                  <span class="_msgText tw-font-normal tw-cursor-pointer tw-message tw-text-truncate tw-overflow-ellipsis tw-overflow-hidden tw-whitespace-nowrap tw-block"
+                    *ngIf="item?.orderStatusId === OrderStatusTypeIds?.completed">Order completed. View past messages. You
+                    are unable to send or receive new messages.</span>
+                  <span class="_msgText tw-font-normal tw-cursor-pointer tw-message tw-text-truncate tw-overflow-ellipsis tw-overflow-hidden tw-whitespace-nowrap tw-block"
+                    *ngIf="item?.orderStatusId === OrderStatusTypeIds?.cancelled">Order cancelled. You are unable to send
+                    or receive new messages</span>
+                </ng-container>
+                <ng-container *ngIf="item?.recentMessage !== null">
+                  <span class="_msgText tw-font-normal message tw-text-truncate">
+                    <ng-container *ngIf="item?.userId !== item?.recentMessage?.senderId">Me:</ng-container>
+                    {{item?.recentMessage?.body === '' ? 'Sent a file' :
+                    (item?.recentMessage?.body?.length>20)? (item?.recentMessage?.body |
+                    slice:0:20)+'...':(item.recentMessage.body )}}
+                  </span>
+                </ng-container>
+              </label>
+            </div>
+          </div>
+          <div class="tw-block tw-text-right">
+            <p class="tw-text-xs tw-overflow-hidden tw-whitespace-nowrap  tw-pb-[9px]">{{item.orderByDate | dateAgoBy}}</p>
+            <span class="tw-text-xs tw-bg-success-900 tw-rounded-full tw-text-white tw-min-w-[24px] tw-h-6 tw-leading-6 tw-px-0.5 tw-text-center tw-inline-block"
+              *ngIf="item.totalUnreadChats>0">
+              {{item.totalUnreadChats}}
+            </span>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!chatList.length">
+    <div class="tw-flex tw-flex-col tw-justify-center tw-flex tw-h-full tw-text-center tw-gap-5 tw-my-10">
+      <h5 class="tw-text-center tw-text-stone-900 tw-text-xl tw-font-semibold tw-leading-relaxed">No chat found</h5>
+      </div>
+  </ng-container>
+</div>

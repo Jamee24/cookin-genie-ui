@@ -1,0 +1,315 @@
+{
+  "menusListing": [
+    {
+      "id": 1,
+      "cusineId": 8,
+      "genieImagePath": "https://api-stage.cookingenie.com/StaticFiles/Temp/6fbac9b9-c3f5-45ce-9776-0697c130192e.jpg",
+      "genieName": "Mario Batali",
+      "genieEmail": "maria@yopmail.com",
+      "menuName": "Tom Yum Goong",
+      "menuImagePath": "https://api-stage.cookingenie.com/StaticFiles/Temp/8652907a-9331-4949-b0b1-40c1ba3cc6d3.jpg",
+      "isActive": false,
+      "cusine": "Thai",
+      "isBackgroundChecked": false,
+      "price4": 20,
+      "price8": 28,
+      "relativeOrder": 15,
+      "tags": [
+        {
+          "imagePath": "https://image.flaticon.com/icons/png/512/1483/1483042.png",
+          "name": "Vegan"
+        },
+        {
+          "imagePath": "https://cdn.onlinewebfonts.com/svg/img_480658.png",
+          "name": "Organic"
+        },
+        {
+          "imagePath": "https://cdn2.iconfinder.com/data/icons/diets-and-ingredient-labels/109/sugar-512.png",
+          "name": "Sugar Free"
+        }
+      ],
+      "isSelected": false
+    },
+    {
+      "id": 2,
+      "cusineId": 7,
+      "genieImagePath": "https://api-stage.cookingenie.com/StaticFiles/Temp/6fbac9b9-c3f5-45ce-9776-0697c130192e.jpg",
+      "genieName": "Vikas Khanna",
+      "genieEmail": "vikas@yopmal.com",
+      "menuName": "Kashmiri Rajma Masala",
+      "menuImagePath": "https://api-stage.cookingenie.com/StaticFiles/Temp/8652907a-9331-4949-b0b1-40c1ba3cc6d3.jpg",
+      "isActive": true,
+      "cusine": "Indian",
+      "isBackgroundChecked": true,
+      "price4": 12,
+      "price8": 22,
+      "relativeOrder": 26,
+      "tags": [
+        {
+          "imagePath": "https://image.flaticon.com/icons/png/512/1483/1483042.png",
+          "name": "Vegan"
+        },
+        {
+          "imagePath": "https://cdn.onlinewebfonts.com/svg/img_480658.png",
+          "name": "Organic"
+        },
+        {
+          "imagePath": "https://cdn2.iconfinder.com/data/icons/diets-and-ingredient-labels/109/sugar-512.png",
+          "name": "Sugar Free"
+        }
+      ],
+      "isSelected": false
+    }
+  ],
+  "modelValidation": {
+    "isValid": true,
+    "errors": null
+  },
+  "message": null,
+  "data": {
+    "collection": [
+      {
+        "menuId": 10,
+        "menuName": "Chicken Quesadillas",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/ae68e5e0-b3bc-4a6a-b0f5-f7369da44c37.jpeg",
+        "genieImage": "",
+        "cuisineName": "Mexican",
+        "genieName": "Paula Deen",
+        "genieId": 5,
+        "genieEmail": "paula@yopmail.com",
+        "archivePortion4": 10.0,
+        "archivePortion8": 21.0,
+        "updatePortion4": 10.0,
+        "updatePortion8": 21.0,
+        "status": true,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": [
+          {
+            "changedDate": "2021-01-20T12:33:38.666621",
+            "lastPrice": 15.0,
+            "updatedPrice": 10.0
+          },
+          {
+            "changedDate": "2021-01-20T12:10:21.609066",
+            "lastPrice": 12.0,
+            "updatedPrice": 15.0
+          }
+        ],
+        "portion8PriceArchived": [
+          {
+            "changedDate": "2021-01-20T12:12:55.090993",
+            "lastPrice": 18.0,
+            "updatedPrice": 21.0
+          }
+        ]
+      },
+      {
+        "menuId": 7,
+        "menuName": "Kashmiri Rajma Masala",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/b5476031-71a0-41a8-8d26-6d23e6764a05.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/48ad8b02-d755-40bb-838e-43fa675294ef.jpg",
+        "cuisineName": "Indian",
+        "genieName": "Vikas  Khanna",
+        "genieId": 4,
+        "genieEmail": "vikas@yopmal.com",
+        "archivePortion4": 12.0,
+        "archivePortion8": 18.0,
+        "updatePortion4": 12.0,
+        "updatePortion8": 18.0,
+        "status": true,
+        "sequence": null,
+        "itemTag": [
+          {
+            "imagePath": "http://localhost:62300/StaticFiles/Temp/8c0e721c-ddbe-4d2c-9570-d757651f7360.jpg",
+            "name": "Crab"
+          }
+        ],
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 8,
+        "menuName": "Rasgulla",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/b5476031-71a0-41a8-8d26-6d23e6764a12.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/48ad8b02-d755-40bb-838e-43fa675294ef.jpg",
+        "cuisineName": "Indian",
+        "genieName": "Vikas  Khanna",
+        "genieId": 4,
+        "genieEmail": "vikas@yopmal.com",
+        "archivePortion4": 8.0,
+        "archivePortion8": 12.0,
+        "updatePortion4": 8.0,
+        "updatePortion8": 12.0,
+        "status": false,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 9,
+        "menuName": "Kheer Kadam",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/b5476031-71a0-41a8-8d26-6d23e6764a13.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/48ad8b02-d755-40bb-838e-43fa675294ef.jpg",
+        "cuisineName": "Indian",
+        "genieName": "Vikas  Khanna",
+        "genieId": 4,
+        "genieEmail": "vikas@yopmal.com",
+        "archivePortion4": 12.0,
+        "archivePortion8": 18.0,
+        "updatePortion4": 12.0,
+        "updatePortion8": 18.0,
+        "status": true,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 4,
+        "menuName": "Tom Yum, Goong",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/8652907a-9331-4949-b0b1-40c1ba3cc6d3.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/6fbac9b9-c3f5-45ce-9776-0697c130192e.jpg",
+        "cuisineName": "Thai",
+        "genieName": "Mario  Batali ",
+        "genieId": 3,
+        "genieEmail": "rekhasanger007@gmail.com",
+        "archivePortion4": 0.0,
+        "archivePortion8": 28.0,
+        "updatePortion4": 0.0,
+        "updatePortion8": 28.0,
+        "status": true,
+        "sequence": 10,
+        "itemTag": [
+          {
+            "imagePath": "http://localhost:62300/StaticFiles/Temp/8c0e721c-ddbe-4d2c-9570-d757651f7360.jpg",
+            "name": "Crab"
+          }
+        ],
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 5,
+        "menuName": "Tom Kha Kai",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/4331c3a0-1d51-468b-b722-5043ccd0f9f8.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/6fbac9b9-c3f5-45ce-9776-0697c130192e.jpg",
+        "cuisineName": "Thai",
+        "genieName": "Mario  Batali ",
+        "genieId": 3,
+        "genieEmail": "rekhasanger007@gmail.com",
+        "archivePortion4": 8.0,
+        "archivePortion8": 12.0,
+        "updatePortion4": 8.0,
+        "updatePortion8": 12.0,
+        "status": true,
+        "sequence": 1,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 6,
+        "menuName": "Tomato Salsa",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/2c9b8c16-9a48-48b0-8977-4f982900ea48.jpg",
+        "genieImage": "http://localhost:62300/StaticFiles/Temp/6fbac9b9-c3f5-45ce-9776-0697c130192e.jpg",
+        "cuisineName": "Mexican",
+        "genieName": "Mario  Batali ",
+        "genieId": 3,
+        "genieEmail": "rekhasanger007@gmail.com",
+        "archivePortion4": 20.0,
+        "archivePortion8": 0.0,
+        "updatePortion4": 20.0,
+        "updatePortion8": 0.0,
+        "status": true,
+        "sequence": 9,
+        "itemTag": [
+          {
+            "imagePath": "http://localhost:62300/StaticFiles/Temp/8c0e721c-ddbe-4d2c-9570-d757651f7360.jpg",
+            "name": "Crab"
+          }
+        ],
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 1,
+        "menuName": "Chicken Quesadillas",
+        "menuImage": "",
+        "genieImage": "",
+        "cuisineName": "Mexican",
+        "genieName": "Thomas  Killer",
+        "genieId": 2,
+        "genieEmail": "aman.kumar@YOPmail.com",
+        "archivePortion4": 14.0,
+        "archivePortion8": 18.0,
+        "updatePortion4": 14.0,
+        "updatePortion8": 18.0,
+        "status": true,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 2,
+        "menuName": "Tacos",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/b0732a96-8591-46fd-a588-c202ba0adcbc.jpg",
+        "genieImage": "",
+        "cuisineName": "Mexican",
+        "genieName": "Thomas  Killer",
+        "genieId": 2,
+        "genieEmail": "aman.kumar@YOPmail.com",
+        "archivePortion4": 8.0,
+        "archivePortion8": 12.0,
+        "updatePortion4": 8.0,
+        "updatePortion8": 12.0,
+        "status": false,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      },
+      {
+        "menuId": 3,
+        "menuName": "Guacamole Tasty",
+        "menuImage": "http://localhost:62300/StaticFiles/Temp/a31c1622-caa3-4f93-8670-56e94a2a1ee6.jpg",
+        "genieImage": "",
+        "cuisineName": "Mexican",
+        "genieName": "Thomas  Killer",
+        "genieId": 2,
+        "genieEmail": "aman.kumar@YOPmail.com",
+        "archivePortion4": 4.0,
+        "archivePortion8": 7.0,
+        "updatePortion4": 4.0,
+        "updatePortion8": 7.0,
+        "status": true,
+        "sequence": null,
+        "itemTag": null,
+        "portion4PriceArchived": null,
+        "portion8PriceArchived": null
+      }
+    ],
+    "filter": {
+      "textSearch": "",
+      "dish": [],
+      "cuisine": [],
+      "genie": [],
+      "tag": [],
+      "portion": null,
+      "status": null,
+      "pageNumber": 1,
+      "pageSize": 10,
+      "sortBy": null,
+      "reverse": false
+    },
+    "pagingModel": {
+      "pageSize": 10,
+      "totalRecords": 99,
+      "currentPage": 1
+    },
+    "totalRecords": 99
+  },
+  "errorCode": 200
+}

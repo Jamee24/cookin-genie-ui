@@ -1,0 +1,7 @@
+.filterButton {
+  @apply tw-px-4 tw-py-3 tw-bg-white tw-rounded-xl tw-border tw-border-stone-200 tw-justify-start tw-items-center tw-gap-2 tw-inline-flex tw-leading-normal tw-text-stone-500 tw-text-base tw-cursor-pointer tw-font-semibold tw-transition-all;
+  &.active,
+  &:hover {
+    @apply tw-bg-secondary-50 tw-border-secondary-900;
+  }
+}

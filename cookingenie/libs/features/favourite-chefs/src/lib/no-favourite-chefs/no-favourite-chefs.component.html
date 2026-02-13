@@ -1,0 +1,11 @@
+<div class="tw-text-center tw-max-w-[520px] tw-mx-auto tw-flex tw-items-center tw-flex-col tw-gap-8 tw-my-5">
+  <div>
+    <img src="./assets/images/illustrations/no_favourite_chef.svg" alt="favourite" class="tw-mx-auto">
+  </div>
+  <div>
+    <h4 class="tw-text-center tw-text-stone-900 tw-text-2xl tw-font-bold tw-mb-2">No favorite chef added yet!</h4>
+    <p class="tw-text-center tw-text-stone-500 tw-text-lg tw-font-medium tw-leading-relaxed">You haven't added any chefs to your favorites yet. <br />Explore and add your
+      favorite chefs to easily find them later.</p>
+  </div>
+  <button type="button" [cgButton]="'primary-alt'" class="tw-min-w-[200px]" [routerLink]="['/explore/chef']"><i-icon [name]="'kitchen-outline'"></i-icon> Explore chefs</button>
+</div>

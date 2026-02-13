@@ -1,0 +1,19 @@
+$loaderColor: #dce2e5;
+$gList: $loaderColor,
+lighten($loaderColor, 5%),
+$loaderColor;
+
+.skeletonLoaderBlock {
+  @apply tw-relative tw-bg-gradient-to-r tw-from-grey-100 tw-via-grey-50 tw-to-grey-100 tw-mb-3 tw-overflow-hidden tw-w-full tw-inline-block;
+  animation: skeletonAnimation 1s infinite reverse;
+  background-size: 200%;
+}
+
+@keyframes skeletonAnimation {
+  from {
+    background-position: -100% 0;
+  }
+  to{
+    background-position: 100% 0;
+  }
+}

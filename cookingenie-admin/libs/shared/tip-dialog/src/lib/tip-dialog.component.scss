@@ -1,0 +1,177 @@
+@import './base';
+
+.tipModalWrap {
+  @include display-flex;
+  @include flex-direction(column);
+  min-height: 100%;
+
+  &__ {
+    &header {
+      .closeButton {
+        @include square(32px);
+        @include radius(50%);
+        @include fontsize(12);
+        text-align: center;
+        line-height: 34px;
+        display: inline-block;
+        background-color: $theme-tint-fawn;
+
+        &-floating {
+          @include pos(ab, -45px 20px null null);
+          background-color: $white;
+        }
+
+        &:hover {
+          background-color: $base-orange;
+          color: $white;
+        }
+      }
+    }
+
+    &body {
+      .tipWrap {
+        // display: grid;
+        // grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+        // grid-gap: 10px;
+        // gap: 10px;
+        @include display-flex;
+        @include align-items(flex-start);
+        @include flex-wrap(wrap);
+
+        .tipBox {
+          @include flex(1);
+          @include pos(r, null);
+          display: inline-block;
+          cursor: pointer;
+
+          &:not(:first-child) {
+            padding-left: 10px;
+          }
+
+          & > input[type='radio'],
+          & > input[type='checkbox'] {
+            @include pos(ab, null);
+            @include opacity(0);
+
+            &.checked {
+              & + span,
+              & ~ span {
+                background-color: $theme-tint-fawn;
+                border-color: $base-orange;
+                color: $base-orange;
+                font-weight: 600;
+              }
+            }
+          }
+
+          & > span {
+            display: block;
+            background-color: $white;
+            border: 1px solid $theme-light-grey;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1;
+            @include radius(8px);
+            @include padding(10 5);
+
+            @include media('<=767px') {
+              @include fontsize(14);
+            }
+          }
+
+          .form-control {
+            @include padding(6 5);
+            height: 38px;
+
+            &.active {
+              background-color: $theme-tint-fawn;
+              border-color: $base-orange;
+              color: $base-orange;
+              font-weight: 600;
+            }
+          }
+        }
+
+        .input-group {
+          display: inline-flex;
+
+          .form-control {
+            height: 44px;
+          }
+        }
+
+        ._deleteButtonWrap {
+          padding-left: 10px;
+
+          @include media('<400px') {
+            @include flex(0 0 100%);
+            padding: 10px 0 0;
+          }
+
+          .deleteTip {
+            border: 1px solid $theme-danger;
+            background-color: $theme-danger;
+            // grid-column-start: -1;
+            @include display-flex;
+            @include align-items(center);
+            @include justify-content(center);
+            @include square(38px);
+            @include radius(8px);
+            @include padding(5);
+
+            &:hover {
+              background-color: darken($theme-danger, 10%);
+            }
+
+            & > img {
+              @include filter(brightness(0) invert(1));
+            }
+          }
+        }
+      }
+
+      .cardsWrap {
+        @include display-grid;
+        @include grid-template-columns(repeat(auto-fit, minmax(220px, 1fr)));
+        grid-gap: 10px;
+        gap: 10px;
+
+        .card {
+          border-color: $theme-platinum;
+          background-color: $theme-tint-grey;
+          @include radius(12px);
+
+          .card-body {
+            @include padding(10);
+
+            .cardInfo {
+              .cardImage {
+                @include flex(0 0 50px);
+                max-width: 50px;
+
+                @include media('<=1100px') {
+                  @include flex(0 0 45px);
+                  max-width: 45px;
+                }
+
+                & > img {
+                  width: 100%;
+                }
+              }
+
+              h5 {
+                @include fontsize(18);
+              }
+            }
+          }
+        }
+      }
+
+      .addNewLink {
+        color: $theme-primary;
+        font-weight: 600;
+        font-size: 14px;
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+.cgToastrContainer {
+  @apply tw-z-[1099];
+  @apply tw-fixed tw-flex;
+  &.cgToastr-top-center {
+    @apply tw-top-24 tw-left-1/2 -tw-translate-x-1/2;
+  }
+  &.cgToastr-top-left {
+    @apply tw-top-24 tw-left-3;
+  }
+  &.cgToastr-top-right {
+    @apply tw-top-24 tw-right-3;
+  }
+  &.cgToastr-bottom-center {
+    @apply tw-bottom-3 tw-left-1/2 -tw-translate-x-1/2;
+  }
+  &.cgToastr-bottom-left {
+    @apply tw-bottom-3 tw-left-3;
+  }
+  &.cgToastr-bottom-right {
+    @apply tw-bottom-3 tw-right-3;
+  }
+  &.cgToastr-middle-center {
+    @apply tw-top-1/2 tw-left-1/2 -tw-translate-x-1/2 -tw-translate-y-1/2;
+  }
+  .cgToastrWrapper {
+    @apply tw-max-w-[98vw] tw-relative;
+    .cgToastr {
+      @apply tw-pl-6 tw-pr-8 tw-py-3 tw-rounded-2xl tw-bg-white tw-border tw-border-stone-100 tw-text-stone-900 tw-min-w-[400px] tw-max-w-[520px] tw-mt-2 tw-flex tw-items-start tw-gap-3 tw-shadow-[0_0_35px_rgba(0,0,0,0.3)];
+      &.cgToastr-success {
+        @apply tw-bg-success-100 tw-border-success-900 tw-shadow-success-200;
+      }
+      &.cgToastr-error {
+        @apply tw-bg-alert-100 tw-border-alert-900 tw-shadow-alert-200;
+      }
+      &.cgToastr-info {
+        @apply tw-bg-info-100 tw-border-info-400 tw-shadow-info-200;
+      }
+      &.cgToastr-warning {
+        @apply tw-bg-pending-200 tw-border-pending-900 tw-shadow-pending-200;
+      }
+
+      .cgToastrContent{
+        @apply tw-flex-1;
+      }
+
+      .cgToastrClose{
+        @apply tw-transition-all tw-translate-x-3 hover:tw-text-red-600;
+        // tw-absolute tw-right-3 tw-top-5
+      }
+    }
+  }
+}

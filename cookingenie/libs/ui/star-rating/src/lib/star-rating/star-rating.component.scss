@@ -1,0 +1,28 @@
+.rating {
+  @apply tw-relative tw-flex tw-gap-1;
+  .star {
+    @apply tw-relative tw-h-5 tw-w-5 tw-text-stone-200 tw-block;
+    .icon {
+      &.icon-star-half {
+        @apply tw-absolute tw-top-0 tw-left-0;
+      }
+    }
+    &.full {
+      .icon {
+        @apply tw-text-secondary-900;
+      }
+    }
+    &.half {
+      .icon {
+        &.icon-star-half {
+          @apply tw-text-secondary-900;
+        }
+      }
+    }
+    &.empty {
+      .icon {
+        @apply tw-text-stone-200;
+      }
+    }
+  }
+}

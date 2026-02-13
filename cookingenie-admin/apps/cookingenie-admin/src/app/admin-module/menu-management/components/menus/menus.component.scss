@@ -1,0 +1,371 @@
+@import './base';
+
+.menusWrapper {
+  &__ {
+    &pageSearch {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &pageFilter {
+      display: $ib;
+      @include pos(r, null);
+
+      & > a {
+        display: $b;
+        border: 1px solid darken($white, 20%);
+        line-height: 44px;
+        background-color: $white;
+        @include padding(0 10);
+        @include radius(5px);
+      }
+
+      .dropdown-menu {
+        // min-width: 400px;
+        @include experimental-value(min-width, calc(60vw));
+
+        @include media('<=1500px') {
+          @include experimental-value(min-width, calc(55vw));
+        }
+
+        @include media('<=1350px') {
+          @include experimental-value(min-width, calc(50vw));
+        }
+
+        .form-group {
+          @include margin-bottom(25);
+
+          .control-label {
+            display: $b;
+            font-weight: 500;
+            @include margin-bottom(5);
+            @include fontsize(13);
+          }
+
+          .form-control {
+            height: 55px;
+            background-color: darken($white, 5%);
+            border-color: darken($white, 5%);
+
+            &:focus {
+              border-color: $theme;
+              background-color: $white;
+              @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+            }
+          }
+
+          ._dataPick {
+            @include pos(r, null);
+
+            .form-control {
+              @include padding-right(40);
+            }
+
+            em {
+              @include pos(ab, 15px 8px null null);
+              @include fontsize(24);
+              cursor: pointer;
+            }
+
+            .bsDrpContainer {
+              transform: translateX(0);
+              left: auto;
+              right: 0;
+            }
+          }
+        }
+
+        .filterButton {
+          height: 55px;
+          line-height: 53px;
+        }
+      }
+    }
+
+    &pageAppliedFilter {
+      h6 {
+        @include fontsize(12);
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .filterBlockWrap {
+        gap: 5px;
+        @include display-flex(inline-flex);
+        @include align-items(center);
+        @include flex-wrap(wrap);
+
+        span {
+          color: $base-orange;
+          font-weight: 500;
+          display: $ib;
+          background-color: darken($white, 7%);
+          @include fontsize(11);
+          @include padding(4 7);
+          @include margin(5 5 5 0);
+          @include radius(2px);
+          @include display-flex(inline-flex);
+          @include align-items(center);
+
+          a {
+            color: darken($theme-grey, 10%);
+            @include fontsize(10);
+          }
+        }
+      }
+
+      .clearFilter {
+        color: $theme;
+        font-weight: 600;
+        display: $ib;
+        @include fontsize(15);
+
+        &:hover {
+          color: $base-danger;
+        }
+
+        em {
+          color: $base-danger;
+        }
+      }
+    }
+
+    &tableWrap {
+      .table {
+        thead {
+          tr {
+            th {
+              vertical-align: middle;
+              white-space: nowrap;
+
+              &.w40 {
+                width: 40px;
+              }
+              .itemSelected {
+                @include display-flex;
+                @include align-items(center);
+                gap: 40px;
+
+                & > span {
+                  color: $theme;
+                }
+              }
+            }
+          }
+        }
+
+        tbody {
+          tr {
+            &.isSelected {
+              & > td {
+                border-top: 1px solid $theme;
+                border-bottom: 1px solid $theme;
+
+                &:first-child {
+                  border-left: 1px solid $theme;
+                }
+
+                &:last-child {
+                  border-right: 1px solid $theme;
+                }
+              }
+            }
+
+            td {
+              vertical-align: middle;
+              @include padding(15 10);
+
+              &.max350 {
+                max-width: 350px;
+              }
+
+              .dishInfo {
+                @include display-grid;
+                @include grid-template-columns(45px 1fr);
+                @include align-items(flex-start);
+                @include pos(r, null);
+                gap: 5px;
+
+                .imgBlock {
+                  @include square(45px);
+                  @include radius(10px);
+                  @include pos(r, null);
+                  overflow: hidden;
+                  display: block;
+
+                  & > img {
+                    min-height: 45px;
+                    object-fit: cover;
+                  }
+                }
+
+                p {
+                  color: $base-orange;
+                }
+
+                .inlineInputUpdate {
+                  &:hover {
+                    p {
+                      border-color: darken(#fff, 25%);
+                    }
+                  }
+
+                  p {
+                    color: $theme;
+                    border: 1px solid transparent;
+                    @include padding(4 5);
+                    @include fontsize(13);
+                  }
+
+                  .form-control {
+                    height: auto;
+                    width: auto;
+                    @include fontsize(13);
+                  }
+                }
+              }
+
+              .statusMark {
+                @include square(15px);
+                @include radius(50%);
+                @include pos(ab, -7px null null -7px);
+                @include box-shadow(0 0 7px rgba($black, 0.4));
+                background-color: $base-danger;
+                display: $b;
+                cursor: pointer;
+                z-index: 1;
+
+                &.online {
+                  background-color: $theme-success;
+                }
+              }
+
+              .userInfo {
+                h6 {
+                  gap: 7px;
+                }
+              }
+
+              .bgStatus {
+                @include pos(r, null);
+                @include fontsize(8);
+                @include display-flex;
+                @include align-items(center);
+                text-transform: uppercase;
+                line-height: 15px;
+                z-index: 1;
+
+                em {
+                  @include fontsize(18);
+                  @include pos(r, null);
+                  z-index: 1;
+                  color: $theme;
+                }
+
+                span {
+                  @include padding(0 5 0 2);
+                  @include pos(r, 1px 0 0);
+                  color: $theme;
+
+                  &:before {
+                    content: '';
+                    z-index: -1;
+                    @include pos(ab, 0 0 0 -5px);
+                    @include gradient-vertical(#e8ae33, #f6d342, 0%, 100%);
+                    @include radius(0 5px 5px 0);
+                    @include skew(-15deg, 0);
+                  }
+                }
+              }
+
+              .tags {
+                @include display-flex;
+                @include flex-wrap(wrap);
+                @include align-items(center);
+                gap: 5px;
+
+                span {
+                  width: 28px;
+                  @include flex(0 0 28px);
+                }
+              }
+
+              .priceBlock {
+                @include display-flex(inline-flex);
+                @include align-items(center);
+                gap: 10px;
+
+                .inlineInputUpdate {
+                  &.active {
+                    .form-control {
+                      width: 75px;
+                    }
+                  }
+
+                  .form-control {
+                    width: 50px;
+                    @include padding(5 2);
+                  }
+
+                  .btn-group {
+                    white-space: nowrap;
+                  }
+                }
+
+                .lastPrice {
+                  color: darken($white, 20%);
+                }
+
+                .priceHistory {
+                  @include pos(r, null);
+
+                  & > a {
+                    @include fontsize(18);
+                    color: darken($white, 20%);
+
+                    &:hover {
+                      color: $base-orange;
+                    }
+                  }
+                }
+              }
+
+              .status {
+                &.online {
+                  color: $theme-success;
+                }
+
+                &.offline {
+                  color: $base-danger;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &noResult {
+      border: 2px dashed $base-green-light;
+      background-color: $white;
+      @include padding(50 15);
+      @include radius(5px);
+
+      & > img {
+        @include opacity(0.4);
+        max-width: 220px;
+      }
+
+      & > h5 {
+        color: $base-orange;
+      }
+    }
+  }
+}

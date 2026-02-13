@@ -1,0 +1,415 @@
+@import './base';
+
+.dishModalWrapper {
+  &__ {
+    &header {
+      @include pos(r, null);
+      border-bottom: 1px solid rgba($theme, 0.2);
+
+      .backButton {
+        color: $base-orange;
+        display: inline-block;
+        @include fontsize(12);
+      }
+
+      .result {
+        color: $base-green-medium;
+        display: inline-block;
+        @include fontsize(12);
+      }
+    }
+
+    &nav {
+      // @include display-flex;
+      // @include align-items(center);
+      @include pos(st, 0 null null);
+      z-index: 30;
+      background-color: #fff;
+      white-space: nowrap;
+      // overflow-x: auto;
+      // overflow-y: hidden;
+      // scrollbar-width: none;
+      // -ms-overflow-style: none;
+
+      // &::-webkit-scrollbar {
+      //   width: 0px;
+      //   background: transparent;
+      //   display: none;
+      // }
+      .item {
+        &:not(:last-child) {
+          @include margin-right(30);
+        }
+      }
+
+      a {
+        color: $theme;
+        font-weight: 500;
+        @include opacity(0.5);
+
+        // &:not(:last-child) {
+        //   @include margin-right(30);
+        // }
+
+        &.active {
+          @include opacity(1);
+        }
+      }
+    }
+
+    &dishesWrap {
+      .card {
+        @include radius(10px);
+
+        .itemImgBlockSection {
+          position: relative;
+
+          .cusineTags {
+            @include pos(ab, 0 null 0 0);
+            @include padding(5 0);
+            @include display-flex;
+            @include flex-direction(column);
+            @include align-items(center);
+            @include justify-content(center);
+            @include translateX(-50%);
+            // background-color: rgba($white, 0.5);
+            // gap: 7px;
+
+            & > span {
+              display: block;
+              max-width: 30px;
+              @include radius(50%);
+              @include box-shadow(0 0 5px rgba($black, 0.3));
+
+              &:not(:last-child) {
+                @include margin-bottom(7);
+              }
+
+              & > img {
+                @include pos(r, null);
+              }
+            }
+          }
+        }
+
+        .itemImgBlock {
+          overflow: hidden;
+          cursor: pointer;
+          @include radius(10px);
+          @include fluid-ratio(16 9, img);
+
+          & > img {
+            min-height: 100%;
+            min-width: 100%;
+            object-fit: cover;
+          }
+
+          .addedDishIcon {
+            @include pos(ab, null 10px 10px null);
+            @include square(34px);
+            @include radius(50%);
+            line-height: 34px;
+            background-color: $theme-success;
+            color: $white;
+            text-align: center;
+            z-index: 1;
+            font-size: 18px;
+          }
+        }
+
+        .itemProtionBlock {
+          @include pos(r, null);
+          @include padding(15 15 35);
+
+          &:before {
+            content: '';
+            @include pos(ab, 0);
+            @include radius(0 0 0 10px);
+            @include opacity(0);
+            visibility: hidden;
+            border: 2px solid $theme;
+            border-top: $n;
+          }
+
+          &:last-child {
+            border-left: 1px solid $theme-grey;
+
+            &:before {
+              @include radius(0 0 10px 0);
+              left: -1px;
+            }
+          }
+
+          &.isSelected {
+            &:before {
+              @include opacity(1);
+              visibility: visible;
+            }
+          }
+
+          h4 {
+            @include fontsize(20);
+            @include pos(r, null);
+            z-index: 1;
+            font-weight: 600;
+
+            small {
+              @include fontsize(14);
+              color: $base-green-medium;
+            }
+          }
+
+          h5 {
+            @include fontsize(16);
+            @include pos(r, null);
+            font-weight: 500;
+            z-index: 1;
+          }
+
+          p {
+            @include pos(r, null);
+            z-index: 1;
+
+            &.fadeText {
+              color: $theme-grey;
+            }
+          }
+
+          .button {
+            min-width: 140px;
+            color: $theme-dark-grey;
+            background-color: $white;
+            z-index: 1;
+            @include padding(0 5);
+            @include fontsize(13);
+            @include pos(ab, null null 0 50%);
+            @include translate(-50%, 50%);
+
+            &:hover,
+            &.isSelected {
+              background-color: $theme;
+              border-color: $theme;
+              color: $white;
+            }
+
+            &:disabled {
+              @include opacity(1);
+            }
+
+            .removeCart {
+              @include square(30px);
+              @include radius(50%);
+              @include fontsize(12);
+              @include margin-top(4);
+              @include pos(r, null null null 2px);
+              float: right;
+              background-color: $white;
+              line-height: 30px;
+              text-align: center;
+            }
+          }
+        }
+      }
+
+      .portionPriceWrap {
+        @include pos(r, null);
+
+        & > h5 {
+          @include fontsize(15);
+          @include margin-bottom(10);
+          font-weight: 400;
+        }
+
+        .portionPriceBlock {
+          background-color: $theme-light-grey;
+          @include padding(7 20);
+          @include radius(12px);
+
+          .button {
+            @include padding(0);
+            @include square(25px);
+            @include radius(50%);
+            line-height: 23px;
+            font-size: 11px;
+          }
+
+          .portionCount {
+            @include padding(0 5);
+            @include fontsize(18);
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+            color: $base-orange;
+          }
+
+          .portionPrice {
+            @include fontsize(16);
+            color: $theme;
+            font-weight: 600;
+          }
+
+          .pricePerPerson {
+            color: lighten($base-grey-dark, 14%);
+            font-weight: 600;
+            font-size: 13px;
+          }
+        }
+
+        .portionButtonBlock {
+          .button {
+            span {
+              // @include fontsize(16);
+            }
+          }
+        }
+
+        .portiondetailBlock {
+          @include padding(0 10);
+          height: 48px;
+          line-height: 46px;
+          border-radius: 12px;
+          background: $theme-tint-green;
+          color: $theme-dark-grey;
+          font-size: 16px;
+          font-weight: 600;
+
+          .check {
+            border-radius: 50%;
+            line-height: 18px;
+            background-color: #889968;
+            color: $white;
+            padding: 3px;
+            font-size: 12px;
+          }
+
+          .color-grey {
+            color: $theme-grey;
+          }
+
+          .color-gray {
+            color: $theme-gray;
+          }
+
+          .color-brown {
+            color: $base-orange;
+          }
+        }
+      }
+
+      h3 {
+        @include fontsize(16);
+        @include margin(10 0);
+        color: $theme;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      h6 {
+        @include fontsize(14);
+        font-weight: 500;
+        color: $base-orange;
+      }
+    }
+  }
+
+  .dishModalWrapper__back {
+    @include pos(st, null null 0 0);
+    @include padding(10 15);
+    @include gradient-vertical(transparent, rgba($white, 0.8), 0%, 100%);
+    width: 100%;
+    z-index: 100;
+  }
+}
+
+// MOBIE STYLE
+.dishModalMobWrapper {
+  .dishModalWrapper__nav {
+    top: -30px;
+    @include transition(all 0.5s);
+    @include margin(0 -15);
+    @include padding(0 15);
+  }
+
+  .dishModalWrapper__dishesWrap {
+    h3 {
+      @include fontsize(14);
+    }
+
+    h6 {
+      @include fontsize(12);
+    }
+
+    .card {
+      .itemImgBlock {
+        &:before {
+          padding-bottom: 50%;
+        }
+      }
+
+      .itemProtionBlock {
+        @include padding(10 5 35);
+
+        &:before {
+          display: $n;
+        }
+
+        h4 {
+          @include fontsize(15);
+
+          small {
+            @include fontsize(10);
+            // display: $b;
+          }
+        }
+
+        p {
+          @include fontsize(10);
+        }
+
+        h5 {
+          @include fontsize(12);
+        }
+
+        .button {
+          background-color: $white;
+          color: $theme;
+          line-height: 52px;
+          border: 1px solid darken($white, 7%);
+          display: $b;
+          min-width: auto;
+          @include square(50px);
+          @include radius(50%);
+          @include padding(0);
+          @include fontsize(22);
+          @include box-shadow(0 0 6px rgba($black, 0.1));
+
+          &:hover {
+            background-color: $white;
+          }
+
+          &.isSelected {
+            color: $white;
+            background-color: $theme;
+            border-color: $theme;
+          }
+        }
+      }
+    }
+  }
+
+
+}
+
+.combo {
+  cursor: pointer;
+
+  h6 {
+    font-size: 16px;
+    color: $theme-dark-grey;
+    margin-right: 10px;
+  }
+
+  .color-brown {
+    color: $base-orange;
+  }
+}

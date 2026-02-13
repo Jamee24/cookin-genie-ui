@@ -1,0 +1,178 @@
+<div class="mealPrepListViewWrapper">
+  <div class="mainTableWrapper table-responsive">
+    <table aria-describedby="table list" class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="minW150">Genie</th>
+          <th scope="col">Meal Prep Name</th>
+          <th scope="col" class="minW150">Description</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="minW250">&nbsp;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container
+          *ngFor="let item of mealPrepData?.collection; let i = index"
+        >
+          <tr>
+            <td>
+              <div class="userInfo align-items-center">
+                <span class="initials">
+                  <img
+                    class="img-fluid"
+                    *ngIf="item.genieImagePath"
+                    [src]="item.genieImagePath"
+                    alt="{{ item.name }}"
+                    [id]="'genie_img_'+i"
+                  />
+                  <img
+                    class="img-fluid"
+                    *ngIf="!item.genieImagePath"
+                    src="./assets/images/defaul_user.jpg"
+                    alt="{{ item.name }}"
+                  />
+                </span>
+                <div class="userInfoContent">
+                  <h6 class="mb-0" [id]="'meal_prep_genie_'+i">
+                    {{ item.genieName }}
+                  </h6>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="mealPrepImageBlock align-items-center">
+                <div class="coverImage">
+                  <img src="{{ item.bannerImage }}" alt="" class="img-fluid" />
+                </div>
+                <h5 class="mb-0" [id]="'meal_prep_name_'+i">{{ item.name }}</h5>
+              </div>
+            </td>
+            <td>
+              <div
+              [id]="'meal_prep_description_'+i"
+                *ngIf="item.description != null && item.description.length > 0"
+                title="{{ item.description }}"
+              >
+                {{
+                  item.description.length > 25
+                    ? (item.description | slice : 0 : 25) + '...'
+                    : item.description
+                }}
+              </div>
+            </td>
+            
+            <td [id]="'meal_prep_status_'+i">
+              <span *ngIf="item.statusId == 1" class="text-nowrap text-success"
+                >Draft</span
+              >
+              <span *ngIf="item.statusId == 2" class="text-nowrap text-success"
+                >Pending</span
+              >
+              <span *ngIf="item.statusId == 3" class="text-nowrap text-success"
+                >Approved</span
+              >
+              <span *ngIf="item.statusId == 4" class="text-nowrap text-success"
+                >Online</span
+              >
+              <span *ngIf="item.statusId == 5" class="text-nowrap text-danger"
+                >Offline</span
+              >
+              <span *ngIf="item.statusId == 6" class="text-nowrap text-success"
+                >InReview</span
+              >
+            </td>
+            <td>
+              <div class="actionButtons">
+                <!-- <ng-container *ngIf="item.statusId != 3">
+                  <button type="button" class="button button-theme button-xs fw500 ms-3" (click)="changeStatus(item.mealPrepId)">Approve</button>
+                </ng-container> -->
+                <div class="ms-1">
+                  <button
+                    mat-icon-button
+                    [matMenuTriggerFor]="menu"
+                    class="mtMinus5"
+                    [id]="'meal_prep_option_'+i"
+                  >
+                    <mat-icon>more_vert</mat-icon>
+                  </button>
+                  <mat-menu #menu="matMenu">
+                    <ng-container *ngIf="item.statusId == 2">
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        (click)="resumeDraft(item.mealPrepId)"
+                        [id]="'meal_prep_resumeDraft_'+i"
+                      >
+                        <img
+                          src="./assets/images/icons/edit-pencil.svg"
+                          alt="edit"
+                          class="me-3"
+                        />
+                        <span>Resume Meal Prep Creation</span>
+                      </button>
+                    </ng-container>
+                    <ng-container *ngIf="item.statusId != 2">
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        (click)="edit(item.mealPrepId)"
+                        [id]="'meal_prep_edit_'+i"
+                      >
+                        <img
+                          src="./assets/images/icons/edit-pencil.svg"
+                          alt="edit"
+                          class="me-3"
+                        />
+                        <span>Edit</span>
+                      </button>
+                    </ng-container>
+                    <!-- <button mat-menu-item class="fw500" (click)="delete(item)">
+                      <img src="./assets/images/icons/delete.svg" alt="delete" class="me-3">
+                      <span>Delete</span>
+                    </button> -->
+                    <button
+                      mat-menu-item
+                      class="fw500"
+                      *ngIf="item.statusId == 4"
+                      (click)="changeStatusToOffline(item.mealPrepId)"
+                      [id]="'meal_prep_offline_'+i"
+                    >
+                      <mat-icon class="text-danger">highlight_off</mat-icon>
+                      <span class="text-danger">Keep Offline</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      class="fw500"
+                      *ngIf="item.statusId == 5"
+                      (click)="changeStatusToOnline(item.mealPrepId)"
+                      [id]="'meal_prep_online_'+i"
+                    >
+                      <mat-icon class="text-success"
+                        >check_circle_outline</mat-icon
+                      >
+                      <span class="text-success">Keep Online</span>
+                    </button>
+                  </mat-menu>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-container *ngIf="mealPrepData?.collection?.length == 0">
+          <tr>
+            <td colspan="8">
+              <div class="noRecordFoundWrapper text-center">
+                <img
+                  src="./assets/images/no-data-found.png"
+                  alt=""
+                  class="img-fluid mx-auto max220"
+                />
+                <h5 class="mb-0 mt-4">No Data Found.</h5>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="mealPrepCard">
+  <div class="mealPrepCard__Banner">
+    <img [src]="dishImagePath" [alt]="name" class="tw-h-full tw-w-full tw-object-cover tw-block">
+  </div>
+  <div class="mealPrepCard__Content">
+    <div class="tw-flex-1">
+      <h2 id="meal-prep-card-title-{{index}}">{{name}}</h2>
+      <p cla>
+        <cg-read-more [text]="description" [clipLength]="230" [clipMaxLimit]="250" id="meal-prep-card-about-{{index}}"></cg-read-more>
+      </p>
+      <ul class="_days" *ngIf="isDishesVisible">
+        <ng-container *ngFor="let day of mealPrepDishes; let j = index;">
+          <li>
+            <strong class="tw-block tw-text-xl !tw-leading-none" id="meal-prep-card-day-{{index}}-{{j}}">Day {{day.dayId}}</strong>
+            <ng-container *ngFor="let item of day.categoryCollection; let k = index;">
+              <div class="tw-font-semibold tw-mt-1.5" id="meal-prep-card-categoryname-{{index}}-{{j}}-{{k}}">{{item.mealPrepCategoryName}}</div>
+              <ul class="tw-pl-7 tw-list-disc">
+                <ng-container *ngFor="let dish of item.dishes; let last = last;">
+                  <li id="meal-prep-card-dishname-{{index}}-{{j}}-{{k}}">{{dish.name}}</li>
+                </ng-container>
+              </ul>
+            </ng-container>
+          </li>
+        </ng-container>
+      </ul>
+      <button type="button" [cgButton]="'success'" [link]="true" class="tw-mt-4 !tw-text-base" [id]="'meal-prep-card-view-button-'+index" (click)="onViewAllDishes()">
+        {{isDishesVisible ? 'View less' : 'View included dishes'}}
+        <i-icon [name]="isDishesVisible ? 'angle-up' : 'angle-down'" width="tw-w-5" height="tw-w-5"></i-icon>
+      </button>
+    </div>
+
+    <div class="tw-flex tw-justify-between">
+      <cg-ppdropdown [options]="priceOptions" [dishAddedToCart]="isAddedToCart" [defaultOption]="getDefaultOption()" [id]="'mpPortionPrice' + index"
+        (selectionChange)="onPriceSelectionChange($event)"></cg-ppdropdown>
+      <button class="tw-w-[126px] !tw-px-3" cgButton="secondary-alt" size="md" [id]="'meal-prep-card-add-'+index" (click)="onAddClicked()" [disabled]="isDisableButtons" *ngIf="!isAddedToCart">
+        Add
+      </button>
+    </div>
+  </div>
+</div>

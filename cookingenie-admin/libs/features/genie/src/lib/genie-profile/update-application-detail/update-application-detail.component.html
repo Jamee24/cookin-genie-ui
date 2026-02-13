@@ -1,0 +1,250 @@
+<div class="updateDocModalWrapper asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a
+          href="javascript:void(0);"
+          class="d-block _close"
+          (click)="closeComponent()"
+        >
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0">Update Document</h4>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__body flex-fill">
+    <form [formGroup]="updateDocumentForm">
+      <div class="mb-4">
+        <label class="control-label mb-1 fw600">Experience<sup>*</sup></label>
+        <select
+          class="form-select form-control-select form-control-md"
+          formControlName="experienceId"
+        >
+          <option value="" disabled selected>Select Experience</option>
+          <option
+            *ngFor="let item of yearsOfExperience"
+            [value]="item.experienceId"
+          >
+            {{ item.experienceName }}
+          </option>
+        </select>
+        <div
+          class="errorMsg text-danger"
+          *ngIf="f['experienceId']?.touched && f['experienceId']?.errors"
+        >
+          Experience is required.
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="control-label mb-1 fw600">Cuisine</label>
+        <input
+          type="text"
+          class="form-control form-control-md"
+          formControlName="cuisines"
+          [disabled]="true"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="control-label mb-1 fw600">Servsafe Certificate</label>
+        <div class="datePickerBlock" *ngIf="servSafePath != null">
+          <input
+            type="text"
+            placeholder=""
+            class="form-control form-control-md"
+            name="dob"
+            #dp="bsDatepicker"
+            bsDatepicker
+            [bsConfig]="config"
+            formControlName="servSafeExpiryDate"
+            readonly
+          />
+
+          <mat-icon
+            class="fontsize-18 _icon"
+            [tooltip]="'Download Certificate'"
+            (click)="downloadServSafe(applicationDetails)"
+            >download</mat-icon
+          >
+        </div>
+        <div class="datePickerBlock" *ngIf="servSafePath == null">
+          <input
+            type="text"
+            placeholder=""
+            class="form-control form-control-md"
+            name="dob"
+            #dp="bsDatepicker"
+            bsDatepicker
+            [bsConfig]="config"
+            formControlName="servSafeExpiryDate"
+            [disabled]="true"
+          />
+
+          <mat-icon
+            class="fontsize-18 _icon"
+            [tooltip]="'Download Certificate'"
+            (click)="downloadServSafe(applicationDetails)"
+            >download</mat-icon
+          >
+        </div>
+        <!--<div class="errorMsg text-danger" *ngIf="f['servSafeExpiryDate']?.touched && f['servSafeExpiryDate']?.errors">Servsafe certificate date is required.</div>-->
+        <!--<div class="errorMsg text-danger" *ngIf="servSafePath != null ">Servsafe certificate date is required.</div>-->
+      </div>
+      <div class="row gutters-10">
+        <div class="col-6">
+          <div class="mb-4">
+            <label class="control-label mb-1 fw600"
+              >Service Area (Miles)<sup>*</sup></label
+            >
+            <select
+              class="form-select form-control-md custom-select"
+              formControlName="coverageArea"
+            >
+              <option value="">Select service area</option>
+              <option *ngFor="let area of serviceAreaList" [value]="area.value">
+                {{ area.text }}
+              </option>
+            </select>
+            <div
+              class="errorMsg text-danger"
+              *ngIf="f['coverageArea']?.touched && f['coverageArea']?.errors"
+            >
+              Service area is required.
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="mb-4">
+            <label class="control-label mb-1 fw600">Service Area (Name)</label>
+            <input
+              type="text"
+              class="form-control form-control-md"
+              formControlName="serviceArea"
+            />
+            <div
+              class="errorMsg text-danger"
+              *ngIf="f['serviceArea']?.touched && f['serviceArea']?.errors"
+            >
+              Service area name is required.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row gutters-10">
+        <div class="col-12">
+          <div class="mb-4">
+            <label class="control-label mb-3 fw600"
+              >Background Verification<sup>*</sup></label
+            >
+            <div class="row">
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-2">
+                  <input
+                    type="radio"
+                    name="backGroundVerified"
+                    [value]="1"
+                    formControlName="backGroundVerified"
+                  />
+                  <span>Pass</span>
+                </label>
+              </div>
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-2">
+                  <input
+                    type="radio"
+                    name="backGroundVerified"
+                    [value]="2"
+                    formControlName="backGroundVerified"
+                  />
+                  <span>Fail</span>
+                </label>
+              </div>
+            </div>
+            <div
+              class="errorMsg text-danger"
+              *ngIf="
+                f['backGroundVerified']?.touched &&
+                f['backGroundVerified']?.errors
+              "
+            >
+              Background verification is required.
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--<div formArrayName="travelDistancePrice">
+    <div class="row gutters-5" *ngFor="let item of fControl.controls; let i = index; let count = count;" [formGroupName]="i">
+      <div class="col">
+        <div class="row gutters-10">
+          <div class="col-4">
+            <div class="form-group">
+              <label class="control-label mb-1 fw600">From</label>
+              <div class="prefixControl">
+                <input type="text" class="form-control form-control-md" formControlName="from" appNumeric>
+                <span class="_icon">mi</span>
+              </div>
+              <div class="errorMsg text-danger" *ngIf="item.get('from')?.touched && item.get('from')?.errors">From distance is required.</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="form-group">
+              <label class="control-label mb-1 fw600">To</label>
+              <div class="prefixControl">
+                <input type="text" class="form-control form-control-md" formControlName="to" appNumeric>
+                <span class="_icon">mi</span>
+              </div>
+              <div class="errorMsg text-danger" *ngIf="item.get('to')?.touched && item.get('to')?.errors">To distance is required.</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="form-group">
+              <label class="control-label mb-1 fw600">Price</label>
+              <div class="prefixControl">
+                <input type="text" class="form-control form-control-md" formControlName="price" appNumeric>
+                <span class="_icon">$</span>
+              </div>
+              <div class="errorMsg text-danger" *ngIf="item.get('price')?.touched && item.get('price')?.errors">Price is required.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-auto" *ngIf="count > 1">
+        <a href="javascript:void(0);" class="_removeButton" (click)="removeControls(i)">
+          <mat-icon>delete</mat-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-end">
+    <a href="javascript:void(0)" class="_addMore" (click)="addMoreControls();">+ Pricing variable</a>
+  </div>-->
+    </form>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="closeComponent()"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button"
+          class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14"
+          (click)="onSubmitResponse()"
+        >
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

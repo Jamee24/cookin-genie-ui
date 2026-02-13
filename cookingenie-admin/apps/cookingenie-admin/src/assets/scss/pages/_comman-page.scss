@@ -1,0 +1,878 @@
+// CUSTOM CSS SCROLLBAR RESET DEFAULT
+* {
+  scrollbar-color: darken($white, 20%) $base-green-light;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  background-color: $base-green-light;
+}
+
+*::-webkit-scrollbar-track {
+  @include box-shadow(inset 0 0 6px rgba(0, 0, 0, 0.3));
+  border-radius: 10px;
+  background-color: $base-green-light;
+}
+
+*::-webkit-scrollbar-thumb {
+  @include box-shadow(inset 0 0 6px rgba(0, 0, 0, 0.3));
+  border-radius: 10px;
+  background-color: darken($white, 20%);
+}
+
+.pageTitle {
+  @include fontsize(18);
+  font-weight: 600;
+  color: $theme;
+}
+
+.pageTotalResultCountWrap {
+  @include fontsize(10);
+
+  & > span {
+    @include fontsize(20);
+  }
+}
+
+.slickNavVerticalMiddle {
+  .slick-arrow {
+    @include pos(ab, 50% null null);
+    @include square(24px);
+    @include radius(50%);
+    @include box-shadow(1px 1px 10px rgba($theme, 0.2));
+    @include translateY(-50%);
+    line-height: 24px;
+    text-align: center;
+    background-color: $white;
+    z-index: 1;
+
+    &:hover {
+      color: $white;
+      background-color: $theme;
+    }
+
+    &.slickNavNext {
+      right: 0;
+    }
+
+    &.slickNavprev {
+      left: 0;
+    }
+
+    & > .icon-arrow-next,
+    & > .icon-arrow-prev {
+      @include fontsize(9);
+    }
+  }
+}
+
+.swiperSliderAutoWidth {
+  .swiper-slide {
+    width: auto;
+  }
+}
+
+.matField-pb-5 {
+  .mat-form-field-wrapper {
+    padding-bottom: 5px;
+  }
+}
+
+.matField-md {
+  &.mat-form-field.mat-form-field-appearance-outline {
+    .mat-form-field-wrapper {
+      .mat-form-field-flex {
+        .mat-form-field-infix {
+          padding: 0.9em 0;
+
+          & > span {
+            &.mat-form-field-label-wrapper {
+              top: -0.84375em;
+            }
+
+            .mat-form-field-label {
+              color: $base-green-medium;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.mat-form-field-appearance-outline {
+    &.mat-form-field-can-float.mat-form-field-should-float {
+      .mat-form-field-label {
+        @include transform(translateY(-1.59375em) scale(0.75));
+        color: $theme !important;
+      }
+    }
+
+    .mat-form-field-outline {
+      border-color: $base-green-medium;
+      color: $base-green-medium;
+    }
+
+    .mat-form-field-suffix {
+      color: $base-green-medium;
+    }
+
+    &.mat-focused {
+      .mat-form-field-outline {
+        border-color: $theme;
+        color: $theme;
+      }
+    }
+  }
+}
+
+.form-control-filled {
+  background-color: darken($white, 5%);
+  border-color: darken($white, 5%);
+
+  &:focus {
+    border-color: $theme;
+    background-color: $white;
+    @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+  }
+}
+
+input,
+select {
+  &.form-control-filled {
+    height: 55px;
+  }
+}
+
+.asideLayoutWrapper {
+  @include pos(f, 0);
+  @include square(100%);
+  z-index: 1060;
+  background-color: rgba($black, 0.7);
+
+  .asideLayoutWrap {
+    background-color: $white;
+    max-width: 740px;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    @include pos(f, 0 0 0 null);
+    @include padding(40);
+    @include radius(15px 0 0 15px);
+
+    &.p-lg-30 {
+      @include media('>=1200px') {
+        @include padding(30);
+      }
+    }
+
+    &.p-md-30 {
+      @include media('>=768px') {
+        @include padding(30);
+      }
+    }
+
+    &.size-md {
+      max-width: 510px;
+      @include padding(20 30);
+    }
+
+    &.size-lg {
+      max-width: 900px;
+    }
+
+    &.size-xl {
+      max-width: 1200px;
+    }
+
+    @include media('<=700px') {
+      width: auto;
+      left: 0;
+      @include padding(20);
+    }
+
+    .closeComponentButton {
+      @include pos(ab, 10px 10px null null);
+      @include padding(5);
+      @include fontsize(12);
+      color: $theme-grey;
+
+      &:hover {
+        color: $base-orange;
+      }
+    }
+  }
+}
+
+.inlineInputUpdate {
+  position: relative;
+
+  &:hover,
+  &.active {
+    .form-control {
+      border-color: darken(#fff, 25%);
+    }
+
+    .input-group-text {
+      opacity: 1;
+    }
+  }
+
+  &.active {
+    .form-control {
+      pointer-events: all;
+      width: 93px;
+    }
+
+    .btn-group {
+      display: block;
+    }
+  }
+
+  .input-group {
+    @include flex-wrap(nowrap);
+  }
+
+  .input-group-text {
+    &.dollarIcon {
+      @include padding(0);
+      background-color: transparent;
+      border: $n;
+    }
+  }
+
+  .form-control {
+    padding: 5px;
+    height: 30px;
+    font-size: 14px;
+    border-color: transparent;
+    border-radius: 0;
+    width: 65px;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .input-group-text {
+    padding: 5px;
+    font-size: 16px;
+    opacity: 0;
+  border-radius: 0;
+  cursor: pointer;
+  line-height: 1;
+  height: 30px;
+  }
+
+  .btn-group {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: none;
+    background-color: #fff;
+    padding: 3px;
+    box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+
+    button {
+      padding: 5px;
+      border-radius: 0;
+      background-color: darken(#fff, 15%);
+      line-height: 1;
+      margin: 0 1px;
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        border-color: transparent;
+      }
+
+      &:hover {
+        background-color: darken(#fff, 25);
+      }
+    }
+  }
+}
+
+.noRecordFoundWrapper {
+  border: 2px dashed $base-green-light;
+  background-color: $white;
+  @include padding(50 15);
+  @include radius(5px);
+
+  & > img {
+    @include opacity(0.4);
+    max-width: 100px;
+
+    &.max220 {
+      max-width: 220px;
+    }
+
+    &.max150 {
+      max-width: 150px;
+    }
+  }
+
+  & > h5 {
+    color: $base-orange;
+  }
+}
+
+.sideBarWrapper {
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+      }
+    }
+
+    &close {
+      &:hover {
+        color: $base-orange;
+      }
+    }
+
+    &uploadFile {
+      display: $b;
+      // border: 2px dashed darken($white, 20%);
+      background-color: darken($white, 5%);
+      overflow: hidden;
+      cursor: pointer;
+      @include radius(10px);
+      @include pos(r, null);
+      @include padding(20 15);
+
+      &:before {
+        content: '';
+        border: 6px dashed darken($white, 20%);
+        @include radius(14px);
+        @include pos(ab, -4px);
+      }
+
+      input[type='file'] {
+        @include opacity(0);
+        @include pos(ab, null);
+      }
+
+      & > span {
+        display: $b;
+      }
+
+      h6 {
+        @include fontsize(18);
+        @include margin(30 0 0);
+        font-weight: 700;
+        color: $theme-dark-grey;
+      }
+    }
+
+    &uploadFileOverlay {
+      @include pos(ab, 0);
+      @include display-flex;
+      @include align-items(center);
+      @include justify-content(center);
+      background-color: rgba($white, 0.4);
+      color: $theme;
+      z-index: 2;
+    }
+  }
+}
+
+.rangePricePopover {
+  &.popover {
+    max-width: 300px;
+    width: 100%;
+
+    .popover-content {
+      .table {
+        border: 1px solid $base-grey;
+
+        thead {
+          background-color: $base-grey;
+          color: #000000;
+          font-weight: 700;
+        }
+
+        tbody {
+          td {
+            font-size: 13px;
+          }
+        }
+
+        &._portionPriceList{
+          tbody {
+            td {
+              padding: 4px 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.ngxUILoaderTemplate {
+  @include pos(r, null);
+  width: 120px;
+  height: 120px;
+  // background-color: $theme;
+  perspective: 200px;
+
+  img {
+    @include pos(ab, 0);
+    margin: $auto;
+    width: 60px;
+    @include animation(flip 2s infinite);
+    transform-style: preserve-3d;
+    transition: all 0.6s;
+  }
+
+  .loader-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px rgba($theme, 0.2);
+    margin-left: -60px;
+    margin-top: -60px;
+  }
+
+  .loader-line-mask {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60px;
+    height: 120px;
+    margin-left: -60px;
+    margin-top: -60px;
+    overflow: hidden;
+    -webkit-transform-origin: 60px 60px;
+    -moz-transform-origin: 60px 60px;
+    -ms-transform-origin: 60px 60px;
+    -o-transform-origin: 60px 60px;
+    transform-origin: 60px 60px;
+    -webkit-mask-image: -webkit-linear-gradient(top, #000000, rgba(0, 0, 0, 0));
+    -webkit-animation: rotate 1.2s infinite linear;
+    -moz-animation: rotate 1.2s infinite linear;
+    -o-animation: rotate 1.2s infinite linear;
+    animation: rotate 1.2s infinite linear;
+  }
+
+  .loader-line-mask .loader-line {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px $theme;
+  }
+}
+
+@include keyframes(rotate) {
+  0% {
+    @include rotate(0deg);
+  }
+
+  100% {
+    @include rotate(360deg);
+  }
+}
+
+@keyframes flip {
+  from {
+    @include rotateY(0deg);
+  }
+
+  to {
+    @include rotateY(-360deg);
+  }
+}
+
+.editTipModal {
+  &.modal-dialog {
+    max-width: 560px;
+
+    .modal-content {
+      @include radius(12px);
+    }
+  }
+
+  .modal-body {
+    @include padding(40 20);
+
+    .closeButton {
+      @include square(32px);
+      @include radius(50%);
+      @include fontsize(12);
+      @include pos(ab, 10px 10px null null);
+      text-align: center;
+      line-height: 34px;
+      background-color: $theme-tint-grey;
+
+      &:hover {
+        background-color: $base-orange;
+        color: $white;
+      }
+    }
+
+    h2 {
+      @include fontsize(22);
+      font-weight: 700;
+    }
+
+    p {
+      color: $theme-grey;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .tipWrap {
+      .tipBox {
+        @include pos(r, null);
+        display: inline-block;
+        cursor: pointer;
+        @include margin-top(10);
+
+        &:not(:last-child) {
+          @include margin-right(10);
+        }
+
+        & > input[type='radio'],
+        & > input[type='checkbox'] {
+          @include pos(ab, null);
+          @include opacity(0);
+
+          &:checked {
+            & + span,
+            & ~ span {
+              background-color: $theme-tint-fawn;
+              border-color: $base-orange;
+              color: $base-orange;
+              font-weight: 600;
+            }
+          }
+        }
+
+        & > span {
+          display: block;
+          min-width: 85px;
+          background-color: $white;
+          border: 1px solid $theme-light-grey;
+          font-weight: 500;
+          text-align: center;
+          @include fontsize(14);
+          @include radius(8px);
+          @include padding(10);
+
+          @include media('<=767px') {
+            min-width: 70px;
+          }
+        }
+
+        & > .form-control {
+          @include fontsize(14);
+          @include radius(8px);
+          @include padding(10 5);
+          width: 85px;
+          background-color: $white;
+          border: 1px solid $theme-light-grey;
+          text-align: center;
+          font-weight: 600;
+
+          &:focus,
+          &.active {
+            border-color: $base-orange;
+            background-color: $theme-tint-fawn;
+            color: $base-orange;
+          }
+        }
+      }
+    }
+  }
+}
+
+.navTabsWrap {
+  @include display-flex;
+  border-bottom: 1px solid $theme-tint-grey;
+
+  a {
+    color: $theme-gray;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    @include fontsize(16);
+    @include padding(15 0);
+
+    @include media('<1600px') {
+      @include fontsize(14);
+    }
+
+    &:not(:last-child) {
+      @include margin-right(20);
+    }
+
+    &.active {
+      color: $base-orange;
+      border-color: $base-orange;
+      font-weight: 600;
+
+      span {
+        background-color: $base-orange;
+      }
+    }
+
+    span {
+      @include radius(20px);
+      @include fontsize(12);
+      height: 20px;
+      min-width: 20px;
+      padding: 0 4px;
+      line-height: 20px;
+      text-align: center;
+      display: inline-block;
+      color: $white;
+      background-color: $theme-gray;
+    }
+  }
+}
+
+.asideModalContainer {
+  @include display-flex;
+  @include flex-direction(column);
+  min-height: 100%;
+
+  &__ {
+    &header {
+      background-color: $base-green-light;
+      color: $theme;
+      @include padding(15 30);
+
+      h4 {
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      ._close {
+        &:hover {
+          color: $base-orange;
+        }
+      }
+    }
+
+    &body {
+      @include padding(25 30);
+    }
+
+    &footer {
+      @include padding(15 30);
+      @include pos(st, null null 0);
+      background-color: $white;
+    }
+  }
+}
+
+.profileCompletionPopover {
+  border: none;
+  background-color: #f3faf9;
+  min-width: 220px;
+  @include box-shadow(2px 5px 15px rgba($black, 0.15));
+
+  &.bs-popover-left,
+  &.bs-popover-auto[x-placement^='left'] {
+    & > .arrow, & > .popover-arrow {
+      &:after {
+        border-left-color: #f3faf9;
+      }
+
+      &:before {
+        display: none;
+      }
+    }
+  }
+
+  .popover-body {
+    @include padding(15 20);
+    font-size: 12px;
+    font-family: $fontSpaceGrotesk;
+
+    ul {
+      @include padding(0);
+      @include margin(0);
+      list-style: none;
+
+      li {
+        @include padding(5 0);
+        @include display-flex;
+        @include align-items(center);
+        @include justify-content(space-between);
+        font-weight: 500;
+
+        label {
+          color: $theme-dark-grey;
+          padding-right: 5px;
+        }
+
+        h6 {
+          color: $base-green;
+          padding-left: 5px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+.pageWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &heading {
+      @include fontsize(22);
+      font-weight: 700;
+      color: $theme;
+    }
+
+    &headingSub {
+      color: $base-orange;
+      font-weight: 600;
+      @include fontsize(18);
+    }
+
+    &searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+
+    &uploadFile {
+      display: $b;
+      // border: 2px dashed darken($white, 20%);
+      background-color: darken($white, 5%);
+      overflow: hidden;
+      cursor: pointer;
+      @include radius(10px);
+      @include pos(r, null);
+      @include padding(20 15);
+
+      &:before {
+        content: '';
+        border: 6px dashed darken($white, 20%);
+        @include radius(14px);
+        @include pos(ab, -4px);
+      }
+
+      input[type='file'] {
+        @include opacity(0);
+        @include pos(ab, null);
+        @include square(100%);
+      }
+
+      & > span {
+        display: $b;
+      }
+
+      h6 {
+        @include fontsize(18);
+        @include margin(30 0 0);
+        font-weight: 700;
+        color: $theme;
+      }
+
+      p {
+        @include fontsize(12);
+        font-style: italic;
+      }
+    }
+
+    &uploadFileOverlay {
+      @include pos(ab, 0);
+      @include display-flex;
+      @include align-items(center);
+      @include justify-content(center);
+      background-color: rgba($white, 0.4);
+      color: $theme;
+      z-index: 2;
+    }
+
+    &formWrap {
+      .form-group {
+        .form-control {
+          &:read-only {
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    &controlLabel {
+      font-weight: 500;
+    }
+  }
+}
+
+// .portionPopover {
+//   &.popover {
+//     border: none;
+
+//     .popover-arrow{
+//       &::before{
+//         display: none;
+//       }
+//     }
+
+//     &.popover-right{
+//       .popover-arrow{
+//         &:after{
+//           border-right-color: #F3FAF9;
+//         }
+//       }
+//     }
+//     &.popover-left{
+//       .popover-arrow{
+//         &:after{
+//           border-left-color: #F3FAF9;
+//         }
+//       }
+//     }
+
+//     .popover-body {
+//       background-color: #F3FAF9;
+//       font-family: $fontSpaceGrotesk;
+//       font-size: 12px;
+//       font-weight: 400;
+//       color: $theme-dark-grey;
+//       box-shadow: 0 0 10px rgba(0,0,0,0.1);
+//       @include radius(6px);
+//     }
+//   }
+// }
+
+.ingredientsChips {
+  label {
+    @include radius(6px);
+    @include padding(3 5);
+    @include fontsize(12);
+    @include display-flex(inline-flex);
+    @include align-items(center);
+    @include margin(0 7 7 0);
+    font-weight: 500;
+    border: 1px solid darken($theme-platinum, 5%);
+    background-color: $theme-tint-fawn;
+    word-break: break-word;
+  }
+}

@@ -1,0 +1,5 @@
+<div class="tw-flex-1 tw-h-[320px] tw-overflow-hidden chefCarousel">
+  <ng-container *ngFor="let image of sliderList; index as idx">
+    <img class="tw-h-full tw-object-cover tw-w-full chefCarousel-item" [src]="image" alt="" [ngClass]="{'active': idx===activeSlideIndex}" [@carouselAnimation] />
+  </ng-container>
+</div>

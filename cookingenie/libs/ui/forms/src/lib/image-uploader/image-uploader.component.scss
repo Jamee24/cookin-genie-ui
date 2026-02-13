@@ -1,0 +1,6 @@
+.uploaderWrap{
+  @apply tw-relative;
+  & > .uploaderBlock{
+    @apply tw-w-full tw-h-60 tw-bg-surface-100 tw-rounded-xl tw-border tw-border-dashed tw-border-secondary-900 tw-relative tw-flex tw-items-center tw-justify-center;
+  }
+}

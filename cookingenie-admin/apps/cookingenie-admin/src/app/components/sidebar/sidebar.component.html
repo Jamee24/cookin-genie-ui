@@ -1,0 +1,544 @@
+<aside class="admin_sideBar asideWrapper">
+  <div class="asideWrapper__brand text-center">
+    <a routerLink="/dashboard" id="CG_dashboard"
+      ><img src="./assets/images/brand/cookingenie.svg" alt="cookinGenie"
+    /></a>
+  </div>
+
+  <nav class="asideWrapper__nav">
+    <ng-container>
+      <ul>
+        <ng-container *ngIf="checkPermission(hasPermissions.Dashboard)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              [routerLink]="['/dashboard']"
+              routerLinkActive="active"
+              id="sid_nav_dashboard"
+            >
+              <em class="icon-home asideWrapper__navItemIcon"></em> Dashboard
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.ManageCustomer)">
+          <li
+            class="asideWrapper__navItem"
+            [autoClose]="false"
+            [isOpen]="
+              subIsActive(['/customer', '/requested-dishes', '/customsms'])
+            "
+            dropdown
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              dropdownToggle
+              [ngClass]="{
+                active: subIsActive(['/customer', '/requested-dishes'])
+              }"
+              id="sid_nav_manage_customers"
+            >
+              <em class="icon-genie-icon asideWrapper__navItemIcon"></em> Manage
+              Customer <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/customer']"
+                  routerLinkActive="active"
+                  id="sid_nav_customers"
+                >
+                  Customers
+                </a>
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/requested-dishes']"
+                  routerLinkActive="active"
+                  id="sid_nav_req_dish"
+                >
+                  Requested Dishes
+                </a>
+              </li>
+              <li class="asideWrapper__navItem">
+                <!-- <a href="javascript:void(0);" class="asideWrapper__navLink asideWrapper__navLink--navSubLink" [routerLink]="['/customsms']" routerLinkActive="active">
+                  SMS to Customer
+                </a> -->
+              </li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.Genie)">
+          <li
+            class="asideWrapper__navItem"
+            [autoClose]="false"
+            [isOpen]="subIsActive(['/genie', '/addGenie'])"
+            dropdown
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              dropdownToggle
+              [ngClass]="{ active: subIsActive(['/genie', '/notification']) }"
+              id="sid_nav_genie"
+            >
+              <em class="icon-genie-icon asideWrapper__navItemIcon"></em> Genie
+              <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  (click)="manageGenie()"
+                  routerLinkActive="active"
+                  id="sid_nav_manage_genie"
+                  >Manage Genie</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  routerLink="notification"
+                  routerLinkActive="active"
+                  id="sid_nav_custom_notif"
+                  >Custom Notification</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  routerLink="genie-availability"
+                  routerLinkActive="active"
+                  id="sid_nav_custom_notif"
+                  >Genie Availability</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.ChefSpecials)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              [routerLink]="['/combo']"
+              routerLinkActive="active"
+              id="sid_nav_chef_specials"
+            >
+              <em class="icon-orders-icon asideWrapper__navItemIcon"></em> Chef
+              Specials
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.MealPrep)"> 
+        <li class="asideWrapper__navItem">
+          <a
+            href="javascript:void(0);"
+            class="asideWrapper__navLink"
+            [routerLink]="['/meal-prep']"
+            routerLinkActive="active"
+            id="sid_nav_meal_prep"
+          >
+            <em class="icon-orders-icon asideWrapper__navItemIcon"></em> Meal
+            Prep
+          </a>
+        </li>
+        </ng-container> 
+        <ng-container *ngIf="checkPermission(hasPermissions.Order)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="orders"
+              routerLinkActive="active"
+              id="sid_nav_orders"
+            >
+              <em class="icon-orders-icon asideWrapper__navItemIcon"></em>
+              Orders
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.Enquiry)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="enquiry"
+              routerLinkActive="active"
+              id="sid_nav_enquiries"
+            >
+              <em class="icon-enquiries-icon asideWrapper__navItemIcon"></em>
+              Enquiries
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.Carts)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="cart"
+              routerLinkActive="active"
+              id="sid_nav_cart"
+            >
+              <em class="icon-cart asideWrapper__navItemIcon"></em> Carts
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.ExitSurvey)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="survey"
+              routerLinkActive="active"
+              id="sid_nav_exit_survey"
+            >
+              <em class="icon-browser asideWrapper__navItemIcon"></em> Exit
+              Survey
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="identityDataModel?.roleId == roleTypes.Admin">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="subadmin"
+              routerLinkActive="active"
+              id="sid_nav_manage_subadmin"
+            >
+              <em class="icon-discount asideWrapper__navItemIcon"></em> Manage
+              Sub-Admin
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.CouponManagement)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="coupons"
+              routerLinkActive="active"
+              id="sid_nav_coupon_manage"
+            >
+              <em class="icon-discount asideWrapper__navItemIcon"></em> Coupon
+              Management
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.MenuManagement)">
+          <li
+            class="asideWrapper__navItem"
+            dropdown
+            [autoClose]="false"
+            [isOpen]="
+              subIsActive([
+                '/menu-management/cuisines',
+                '/menu-management/category',
+                '/menu-management/bulk-update',
+                '/tags'
+              ])
+            "
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              [ngClass]="{
+                active: subIsActive([
+                  '/menu-management/cuisines',
+                  '/menu-management/category',
+                  '/menu-management/bulk-update',
+                  '/tags'
+                ])
+              }"
+              dropdownToggle
+              id="sid_nav_menu_manage"
+            >
+              <em class="icon-discount asideWrapper__navItemIcon"></em> Menu
+              Management <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/menu-management/dietary']"
+                  routerLinkActive="active"
+                  id="sid_nav_dietary_restrictions"
+                  >Dietary Restrictions</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/menu-management/cuisines']"
+                  routerLinkActive="active"
+                  id="sid_nav_cuisines"
+                  >Cuisines</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/menu-management/category']"
+                  routerLinkActive="active"
+                  id="sid_nav_category"
+                  >Category</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/tags']"
+                  routerLinkActive="active"
+                  id="sid_nav_tag_master"
+                >
+                  Tag Master
+                </a>
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/menu-management/bulk-update']"
+                  routerLinkActive="active"
+                  id="sid_nav_bulk_price"
+                  >Bulk Price Update</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.GiftCertificates)">
+          <li
+            class="asideWrapper__navItem"
+            dropdown
+            [autoClose]="false"
+            [isOpen]="
+              subIsActive([
+                '/gift-certificate/promotion',
+                '/gift-certificate/purchased'
+              ])
+            "
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              [ngClass]="{
+                active: subIsActive([
+                  '/gift-certificate/promotion',
+                  '/gift-certificate/purchased'
+                ])
+              }"
+              dropdownToggle
+              id="sid_nav_gift_card"
+            >
+              <em class="icon-gift-box asideWrapper__navItemIcon"></em> Gift
+              Certificates <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/gift-certificate/promotion']"
+                  routerLinkActive="active"
+                  id="sid_nav_gift_promotional"
+                  >Promotional</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/gift-certificate/purchased']"
+                  routerLinkActive="active"
+                  id="sid_nav_gift_purchased"
+                  >Purchased</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.Payments)">
+          <li
+            class="asideWrapper__navItem"
+            dropdown
+            [autoClose]="false"
+            [isOpen]="
+              subIsActive(['/payments/disbursement', '/payments/disbursement'])
+            "
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              [ngClass]="{
+                active: subIsActive([
+                  '/payments/disbursement',
+                  '/payments/disbursement'
+                ])
+              }"
+              dropdownToggle
+              id="sid_nav_payments"
+            >
+              <em class="icon-gift-box asideWrapper__navItemIcon"></em> Payments
+              <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/payments/disbursement']"
+                  routerLinkActive="active"
+                  id="sid_nav_disbursement"
+                  >Disbursement</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.TipOfTheDay)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="tip-of-the-day"
+              routerLinkActive="active"
+              id="sid_nav_tip_day"
+            >
+              <em class="icon-orders-icon asideWrapper__navItemIcon"></em> Tip
+              Of The Day
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.Referral)">
+          <li class="asideWrapper__navItem">
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink"
+              routerLink="referral"
+              routerLinkActive="active"
+              id="sid_nav_referral"
+            >
+              <em class="icon-connections asideWrapper__navItemIcon"></em>
+              Referral
+            </a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="checkPermission(hasPermissions.ManageSetting)">
+          <li
+            class="asideWrapper__navItem"
+            dropdown
+            [autoClose]="false"
+            [isOpen]="
+              subIsActive([
+                '/menuItem',
+                '/manageSchedular',
+                '/manageHomePageMenuList',
+                '/manageCGCommission'
+              ])
+            "
+          >
+            <a
+              href="javascript:void(0);"
+              class="asideWrapper__navLink asideWrapper__navLink--navDropdownLink"
+              [ngClass]="{
+                active: subIsActive([
+                  '/menuItem',
+                  '/manageSchedular',
+                  '/manageHomePageMenuList',
+                  '/manageCGCommission'
+                ])
+              }"
+              dropdownToggle
+              id="sid_nav_manage_setting"
+            >
+              <em class="icon-gear asideWrapper__navItemIcon"></em> Manage
+              Setting <em class="icon-angle-down"></em>
+            </a>
+            <ul *dropdownMenu class="dropdown-menu asideWrapper__navDropdown">
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/menuItem']"
+                  routerLinkActive="active"
+                  id="sid_nav_pending_dishes"
+                >
+                  Pending Dishes
+                </a>
+              </li>
+
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/manageHomePageMenuList']"
+                  routerLinkActive="active"
+                  id="sid_nav_landing_page_dishes"
+                  >Landing Page Dishes</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/manageCGCommission']"
+                  routerLinkActive="active"
+                  id="sid_nav_commission"
+                  >CG Commission</a
+                >
+              </li>
+              <li class="asideWrapper__navItem">
+                <a
+                  href="javascript:void(0);"
+                  class="asideWrapper__navLink asideWrapper__navLink--navSubLink"
+                  [routerLink]="['/tipforgenie']"
+                  routerLinkActive="active"
+                  id="sid_nav_genie_tip"
+                  >Tips for Genie</a
+                >
+              </li>
+              <!--<li class="asideWrapper__navItem">
+                <a href="javascript:void(0);" class="asideWrapper__navLink asideWrapper__navLink--navSubLink" [routerLink]="['/service-style']" routerLinkActive="active">Service Style</a>
+              </li>-->
+            </ul>
+          </li>
+        </ng-container>
+      </ul>
+    </ng-container>
+  </nav>
+
+  <div class="asideWrapper__loggedUserBlock">
+    <a
+      href="javascript:void(0);"
+      class="asideWrapper__loggedUserBlockDropdown"
+      [matMenuTriggerFor]="menu"
+      id="sid_nav_admin_settings"
+    >
+      <span class="asideWrapper__loggedUserImage">
+        <img src="./assets/images/defaul_user.jpg" alt="" />
+      </span>
+      <p>{{ userName }}</p>
+      <em class="icon-angle-down" aria-hidden="true"></em>
+    </a>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="logout()" id="sid_nav_admin_logout">
+        <i class="fa fa-sign-out me-1" aria-hidden="true"></i> Signout
+      </button>
+    </mat-menu>
+  </div>
+</aside>

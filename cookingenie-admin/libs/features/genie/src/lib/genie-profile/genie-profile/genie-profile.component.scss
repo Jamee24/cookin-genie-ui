@@ -1,0 +1,210 @@
+@import './base';
+
+.genieProfileWrapper {
+  @include pos(r, null);
+  @include experimental-value(min-height, calc(100vh - 90px));
+
+  &__ {
+    &tabNav {
+      @include pos(r, null);
+
+      ul {
+        @include display-flex;
+        border-bottom: 1px solid $theme-tint-grey;
+
+        li {
+          // &:first-child {
+          //   a {
+          //     @include radius(20px 0 0 0);
+          //   }
+          // }
+
+          // &:last-child {
+          //   a {
+          //     @include radius(0 20px 0 0);
+          //   }
+          // }
+
+          // &:not(:last-child) {
+          //   a {
+          //     border-right: $n;
+          //   }
+          // }
+
+          a {
+            @include fontsize(16);
+            @include padding(15 10);
+            @include pos(r, null);
+            // min-width: 150px;
+            display: $b;
+            // border: 1px solid darken($base-green-light, 4%);
+            border-bottom: none;
+            font-weight: 500;
+            color: $theme-gray;
+            font-family: $fontSpaceGrotesk;
+            letter-spacing: 0.3px;
+
+            &.active,
+            &:hover {
+              &:after {
+                border-top-color: $theme;
+                color: $theme;
+              }
+            }
+
+            &:after {
+              content: '';
+              border-top: 2px solid transparent;
+              @include transition(all 0.3s);
+              @include pos(ab, null 0 0);
+            }
+          }
+        }
+      }
+    }
+
+    &tabContent {
+      // border: 1px solid darken($base-green-light, 4%);
+      // @include padding(20);
+      // @include radius(0 20px 20px 20px);
+
+      .gInfoCardWrapper {
+        .gInfoCardWrapper__card {
+          border: none;
+          padding: 0;
+        }
+      }
+
+      // .availabilitySection {
+      //   ._nav {
+      //     @include display-flex(inline-flex);
+      //     @include padding(5);
+      //     @include radius(10px);
+      //     @include pos(r, null);
+      //     background-color: $base-green-light;
+      //     & > button {
+      //       min-width: 150px;
+      //       text-align: center;
+      //       font-size: 14px;
+      //       font-weight: 500;
+      //       border: none;
+      //       outline: none;
+      //       // box-shadow: 0 0 5px rgba($black, 0.1);
+      //       height: 42px;
+      //       background-color: transparent;
+      //       color: lighten($theme, 30%);
+      //       z-index: 1;
+      //       @include transition(all 0.5s);
+      //       @include padding(0 5);
+      //       @include radius(10px);
+      //       @include pos(r, null);
+      //       &.active {
+      //         font-weight: 600;
+      //         color: $white;
+      //         &:nth-child(1) {
+      //           color: $white;
+      //           & + ._buttonBgOverlay {
+      //             left: 5px;
+      //           }
+      //         }
+      //         &:nth-child(2) {
+      //           & + ._buttonBgOverlay {
+      //             left: calc(5px + 150px);
+      //           }
+      //         }
+      //       }
+      //       // &:not(.active) {
+      //       //   &:hover {
+      //       //     font-weight: 600;
+      //       //     color: $white;
+      //       //     &:nth-child(1) {
+      //       //       & + ._buttonBgOverlay,
+      //       //       & ~ ._buttonBgOverlay {
+      //       //         left: 5px !important;
+      //       //       }
+      //       //     }
+      //       //     &:nth-child(2) {
+      //       //       color: $white;
+      //       //       & + ._buttonBgOverlay {
+      //       //         left: calc(5px + 150px);
+      //       //       }
+      //       //     }
+      //       //   }
+      //       // }
+      //     }
+      //     ._buttonBgOverlay {
+      //       background-color: $theme;
+      //       height: 42px;
+      //       min-width: 150px;
+      //       z-index: 0;
+      //       box-shadow: 0 0 5px rgba($black, 0.1);
+      //       @include radius(10px);
+      //       @include pos(ab, 5px null null 5px);
+      //       @include transition(all 0.4s);
+      //     }
+      //   }
+
+      //   &--mainContainer {
+      //     @include pos(r, null);
+      //     @include radius(12px);
+      //     border: 1px solid darken($theme-tint-grey, 3%);
+      //   }
+      //   &--container {
+      //     @include pos(r, null);
+      //     @include radius(12px);
+      //     border: 1px solid darken($theme-tint-grey, 3%);
+      //   }
+      //   &--containerColumn {
+      //     @include padding(20);
+      //     &:first-child {
+      //       border-right: 1px solid darken($theme-tint-grey, 3%);
+      //     }
+      //   }
+      // }
+    }
+  }
+
+  .cardHeading {
+    @include fontsize(15);
+    font-weight: 600;
+  }
+
+  .title-sm {
+    @include fontsize(11);
+    font-weight: 400;
+    color: $theme-gray;
+  }
+
+  .title-md {
+    @include fontsize(12);
+    font-weight: 600;
+    color: $theme;
+
+    & > a {
+      color: $base-orange;
+    }
+  }
+
+  .meta-info {
+    @include fontsize(12);
+    font-weight: 600;
+    color: $theme;
+
+    & > ._dot {
+      @include square(4px);
+      @include radius(50%);
+      background-color: $theme-grey2;
+    }
+  }
+
+  .edit-button-icon {
+    font-size: 20px;
+    display: inline-block;
+    margin-top: -5px;
+    margin-right: -8px;
+
+    &:hover {
+      color: $base-orange;
+    }
+  }
+}

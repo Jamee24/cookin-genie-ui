@@ -1,0 +1,68 @@
+@import './base';
+
+.weeklyAvailabilityList {
+  @include pos(r, null);
+
+  & > h3 {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .weeklyAvailabilityListContainer {
+    max-width: 500px;
+  }
+
+  .weekDay {
+    @include padding-top(25);
+
+    ._weekDay {
+      min-width: 70px;
+    }
+
+    h5 {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  .copyDropdown {
+    position: relative;
+    margin-top: 7px;
+    ._copy {
+      padding: 5px;
+      border: none;
+      background-color: transparent;
+      outline: none;
+      box-shadow: none;
+      height: 32px;
+      width: 32px;
+      color: $theme;
+    }
+
+    ._copyMenu {
+      min-width: 150px;
+      border: 1px solid #ddd;
+      box-shadow: 0 0 7px rgba($black, 0.1);
+      border-radius: 10px;
+      padding: 10px 0;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background-color: $white;
+      z-index: 10;
+      ._copyWeeks {
+        display: flex;
+        padding: 5px 15px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        &:hover {
+          background-color: $theme-tint-sky-blue;
+        }
+      }
+    }
+  }
+}

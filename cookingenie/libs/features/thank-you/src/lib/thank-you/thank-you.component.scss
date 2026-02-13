@@ -1,0 +1,18 @@
+.thankyouWrapper {
+  &__ {
+    &header {
+      &:before {
+        @apply tw-content-[''] tw-absolute tw-top-0 tw-bottom-0 tw-left-0 tw-w-[45%] tw-bg-primary-50 tw-border-b tw-border-primary-900 tw-z-[-1];
+      }
+      &:after {
+        @apply tw-content-[''] tw-absolute tw-top-0 tw-bottom-0 tw-left-[45%] tw-w-[60%] tw-bg-primary-50 tw-border-b tw-border-primary-900 -tw-skew-x-6 -tw-rotate-6 tw-origin-bottom-left tw-z-[-1];
+      }
+    }
+  }
+  &__illustrations{
+    @apply max-lg:tw-absolute max-lg:tw-bottom-[-50px] max-lg:tw-right-0 max-lg:tw-opacity-10;
+    .illustrationOne{
+      @apply lg:-tw-mr-[10%];
+    }
+  }
+}

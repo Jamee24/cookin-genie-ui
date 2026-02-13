@@ -1,0 +1,245 @@
+<section class="tipModalWrap">
+  <div class="tipModalWrap__header mb-4">
+    <div class="row gutters-10 align-items-center">
+      <div class="col-auto">
+        <a href="javascript:void(0);" class="closeButton" (click)="closeComponent()" id="close_tip_dialog"><em class="icon-close"></em></a>
+      </div>
+      <div class="col">
+        <h5 class="asideTitle fw700 mb-0">
+          <ng-container *ngIf="tipDetail == null">Add Tip</ng-container>
+          <ng-container *ngIf="tipDetail != null">Update Tip</ng-container>
+        </h5>
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="!selectCardVisible">
+    <div class="tipModalWrap__body flex-fill" [@fadeIn]>
+      <div class="text-center">
+        <img src="./assets/images/icons/earn_cash.svg" alt="tip" class="img-fluid mx-auto d-block mb-4" />
+        <p class="mb-4">
+          Want to appreciate your genie? 100% of the tip goes to genie
+        </p>
+        <div class="tipWrap" *ngIf="tipCollection?.length > 0">
+          <ng-container *ngFor="let item of tipCollection">
+            <label class="tipBox">
+              <input type="checkbox" name="tip" [value]="item.price" (change)="onChangeTipValue($event)" [checked]="item?.price == selectedTipValue" [ngClass]="{ 'checked': item?.price == selectedTipValue }" [id]="'tip_'+item.price" />
+              <span>{{ item?.price }}%</span>
+            </label>
+          </ng-container>
+          <label class="tipBox">
+            <input type="text" placeholder="Other" id="custom_tip_value" class="form-control text-center" [ngClass]="{ active: otherTipValue > 0 }" [(ngModel)]="otherTipValue"
+              (ngModelChange)="tipOtherValueUpdate.next($event)" [ngClass]="{ active: otherTipValue }" suffix="%" mask="separator.2" />
+          </label>
+          <p class="mt-2 text-start" *ngIf="tipAmount > 0">*Tip amount <span class="fw-bold">{{tipAmount | currency}}</span> will be charged 24 hours after your order completion. You can make changes to it until then.</p>
+          <ng-container *ngIf="tipDetail != null">
+            <div class="_deleteButtonWrap d-flex justify-content-end">
+              <button type="button" class="deleteTip" id="delete_tip" (click)="openConfirmationModal(templateDeleteTipModal)">
+                <img src="./assets/images/icons/delete.svg" alt="delete" />
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="selectCardVisible">
+    <div class="tipModalWrap__body flex-fill" [@fadeIn]>
+      <ng-container *ngIf="!addNewCardVisible">
+        <ng-container *ngIf="cardList.length > 0">
+          <h5 class="mb-3 mt-3 fw600 fontsize-18">Select Card</h5>
+          <div class="cardsWrap mb-4">
+            <ng-container *ngFor="let item of cardList; let i = index">
+              <div class="card" [@fadeIn]>
+                <div class="card-body">
+                  <div class="d-flex align-items-center cardInfo">
+                    <label class="ch-radio ch-radio-border mb-0 me-2">
+                      <input type="radio" name="creditcard" (change)="onSelectCreditCard(item)" [id]="'selectCard_'+i"/>
+                      <span>&nbsp;</span>
+                    </label>
+                    <span class="cardImage">
+                      <img alt="card_cookingenie" class="img-fluid" [src]="removeSpaceFromCardName(item.brand)" alt="mastercard_cookingenie" [id]="'card_img_'+i" />
+                    </span>
+                    <div class="flex-fill ps-3">
+                      <h5 class="mb-1 fw600" [id]="'card_brand_'+i">{{ item.brand }}</h5>
+                      <p class="mb-0 color-grey" [id]="'card_num_'+i">
+                        •••• •••• •••• {{ item.number }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="cardList.length == 0">
+          <div class="noRecordFoundWrapper text-center mb-3 py-3">
+            <img src="./assets/images/illustrations/no-data-found.png" alt="no-data-found_cookingenie" class="img-fluid mx-auto max160" />
+            <h5 class="mb-0 mt-4">No Card Added!</h5>
+          </div>
+        </ng-container>
+        <a href="javascript:void(0);" class="addNewLink" (click)="addNewCard()" id="add_new_card_btn">
+          <em class="icon-plus me-2"></em> Add New Card
+        </a>
+      </ng-container>
+      <ng-container *ngIf="addNewCardVisible">
+        <div class="addCardFormWrap">
+          <form [formGroup]="addCardForm" (ngSubmit)="onAddNewCardFormSubmit()">
+            <h5 class="mb-4 fw600">Add Card</h5>
+            <div class="row gutters-5">
+            <div class="col form-group mb-1">
+              <mat-form-field appearance="outline" class="w-100 matField-md">
+                <mat-label>Name on Card</mat-label>
+                <input matInput formControlName="cardName" id="cardName"/>
+                <mat-error *ngIf="submitted && addCardForm.get('cardName').errors">
+                  <mat-error *ngIf="addCardForm.get('cardName').errors.required">
+                    Name on card is required.
+                  </mat-error>
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="col form-group mb-1">
+              <mat-form-field appearance="outline" class="w-100 matField-md">
+                <mat-label>Card Number</mat-label>
+                <input matInput mask="0000 0000 0000 0000||0000 000000 00000" type="text" formControlName="number" id="cardNum" />
+                <mat-error *ngIf="submitted && addCardForm.get('number').errors">
+                  <mat-error *ngIf="addCardForm.get('number').errors.required">
+                    Card Number is required.
+                  </mat-error>
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+            <div class="row gutters-5">
+              <div class="col">
+                <div class="form-group mb-1">
+                  <mat-form-field appearance="outline" class="w-100 matField-md">
+                    <mat-label>Expiry Month</mat-label>
+                    <mat-select formControlName="expMonth" id="expMonth">
+                      <mat-option *ngFor="let month of months" [value]="month.value">
+                        {{ month.text }}
+                      </mat-option>
+                    </mat-select>
+                    <!-- <select matNativeControl formControlName="expMonth">
+                      <option value="" selected disabled></option>
+                      <option *ngFor="let item of months" [value]="item.value">
+                        {{ item.text }}
+                      </option>
+                    </select> -->
+                    <mat-error *ngIf="submitted && addCardForm.get('expMonth').errors">
+                      <mat-error *ngIf="addCardForm.get('expMonth').errors.required">
+                        Expiry Month is required.
+                      </mat-error>
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group mb-1">
+                  <mat-form-field appearance="outline" class="w-100 matField-md">
+                    <mat-label>Expiry Year</mat-label>
+                    <mat-select formControlName="expYear" id="expYear">
+                      <mat-option *ngFor="let year of years" [value]="year.value">
+                        {{ year.text }}
+                      </mat-option>
+                    </mat-select>
+                    <!-- <select matNativeControl formControlName="expYear">
+                      <option value="" selected disabled></option>
+                      <option *ngFor="let item of years" [value]="item.value">
+                        {{ item.text }}
+                      </option>
+                    </select> -->
+
+                    <mat-error *ngIf="submitted && addCardForm.get('expYear').errors">
+                      <mat-error *ngIf="addCardForm.get('expYear').errors.required">
+                        Expiry Year is required.
+                      </mat-error>
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="col">
+                <div class="form-group mb-1 pass_showHide">
+                  <mat-form-field appearance="outline" class="w-100 matField-md">
+                    <mat-label>CVV</mat-label>
+                    <input [type]="nPass ? 'text' : 'password'" autocomplete="off" matInput appNumeric formControlName="cvc" name="cvc" maxlength="4" autocomplete="off" id="cvv"/>
+                    <mat-error *ngIf="submitted && addCardForm.get('cvc').errors">
+                      <mat-error *ngIf="addCardForm.get('cvc').errors.required">
+                        Cvv is required.
+                      </mat-error>
+                      <mat-error *ngIf="addCardForm.get('cvc').errors.minlength">
+                        Min. 3 digit is required.
+                      </mat-error>
+                      <mat-error *ngIf="addCardForm.get('cvc').errors.maxlength">
+                        Max. 4 digit is required.
+                      </mat-error>
+                    </mat-error>
+                  </mat-form-field>
+                  <button type="button" class="ps_btnClick" (click)="nPass = !nPass">
+                    <img src="./assets/images/show.svg" alt="show_cookingenie" *ngIf="nPass" id="show_cvv"/>
+                    <img src="./assets/images/hide.svg" alt="Hide_cookingenie" *ngIf="!nPass" id="hide_cvv"/>
+                  </button>
+                </div>
+              </div>
+              <div class="col form-group mb-1">
+                <mat-form-field appearance="outline" class="w-100 matField-md">
+                  <mat-label>Billing Zip Code</mat-label>
+                  <input matInput formControlName="addressZipCode" maxlength=5 id="zipCode"/>
+                  <mat-error *ngIf="submitted && addCardForm.get('addressZipCode').errors">
+                    <mat-error *ngIf="addCardForm.get('addressZipCode').errors.pattern">
+                      Enter a valid zip code
+                    </mat-error>
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <div class="tipModalWrap__footer">
+    <div class="row gutters-5">
+      <div class="col">
+        <button type="button" class="button button-block button-danger button-rounded button-sm px-2 fw600"  id="cancel_tip_dialog" (click)="
+            addNewCardVisible && cardList.length > 0
+              ? goback()
+              : closeComponent()
+          ">
+          {{ addNewCardVisible ? 'Back' : 'Cancel' }}
+        </button>
+      </div>
+      <div class="col">
+        <button type="button" id="confirm_tip_dialog" class="button button-block button-theme button-rounded button-sm px-2 fw600" (click)="confirmToPayTip()"
+          [disabled]="(disableConfirmButton || selectCardVisible && cardList.length > 0) ? selectedcard == null : selectedTipValue == 0">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #templateDeleteTipModal>
+  <div class="modal-body">
+    <a href="javascript:void(0);" class="closeButton" (click)="bsModalRef.hide()">
+      <em class="icon-close"></em>
+    </a>
+    <div class="text-center">
+      <img src="./assets/images/icons/earn_cash.svg" alt="tip" class="img-fluid mx-auto d-block mb-4" />
+      <h2 class="mb-3">Delete Tip?</h2>
+      <p class="mb-4">Please confirm you would like to delete the tip</p>
+    </div>
+    <div class="row gutters-10 justify-content-center">
+      <div class="col-auto">
+        <button type="button" class="button button-orange button-rounded fw600 button-min-150 mt-2"  id="cancel_tip" (click)="bsModalRef.hide()">
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-rounded fw600 button-min-150 mt-2"  id="delete_tip" (click)="deleteAddedTip()">
+          Yes, delete
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,54 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "typeRoots": ["node_modules/@types", "../"],
+    "useDefineForClassFields": false,
+    "paths": {
+      "@cookingenie/add-genie-dialog": [
+        "libs/shared/add-genie-dialog/src/index.ts"
+      ],
+      "@cookingenie/auth": ["libs/auth/src/index.ts"],
+      "@cookingenie/availability": ["libs/shared/availability/src/index.ts"],
+      "@cookingenie/checkout-dialog": [
+        "libs/shared/checkout-dialog/src/index.ts"
+      ],
+      "@cookingenie/dashboard": ["libs/features/dashboard/src/index.ts"],
+      "@cookingenie/dashboard-filters": [
+        "libs/shared/dashboard-Filter/src/index.ts"
+      ],
+      "@cookingenie/dialog": ["libs/shared/dialog/src/index.ts"],
+      "@cookingenie/edit-customer-dialog": [
+        "libs/shared/edit-customer-dialog/src/index.ts"
+      ],
+      "@cookingenie/filter-search": ["libs/shared/filter-search/src/index.ts"],
+      "@cookingenie/genie": ["libs/features/genie/src/index.ts"],
+      "@cookingenie/gift": ["libs/features/gift/src/index.ts"],
+      "@cookingenie/google-location-search": [
+        "libs/shared/google-location-search/src/index.ts"
+      ],
+      "@cookingenie/reschedule-dialog": [
+        "libs/shared/reschedule-dialog/src/index.ts"
+      ],
+      "@cookingenie/tip-dialog": ["libs/shared/tip-dialog/src/index.ts"],
+      "@cookingenie/ui": ["libs/ui/src/index.ts"],
+      "@cookingenie/utility": ["libs/utility/src/index.ts"],
+      "@env/*": ["libs/utility/src/environments/*"]
+    },
+    "rootDir": "."
+  },
+  "exclude": ["node_modules", "tmp"]
+}

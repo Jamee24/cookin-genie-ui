@@ -1,0 +1,28 @@
+<div class="tw-flex tw-items-center">
+
+  <input
+    id="default-radio-1"
+    type="radio"
+    value="{{ label }}"
+    [checked]="checked"
+    [disabled]="disable"
+    name="gender"
+    (change)="changeRadio($event)"
+    [ngClass]="{
+      'tw-w-4 tw-h-4': size === 'small',
+      'tw-w-5 tw-h-5': size === 'medium',
+      'tw-w-6 tw-h-6': size === 'large'
+    }"
+    class="!tw-ring-offset-3 !tw-ring-green !tw-bg-none tw-focus:ring-green tw-text-green tw-bg-none tw-checked:bg-none tw-bg-gray-100 tw-border-gray-300 focus:tw-ring-green dark:focus:tw-ring-green dark:tw-ring-offset-gray-800 focus:tw-ring-2 dark:tw-bg-gray-700 dark:tw-border-gray-600"
+  />
+  <label
+    for="default-radio-1"
+    class="tw-inline-block tw-pl-3 hover:tw-cursor-pointer tw-text-xl tw-text-lg tw-text-sm"
+    [ngClass]="{
+      'tw-text-xl': size === 'large',
+      'tw-text-lg': size === 'medium',
+      'tw-text-sm': size === 'small'
+    }"
+    >{{ label }}</label
+  >
+</div>

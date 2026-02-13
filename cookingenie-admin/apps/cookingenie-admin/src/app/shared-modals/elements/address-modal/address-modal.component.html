@@ -1,0 +1,302 @@
+<section
+  class="addressModalWrapper"
+  *ngIf="data"
+  [ngClass]="{ addressMobileModalWrapper: isMobileView }"
+>
+  <ng-container *ngIf="!isAddressChange">
+    <h6 class="addressModalWrapper__sectionTitle mb-3">Selected Address</h6>
+    <div class="row gutters-5 align-items-center">
+      <div class="col-12 col-md">
+        <div class="addressModalWrapper__selection">
+          <span [innerHTML]="data.customerAddress" id="customer_address"></span>
+        </div>
+      </div>
+      <div class="col-12 col-md-auto" *ngIf="!isMobileView">
+        <a
+          href="javascript:void(0);"
+          class="addressModalWrapper__changeSelectionLink my-3"
+          (click)="toggleAddressChange()"
+          id="change_address"
+          >CHANGE ADDRESS</a
+        >
+      </div>
+    </div>
+    <div class="row" *ngIf="!isMobileView">
+      <div class="col-12 col-xl-6">
+        <div class="addressModalWrapper__floatingLabel mt-4">
+          <label>Address Instruction</label>
+          <textarea
+            rows="2"
+            class="form-control"
+            [(ngModel)]="data.addressInstruction"
+            id="address_instruction"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 text-center" *ngIf="isMobileView">
+        <button
+          type="button"
+          class="button button-grey-light button-sm fw600 mt-4"
+          (click)="toggleAddressChange()"
+          id="change_address"
+        >
+          <em class="icon-plus-circle-o me-2 p-t2"></em> Change Address
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="isAddressChange && !isMobileView">
+    <h6 class="mb-3 fw600">
+      {{ !isAddNewAddressVisible ? 'Select Address' : 'Add New Address' }}
+    </h6>
+
+    <ng-container *ngIf="!isAddNewAddressVisible">
+      <div class="addressModalWrapper__list">
+        <ng-container *ngFor="let item of addressCollection; let i = index">
+          <label class="addressModalWrapper__listItem d-flex mb-0">
+            <input
+              type="radio"
+              name="address"
+              [value]="item"
+              [(ngModel)]="selectedAddress"
+              (click)="validateCoverageAddress(item)"
+              id="select_address_{{i}}"
+            />
+            <div class="itemBlock d-flex align-items-start flex-fill">
+              <div class="flex-fill">
+                <p id="address_{{i}}"> {{ item | address }}</p>
+              </div>
+              <span>&nbsp;</span>
+            </div>
+          </label>
+        </ng-container>
+        <label
+          class="addressModalWrapper__listItem addressModalWrapper__listItem--addButton d-flex mb-0"
+          (click)="toggleNewAddressForm()"
+          id="add_new_address"
+        >
+          <div
+            class="itemBlock d-flex align-items-center justify-content-center flex-fill text-center"
+          >
+            <p class="d-flex align-items-center">
+              <em class="icon-plus-circle-o me-2"></em> Add New Address
+            </p>
+          </div>
+        </label>
+      </div>
+      <!-- <div class="row">
+        <div class="col-12">
+          <button type="button" class="button button-grey-light fw500 mt-4" (click)="toggleNewAddressForm()">
+            <em class="icon-plus-circle-o me-2 p-t2"></em> Add Address
+          </button>
+        </div>
+      </div> -->
+
+      <div class="row gutters-10 pt-3">
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-grey-light button-min-150 fw500 mt-4"
+            (click)="toggleAddressChange()"
+            id="cancel_btn"
+          >
+            Cancel
+          </button>
+        </div>
+        <div class="col-auto">
+          <button
+            type="button"
+            class="button button-orange button-min-150 fw500 mt-4"
+            [disabled]="checkSaveButtonDisabled"
+            (click)="updateAddressEvent()"
+            id="save_btn"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="isAddNewAddressVisible">
+      <div class="row">
+        <div class="col-12">
+          <app-add-new-address-form
+            [address]="addressCollection"
+            [customerId]="data.customerId"
+            [genieId]="data.chefId"
+            [selectedAddressItem]="addressSelectedItem"
+            (emitBackToList)="goBackToList($event)"
+            (emitOnAddNewAddress)="handleNewAddressAdded($event)"
+          ></app-add-new-address-form>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <section
+    class="mobAddressModal d-flex flex-column"
+    *ngIf="isAddressChange && isMobileView"
+  >
+    <div class="mobAddressModal__header">
+      <h6 class="mb-3 fw600">
+        {{ !isAddNewAddressVisible ? 'Select Address' : 'Add New Address' }}
+      </h6>
+    </div>
+    <ng-container *ngIf="!isAddNewAddressVisible">
+      <div class="mobAddressModal__body flex-fill">
+        <div
+          class="mobAddressModal__addresItemBlock"
+          *ngFor="
+            let item of addressCollection | slice : 0 : sliceEndLimit;
+            let i = index
+          "
+        >
+          <label class="mobAddressModal__addressItem">
+            <span class="ch-radio ch-radio-border mb-0">
+              <input
+                type="radio"
+                name="address"
+                [value]="item"
+                [(ngModel)]="selectedAddress"
+                (click)="validateCoverageAddress(item)"
+                id="address_{{i}}"
+              />
+              <span>&nbsp;</span>
+            </span>
+            <div class="mobAddressModal__addressContent">
+              <div class="d-flex justify-content-between">
+                <h6 class="mb-1" *ngIf="item.addressTypeId === 4">
+                  Home
+                  <span class="isDefault" *ngIf="item.isDefault"
+                    >(Default)</span
+                  >
+                </h6>
+                <h6 class="mb-1" *ngIf="item.addressTypeId === 5">
+                  Office
+                  <span class="isDefault" *ngIf="item.isDefault"
+                    >(Default)</span
+                  >
+                </h6>
+                <h6 class="mb-1" *ngIf="item.addressTypeId === 5">
+                  Rental
+                  <span class="isDefault" *ngIf="item.isDefault"
+                    >(Default)</span
+                  >
+                </h6>
+                <h6 class="mb-1" *ngIf="item.addressTypeId === 6">
+                  Friends & Family
+                  <span class="isDefault" *ngIf="item.isDefault"
+                    >(Default)</span
+                  >
+                </h6>
+                <h6 class="mb-1" *ngIf="item.addressTypeId === 6">
+                  Other
+                  <span class="isDefault" *ngIf="item.isDefault"
+                    >(Default)</span
+                  >
+                </h6>
+                <a
+                  href="javascript:void(0);"
+                  class="editButton mb-1"
+                  (click)="editAddress(item); $event.stopPropagation()"
+                  id="edit_address_{{i}}"
+                >
+                  <em class="icon-pencil"></em>
+                </a>
+              </div>
+              <p>{{ item | address }}</p>
+
+              <div class="pt-2" *ngIf="item.specialInstruction != null">
+                <h6 class="mb-1">Instruction</h6>
+                <p class="textInstruction">{{ item.specialInstruction }}</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div
+          class="text-center mobAddressModal__viewMoreButton"
+          *ngIf="isMobileView"
+        >
+          <a href="javascript:void(0);" (click)="loadMoreAddress()" id="load_more_address">
+            <span class="br">{{
+              sliceEndLimit == 2 ? 'View More Address' : 'View Less Address'
+            }}</span>
+            <em
+              class=""
+              [ngClass]="
+                sliceEndLimit == 2 ? 'icon-angle-down' : 'icon-angle-up'
+              "
+            ></em>
+          </a>
+        </div>
+        <div class="pt-2 text-center">
+          <button
+            type="button"
+            class="button button-grey-light button-sm fw600"
+            (click)="toggleNewAddressForm()"
+            id="add_new_address"
+          >
+            <em class="icon-plus-circle-o me-2 p-t2"></em> Add New Address
+          </button>
+        </div>
+      </div>
+      <div class="mobAddressModal__footer">
+        <div class="row gutters-5 pt-3">
+          <div class="col-auto">
+            <ng-container *ngIf="!isMobileView">
+              <button
+                type="button"
+                class="button button-grey-light button-pill fw500"
+                (click)="toggleAddressChange()"
+                id="cancel_Btn"
+              >
+                Cancel
+              </button>
+            </ng-container>
+            <ng-container *ngIf="isMobileView">
+              <button
+                type="button"
+                class="button button-base-grey button-pill button-circle fw600"
+                (click)="toggleAddressChange()"
+                id="cancel_address_btn"
+              >
+                <em class="icon-arrow-left p-t2"></em>
+              </button>
+            </ng-container>
+          </div>
+          <div class="col col-md-auto">
+            <button
+              type="button"
+              class="button button-orange button-block button-pill fw500"
+              [disabled]="checkSaveButtonDisabled"
+              (click)="updateAddressEvent()"
+              id="save_address_btn"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="isAddNewAddressVisible">
+      <div class="row">
+        <div class="col-12">
+          <app-add-new-address-form
+            [address]="addressCollection"
+            [genieId]="data.chefId"
+            [selectedAddressItem]="addressSelectedItem"
+            (emitBackToList)="goBackToList($event)"
+            (emitOnAddNewAddress)="handleNewAddressAdded($event)"
+          ></app-add-new-address-form>
+        </div>
+      </div>
+    </ng-container>
+  </section>
+  <span class="formMobOverlay" *ngIf="isAddressChange && isMobileView"
+    >&nbsp;</span
+  >
+</section>

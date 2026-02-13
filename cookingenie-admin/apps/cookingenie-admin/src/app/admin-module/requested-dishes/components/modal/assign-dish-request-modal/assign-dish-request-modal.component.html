@@ -1,0 +1,515 @@
+<div class="addReqDishModal">
+  <div class="addReqDishModal__header">
+    <h2>
+      <a
+        href="javascript:void(0);"
+        class="closeButton me-3"
+        (click)="closeComponent()"
+        id="close_dialog"
+      >
+        <em class="icon-plus-circle-o p-t2"></em>
+      </a>
+      Add Dish
+    </h2>
+  </div>
+
+  <div class="addReqDishModal__body">
+    <div class="formWrap">
+      <form [formGroup]="dynamicMenuForm">
+        <div class="form-group text-center mb-4">
+          <div class="d-flex justify-content-center" formGroupName="filemodel">
+            <app-file-model
+              [filter]="'image/*'"
+              [inPutImagePath]="fileView"
+              (output)="fileModelChange($event)"
+            ></app-file-model>
+          </div>
+          <div
+            class="errorMsg text-danger"
+            *ngIf="submitted && dynamicMenuForm.get('filemodel').errors"
+          >
+            <p
+              class="mb-0"
+              *ngIf="dynamicMenuForm.get('filemodel').errors.required"
+            >
+              Image is required
+            </p>
+          </div>
+        </div>
+        <div class="row align-items-end mb-3">
+          <div class="col-12 col-md-6">
+            <div class="form-group mb-3">
+              <label class="formWrap__controlLabel mb-2"
+                >Select Genie <sup>*</sup></label
+              >
+              <ng-select
+                [items]="genieList"
+                bindLabel="text"
+                bindValue="value"
+                (change)="onGenieChange($event)"
+                class="ngSelectDefaultLg"
+                name="genieId"
+                formControlName="genieId"
+                id="select_genie"
+              >
+              </ng-select>
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('genieId').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('genieId').errors.required"
+                >
+                  Genie is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="formWrap__userImg mb-3">
+              <img src="{{ selectedGenie }}" alt="" class="img-fluid" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2"
+                >Dish Name <sup>*</sup></label
+              >
+              <input
+                type="text"
+                class="form-control form-control-filled"
+                formControlName="name"
+                id="dish_name"
+              />
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('name').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('name').errors.required"
+                >
+                  Dish Name is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2"
+                >Category <sup>*</sup></label
+              >
+              <ng-select
+                [items]="itemCategorylist"
+                formControlName="categoryId"
+                bindLabel="text"
+                bindValue="value"
+                class="ngSelectDefaultLg"
+                id="select_category"
+              ></ng-select>
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('categoryId').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('categoryId').errors.required"
+                >
+                  Category is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2"
+                >Cuisine Type <sup>*</sup></label
+              >
+              <ng-select
+                [items]="cusines"
+                bindLabel="text"
+                bindValue="value"
+                formControlName="cuisineId"
+                class="ngSelectDefaultLg"
+                id="cuisine_type"
+              ></ng-select>
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('cuisineId').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('cuisineId').errors.required"
+                >
+                  Cuisine is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2">Select Tags</label>
+              <ng-select
+                [items]="tagList"
+                bindLabel="text"
+                bindValue="value"
+                [multiple]="true"
+                [maxSelectedItems]="3"
+                class="ngSelectDefaultLg"
+                formControlName="tagItem"
+                id="select_tags"
+              >
+                <ng-template ng-label-tmp let-item="item" let-clear="clear">
+                  <span class="ng-value-label">
+                    <img
+                      [src]="item.filePath"
+                      width="25px"
+                      height="25px"
+                      alt=""
+                    />
+                    {{ item.text }}
+                  </span>
+                  <span
+                    class="ng-value-icon right"
+                    (click)="clear(item)"
+                    aria-hidden="true"
+                    >×</span
+                  >
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item" let-index="index">
+                  <img height="25px" width="25px" [src]="item.filePath" class="me-1" />
+                  <b>{{ item.text }}</b>
+                </ng-template>
+              </ng-select>
+              <p
+                class="errorMsg text-danger mt-1"
+                *ngIf="dynamicMenuForm.get('tagItem').value.length === 3"
+              >
+                You can select maximum 3 tags
+              </p>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2"
+                >Ingredients (Seprated by comma) <sup>*</sup></label
+              >
+              <textarea
+                rows="4"
+                class="form-control form-control-filled"
+                formControlName="ingredients"
+                id="ingredients"
+              ></textarea>
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('ingredients').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('ingredients').errors.required"
+                >
+                  Ingredients is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group mb-4">
+              <label class="formWrap__controlLabel mb-2"
+                >Description <sup>*</sup></label
+              >
+              <textarea
+                rows="5"
+                class="form-control form-control-filled"
+                formControlName="description"
+                id="description"
+              ></textarea>
+              <div
+                class="errorMsg text-danger"
+                *ngIf="submitted && dynamicMenuForm.get('description').errors"
+              >
+                <p
+                  class="mb-0"
+                  *ngIf="dynamicMenuForm.get('description').errors.required"
+                >
+                  Description is required
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div
+              class="portionPriceBlock mb-4"
+              formArrayName="portionPriceJson"
+            >
+              <div class="row g-0">
+                <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                  <label class="gProfileModal__label mb-2 fw500"
+                    >Portion<sup>*</sup></label
+                  >
+                </div>
+                <div class="col-12 col-lg-3 form-group mb-0 col_head">
+                  <label class="gProfileModal__label mb-2 fw500"
+                    >Price<sup>*</sup></label
+                  >
+                </div>
+                <div class="col-12 col-lg-6 form-group mb-0 col_head">
+                  <label class="gProfileModal__label mb-2 fw500"
+                    >Ingredients</label
+                  >
+                </div>
+              </div>
+              <div class="p-3">
+                <ng-container
+                  *ngFor="
+                    let item of portionPriceArrayJson.controls;
+                    let last = last;
+                    let first = first;
+                    let i = index
+                  "
+                >
+                  <div class="row" [formGroupName]="i">
+                    <div class="col-12 col-lg-3">
+                      <div
+                        class="form-group mb-0"
+                        [ngClass]="{ 'mb-3': !last }"
+                      >
+                        <select
+                          class="form-select form-control-filled form-control-select"
+                          formControlName="portion"
+                          (change)="onPortionChange(item, i, $event)"
+                          id="portion_{{i}}"
+                        >
+                          <option
+                            [value]="null"
+                            selected
+                            disabled
+                            hidden
+                          ></option>
+                          <option
+                            [value]="p.value"
+                            *ngFor="let p of portionSizeList"
+                            [hidden]="
+                              checkHiddenOption(
+                                portionPriceArrayJson.controls,
+                                p.value
+                              )
+                            "
+                          >
+                            {{ p.text }}
+                          </option>
+                        </select>
+                        <div
+                          *ngIf="
+                            (submitted || submittedPortionPrice) &&
+                            item.get('portion').errors
+                          "
+                          class="errorMsg text-danger"
+                        >
+                          <p *ngIf="item.get('portion').errors.required">
+                            Portion size is required
+                          </p>
+                        </div>
+                        <div
+                          class="errorMsg text-danger"
+                          *ngIf="
+                            item.get('portion').invalid &&
+                            item.get('portion').errors.alreadyExists
+                          "
+                        >
+                          <p>Portion already exist</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                      <div
+                        class="form-group mb-0"
+                        [ngClass]="{ 'mb-3': !last }"
+                      >
+                        <div class="input-group">
+                          <span class="input-group-text fw600">($)</span>
+                          <input
+                            type="text"
+                            class="form-control form-control-filled"
+                            appNumeric
+                            decimals="2"
+                            formControlName="price"
+                            maxlength="6"
+                            id="price_{{i}}"
+                          />
+                        </div>
+                        <div
+                          *ngIf="
+                            (submitted || submittedPortionPrice) &&
+                            item.get('price').errors
+                          "
+                          class="errorMsg text-danger"
+                        >
+                          <p *ngIf="item.get('price').errors.required">
+                            Price is required
+                          </p>
+                          <p *ngIf="item.get('price').errors?.min">
+                            Price can not be 0
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div class="d-flex align-items-start">
+                        <div
+                          class="form-group flex-fill mb-0"
+                          [ngClass]="{ 'mb-3': !last }"
+                        >
+                          <input
+                            type="text"
+                            class="form-control form-control-filled"
+                            formControlName="ingredients"
+                            id="input_ingredients_{{i}}"
+                          />
+                        </div>
+                        <div class="mt-3 ms-3">
+                          <a
+                            href="javascript:void(0);"
+                            class="button button-theme portionButtons px-1"
+                            (click)="addMoreProtionPrice(i)"
+                            id="add_{{i}}"
+                            *ngIf="last"
+                          >
+                            <em class="icon-plus"></em>
+                          </a>
+                          <a
+                            href="javascript:void(0);"
+                            class="button button-orange portionButtons px-1 ms-2"
+                            (click)="removeProtionPrice(i)"
+                            id="remove_{{i}}"
+                            *ngIf="portionPriceArrayJson?.controls.length > 1"
+                          >
+                            <em class="icon-delete-alt"></em>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+            <div class="row">
+              <!-- <div class="col-12 col-md-4">
+                <div class="form-group mb-4">
+                  <label class="formWrap__controlLabel mb-2">Prep Time (In Min)</label>
+                  <input type="text" class="form-control form-control-filled" maxlength="3" formControlName="prepTime" appInputNumber>
+                </div>
+              </div> -->
+              <div class="col-12 col-md-4">
+                <div class="form-group mb-4">
+                  <label class="formWrap__controlLabel mb-2"
+                    >Cook Time (In Min)</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-filled"
+                    maxlength="3"
+                    formControlName="cookTime"
+                    appNumeric
+                    id="cook_time"
+                  />
+                </div>
+              </div>
+              <!-- <div class="col-12 col-md-4">
+                <div class="form-group mb-4">
+                  <label class="formWrap__controlLabel mb-2">Ready Time (In Min)</label>
+                  <input type="text" class="form-control form-control-filled" maxlength="3" formControlName="readyIn" appInputNumber>
+                </div>
+              </div> -->
+            </div>
+          </div>
+          <!-- <div class="col-12 col-md-4">
+    <div class="form-group mb-4">
+      <label class="formWrap__controlLabel mb-2">4 Portion</label>
+      <div class="input-group formWrap__inputGroup">
+        <div class="input-group-prepend">
+          <span class="input-group-text fw600">($)</span>
+        </div>
+        <input type="text" class="form-control form-control-filled" maxlength="4" formControlName="price4" appInputNumber>
+      </div>
+      <div class="errorMsg text-danger" *ngIf="submitted && dynamicMenuForm.get('price4').errors">
+        <p class="mb-0" *ngIf="dynamicMenuForm.get('price4').errors.required">Invalid 4 portion price</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="form-group mb-4">
+      <label class="formWrap__controlLabel mb-2">8 Portion</label>
+      <div class="input-group formWrap__inputGroup">
+        <div class="input-group-prepend">
+          <span class="input-group-text fw600">($)</span>
+        </div>
+        <input type="text" class="form-control form-control-filled" maxlength="4" formControlName="price8" appInputNumber>
+      </div>
+      <div class="errorMsg text-danger" *ngIf="submitted && dynamicMenuForm.get('price8').errors">
+        <p class="mb-0" *ngIf="dynamicMenuForm.get('price8').errors.required">Invalid 8 portion price</p>
+      </div>
+    </div>
+  </div> -->
+          <div class="col-12">
+            <!--<div class="form-group mb-4" formGroupName="filemodel">
+      <label class="formWrap__controlLabel mb-2">Upload Dish Image</label>
+      <input type="hidden" formControlName="id" />
+      <input type="hidden" formControlName="name" />
+      <input type="hidden" formControlName="displayName" />
+      <input type="hidden" formControlName="viewPath" />
+      <input type="hidden" formControlName="contentType" />
+      <input type="hidden" formControlName="extension" />
+      <input type="hidden" formControlName="fileType" />
+      <input type="hidden" formControlName="folder" />
+      <input type="hidden" formControlName="isTemporaryLocated" />
+      <input type="hidden" formControlName="size" />
+      <label class="formWrap__uploadFile text-center">
+        <input type="file" accept="image/*" required class="form-control" (change)="fileModelChange($event)">
+        <span>
+          <img [src]="imagePath" alt="upload_image" class="img-fluid mx-auto">
+          <h6 class="mb-0 mt-2">Drag and drop or click here</h6>
+        </span>
+        <div class="text-center formWrap__uploadFileOverlay" *ngIf="spinnerVisible">
+          <em class="fa fa-spinner fa-spin fa-5x"></em>
+        </div>
+      </label>
+    </div>-->
+            <div class="row gutters-5 justify-content-end">
+              <div class="col-12 col-sm-auto">
+                <button
+                  type="button"
+                  class="button button-orange button-transparent button-sm button-text-sm fw500"
+                  (click)="closeComponent()"
+                  id="close_dish_request"
+                >
+                  Cancel
+                </button>
+              </div>
+              <div class="col-12 col-sm-auto">
+                <button
+                  type="submit"
+                  class="button button-orange button-sm button-min-150 button-text-sm fw500 submitButton"
+                  (click)="submit()"
+                  id="submit_dish_request"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--<input type="hidden" formControlName="chefid" />
+  <input type="hidden" formControlName="sequenceNo" />
+  <input type="hidden" formControlName="id" />
+  <input type="hidden" formControlName="createdBy" />
+  <input type="hidden" formControlName="createdDate" />
+  <input type="hidden" formControlName="lastModifiedBy" />
+  <input type="hidden" formControlName="lastModifiedDate" />-->
+      </form>
+    </div>
+  </div>
+</div>

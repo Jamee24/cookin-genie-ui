@@ -1,0 +1,494 @@
+<div class="table-responsive">
+  <table class="table genieTableWrap mb-0">
+    <thead>
+      <tr>
+        <ng-container *ngFor="
+            let item of headerColumns;
+            let i = index;
+            let last = last;
+            let first = first
+          ">
+          <th scope="col" [attr.data-name]="item.displayName" [ngClass]="item.columnClass">
+            <span [id]="'table-header-'+joinName(item.displayName)">{{ item.displayName }}</span>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="
+          let item of collection;
+          let i = index;
+          let first = first;
+          let last = last
+        ">
+        <tr (click)="genieProfile(item.genieId)" [id]="'genie_'+i">
+          <td>
+            <div class="userInfo align-items-start" [ngClass]="{ noImage: noGenieImage }" [id]="'genie_details_'+i">
+              <div class="initialsBlock">
+                <span class="initials cursorPointer" (click)="genieProfile(item.genieId)">
+                  <ng-container *ngIf="item.filePath && !item.showInitials; else initialsBlock">
+                    <img [src]="item.filePath" [attr.alt]="item.fullName" class="cursor img-fluid"
+                      (error)="handleImageError($event, item)" />
+
+                  </ng-container>
+                  <ng-template #initialsBlock>
+                    {{ getInitials(item.fullName) }}
+                  </ng-template>
+
+                  <!--<img [src]="item.genieSrc==null?'./assets/images/defaul_user.jpg':item.genieSrc" [attr.alt]="item.fullName" class="cursor img-fluid">-->
+                </span>
+                <ng-container *ngIf="manageTabs == '4'">
+                  <label class="status mb-0" [id]="'genie_status_'+i" [ngClass]="{ active: item.isActive }"
+                    [tooltip]="item.isActive ? 'Online' : 'Offline'">&nbsp;</label>
+                </ng-container>
+                <ng-container *ngIf="manageTabs == '4' && item?.isEvaluated">
+                  <label class="status mb-0" [id]="'genie_status_'+i" [ngClass]="{ evaluated: item?.isEvaluated }"
+                    [tooltip]="'Evaluation'">&nbsp;</label>
+                </ng-container>
+              </div>
+              <div class="userInfoContent">
+                <h6 class="mb-0" *ngIf="
+                    hasScreeningTab && item.screeningStatus == 'Action Pending'
+                  ">
+                  <a href="javascript:void(0);" (click)="genieProfile(item.genieId)" [id]="'genie_profile_'+i">{{ item.fullName | titlecase }}</a>
+                </h6>
+                <h6 class="mb-0" *ngIf="
+                    hasScreeningTab && item.screeningStatus != 'Action Pending'
+                  ">
+                  <a href="javascript:void(0);" class="cursorNotAllowed"
+                    [tooltip]="'Currently onboarding step is in progress'" >{{ item.fullName | titlecase }}</a>
+                </h6>
+                <h6 class="mb-0" *ngIf="!hasScreeningTab">
+                  <a href="javascript:void(0);" (click)="genieProfile(item.genieId)" [id]="'genie_profile_'+i">{{ item.fullName | titlecase }}</a>
+                </h6>
+                <div *ngIf="item.phoneNumber != null">
+                  <p class="small" [id]="'genie_phoneNumber_'+i">
+                    {{ item.phoneNumber | mask : '(000) 000-0000' }}
+                  </p>
+                </div>
+                <div *ngIf="item.phoneNumber == null">
+                  <p class="small">{{ item.email }}</p>
+                </div>
+
+                <div *ngIf="hasReviewedTab">
+                  <p class="small" [id]="'genie_createdOn_'+i">Created On: {{item.createdOn | date: 'd MMM, y' }}</p>
+                </div>
+
+                <div *ngIf="hasActiveTab">
+                  <p class="small" [id]="'genie_ApprovalDate_'+i">Approved Date: {{item.isApprovedDate | date: 'd MMM, y' }}</p>
+                </div>
+
+                <div class="_agreementFlag mt-1 text-nowrap">
+                  <label class="mb-0 d-flex align-items-center text-danger" *ngIf="item.agreementPath == null">
+                    <em class="material-icons me-1 fontsize-16">flag</em>
+                    <span>Agreement not signed.</span>
+                  </label>
+                  <label class="mb-0 d-flex align-items-center text-success" *ngIf="item.agreementPath != null">
+                    <em class="material-icons me-1 fontsize-16">flag</em>
+                    <span>Agreement signed.</span>
+                    <a href="javascript:void(0);" [tooltip]="'Download Agreement'" (click)="
+                     downloadAgreement(item); $event.stopPropagation()
+                      " [id]="'download_agreement_'+i">
+                      <em class="material-icons ms-1 fontsize-20 p-t2">download</em>
+                    </a>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td [id]="'genie_address_'+i">
+            <ng-container *ngIf="item.addressLine1 != null && item.addressLine1 != ''">{{ item.addressLine1 }}<br />
+            </ng-container>
+            <ng-container *ngIf="item.addressLine2 != null && item.addressLine2 != ''">{{ item.addressLine2 }}<br />
+            </ng-container>
+            <ng-container *ngIf="item.city != null && item.city != ''">{{ item.city | titlecase }},
+            </ng-container>
+            <ng-container *ngIf="item.state != null && item.state != ''">{{ item.state | titlecase }},
+            </ng-container>
+            <ng-container *ngIf="item.zipCode != null && item.zipCode != ''">{{ item.zipCode }}
+            </ng-container>
+
+            <ng-container *ngIf="
+                item.zipCode == null &&
+                item.addressLine1 == null &&
+                item.addressLine2 == null &&
+                item.state == null &&
+                item.city == null &&
+                item.zipCode == null
+              ">
+              N/A
+            </ng-container>
+
+            <!-- <p class="mb-0 fontsize-12 statusColor-danger" *ngIf="hasScreeningTab || hasActiveTab">
+        <ng-container *ngIf="item.coverageArea>0">{{item.coverageArea}} Miles</ng-container>
+        <ng-container *ngIf="item.coverageArea==0">N/A</ng-container>
+
+      </p> -->
+          </td>
+
+          <td *ngIf="hasReviewedTab || hasActiveTab" [id]="'genie_coverageArea_'+i">
+            {{ item.coverageArea ? item.coverageArea + ' ' + 'Miles' : 'N/A' }}
+          </td>
+          <td *ngIf="hasReviewedTab" [id]="'genie_experience_'+i">
+            <ng-container *ngIf="item.experienceName != null">{{
+              item.experienceName
+              }}</ng-container>
+            <ng-container *ngIf="item.experienceName == null">N/A</ng-container>
+          </td>
+          <td *ngIf="hasReviewedTab" [id]="'genie_resume_'+i">
+            <a href="javascript:void(0)" target="_blank" class="d-flex align-items-center"
+              (click)="downloadResume(item); $event.stopPropagation()" *ngIf="item?.resumePath != null" [id]="'download_resume_'+i">
+              <em class="icon-upload fontsize-16 me-2"></em>
+              <span class="text-underline">
+                {{ item.resumeName }}{{ item.resumeExtension }}</span>
+            </a>
+            <p class="meta-info" *ngIf="item?.resumePath == null">N/A</p>
+          </td>
+          <td *ngIf="hasReviewedTab" [id]="'genie_interviewStatus_'+i">
+            <span class="text-success"
+              *ngIf="item.interviewStepStatus == 1 && item.interviewStatus != 1">Scheduled</span>
+            <span class="text-success" *ngIf="item.interviewStepStatus == 1 && item.interviewStatus == 1">Interview
+              Pass</span>
+            <span class="text-danger" *ngIf="item.interviewStepStatus != 1">Not Scheduled</span>
+            <span class="text-danger" *ngIf="item.interviewStepStatus != 1 && item.interviewStatus == 2">Interview
+              Fail</span>
+          </td>
+          <td *ngIf="hasReviewedTab" [id]="'genie_dishCount_'+i">{{ item.dishCount }}</td>
+
+          <!-- <td *ngIf="hasScreeningTab">
+      <container *ngIf="item.screeningRequestDate!=null">{{item.screeningRequestDate | date :'mediumDate'}}</container>
+      <container *ngIf="item.screeningRequestDate==null">N/A</container>
+    </td>
+    <td *ngIf="hasScreeningTab">
+
+      <span class="" [ngClass]="item.backGroudVerified=='Pass' ? 'statusColor-success': item.backGroudVerified=='Fail'?'statusColor-danger':''">
+        {{item.backGroudVerified}}
+      </span>
+    </td>
+    <td *ngIf="hasScreeningTab">
+      <span class="fw500"
+        [ngClass]="(item.screeningStatus | lowercase) == 'in process' ? 'statusColor-process': (item.screeningStatus | lowercase) == 'in complete' ? 'statusColor-active' : 'statusColor-pending'">
+        {{item.screeningStatus}}
+      </span>
+    </td> -->
+
+          <ng-container *ngIf="hasActiveTab">
+            <td [id]="'genie_cuisine_'+i">{{ item.cuisine ? item.cuisine : 'N/A' }}</td>
+            <td class="noWrap">
+              <ng-container *ngIf="item.lastOrderNo != null; else temp">
+                <a [id]="'genie_lastOrderNo_'+i" href="javascript:void(0);" class="statusColor-danger fw500">
+                  {{ item.lastOrderNo }}</a><br />
+                {{ item.lastOrderDate | date : 'mediumDate' }}
+              </ng-container>
+              <ng-template #temp> <span [id]="'genie_lastOrderNo_'+i"> N/A </span></ng-template>
+            </td>
+            <td class="noWrap">
+              <ng-container *ngIf="item.upcomingOrderNo != null; else temp1">
+                <a href="javascript:void(0);" class="statusColor-danger fw500" [id]="'genie_upcomingOrderNo_'+i">
+                  {{ item.upcomingOrderNo }}</a><br />
+                {{ item.upcomingOrderDate | date : 'mediumDate' }}
+              </ng-container>
+              <ng-template #temp1><span [id]="'genie_upcomingOrderNo_'+i"> N/A</span> </ng-template>
+            </td>
+            <td [id]="'genie_totalOrderCount_'+i">
+              {{ item.totalOrderCount > 0 ? item.totalOrderCount : 'N/A' }}
+            </td>
+            <td [id]="'genie_rating_'+i">
+              <ng-container *ngIf="item?.rating">
+                {{ item.rating }} <em class="icon-star-fill fontsize-12"></em>
+                <p class="mb-0 statusColor-active text-nowrap mt-1" *ngIf="item?.reviewCount" [id]="'genie_reviewCount_'+i">
+                  ({{ item.reviewCount + ' Reviews' }})
+                </p>
+              </ng-container>
+              <ng-container *ngIf="!item?.rating">N/A</ng-container>
+            </td>
+            <!-- <td>
+              <div [ngClass]="item.isActive == 'Online' ? 'statusColor-success': 'statusColor-danger'">{{item.isActive == 'Online' ? 'Online' : 'Offline'}}</div>
+            </td> -->
+          </ng-container>
+
+          <ng-container *ngIf="hasInActiveTab">
+            <td [id]="'genie_lastLogin_'+i">
+              {{
+              item.lastLogin != null
+              ? (item.lastLogin | date : 'mediumDate')
+              : 'N/A'
+              }}
+            </td>
+            <td>
+              <ng-container *ngIf="item.inactiveReason != null">
+                <p class="mb-0" [id]="'genie_inactiveReason_'+i">
+                  {{ item.inactiveReason | slice : 0 : 40 }}
+                  <a href="javascript:void(0);" class="color-orange fw500" *ngIf="item.inactiveReason.length > 40"
+                    [popover]="item.inactiveReason" triggers="focus">...View More</a>
+                </p>
+              </ng-container>
+              <ng-container *ngIf="item.inactiveReason == null">N/A</ng-container>
+            </td>
+          </ng-container>
+
+          <td>
+            <a href="javascript:void(0);" class="_profileCompletionLink d-inline-block"
+              [popover]="profileCompletedPercentage" [placement]="'left top'" containerClass="profileCompletionPopover"
+              container="body" triggers="mouseenter:mouseleave" [id]="'genie_profileCompletion_'+i">{{ item.profileCompleted }}%</a>
+          </td>
+
+          <!-- <ng-container *ngIf="hasDisQualifiedTab">
+      <td>{{item.disqualifiedStage}}</td>
+      <td><span class="" [ngClass]="true ? 'statusColor-success': 'statusColor-danger'">
+          Pass
+        </span></td>
+      <td>
+        <p class="mb-0">{{item.disQualifiedRemark | slice:0:40}} <a href="javascript:void(0);" class="color-orange fw500" *ngIf="item.disQualifiedRemark.length> 40"
+            [popover]="item.disQualifiedRemark" triggers="focus">...View More</a>
+        </p>
+      </td>
+    </ng-container> -->
+
+          <td *ngIf=" hasInActiveTab">
+            <div class="actionBlock">
+              <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()" [id]="'genie_options_'+i">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item class="fw500" (click)="handleGenieStatus(item, 4)" [id]="'acitve_genie_'+i">
+                  <span>Active </span>
+                </button>
+                <button mat-menu-item class="fw500" (click)="handleGenieStatus(item, 2)" [id]="'review_genie_'+i">
+                  <span>To be reviewed </span>
+                </button>
+              </mat-menu>
+            </div>
+          </td>
+
+          <td *ngIf="hasActiveTab">
+            <div class="actionBlock">
+              <button mat-icon-button [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()" [id]="'options_'+i">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <ng-container>
+                  <button mat-menu-item class="fw500" [disabled]="
+                      (item.screeningStatus != 'Action Pending' &&
+                        hasScreeningTab == true) ||
+                      hasScreeningTab == false
+                        ? true
+                        : false
+                    " (click)="editProfile(item.statusId, item.genieId)" [id]="'edit_genie_'+i">
+                    <span>Edit Genie</span>
+                  </button>
+                </ng-container>
+
+                <ng-container *ngIf="hasScreeningTab">
+                  <button mat-menu-item class="fw500" [disabled]="
+                      item.screeningStatus != 'Action Pending' ? true : false
+                    " (click)="openNotifyModal('approve', item.genieId)" [id]="'approve_genie_'+i">
+                    <span>Approve </span>
+                  </button>
+                  <button mat-menu-item class="fw500" [id]="'deny_genie_'+i" [disabled]="
+                      item.screeningStatus != 'Action Pending' ? true : false
+                    " (click)="openNotifyModal('deny', item.genieId)">
+                    <span>Deny</span>
+                  </button>
+                </ng-container>
+                <ng-container *ngIf="hasActiveTab">
+                  <button (click)="ChangeStatus(item.genieId, item.isActive)" mat-menu-item class="fw500"
+                    *ngIf="item.isActive" [id]="'offline_genie_'+i">
+                    <span>Offline</span>
+                  </button>
+                  <div [matTooltip]="
+                      item.coverageArea <= 0
+                        ? 'The service area has not updated.'
+                        : ''
+                    " [matTooltipPosition]="'left'">
+                    <button (click)="ChangeStatus(item.genieId, item.isActive)" mat-menu-item class="fw500"
+                      *ngIf="!item.isActive" [disabled]="item.coverageArea <= 0" [id]="'online_genie_'+i">
+                      <span>Online</span>
+                    </button>
+                  </div>
+
+                  <button (click)="ChangeEvaluationStatus(item.genieId)" *ngIf="!item.isEvaluated" mat-menu-item
+                    class="fw500" [id]="'evaluation_'+i">
+                    <span>Evaluation</span>
+                  </button>
+
+                  <button (click)="addGenieOtherInfomartion(item)" mat-menu-item class="fw500" [id]="'other_info_'+i">
+                    <span>Other Information</span>
+                  </button>
+                  <button (click)="openAddGenieInfoVideo(item)" mat-menu-item class="fw500" [id]="'intro_vid_'+i">
+                    <span>Add Introduction Video</span>
+                  </button>
+                  <button (click)="
+                      sendAutoGeneratedPassword(item.genieId, item?.email)
+                    " mat-menu-item class="fw500" [id]="'reset_password_'+i">
+                    <span>Reset Password</span>
+                  </button>
+                  <div [matTooltip]="
+                      item.upcomingOrderNo != null
+                        ? 'This genie has an upcoming order.'
+                        : ''
+                    " [matTooltipPosition]="'left'">
+                    <button mat-menu-item class="fw500" (click)="
+                        openInactiveProfileModal(item.statusId, item.genieId)
+                      " [disabled]="item.upcomingOrderNo != null" [id]="'inactive_'+i">
+                      <span>Inactive Profile</span>
+                    </button>
+                  </div>
+                </ng-container>
+
+                <ng-container *ngIf="hasInterviewTab || hasScreeningTab">
+                  <button mat-menu-item class="fw500" (click)="openNotifyModal('notify', item.genieId)" [id]="'notify_genie_'+i">
+                    <span>Notify Candidate</span>
+                  </button>
+                </ng-container>
+                <ng-container *ngIf="hasInActiveTab && item.allowActiveGenie">
+                  <button mat-menu-item class="fw500" (click)="
+                      openInactiveProfileModal(item.statusId, item.genieId)
+                    " [id]="'active_genie_'+i">
+                    <span>Active Genie Profile</span>
+                  </button>
+                </ng-container>
+              </mat-menu>
+            </div>
+          </td>
+        </tr>
+
+        <ng-template #profileCompletedPercentage>
+          <ul>
+            <li>
+              <label class="mb-0" [id]="'genie_profile_completion_'+i">Profile</label>
+              <h6 class="mb-0" *ngIf="item.profileStatus === 1" [id]="'genie_profile_completion_percent_'+i">100%</h6>
+              <h6 class="mb-0 text-danger" [id]="'genie_profile_completion_percent_'+i" *ngIf="item.profileStatus != 1">
+                0%
+              </h6>
+            </li>
+            <li>
+              <label class="mb-0" [id]="'genie_culinary_exp_completion_'+i">Culinary Exp.</label>
+              <h6 class="mb-0" *ngIf="item.culinaryStatus === 1" [id]="'genie_culinary_exp_completion_percent_'+i">100%</h6>
+              <h6 class="mb-0 text-danger" [id]="'genie_culinary_exp_completion_percent_'+i" *ngIf="item.culinaryStatus != 1">
+                0%
+              </h6>
+            </li>
+            <li>
+              <label class="mb-0" [id]="'genie_interview_status_'+i">Interview</label>
+              <h6 class="mb-0" *ngIf="item.interviewStepStatus === 1" [id]="'genie_interview_scheduled_'+i">
+                Scheduled
+              </h6>
+              <h6 class="text-danger mb-0" *ngIf="item.interviewStepStatus !== 1" [id]="'genie_interview_notScheduled_'+i">
+                Not Scheduled
+              </h6>
+            </li>
+            <li>
+              <label class="mb-0" [id]="'genie_menu_status_'+i">Menu</label>
+              <h6 class="mb-0" *ngIf="item.buildMenuStatus === 1" [id]="'genie_menu_status_updated_'+i">
+                Details Updated
+              </h6>
+              <h6 class="text-danger mb-0" *ngIf="item.buildMenuStatus !== 1" [id]="'genie_menu_status_notUpdated_'+i">
+                Details Not Updated
+              </h6>
+            </li>
+            <li>
+              <label class="mb-0" [id]="'genie_availability_'+i">Availability </label>
+              <h6 class="mb-0" *ngIf="item?.isAvailable === 1" [id]="'genie_availability_updated_'+i">Updated</h6>
+              <h6 class="text-danger mb-0" *ngIf="item?.isAvailable !== 1" [id]="'genie_availability_notUpdated_'+i">
+                Not Updated
+              </h6>
+            </li>
+            <li>
+              <label class="mb-0" [id]="'genie_certificate_'+i">Certificate</label>
+              <h6 class="mb-0" *ngIf="item.servsafeStatus === 1" [id]="'genie_certificate_updated_'+i">Updated</h6>
+              <h6 class="text-danger mb-0" *ngIf="item.servsafeStatus !== 1" [id]="'genie_certificate_notUpdated_'+i">
+                Not Updated
+              </h6>
+            </li>
+          </ul>
+        </ng-template>
+      </ng-container>
+
+      <tr *ngIf="noDataFound">
+        <td colspan="10" class="px-0">
+          <div class="noRecordFoundWrapper text-center">
+            <img src="./assets/images/no-data-found.png" alt="" class="img-fluid mx-auto max220" />
+            <h5 class="mb-0 mt-4" id="genie_no_data">No Data Found</h5>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="tablePaginationBlock">
+  <div class="row justify-content-end align-items-center gutters-10">
+    <div class="col-auto d-flex align-items-center">
+      <h6 class="mb-0">Rows per page:</h6>
+      <div class="form-control-select">
+        <select class="form-control" name="pageSize" id="rows_per_page" [(ngModel)]="pagingModel.pageSize"
+          [ngModelOptions]="{ standalone: true }" (ngModelChange)="onChangePageSize($event)">
+          <option [value]="10">10</option>
+          <option [value]="20">20</option>
+          <option [value]="30">30</option>
+          <option [value]="40">40</option>
+          <option [value]="50">50</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-auto">
+      <div class="d-flex align-items-center">
+        <app-total-records-display [prefix]="'manage-genies-'" [pagingModel]="pagingModel" [Type]="2"></app-total-records-display>
+
+        <div class="ms-2">
+          <pagination
+            [totalItems]="totalRecords"
+            [(ngModel)]="pagingModel.currentPage"
+            (pageChanged)="loadPage($event.page)"
+            [maxSize]="0"
+            [disabled]="pagingDisabled"
+            [rotate]="true"
+            [customPreviousTemplate]="prevPaginationTemplate"
+            [customNextTemplate]="nextPaginationTemplate"
+            class="paginationNextPrevButton"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #prevPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+  <em class="icon-arrow-angle-left"></em>
+</ng-template>
+<ng-template #nextPaginationTemplate let-disabled="disabled" let-currentPage="currentPage">
+  <em class="icon-arrow-angle-right"></em>
+</ng-template>
+
+<section class="asideLayoutWrapper" *ngIf="hasEditProfileVisible" [@slideInOut]
+  [ngClass]="{ open: hasEditProfileVisible }">
+  <div class="asideLayoutWrap p-0" [ngClass]="asideLayoutClassName">
+    <ng-template #profileModalContainer> </ng-template>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasInactiveProfileModalVisible" [@slideInOut]
+  [ngClass]="{ open: hasInactiveProfileModalVisible }">
+  <div class="asideLayoutWrap p-0">
+    <ng-template #InActiveModalContainer> </ng-template>
+  </div>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasGenieOtherInfoVisible" [@slideInOut]
+  [ngClass]="{ open: hasGenieOtherInfoVisible }">
+  <div class="asideLayoutWrap">
+    <app-genie-other-information (emitCloseEvent)="closeAsideComponent($event)" [genieId]="genieModelId"
+      [genieData]="genieModelData"></app-genie-other-information>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>
+
+<section class="asideLayoutWrapper" *ngIf="hasGenieIntroVideosVisible" [@slideInOut]
+  [ngClass]="{ open: hasGenieIntroVideosVisible }">
+  <div class="asideLayoutWrap">
+    <app-add-genie-introduction-video (emitCloseEvent)="closeAsideComponent($event)"
+      [genieId]="genieModelId"></app-add-genie-introduction-video>
+  </div>
+  <span class="asideLayoutOverlay">&nbsp;</span>
+</section>

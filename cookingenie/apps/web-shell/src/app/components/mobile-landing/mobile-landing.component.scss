@@ -1,0 +1,54 @@
+.login-btn {
+    background: linear-gradient(90deg, rgba(239, 97, 37, 0.2), rgba(255, 126, 71, 0.2));
+    color: #EF6125
+}
+
+.create-account-btn {
+    background: linear-gradient(90deg, rgba(239, 97, 37, 1), rgba(255, 126, 71, 1));
+    color: #fff;
+}
+
+.slider-wrapper {
+    .slider {
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+
+            .slide {
+                min-width: 100%;
+                box-sizing: border-box;
+                font-size: 26px;
+                font-weight: 600;
+                line-height: 42px;
+                text-align: center;
+            }
+        }
+
+        .dots {
+            text-align: center;
+
+            .dot {
+                height: 8px;
+                width: 8px;
+                margin: 0 2px;
+                background-color: #D8D5D3;
+                border-radius: 50%;
+                display: inline-block;
+                transition: background-color 0.6s ease;
+                cursor: pointer;
+            }
+
+            .dot.active {
+                background-color: #10A37F;
+                width: 24px;
+                height: 8px;
+                border-radius: 12px;
+            }
+        }
+    }
+}

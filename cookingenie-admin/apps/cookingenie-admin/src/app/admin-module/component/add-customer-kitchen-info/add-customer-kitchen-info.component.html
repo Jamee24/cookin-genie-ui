@@ -1,0 +1,168 @@
+<section class="menuRawMaterialWrapper kitchenImagesWrapper asideModalContainer h-100">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a href="javascript:void(0);" class="d-block _close" (click)="toggleBar()" id="close_Dialog">
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0" id="header-kitchen-info">Add/Edit Kitchen Information</h4>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__body flex-fill">
+    <h5 class="title mb-2" id="header-kitchen-photo">Kitchen Photos</h5>
+    <div class="row gutters-5 mb-4">
+      <div class="col-6 col-sm-4" *ngFor="let image of images; let index = index">
+        <div class="_blk">
+          <img [src]="image?.filePath" alt="img" class="img-fluid" id="kitchen_img_{{index}}"/>
+          <button class="removeImgBtn" mat-mini-fab color="warn" (click)="removeImage(index, image)" id="remove_img_{{index}}">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4">
+        <div class="_blk fileUploadBlk">
+          <input id="file" type="file" accept="image/*" class="form-control" multiple="" (change)="onFileChange($event)" />
+          <label for="file" class="material-icons iconLabel" id="label-add-kitchen-img">add</label>
+        </div>
+      </div>
+    </div>
+    <div class="accessoriesBlock">
+      <h5 class="title mb-3" id="header-kitchen-accessories">Kitchen Accessories</h5>
+      <form autocomplete="off" #form="ngForm">
+        <div class="row gutters-10" *ngIf="!showSkeletonLoader">
+          <ng-container *ngFor="let item of kitchenInfoData; let i = index; let first = first; let last = last;">
+            <!-- <ng-container *ngIf="i === 0">
+              <div class="col-12 mb-4">
+                <label class="fw-semibold mb-1" [name]="'kitchenQ'+i">{{item.name}}</label>
+                <input type="text" [name]="'kitchen'+i" class="mt-1 form-control form-control-md" type="text" [(ngModel)]="item.value" (ngModelChange)="handleTextChange($event)"
+                  (keydown)="handleInput($event,item.value)">
+              </div>
+            </ng-container> -->
+            <div class="col-12 mb-4" [ngClass]="{'col-xl-6': item.alias !== 'Serving'}" *ngIf="item.alias !== 'Other'">
+              <label class="form-control-label fw-semibold mb-1" [id]="'label-'+item.alias.toLowerCase()" [for]="item.alias.toLowerCase()">{{item.name}}</label>
+              <select class="form-select form-control form-control-select" [id]="item.alias.toLowerCase()" [name]="item.alias.toLowerCase()" [(ngModel)]="item.value"
+                (change)="handleOptionChange(item, $event)">
+                <option [value]="''" selected disabled hidden>Select your answer</option>
+                <option *ngFor="let op of item.options" [value]="op.value">{{op.value}}</option>
+              </select>
+            </div>
+            <div class="col-12 mb-3" *ngIf="item.alias === 'Other'">
+              <label [name]="'kitchenQ'+i" class="form-control-label fw-semibold mb-2" for="others" [id]="'label_otherKitchenEquip'">{{item.name}}</label>
+              <ng-container *ngFor="let op of item.options; let idx = index let iLast = last">
+                <ng-container *ngIf="op.value !== 'Other' || !iLast">
+                  <div class="d-block py-1">
+                    <label class="ch-checkbox ch-checkbox-bordered form-control-label" [id]="'label_otherKitchenEquip_'+idx">
+                      <input type="checkbox" [id]="'otherKitchenEquip_'+idx" [name]="'otherKitchenEquip_'+idx" [(ngModel)]="op.isSelected" [ngModelOptions]="{standalone: true}"
+                        (change)="handleOtherChange(op)">
+                      <span class="pl25">
+                        {{op.value | titlecase}}
+                      </span>
+                    </label>
+                  </div>
+                  <div class="ml-20" *ngIf="op.value === 'Other' && op.isSelected">
+                    <textarea rows="3" class="form-control" placeholder="" id="otherDescription" [name]="'otherDescription'" #otherDescription="ngModel"
+                      [(ngModel)]="op.otherDescription" (keydown)="handleInput($event,op.otherDescription)" [ngModelOptions]="{standalone: true}" maxlength="300"
+                      [required]="true"></textarea>
+                    <p class="max-characters mt-1 fontsize-12"><span>Max 300 characters</span></p>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+        </div>
+        <ng-container *ngIf="showSkeletonLoader">
+          <div class="row mb-3">
+            <div class="col">
+              <app-skeleton-loader [width]="'400px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'600px'" [height]="'25px'"></app-skeleton-loader>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'300px'" [height]="'30px'"></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader [width]="'200px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'300px'" [height]="'30px'"></app-skeleton-loader>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <app-skeleton-loader [width]="'200px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'300px'" [height]="'30px'"></app-skeleton-loader>
+            </div>
+            <div class="col">
+              <app-skeleton-loader [width]="'100px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <app-skeleton-loader [width]="'300px'" [height]="'30px'"></app-skeleton-loader>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <app-skeleton-loader [width]="'150px'" [height]="'15px'"></app-skeleton-loader>
+              <br />
+              <ng-container *ngFor="let item of [].constructor(8)">
+                <div class="row">
+                  <app-skeleton-loader [width]="'100px'" [height]="'10px'"></app-skeleton-loader>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </form>
+
+      <div class="mb-4">
+        <div class="row gutters-7">
+          <div class="col">
+            <input type="text" #kitchenAccessories class="form-control form-control-lg" maxlength="40" (keyup)="getValAddNewKitchen($event)" id="kitchen_access"
+              placeholder="Enter kitchen accessories name" name="tagName" [(ngModel)]="kitchenAccesNameModel" (keydown)="handleInput($event,kitchenAccesNameModel)"
+              (keyup.enter)="addTagOnEnter($event)" required />
+            <p class="max-characters mt-1 mb-0 fontsize-12">
+              <span>Max 40 characters</span>
+              <!--<span>{{kitchenAccessories.value.length || 0}}/40</span>-->
+            </p>
+          </div>
+          <div class="col-auto">
+            <button [disabled]="addMore == false" (click)="addAccessOnSubmit()" type="submit" class="button button-pill button-primary button-tiny fontsize-16 mt-1 px-3" id="add_kitchen_access">
+              <em class="icon-plus p-t1"></em>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <ng-container *ngFor="let item of kitchenAccessCollection; let i = index">
+          <span class="accessoriesTag">
+            <span class="ibv" id="kitchen_access_{{i}}">{{ item }} &nbsp; </span>
+            <a href="javascript:void(0);" class="ms-2" (click)="removeTag(i)" id="remove_kitchen_access_{{i}}">
+              <em class="icon-close p-t1"></em>
+            </a>
+          </span>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14" (click)="toggleBar()" id="cancel_btn">
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14" (click)="submit()" [disabled]="submitBtnDisable" id="update_btn">
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

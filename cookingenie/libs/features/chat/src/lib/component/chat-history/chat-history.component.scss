@@ -1,0 +1,47 @@
+.chatHistoryWrapper {
+  @apply tw-overflow-x-hidden tw-overflow-y-auto tw-min-h-[250px] tw-h-[calc(100vh-195px)] max-md:tw-h-[calc(100vh-200px)] tw-px-10 tw-pb-24 tw-relative;
+
+  .start_conversation {
+    @apply tw-flex tw-flex-col tw-justify-center;
+
+    .welcome_msg {
+      .welcome_note {
+        @apply tw-text-xl tw-font-semibold;
+      }
+
+      .hint_msg {
+        @apply tw-text-green-400 tw-font-normal;
+      }
+    }
+  }
+
+  &__body {
+    @apply tw-py-3;
+
+    .message {
+      &--container {
+        @apply tw-max-w-[65%];
+        &--sender {
+          .message--block {
+            @apply tw-bg-secondary-100 tw-text-end;
+          }
+        }
+      }
+      &--block {
+        @apply tw-bg-stone-100 tw-rounded-xl tw-text-stone-900 tw-p-3 tw-min-w-[120px];
+      }
+
+      &--text {
+        @apply tw-block tw-text-sm tw-text-left tw-text-black tw-break-words;
+      }
+
+      &--imageContainer {
+        @apply tw-inline-flex tw-gap-3;
+      }
+
+      &--imageBlock {
+        @apply tw-w-48 tw-max-h-[192px] tw-rounded-lg tw-overflow-hidden tw-bg-white tw-p-3;
+      }
+    }
+  }
+}

@@ -1,0 +1,474 @@
+<div class="viewChatModal">
+  <div class="viewChatModal__header">
+    <div class="_header">
+      <div class="row gutters-10 align-items-center">
+        <div class="col-auto">
+          <a
+            href="javascript:void(0);"
+            class="closeButton"
+            (click)="closeComponent()"
+            id="close_chat_dialog"
+            ><em class="icon-close"></em
+          ></a>
+        </div>
+        <div class="col">
+          <h5 class="asideTitle fw700 mb-0">View Chat</h5>
+        </div>
+      </div>
+    </div>
+    <div class="infoBlock">
+      <div class="row gutters-10 align-items-center justify-content-center">
+        <div class="col-auto">
+          <span class="order_no">Order #{{ orderData?.orderNo }}</span>
+        </div>
+        <div class="col-auto">
+          <span class="_meta d-block"
+            >{{ orderData?.orderDate | date : 'mediumDate' }} •
+            {{ updateTimeFormat(orderData?.orderTime) }}</span
+          >
+          <span class="_meta d-block">
+            {{ orderData?.totalOrderItems }} Item<ng-container
+              *ngIf="orderData?.totalOrderItems > 1"
+              >s</ng-container
+            >
+            • Total {{ orderData?.totalOrderAmount | currency }}</span
+          >
+        </div>
+        <div class="col-auto">
+          <h6 class="mb-0 text-uppercase">Customer:</h6>
+          <div class="row gutters-5 align-items-center">
+            <div class="col-auto">
+              <div class="_imgBlock">
+                <img
+                  class="img-fluid"
+                  [src]="
+                    chatMessages?.customerImage
+                      ? chatMessages?.customerImage
+                      : './assets/default/user.jpg'
+                  "
+                  alt=""
+                />
+              </div>
+            </div>
+            <div class="col">
+              <h5 class="mb-0">{{ chatMessages?.customerName }}</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-auto">
+          <h6 class="mb-0 text-uppercase">Genie:</h6>
+          <div class="row gutters-5 align-items-center">
+            <div class="col-auto">
+              <div class="_imgBlock">
+                <img
+                  class="img-fluid"
+                  [src]="
+                    chatMessages?.genieImage
+                      ? chatMessages?.genieImage
+                      : './assets/default/user.jpg'
+                  "
+                  alt=""
+                />
+              </div>
+            </div>
+            <div class="col">
+              <h5 class="mb-0">{{ chatMessages?.genieName }}</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="viewChatModal__body flex-fill"
+    #chatContainer
+    [@fadeIn]
+    (scroll)="onScrollChatContainer()"
+  >
+    <div *ngIf="chatMessages?.chatList?.length > 0">
+      <ng-container
+        *ngFor="
+          let chat of chatMessages.chatList | groupBy : 'messageSendDate';
+          let i = index;
+          let first = first
+        "
+      >
+        <div class="row date_status gutters-7 align-items-center">
+          <div class="col">
+            <span>
+              <hr />
+            </span>
+          </div>
+          <div class="col-auto">
+            <p class="mb-0">{{ chat.key | niceDateFormat }}</p>
+          </div>
+          <div class="col">
+            <span>
+              <hr />
+            </span>
+          </div>
+        </div>
+        <ng-container *ngFor="let msg of chat.value">
+          <div
+            class="messageRow mb-2"
+            [ngClass]="{
+              'messageRow--customer': msg.isCustomer,
+              'messageRow--genie': !msg.isCustomer
+            }"
+          >
+            <div class="userImgBlock">
+              <img
+                class="img-fluid"
+                [src]="
+                  msg.senderProfile
+                    ? msg.senderProfile
+                    : './assets/default/user.jpg'
+                "
+              />
+            </div>
+            <ng-container *ngIf="msg.message != ''">
+              <div class="messageContainerBlock">
+                <div class="_messageBody">
+                  <p class="mb-0">{{ msg.message }}</p>
+                </div>
+                <div class="msg_time">
+                  {{ msg.messageSendTime | date : 'shortTime' }}
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="msg.extension">
+              <div class="messageContainerBlock">
+                <div
+                  class="_messageBody _messageBody--image"
+                  *ngIf="!checkHasFileType(msg)"
+                >
+                  <div
+                    class="dishImageBlock"
+                    (click)="openQuickViewModal(templateQuickView, msg)"
+                    id="view_file_{{i}}"
+                  >
+                    <img
+                      class="img-fluid"
+                      [src]="msg.filePath"
+                      [alt]="msg?.fileName"
+                    />
+                  </div>
+                  <a
+                    href="javascript:void(0)"
+                    class="downloadButton"
+                    (click)="downloadMediaQuickView(msg)"
+                    id="download_file_{{i}}"
+                  >
+                    <mat-icon fontSet="material-symbols-outlined"
+                      >download</mat-icon
+                    >
+                  </a>
+                </div>
+                <div
+                  class="_messageBody _messageBody--files"
+                  *ngIf="checkHasFileType(msg)"
+                >
+                  <div class="row gutters-5">
+                    <div class="col-auto">
+                      <span>
+                        <ng-container *ngIf="ext === 'pdf'">
+                          <img
+                            src="./assets/icons/PDF.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                        <ng-container *ngIf="ext === 'xlsx'">
+                          <img
+                            src="./assets/icons/xlsx.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                        <ng-container *ngIf="ext === 'xls'">
+                          <img
+                            src="./assets/icons/xls.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                        <ng-container *ngIf="ext === 'doc'">
+                          <img
+                            src="./assets/icons/doc.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                        <ng-container *ngIf="ext === 'docx'">
+                          <img
+                            src="./assets/icons/docx.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                        <ng-container *ngIf="ext === 'txt'">
+                          <img
+                            src="./assets/icons/txt.svg"
+                            alt=""
+                            class="file-icon"
+                            title="{{ ext }}"
+                          />
+                        </ng-container>
+                      </span>
+                    </div>
+                    <div class="col">
+                      <h6 class="mb-1 file_name">
+                        {{ msg?.displayName }}{{ msg?.extension }}
+                      </h6>
+                      <span class="file_size d-block">{{
+                        msg?.actualSize
+                      }}</span>
+                    </div>
+                    <div class="col-auto">
+                      <a
+                        href="javascript:void(0)"
+                        class="downloadButton"
+                        (click)="downloadMediaQuickView(msg)"
+                        id="download_file_{{i}}"
+                      >
+                        <mat-icon fontSet="material-symbols-outlined"
+                          >download</mat-icon
+                        >
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+          <!--<ng-container *ngIf="!msg.isLoggedInUserSeneder">
+    <div class="img_cont_msg">
+      <img [src]="msg.senderProfile?msg.senderProfile:'./assets/default/user.jpg'" class="rounded-circle user_img_msg">
+    </div>
+  </ng-container>
+  <div class="messageContainerBlock" [ngClass]="{'msg_cotainer':!msg.isLoggedInUserSeneder, 'msg_cotainer_send':msg.isLoggedInUserSeneder}">
+
+    <ng-container *ngIf="msg.extension">
+      <div class="img_container" *ngIf="!checkHasFileType(msg)">
+        <div class="d-flex img_msg gutters-3">
+          <div class="col-auto me-3" *ngIf="msg.isLoggedInUserSeneder">
+            <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+              <em class="icon-download-arrow"></em>
+            </a>
+          </div>
+          <div class="col dishImageBlock" (click)="openQuickViewModal(templateQuickView, msg)">
+            <img [src]="msg.filePath" [alt]="msg?.fileName" class="img-fluid">
+          </div>
+          <div class="col-auto" *ngIf="!msg.isLoggedInUserSeneder">
+            <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+              <em class="icon-download-arrow"></em>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="file_container" *ngIf="checkHasFileType(msg)">
+        <div class="file">
+          <div class="row gutters-5">
+            <div class="col-auto">
+              <span>
+                <ng-container *ngIf="ext ==='pdf'">
+                  <img src="./assets/icons/PDF.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+                <ng-container *ngIf="ext ==='xlsx'">
+                  <img src="./assets/icons/xlsx.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+                <ng-container *ngIf="ext ==='xls'">
+                  <img src="./assets/icons/xls.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+                <ng-container *ngIf="ext ==='doc'">
+                  <img src="./assets/icons/doc.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+                <ng-container *ngIf="ext ==='docx'">
+                  <img src="./assets/icons/docx.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+                <ng-container *ngIf="ext ==='txt'">
+                  <img src="./assets/icons/txt.svg" alt="" class="file-icon" title="{{ext}}">
+                </ng-container>
+              </span>
+            </div>
+            <div class="col">
+              <h6 class="mb-1 file_name">{{msg?.displayName}}{{msg?.extension}}</h6>
+              <span class="file_size d-block">{{msg?.actualSize}}</span>
+            </div>
+            <div class="col-auto">
+              <a href="javascript:void(0)" class="downloadButton" (click)="downloadMediaQuickView(msg)">
+                <em class="icon-download-arrow"></em>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+    <ng-container *ngIf="msg.message != ''">
+      <p class="_messageBody mb-0"> {{msg.message}}</p>
+    </ng-container>
+    <span [ngClass]="{'msg_time':!msg.isLoggedInUserSeneder,'msg_time_send':msg.isLoggedInUserSeneder}">{{msg.messageSendTime | date:'shortTime'}}</span>
+  </div>
+  <ng-container *ngIf="msg.isLoggedInUserSeneder">
+    <div class="img_cont_msg">
+      <img [src]="msg.senderProfile?msg.senderProfile:'./assets/default/user.jpg'" class="rounded-circle user_img_msg">
+
+    </div>
+  </ng-container>-->
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<ng-template #templateQuickView>
+  <div class="modal-body">
+    <a
+      href="javascript:void(0)"
+      class="download"
+      (click)="downloadMediaQuickView(quickViewModel)"
+      id="download_file"
+    >
+      <mat-icon fontSet="material-symbols-outlined">download</mat-icon>
+    </a>
+    <a
+      href="javascript:void(0);"
+      class="closeButton close pull-right"
+      aria-label="Close"
+      (click)="modalRef.hide()"
+      id="hide_file"
+    >
+      <em class="icon-close"></em>
+    </a>
+    <div class="dishImageBlock">
+      <img [src]="quickViewModel?.filePath" alt="" class="img-fluid" />
+    </div>
+  </div>
+</ng-template>
+
+<!--<div class="messageRow messageRow--customer mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/ProfileImage/38ee60b5-678f-4e40-a1e8-79553861f2c9.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody">
+          <p class="mb-0"> Hello</p>
+        </div>
+        <div class="msg_time">3:33 PM</div>
+      </div>
+    </div>
+    <div class="messageRow messageRow--customer mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/ProfileImage/38ee60b5-678f-4e40-a1e8-79553861f2c9.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody _messageBody--image">
+          <div class="dishImageBlock">
+            <img class="img-fluid" src="https://dev.cookingenie.com/media/ChatMedia/b836fec1-d10d-4595-939a-abb6f738eaf9.jpg" alt="">
+          </div>
+          <a href="javascript:void(0)" class="downloadButton">
+            <mat-icon fontSet="material-symbols-outlined">download</mat-icon>
+          </a>
+        </div>
+        <div class="msg_time">3:42 PM</div>
+      </div>
+    </div>
+    <div class="messageRow messageRow--customer mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/ProfileImage/38ee60b5-678f-4e40-a1e8-79553861f2c9.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody _messageBody--files">
+          <div class="row gutters-5">
+            <div class="col-auto">
+              <img src="./assets/icons/docx.svg" alt="pdf" class="fileIcon">
+            </div>
+            <div class="col">
+              <h6 class="mb-1 file_name">cooking-process.docx</h6>
+              <span class="file_size d-block">3.0 KB</span>
+            </div>
+            <div class="col-auto">
+              <a href="javascript:void(0)" class="downloadButton">
+                <mat-icon fontSet="material-symbols-outlined">download</mat-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="msg_time">3:42 PM</div>
+      </div>
+    </div>
+    <div class="row date_status gutters-7 align-items-center">
+      <div class="col">
+        <span>
+          <hr>
+        </span>
+      </div>
+      <div class="col-auto">
+        <p class="mb-0">Feb 20, 2023</p>
+      </div>
+      <div class="col">
+        <span>
+          <hr>
+        </span>
+      </div>
+    </div>
+    <div class="messageRow messageRow--genie mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/GenieImage/154ce22f-154f-4605-b637-968cf5fb2fa8.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody">
+          <p class="mb-0"> Hi</p>
+        </div>
+        <div class="msg_time">3:42 PM</div>
+      </div>
+    </div>
+    <div class="messageRow messageRow--genie mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/GenieImage/154ce22f-154f-4605-b637-968cf5fb2fa8.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody _messageBody--image">
+          <div class="dishImageBlock">
+            <img class="img-fluid" src="https://dev.cookingenie.com/media/ChatMedia/b836fec1-d10d-4595-939a-abb6f738eaf9.jpg" alt="">
+          </div>
+          <a href="javascript:void(0)" class="downloadButton">
+            <mat-icon fontSet="material-symbols-outlined">download</mat-icon>
+          </a>
+        </div>
+        <div class="_messageBody">
+          <p class="mb-0"> Dish look alike</p>
+        </div>
+        <div class="msg_time">3:42 PM</div>
+      </div>
+    </div>
+    <div class="messageRow messageRow--genie mb-2">
+      <div class="userImgBlock">
+        <img class="img-fluid" src="https://dev.cookingenie.com/media/GenieImage/154ce22f-154f-4605-b637-968cf5fb2fa8.png">
+      </div>
+      <div class="messageContainerBlock">
+        <div class="_messageBody _messageBody--files">
+          <div class="row gutters-5">
+            <div class="col-auto">
+              <img src="./assets/icons/pdf.svg" alt="pdf" class="fileIcon">
+            </div>
+            <div class="col">
+              <h6 class="mb-1 file_name">fileName.pdf</h6>
+              <span class="file_size d-block">3.0 KB</span>
+            </div>
+            <div class="col-auto">
+              <a href="javascript:void(0)" class="downloadButton">
+                <mat-icon fontSet="material-symbols-outlined">download</mat-icon>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="msg_time">3:42 PM</div>
+      </div>
+    </div>-->

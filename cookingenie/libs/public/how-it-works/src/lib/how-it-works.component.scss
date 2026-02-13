@@ -1,0 +1,121 @@
+.howItWorksWrapper {
+  .sectionBlock {
+    @apply tw-flex tw-justify-center lg:tw-justify-start tw-items-start tw-relative tw-py-3 2xl:tw-py-0;
+
+    &:nth-child(even) {
+      @apply lg:tw-justify-end;
+    }
+    &:nth-child(1) {
+      .illustrationBox {
+        &:before {
+          @apply tw-origin-top-left tw-rotate-[25deg] tw-left-full tw-w-1/2 tw-bottom-[35%];
+        }
+      }
+    }
+    &:nth-child(2) {
+      .illustrationBox {
+        &:before {
+          @apply tw-origin-top-right -tw-rotate-[15deg] tw-right-full -tw-mr-4 tw-w-1/2 tw-bottom-[18%];
+        }
+      }
+    }
+    &:nth-child(3) {
+      .illustrationBox {
+        &:before {
+          @apply tw-origin-top-right tw-rotate-[5deg] tw-left-full tw-w-1/2 -tw-bottom-2;
+        }
+      }
+    }
+    &:last-child {
+      .illustrationBox {
+        &:before {
+          @apply tw-hidden;
+        }
+      }
+    }
+
+    &:nth-child(4) {
+      .illustrationBox {
+        &:before {
+          @apply tw-origin-top-right -tw-rotate-[21deg] tw-right-full -tw-mr-20 tw-w-1/2 tw-bottom-0;
+        }
+      }
+    }
+
+    & + .sectionBlock {
+      @apply 2xl:-tw-mt-[200px];
+    }
+
+    .contentBlock {
+      @apply tw-max-w-[600px] tw-text-center tw-relative;
+      // .line {
+      //     height: 2px;
+      //     background-image: linear-gradient(
+      //       90deg,
+      //       #6d6a67,
+      //       #6d6a67 50%,
+      //       transparent 50%,
+      //       transparent 100%
+      //     );
+      //     background-size: 20px 1px;
+      //     border: none;
+      // }
+
+      h3 {
+        @apply tw-text-stone-900 tw-text-xl xl:tw-text-3xl 2xl:tw-text-[32px] 2xl:tw-leading-[50px] tw-font-bold tw-mb-2;
+      }
+      p {
+        @apply tw-text-stone-500 tw-text-sm xl:tw-text-lg tw-font-normal;
+        @apply tw-leading-normal #{!important};
+      }
+    }
+
+    .illustrationBox {
+      @apply tw-w-full tw-h-96 tw-rounded-[32px] tw-bg-primary-100 tw-relative tw-mb-7;
+      &:before {
+        content: '';
+        height: 2px;
+        opacity: 0.7;
+        background-image: linear-gradient(
+          90deg,
+          #6d6a67,
+          #6d6a67 50%,
+          transparent 50%,
+          transparent 100%
+        );
+        background-size: 20px 1px;
+        border: none;
+        position: absolute;
+        z-index: -1;
+        display: none;
+      }
+      &:before {
+        @apply 2xl:tw-block;
+      }
+    }
+  }
+  .cookingBox {
+    @apply tw-bg-primary-100 tw-rounded-3xl tw-text-stone-500 tw-border tw-border-surface-200 tw-p-[52px] tw-flex tw-items-start xl:tw-items-center tw-justify-start tw-min-h-[425px]  tw-relative;
+    &.surface-1 {
+      @apply tw-bg-surface-100;
+    }
+
+    &:before {
+      @apply tw-content-[''] tw-absolute tw-left-0 tw-top-0 tw-h-full tw-w-full tw-bg-no-repeat tw-bg-right-bottom tw-bg-[length:200px] 2xl:tw-bg-auto tw-bg-[url('/assets/images/illustrations/cooking.png')];
+    }
+
+    h6,
+    p {
+      @apply tw-text-base xl:tw-text-lg 2xl:tw-text-xl tw-font-normal;
+    }
+    h4 {
+      @apply tw-text-xl md:tw-text-2xl lg:tw-text-3xl xl:tw-text-4xl 2xl:tw-text-[44px] tw-font-bold;
+    }
+
+    &.imageOne {
+      &:before {
+        @apply tw-bg-[url('/assets/images/illustrations/what_to_order.webp')];
+      }
+    }
+  }
+}

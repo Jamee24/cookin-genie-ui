@@ -1,0 +1,438 @@
+<div class="gProfileModal asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a href="javascript:void(0);" class="d-block _close" (click)="closeComponent(true)" id="close_dialog">
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0" id="add_genie_header">
+          <ng-container *ngIf="genieId === emptyGuid; else elseTitleTem">Add New</ng-container>
+          <ng-template #elseTitleTem>Update</ng-template>
+          Genie
+        </h4>
+      </div>
+      <div class="col-auto" *ngIf="tabId !== 2">
+        <div class="ch-sliding-switch-wrap" *ngIf="manageTabs !== 2 && manageTabs !== 4 && manageTabs !== 3">
+          <ng-container *ngIf="showStatusNav">
+            <div class="ch-sliding-switch" [ngClass]="
+              genieModel.isActive && !genieModel.isEvaluated
+                ? 'online'
+                : (genieModel.isEvaluated && !genieModel.isActive) ||
+                  (genieModel.isEvaluated && genieModel.isActive)
+                ? 'evaluation'
+                : 'offline'
+            ">
+              <div class="pill"></div>
+              <!-- [class.selected]="genieModel.isActive === '1'" -->
+              <label [ngClass]="{
+                selected: genieModel.isActive && !genieModel.isEvaluated
+              }" id="label_status_online">
+                <input type="radio" name="genieStatus" [checked]="genieModel.isActive && !genieModel.isEvaluated" (change)="onStatusUpdate(1)" id="status_online"/>
+                <div>Online</div>
+              </label>
+
+              <label [ngClass]="{
+                selected:
+                  (genieModel.isEvaluated && !genieModel.isActive) ||
+                  (genieModel.isEvaluated && genieModel.isActive)
+              }" id="label_status_evaluation">
+                <input type="radio" name="genieStatus" [checked]="genieModel.isEvaluated && !genieModel.isActive" (change)="onStatusUpdate(2)" id="status_evaluation"/>
+                <div>Evaluation</div>
+              </label>
+
+              <label [class.selected]="!genieModel.isActive && !genieModel.isEvaluated" id="label_status_offline">
+                <input type="radio" name="genieStatus" [checked]="!genieModel.isActive && !genieModel.isEvaluated" (change)="onStatusUpdate(3)" id="status_offline"/>
+                <div>Offline</div>
+              </label>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gProfileModal__body asideModalContainer__body">
+    <form novalidate #f="ngForm">
+      <div class="form-group mb-4 pb-3">
+        <app-image-upload [inputImagePath]="imagePath" [MinImageWidth]="300" [CropedImageWidth]="350" [ResizeImageMinWidth]="350" [AspectImageRatio]="1 / 1" [HasRoundedBox]="true"
+          [showRatioOption]="true" (emitOutput)="processToUploadServer($event)"></app-image-upload>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_first_name">First Name<sup>*</sup></label>
+            <input type="text" class="form-control" id="first_name" [(ngModel)]="genieModel.firstName" name="firstName" #firstName="ngModel" required />
+            <div *ngIf="
+                firstName.invalid &&
+                (firstName.touched || firstName.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="firstName.errors?.['required']">
+                First name is required
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_address_line1">Address Line 1<sup>*</sup></label><!--*ngIf="!partiallySaved"-->
+            <app-google-location-search [placeholder]="'Enter a location'" [value]="genieModel.addressModel.addressLine1" [name]="'addressLine1'"
+              (emitValue)="handleAddressValue($event)" (emitData)="getGoogleSearchData($event)" #googleSearchComp></app-google-location-search>
+            <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.addressLine1" name="addressLine1" #addressLine1="ngModel" hidden required id="address_line1"> 
+            <div *ngIf="addressLine1.invalid && (addressLine1.touched || addressLine1.dirty || f.submitted)">
+              <p class="text-danger errorMsg" *ngIf="addressLine1.errors?.['required']">Address Line 1 is required</p>
+            </div>
+            <!-- <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.addressLine1" name="addressLine1" #addressLine1="ngModel" [options]='options'
+              ngx-google-places-autocomplete #placesRef="ngx-places" (keyup.enter)="setZipCode()" (onAddressChange)="handleAddressChange($event)" required>
+            <div *ngIf="addressLine1.invalid && (addressLine1.touched || addressLine1.dirty || f.submitted)">
+              <p class="text-danger errorMsg" *ngIf="addressLine1.errors.required">Address Line 1 is required</p>
+            </div> -->
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_last_name">Last Name<sup>*</sup></label>
+            <input type="text" class="form-control" [(ngModel)]="genieModel.lastName" id="last_name" name="lastName" #lastName="ngModel" required />
+            <div *ngIf="
+                lastName.invalid &&
+                (lastName.touched || lastName.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="lastName.errors?.['required']">
+                Last name is required
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_address_line2">Address Line 2</label><!--<sup>*</sup>*ngIf="!partiallySaved"-->
+            <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.addressLine2" name="addressLine2" #addressLine2="ngModel"  id="address_line2"/>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_dateOfBirth">Date of Birth<sup>*</sup></label>
+            <div class="datePickerBlock" id="bsDrpContainer">
+              <input type="text" class="form-control" name="dateOfBirth" id="dateOfBirth" #dateOfBirth="ngModel" [maxDate]="maxSelectionDate" #dp="bsDatepicker" bsDatepicker readonly
+                [bsConfig]="config" [(ngModel)]="genieModel.dateOfBirth" [container]="'#bsDrpContainer'" required />
+              <span class="_icon material-icons-outlined fontsize-18" (click)="dp.show()">
+                calendar_month
+              </span>
+            </div>
+            <div *ngIf="
+                dateOfBirth.invalid &&
+                (dateOfBirth.touched || dateOfBirth.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="dateOfBirth.errors?.['required']">
+                Date of birth is required
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_city">City<sup>*</sup></label><!--!partiallySaved"-->
+            <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.CityName" name="CityName" #CityName="ngModel" readonly id="city"/>
+            <div *ngIf="
+                (StateName.touched || StateName.dirty || f.submitted) &&
+                CityName.invalid
+              " class="errorMsg text-danger">
+              <div *ngIf="CityName.errors?.['required']">City is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_email">Email<sup>*</sup></label>
+            <input type="text" class="form-control" [(ngModel)]="genieModel.email" id="email" name="email" #email="ngModel" [pattern]="emailPattern"
+              (blur)="onCheckEmailExist(genieModel.email)" required />
+            <div *ngIf="
+                email.invalid && (email.touched || email.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="email.errors?.['required']">
+                Email is required
+              </p>
+              <div class="text-danger errorMsg" *ngIf="email.errors?.['pattern']">
+                Email must be a valid email address
+              </div>
+            </div>
+            <div *ngIf="!email.invalid && isEmailExist" class="errorMsg text-danger">
+              Email already exist.
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_state">State<sup>*</sup></label><!--!partiallySaved"-->
+            <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.StateName" name="StateName" #StateName="ngModel" readonly id="state"/>
+            <div *ngIf="
+                (StateName.touched || StateName.dirty || f.submitted) &&
+                StateName.invalid
+              " class="errorMsg text-danger">
+              <div *ngIf="StateName.errors?.['required']">State is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_phone_num">Phone No.<sup>*</sup></label>
+            <input type="text" class="form-control" mask="(000) 000 0000" [(ngModel)]="genieModel.phoneNumber" name="phoneNumber" #phoneNumber="ngModel" id="phone_num"
+              (blur)="onCheckPhoneUnique(genieModel.phoneNumber)" required />
+            <div *ngIf="
+                phoneNumber.invalid &&
+                (phoneNumber.touched || phoneNumber.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="phoneNumber.errors?.['required']">
+                Phone number is required
+              </p>
+              <div class="text-danger errorMsg" *ngIf="phoneNumber.errors?.['mask']">
+                Phone number must be of 10 digits
+              </div>
+            </div>
+            <div *ngIf="!phoneNumber.invalid && isPhoneExist" class="errorMsg text-danger">
+              Phone number already exist.
+            </div>
+            <div *ngIf="!phoneNumber.invalid && isNumberVOIP" class="errorMsg text-danger">
+              VoIP number is not allowed.
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_zip_code">ZIP Code<sup>*</sup></label><!--*ngIf="!partiallySaved"-->
+            <input type="text" class="form-control" [(ngModel)]="genieModel.addressModel.zipCode" name="zipCode" #zipCode="ngModel" readonly id="zip_code"/>
+            <div *ngIf="
+                (StateName.touched || StateName.dirty || f.submitted) &&
+                zipCode.invalid
+              " class="errorMsg text-danger">
+              <div *ngIf="zipCode.errors?.['required']">ZIP Code is required</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_genie_info">About genie</label>
+            <textarea rows="5" class="form-control" [(ngModel)]="genieModel.story" name="story" #story="ngModel" id="genie_info"></textarea>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_cg_commission">CG Commission Type <span style="color: red">*</span>
+            </label>
+            <div class="row gutters-10 align-items-center">
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-0" id="label_commission_flat">
+                  <input type="radio" name="lkValueType" [(ngModel)]="
+                      genieModel.globalCommissionModel.commissionType
+                    " [value]="1" (change)="handleCommissionType(1)" id="commission_flat"/>
+                  <span>Flat ($)</span>
+                </label>
+              </div>
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-0" id="label_commission_percent">
+                  <input type="radio" name="lkValueType" [(ngModel)]="
+                      genieModel.globalCommissionModel.commissionType
+                    " [value]="2" (change)="handleCommissionType(2)" id="commission_percent"/>
+                  <span>Percentage (%)</span>
+                </label>
+              </div>
+              <div class="col">
+                <div class="input-group">
+                  <ng-container>
+                    <ng-container *ngIf="commissionType === 1">
+                      <span class="input-group-text fw600">($)</span>
+                    </ng-container>
+                    <input type="text" id="commission_val" appNumeric [decimals]="decimalAccept" maxlength="100" min="0"
+                      oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); if (this.value>100) this.value = 100;"
+                      name="cgCommisionValue1" [(ngModel)]="genieModel.globalCommissionModel.commission" class="form-control" placeholder="" #discountValue="ngModel" required />
+                    <ng-container *ngIf="commissionType === 2">
+                      <span class="input-group-text fw600">(%)</span>
+                    </ng-container>
+                  </ng-container>
+                </div>
+                <ng-container>
+                  <div *ngIf="
+                      discountValue.invalid &&
+                      (discountValue.touched ||
+                        discountValue.dirty ||
+                        f.submitted)
+                    ">
+                    <p class="text-danger errorMsg" *ngIf="discountValue.errors?.['required']">
+                      Commission value are required.
+                    </p>
+                    <p class="text-danger errorMsg" *ngIf="discountValue.errors?.['min']">
+                      Commission value cannot be smaller than 0
+                    </p>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_coverage_area">
+              Service Area (In miles)<sup>*</sup> </label><!--*ngIf="!partiallySaved"-->
+            <select class="form-select form-control-select" id="coverage_area" [(ngModel)]="genieModel.coverageArea" name="coverageArea" #coverageArea="ngModel" required>
+              <option [value]="null" disabled selected>
+                Select service area
+              </option>
+              <option [value]="item.value" *ngFor="let item of serviceAreaCollection">
+                {{ item.text }}
+              </option>
+            </select>
+            <div *ngIf="
+                (coverageArea.touched || coverageArea.dirty || f.submitted) &&
+                coverageArea.invalid
+              " class="errorMsg text-danger">
+              <div *ngIf="coverageArea.errors?.['required']">
+                Service Area is required
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_max_Category">Categories Per Order<span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="maxCategoryAllowed" [(ngModel)]="genieModel.maxCategoryAllowed" #maxCategoryAllowed="ngModel" appNumeric min="1" id="max_Category" />
+            <div *ngIf="
+                maxCategoryAllowed.invalid &&
+                (maxCategoryAllowed.touched ||
+                  maxCategoryAllowed.dirty ||
+                  f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="maxCategoryAllowed.errors?.['required']">
+                Required
+              </p>
+              <p class="text-danger errorMsg" *ngIf="maxCategoryAllowed.errors?.['min']">
+                Category allowed can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_max_dishes">Dishes Per Category<span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="maxDishAllowed" id="max_dishes" [(ngModel)]="genieModel.maxDishAllowed" #maxDishAllowed="ngModel" min="1" appNumeric />
+            <div *ngIf="
+                maxDishAllowed.invalid &&
+                (maxDishAllowed.touched || maxDishAllowed.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="maxDishAllowed.errors?.['required']">
+                Required
+              </p>
+              <p class="text-danger errorMsg" *ngIf="maxDishAllowed.errors?.['min']">
+                Category allowed can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2" id="label_min_order_val">Minimum Order Value</label>
+            <input type="text" class="form-control" [(ngModel)]="genieModel.minimumOrderValue" name="minimumOrderValue" #minimumOrderValue="ngModel" appNumeric [decimals]="2" id="min_order_val"
+              maxlength="5" min="0" />
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2 fw500" id="label_lead_time">Lead Time (In Days)</label>
+            <input type="number" min="1" class="form-control" [(ngModel)]="genieModel.leadTime" name="leadTime" #leadTime="ngModel" maxlength="2" appInputNumber id="lead_time"/>
+            <div *ngIf="
+                leadTime.invalid &&
+                (leadTime.touched || leadTime.dirty || f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="leadTime.errors?.['min']">
+                Lead Time can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2 fw500" id="label_service_area">Serving Area (Name)</label>
+            <input type="text" class="form-control" id="service_area" [(ngModel)]="genieModel.serviceArea" name="serviceArea" #addressLine1="ngModel" />
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group mb-4">
+            <label class="gProfileModal__label mb-2 fw500" id="label_service_type">Service Style <span style="color: red">*</span>
+            </label>
+            <ng-select [items]="ServiceStylesOptions" id="service_type" class="ngSelectDefault-lg" bindLabel="serviceType" bindValue="id" [multiple]="true" [searchable]="false" name="servicestyle"
+              [(ngModel)]="genieModel.serviceStyle" #serviceStyle="ngModel" (remove)="removeServiceStyleOption($event)" required>
+            </ng-select>
+            <div *ngIf="
+                (serviceStyle.touched || serviceStyle.dirty || f.submitted) &&
+                serviceStyle.invalid
+              " class="errorMsg text-danger">
+              <div *ngIf="serviceStyle?.errors?.['required']">
+                Service Style is required
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ng-container *ngIf="tabId !== 2">
+          <div class="col-12 col-md-6" *ngIf="genieModel.genieId !== emptyGuid">
+            <div class="form-group mb-4">
+              <label class="gProfileModal__label mb-2">Status</label>
+              <div class="d-flex align-items-center pt-3">
+                <label class="ch-radio ch-radio-bordered me-4" id="label_status_active">
+                  <input type="radio" name="status" id="status_active" [value]="true" [(ngModel)]="genieModel.statusId" />
+                  <span>Active</span>
+                </label>
+                <label class="ch-radio ch-radio-bordered" id="label_status_inactive" [ngClass]="{ disabled: genieModel.isUpcomingOrder }">
+                  <input type="radio" name="status" id="status_inactive" [value]="false" [(ngModel)]="genieModel.statusId" disabled="{{genieModel.isUpcomingOrder}}" />
+                  <span [class.disabled]="genieModel.isUpcomingOrder">Inactive</span>
+                </label>
+              </div>
+              <p class="mb-0 fontsize-11 fw500 _messageDanger" *ngIf="genieModel.isUpcomingOrder">
+                *This genie has an upcoming order.
+              </p>
+            </div>
+          </div>
+          <div class="col-12" *ngIf="
+              genieModel.genieId !== emptyGuid && !genieModel.statusId
+            ">
+            <div class="form-group mb-4">
+              <label class="gProfileModal__label mb-2">
+                Write a reason to inactive the genie<sup *ngIf="!genieModel.statusId">*</sup>
+              </label>
+              <textarea rows="4" class="form-control" name="statusReason" #statusReason="ngModel" [(ngModel)]="genieModel.statusReason"></textarea>
+              <div *ngIf="
+                  statusReason.invalid &&
+                  (statusReason.touched || statusReason.dirty || f.submitted)
+                ">
+                <p class="text-danger errorMsg" *ngIf="statusReason.errors?.['required']">
+                  Write a reason to inactive the genie
+                </p>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </form>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14" (click)="closeComponent(true)" id="cancel_btn">
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14" (click)="onSubmit(f, false)" [disabled]="isButtonDisabled" id="save_btn">
+          <ng-container *ngIf="genieId === emptyGuid; else elseTitleTem">Add</ng-container>
+          <ng-template #elseTitleTem>Update</ng-template>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

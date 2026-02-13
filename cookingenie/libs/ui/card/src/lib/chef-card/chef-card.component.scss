@@ -1,0 +1,18 @@
+.chefCard {
+  @apply tw-min-h-full tw-w-full tw-block tw-bg-white tw-rounded-3xl tw-border tw-border-stone-100 tw-relative tw-p-3 xl:tw-p-4 min-[1400px]:tw-p-5 2xl:tw-p-6;
+  &:hover {
+    .coverImage {
+      img {
+        @apply tw-scale-110;
+      }
+    }
+  }
+
+  .coverImage {
+    @apply tw-aspect-[4/3] tw-relative tw-overflow-hidden tw-rounded-t-xl;
+  }
+
+  &.cgChefCardFav{
+
+  }
+}

@@ -1,0 +1,36 @@
+.tw-bg-rectangle-custom {
+  background-image: url('/assets/images/components/particals2.png');
+}
+
+// .tw-group {
+//   background-image: url('/assets/images/components/group-dinning.jpg');
+// }
+
+.tw-chef {
+  background-image: url('/assets/images/illustrations/chef_illustration.png');
+}
+
+.aboutSliderItem {
+  @apply tw-mx-auto tw-max-w-[455px] tw-relative;
+  ._title{
+    @apply tw-absolute tw-top-[23%] tw-right-full tw-translate-x-6 tw-whitespace-nowrap;
+    ._arrowName{
+      @apply tw-absolute tw-top-[37%] tw-right-[-42px];
+    }
+    & > h4 {
+      @apply tw-text-stone-700 tw-text-[32px] tw-font-bold tw-leading-10;
+      ._arrowName {
+        @apply tw-h-[134px] tw-w-[124px] tw-absolute tw-top-[23];
+      }
+    }
+  }
+  ._tags {
+    @apply tw-absolute tw-left-full tw-whitespace-nowrap tw-flex tw-flex-col tw-gap-3 tw-translate-x-7 tw-top-[38%];
+    ._arrowTags{
+      @apply tw-absolute tw-bottom-[58%] tw-left-[-32%];
+    }
+  }
+  ._imgBlock {
+    @apply tw-block tw-max-w-[455px] tw-mx-auto tw-relative;
+  }
+}

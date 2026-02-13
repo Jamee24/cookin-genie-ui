@@ -1,0 +1,359 @@
+@import './base';
+
+.giftTemplateWrapper {
+  @include pos(r, null);
+  min-height: 100%;
+
+  &:before {
+    content: '';
+    @include pos(ab, -30px null -30px 50%);
+    background-color: darken($white, 5%);
+    width: 100%;
+  }
+
+  &__ {
+    &header {
+      h2 {
+        @include display-flex;
+        @include align-items(center);
+        @include fontsize(18);
+        @include margin-bottom(30);
+        font-weight: 700;
+
+        .closeButton {
+          @include rotate(45deg);
+
+          &:hover {
+            color: $base-orange;
+          }
+        }
+      }
+    }
+  }
+
+  .giftRelativeOrder {
+    position: absolute;
+    right: -15px;
+    bottom: -15px;
+    font-size: 13px;
+    padding: 3px 8px;
+    display: block;
+    background-color: #ab4d21;
+    color: #fff;
+    line-height: 1;
+    height: auto;
+    width: auto;
+    border-radius: 0 0 4px 0;
+    min-width: 40px;
+    text-align: center;
+  }
+
+  .giftCollection {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+
+        a {
+          color: inherit;
+        }
+      }
+
+      &catSlider {
+        @include pos(r, null);
+
+        // .swipperArrows {
+        //   @include pos(ab, 50% null null);
+        //   @include square(20px);
+        //   @include radius(50%);
+        //   @include box-shadow(1px 1px 10px rgba($theme, 0.2));
+        //   @include translateY(-50%);
+        //   @include fontsize(9);
+        //   line-height: 22px;
+        //   text-align: center;
+        //   background-color: $white;
+        //   z-index: 10;
+
+        //   &:hover {
+        //     color: $white;
+        //     background-color: $theme;
+        //   }
+
+        //   &.swiperPrev {
+        //     left: 0;
+        //   }
+
+        //   &.swiperNext {
+        //     right: 0;
+        //   }
+        // }
+      }
+
+      &catSliderItem {
+        text-align: center;
+        // display: $ib;
+        white-space: nowrap;
+        @include margin(10 0);
+
+        &.slick-current,
+        &.active {
+          a {
+            border-bottom-color: $base-orange;
+            color: $base-orange;
+            font-weight: 500;
+          }
+        }
+
+        a {
+          display: $b;
+          border-bottom: 2px solid transparent;
+          @include padding(7 15);
+        }
+      }
+
+      &item {
+        @include padding(15 20);
+        @include radius(4px);
+        @include box-shadow(0 0 10px rgba($black, 0.15));
+        @include margin-bottom(15);
+        background-color: $white;
+      }
+
+      &itemImage {
+        @include square(50px);
+        @include flex(0 0 50px);
+        overflow: hidden;
+
+        & > img {
+          min-height: 50px;
+          object-fit: cover;
+        }
+      }
+
+      &itemName {
+        @include fontsize(16);
+        @include margin(5 0);
+        font-weight: 500;
+        word-break: break-word;
+      }
+
+      &itemButton {
+        @include fontsize(20);
+        @include square(25px);
+        line-height: 25px;
+        text-align: center;
+        color: $theme;
+        display: $b;
+
+        &--delete {
+          color: $base-orange;
+        }
+      }
+
+      &noResult {
+        border: 2px dashed $base-green-light;
+        @include padding(50 15);
+        @include radius(5px);
+
+        & > img {
+          @include opacity(0.4);
+          max-width: 100px;
+        }
+
+        & > h5 {
+          color: $base-orange;
+        }
+      }
+    }
+  }
+
+  .giftTemplateFormWrap {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+      }
+
+      &uploadFile {
+        display: $b;
+        // border: 2px dashed darken($white, 20%);
+        background-color: darken($white, 5%);
+        overflow: hidden;
+        cursor: pointer;
+        @include radius(10px);
+        @include pos(r, null);
+        @include padding(20 15);
+
+        &:before {
+          content: '';
+          border: 6px dashed darken($white, 20%);
+          @include radius(14px);
+          @include pos(ab, -4px);
+        }
+
+        input[type='file'] {
+          @include opacity(0);
+          @include pos(ab, null);
+        }
+
+        & > span {
+          display: $b;
+        }
+
+        h6 {
+          @include fontsize(18);
+          @include margin(30 0 0);
+          font-weight: 700;
+          color: $theme-dark-grey;
+        }
+      }
+
+      &uploadFileOverlay {
+        @include pos(ab, 0);
+        @include display-flex;
+        @include align-items(center);
+        @include justify-content(center);
+        background-color: rgba($white, 0.4);
+        color: $theme;
+        z-index: 2;
+      }
+    }
+
+    .form-group {
+      .control-label {
+        @include fontsize(14);
+        @include margin-bottom(7);
+        font-weight: 500;
+        display: $b;
+
+        &.small {
+          @include fontsize(12);
+        }
+      }
+
+      .form-control {
+        height: 55px;
+        background-color: darken($white, 5%);
+        border-color: darken($white, 5%);
+
+        &:focus {
+          border-color: $theme;
+          background-color: $white;
+          @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+        }
+      }
+    }
+
+    .button {
+      &:disabled {
+        @include opacity(0.7);
+      }
+    }
+  }
+
+  .templatePreview {
+    &__ {
+      &title {
+        @include fontsize(17);
+        font-weight: 500;
+        color: $base-orange;
+      }
+
+      &slider {
+        @include margin-left(-10);
+        @include margin-right(-10);
+      }
+
+      &sliderItem {
+        @include pos(r, null);
+
+        &:before {
+          content: '';
+          @include pos(ab, 6px);
+          @include radius(6px);
+          border: 2px solid transparent;
+          z-index: -1;
+        }
+
+        &.slick-current {
+          &:before {
+            border-color: $theme;
+          }
+        }
+      }
+
+      &sliderImage {
+        @include margin(10);
+        @include radius(5px);
+        height: 160px;
+        overflow: hidden;
+
+        & > img {
+          min-width: 100%;
+          min-height: 160px;
+          object-fit: cover;
+        }
+      }
+
+      &noResult {
+        border: 2px dashed $base-green-medium;
+        @include padding(50 15);
+        @include radius(5px);
+
+        & > img {
+          @include opacity(0.4);
+          max-width: 100px;
+        }
+
+        & > h5 {
+          color: $base-orange;
+        }
+      }
+    }
+
+    .card {
+      border: none;
+      @include box-shadow(0 4px 15px rgba($black, 0.15));
+      @include margin(20 15);
+      @include radius(10px);
+
+      .cardImage {
+        overflow: hidden;
+        height: 270px;
+        @include radius(10px 10px 0 0);
+
+        & > img {
+          min-width: 100%;
+          height: 270px;
+          object-fit: cover;
+        }
+      }
+
+      .card-body {
+        @include padding(30);
+        color: $theme;
+
+        h4 {
+          @include fontsize(18);
+          font-weight: 400;
+        }
+
+        h3 {
+          font-weight: 600;
+          @include fontsize(34);
+        }
+
+        h6 {
+          @include fontsize(14);
+          font-weight: 400;
+        }
+
+        .cardBrand {
+          width: 50px;
+        }
+      }
+    }
+  }
+}

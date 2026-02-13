@@ -1,0 +1,132 @@
+@import './base';
+
+.cropperModalWrapper {
+  &.modal-dialog {
+    max-width: 600px;
+  }
+  .imgPreview {
+    @include pos(ab, 0 0 null null);
+    @include padding(5);
+    @include radius(8px);
+    @include box-shadow(0 0 10px #eee);
+    background-color: $white;
+    width: 120px;
+  }
+
+  .ch-radio {
+    & > input[type='radio'] {
+      &:checked {
+        & + span {
+          background-color: $status-success;
+          border-color: $status-success;
+          color: $white;
+        }
+      }
+    }
+    span {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #eee;
+      background-color: $white;
+      font-size: 14px;
+      font-weight: 600;
+      color: $theme;
+      text-align: center;
+      min-width: 70px;
+      &:after,
+      &:before {
+        display: none;
+      }
+    }
+  }
+}
+
+.upload_img_sec {
+  position: relative;
+  border: 1px dashed #cecece;
+  background-color: #fcfcfc;
+  border-radius: 12px;
+  margin-top: 16px;
+  margin-bottom: 10px;
+  .image_upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0px;
+    input {
+      position: absolute;
+      height: 90%;
+      width: 100%;
+      z-index: 10;
+      opacity: 0;
+    }
+  }
+}
+.image-container{
+  position: relative;
+  display: inline-block;
+  margin-right: 8px;
+.orderImage {
+  display: block;
+  width: 94.67px;
+  height: 80px;
+  margin-top: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button{
+  position: absolute; 
+  top: 10px; 
+  right: 10px;
+  border-radius: 15px;
+  height: 30px;
+  line-height: 1;
+  font-size: 15px;
+  padding: 0px 6px;
+  width: 30px;
+}
+
+}
+
+
+.imageDialog{
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1060;
+
+.popup_container{
+  display: block;
+  margin: 70px auto;
+  background: #fff;
+  border-radius: 5px;
+  position: relative;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 500px;
+  height: 400px;
+}
+img{
+  height: 390px;
+  width: 490px;
+  margin: 5px;
+  border-radius: 5px;
+}
+button{
+  position: absolute; 
+  top: 15px; 
+  right: 15px;
+  border-radius: 15px;
+  height: 20px;
+  font-size: 15px;
+  width: 20px;
+  background-color: white;
+}
+}

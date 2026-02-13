@@ -1,0 +1,32 @@
+<ng-container *ngIf="comboDetail; else loaderTemp">
+  <cg-customize-chef-special-card #customizeChefSpecialCard [comboDetail]="comboDetail" [selectedPrice]="selectedPricePortion" [isModifyOrder]="true"
+    (addToCart)="addUpdateComboToCart($event)" (instructionChange)="updateInstruction($event)"></cg-customize-chef-special-card>
+</ng-container>
+
+<ng-template #loaderTemp>
+  <cg-skeleton-loader [width]="'20%'" [height]="'40px'"></cg-skeleton-loader>
+  <cg-skeleton-loader [height]="'20px'"></cg-skeleton-loader>
+  <ng-container *ngFor="let item of [].constructor(2)">
+    <div class="tw-inline-flex tw-flex-wrap tw-gap-4">
+      <cg-skeleton-loader [width]="'140px'"></cg-skeleton-loader>
+      <cg-skeleton-loader [width]="'100px'"></cg-skeleton-loader>
+      <cg-skeleton-loader [width]="'260px'"></cg-skeleton-loader>
+    </div>
+    <div class="tw-flex tw-flex-col tw-gap-5">
+      <ng-container *ngFor="let item of [].constructor(5)">
+        <div class="tw-flex tw-justify-between tw-gap-2.5 tw-bg-white tw-border tw-border-stone-100 tw-p-4 tw-rounded-2xl">
+          <div class="tw-flex tw-flex-1 tw-gap-4 tw-items-start">
+            <div>
+              <cg-skeleton-loader [width]="'25px'"></cg-skeleton-loader>
+            </div>
+            <div class="tw-flex-1">
+              <cg-skeleton-loader [width]="'50%'" [height]="'15px'" [radius]="'12px'"></cg-skeleton-loader>
+              <cg-skeleton-loader [radius]="'12px'" [height]="'15px'"></cg-skeleton-loader>
+              <cg-skeleton-loader [radius]="'12px'" [height]="'15px'" class="!tw-mb-0"></cg-skeleton-loader>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</ng-template>

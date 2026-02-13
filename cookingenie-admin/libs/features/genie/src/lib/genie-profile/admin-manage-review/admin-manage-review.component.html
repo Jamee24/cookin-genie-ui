@@ -1,0 +1,69 @@
+<section class="reviewDialogWrapper">
+  <div class="reviewDialogWrapper__header">
+    <a href="javascript:void(0);" class="me-2" (click)="closeSidebar()" id="close_sidebar"><em class="icon-arrow-left"></em></a>
+    <h4> {{review_type[reviewType]}} Review</h4>
+  </div>
+
+  <div class="reviewDialogWrapper__body body flex-fill">
+    <nav class="navTabsWrap">
+      <a href="javascript:void(0);" [ngClass]="{ active: activeStep === platformType.Order}" id="customer_feedback" (click)="toggleTab(platformType.Order)">
+        Customer Feedback
+      </a>
+      <a href="javascript:void(0);" [ngClass]="{ active: activeStep === platformType.Genie }" id="genie_feedback" (click)="toggleTab(platformType.Genie)">
+        Genie Feedback
+      </a>
+    </nav>
+    <div class="review_Form">
+      <ng-container [ngSwitch]="activeStep" *ngIf="!isLoading; else loadingTemp">
+        <ng-container *ngSwitchCase="platformType.Genie">
+          <form [formGroup]="genieReviewForm" *ngIf="genieReviewData">
+            <app-review-form [form]="genieReviewForm" [reviewData]="genieReviewData" [customerName]="customerName" [isDisabled]="disableForm"></app-review-form>
+            <ng-container *ngIf="reviewType!==review_type.View || genieReviewImage.length>0">
+            <app-order-image-upload [orderImg]="genieReviewImage" [disableUplaodImg]="disableForm" (emitOrderImages)="onEmitOrderImages($event)"></app-order-image-upload>
+          </ng-container>
+          </form>
+        </ng-container>
+        <ng-container *ngSwitchDefault>
+          <form [formGroup]="orderReviewForm" *ngIf="reviewData.orderReview">
+            <app-review-form [form]="orderReviewForm" [reviewData]="reviewData.orderReview" [genieName]="genieName" [isDisabled]="disableForm"></app-review-form>
+          </form>
+        </ng-container>
+      </ng-container>
+
+      <ng-template #loadingTemp>
+        <div class="d-flex flex-column m-4">
+          <div class="d-flex flex-column mb-2">
+            <app-skeleton-loader [width]="'400px'" [height]="'15px'"></app-skeleton-loader>
+            <app-skeleton-loader [width]="'200px'" [height]="'25px'"></app-skeleton-loader>
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <app-skeleton-loader [width]="'400px'" [height]="'15px'"></app-skeleton-loader>
+            <app-skeleton-loader [width]="'200px'" [height]="'25px'"></app-skeleton-loader>
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <app-skeleton-loader [width]="'400px'" [height]="'15px'"></app-skeleton-loader>
+            <app-skeleton-loader [width]="'200px'" [height]="'25px'"></app-skeleton-loader>
+          </div>
+          <div class="d-flex flex-column mb-2">
+            <app-skeleton-loader [width]="'400px'" [height]="'15px'"></app-skeleton-loader>
+            <app-skeleton-loader [width]="'600px'" [height]="'45px'"></app-skeleton-loader>
+          </div>
+        </div></ng-template>
+    </div>
+  </div>
+  <div class="reviewDialogWrapper__footer">
+    <div class="row justify-content-between">
+      <div class="col-auto">
+        <button (click)="closeSidebar()" id="cancel_btn" type="button" class="button button-theme button-border button-min-130 fw600">{{reviewType=== review_type.View?'Close':'Cancel'}}</button>
+      </div>
+      <ng-container *ngIf="reviewType!==review_type.View">
+        <div class="col-auto">
+          <button type="button" id="save_btn" class="button button-theme button-min-130" [disabled]="disableBtn" (click)="handleSubmit()">
+            Save
+          </button>
+        </div>
+      </ng-container>
+      
+    </div>
+  </div>
+</section>

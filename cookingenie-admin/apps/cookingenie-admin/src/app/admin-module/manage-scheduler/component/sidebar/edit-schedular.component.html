@@ -1,0 +1,25 @@
+<form class="h-100" autocomplete="off">
+  <div class="adm_sidebCont">
+    <div class="adsid_top">
+      <h4 class="ad_sheadingClose">
+        <span>Edit Schedular</span>
+        <input
+          type="image"
+          src="./assets/images/cancel.svg"
+          alt="close"
+          (click)="toggleBar()"
+        />
+      </h4>
+
+      <div class="adm_edit_pr_head"></div>
+    </div>
+    <div class="adsid_bot">
+      <div class="admin_SB_bottom">
+        <button (click)="toggleBar()" class="adm_cancel_btn">Cancel</button>
+        <button type="submit" (click)="onSubmit()" class="adm_save_btn">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

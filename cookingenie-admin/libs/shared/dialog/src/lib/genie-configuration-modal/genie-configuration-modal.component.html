@@ -1,0 +1,157 @@
+<div class="genieConfigurationModal asideModalContainer">
+  <div class="asideModalContainer__header">
+    <div class="row gutters-5 align-items-center">
+      <div class="col-auto">
+        <a href="javascript:void(0);" class="d-block _close" (click)="closeComponent()">
+          <span class="material-symbols-outlined d-block">
+            keyboard_backspace
+          </span>
+        </a>
+      </div>
+      <div class="col">
+        <h4 class="mb-0">Configuration</h4>
+      </div>
+    </div>
+  </div>
+  <div class="asideModalContainer__body flex-fill">
+    <form #f="ngForm">
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="control-label mb-2">Categories Per Order<sup class="text-danger">*</sup></label>
+            <input type="text" class="form-control" name="maxCategoryAllowed" [(ngModel)]="configurationModel.categoryPerOrder" min="1" #categoryPerOrder="ngModel" appNumeric
+              required />
+            <div *ngIf="
+                categoryPerOrder.invalid &&
+                (categoryPerOrder.touched ||
+                  categoryPerOrder.dirty ||
+                  f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="categoryPerOrder.errors.required">
+                Category per order is required
+              </p>
+              <p class="text-danger errorMsg" *ngIf="categoryPerOrder.errors.min">
+                Category per order can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="control-label mb-2">Dishes Per Category<sup class="text-danger">*</sup></label>
+            <input type="text" class="form-control" name="maxDishAllowed" [(ngModel)]="configurationModel.dishPerCategory" #dishPerCategory="ngModel" min="1" appNumeric
+              required />
+            <div *ngIf="
+                dishPerCategory.invalid &&
+                (dishPerCategory.touched ||
+                  dishPerCategory.dirty ||
+                  f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="dishPerCategory.errors.required">
+                Dish per category is required
+              </p>
+              <p class="text-danger errorMsg" *ngIf="dishPerCategory.errors.min">
+                Dish per category can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="control-label mb-2">Minimum Order Value</label>
+            <input type="text" class="form-control" name="minimumOrderValue" [(ngModel)]="configurationModel.minimumOrderValue" #minimumOrderValue="ngModel" appNumeric [decimals]="2"
+              maxlength="5" min="1" required />
+            <div *ngIf="
+                minimumOrderValue.invalid &&
+                (minimumOrderValue.touched ||
+                  minimumOrderValue.dirty ||
+                  f.submitted)
+              ">
+              <p class="text-danger errorMsg" *ngIf="minimumOrderValue.errors.required">
+                Minimum order value is required
+              </p>
+              <p class="text-danger errorMsg" *ngIf="minimumOrderValue.errors.min">
+                Minimum order value can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="form-group mb-4">
+            <label class="control-label mb-2">Lead Time (In Days)</label>
+            <input type="number" class="form-control" name="leadTime" [(ngModel)]="configurationModel.leadTime" maxlength="2" appInputNumber min="1" #leadTime="ngModel" />
+            <div *ngIf="
+                leadTime.invalid &&
+                (leadTime.touched || leadTime.dirty || f.submitted)
+              ">
+              <!--<p class="text-danger errorMsg" *ngIf="leadTime.errors.required">Lead time is required</p>-->
+              <p class="text-danger errorMsg" *ngIf="leadTime.errors.min">
+                Lead time can not be 0
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-group mb-4">
+            <label class="control-label mb-2">CG Commission Type<sup class="text-danger">*</sup>
+            </label>
+            <div class="row gutters-10">
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-0 mt-3">
+                  <input type="radio" name="lkValueType" [value]="1" [(ngModel)]="configurationModel.commissionType" #commissionType="ngModel" (change)="handleCommissionType()" />
+                  <span class="fontsize-14">Flat ($)</span>
+                </label>
+              </div>
+              <div class="col-auto">
+                <label class="ch-radio fw500 me-2 mb-0 mt-3">
+                  <input type="radio" name="lkValueType" [value]="2" [(ngModel)]="configurationModel.commissionType" #commissionType="ngModel" (change)="handleCommissionType()" />
+                  <span class="fontsize-14">Percentage (%)</span>
+                </label>
+              </div>
+              <div class="col">
+                <div class="input-group">
+                  <ng-container *ngIf="configurationModel.commissionType === 1">
+                    <span class="input-group-text fw600">($)</span>
+                  </ng-container>
+                  <input type="text" appNumeric [decimals]="decimalAccept" maxlength="100" min="0"
+                    oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength); if (this.value>100) this.value = 100;"
+                    name="cgCommisionValue1" class="form-control" placeholder="" [(ngModel)]="configurationModel.commission" #commission="ngModel" required />
+                  <ng-container *ngIf="configurationModel.commissionType === 2">
+                    <span class="input-group-text fw600">(%)</span>
+                  </ng-container>
+                </div>
+                <ng-container>
+                  <div *ngIf="
+                      commission.invalid &&
+                      (commission.touched || commission.dirty || f.submitted)
+                    ">
+                    <p class="text-danger errorMsg" *ngIf="commission.errors.required">
+                      Commission value are required.
+                    </p>
+                    <p class="text-danger errorMsg" *ngIf="commission.errors.min">
+                      Commission value cannot be smaller than 0
+                    </p>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="asideModalContainer__footer">
+    <div class="row gutters-5 align-items-center justify-content-between">
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-border button-rounded button-sm button-min-140 fw600 fontsize-14" (click)="closeComponent()">
+          Cancel
+        </button>
+      </div>
+      <div class="col-auto">
+        <button type="button" class="button button-theme button-rounded button-sm button-min-140 fw600 fontsize-14" [disabled]="f.invalid" (click)="onSubmit()">
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

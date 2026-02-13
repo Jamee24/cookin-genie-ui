@@ -1,0 +1,188 @@
+<section class="tw-container tw-mx-auto tw-text-left max-lg:tw-text-center">
+  <div class="tw-pt-[clamp(3rem,6vw,6rem)]">
+    <div class="tw-flex tw-gap-5 max-lg:tw-flex-wrap">
+      <div class="content tw-max-w-[730px]">
+        <div class="">
+          <h2 class="tw-text-stone-900 tw-text-[48px] tw-font-semibold tw-leading-relaxed tw-mb-6">
+            <span class="tw-inline-block tw-me-2">Crafting sweet experiences</span> <img src="./assets/images/slightly_smiling_face.png" alt="smily" class="tw-inline-block">
+          </h2>
+          <p class="tw-text-stone-500 tw-text-xl tw-font-normal !tw-leading-[1.6] tw-pb-8 max-xl:tw-text-base ">
+            CookinGenie exists to make it easy and cost-effective to get great quality meals made in your home by using simple tech and local talent. Simply book your chef on our
+            platform and they will shop, cook and clean up. It really is that easy. Our genies are the perfect asset to your dinner parties, milestone celebrations or even meal
+            prep for those nights when you just can't. Imagine being able to be a guest in your own home instead of being stuck in the kitchen.
+          </p>
+          <p class="tw-text-stone-500 tw-text-xl tw-font-normal max-xl:tw-text-base !tw-leading-[1.6]">
+            We don't think it's revolutionary, we just think it's necessary.
+          </p>
+        </div>
+      </div>
+      <div class="imageBlock tw-basis-1/2 max-lg:tw-basis-full tw-flex tw-justify-end">
+        <div class="tw-max-w-[650px] tw-w-full tw-rounded-[40px] tw-overflow-hidden tw-bg-primary-100">
+          <img src="./assets/images/pages/about/image_1.png" alt="image_1" class="tw-block tw-max-w-full tw-h-auto">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tw-pt-[clamp(3.5rem,6vw,6.4rem)] tw-pb-[clamp(3.5rem,6vw,5.5rem)]">
+    <div class="tw-flex tw-gap-6 max-lg:tw-flex-wrap">
+      <div class="imageBlock tw-basis-1/2 max-lg:tw-basis-full tw-flex tw-bg-no-repeat tw-bg-center tw-bg-contain tw-rounded-xl tw-w-[655px] tw-max-w-full tw-h-auto">
+        <img src="./assets/images/pages/about/image_2.png" alt="image_1" class="tw-block tw-max-w-full tw-h-auto">
+      </div>
+      <div class="content tw-basis-1/2 max-lg:tw-basis-full">
+        <div class="">
+          <h2 class="tw-text-black tw-text-4xl tw-font-bold !tw-leading-[1.6] tw-mb-2 max-xl:tw-text-2xl">
+            Our Story
+          </h2>
+          <p class="tw-text-stone-500 tw-text-xl tw-font-normal !tw-leading-[1.6] tw-pb-8 max-xl:tw-text-base">
+            CookinGenie was created from casual conversations among families and friends around food.
+            We realized how many of us found it difficult to plan and put fresh healthy meals on the
+            dinner table every week. Juggling between busy schedules and cooking at home, healthy and
+            well prepared meals became a struggle.
+          </p>
+          <p class="tw-text-stone-500 tw-text-xl tw-font-normal !tw-leading-[1.6] max-xl:tw-text-base">
+            So, we thought we should do something about it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tw-pt-[clamp(3rem,6vw,6rem)] tw-bg-surface-200">
+  <div class="tw-container">
+    <div class="tw-text-center tw-mb-7">
+      <h2 class="tw-text-center tw-text-stone-900 tw-text-[clamp(1.5rem,10vw,2.25rem)] tw-font-bold !tw-leading-[1.6] tw-mb-2">
+        Meet the team</h2>
+      <p class="tw-text-stone-900 tw-text-xl tw-leading-[1.6]">Discover the wizards behind CookinGenie's </p>
+      <p class="tw-text-stone-500 tw-text-xl tw-leading-[1.6]"> exceptional gourmet experiences</p>
+    </div>
+    <div class="tw-flex tw-gap-3 tw-items-center max-md:tw-gap-[7.5rem] max-sm:tw-gap-10">
+      <div tw-grow-0 tw-shrink-0>
+        <button cgButton="default" id="meet-team-prev" [iconButton]="true" size="xl" [rounded]="'full'" [disabled]="!isLoaded || currentPage <= 0" (click)="preChangePage('prev')">
+          <i-icon name="arrow-left" width="tw-w-6" height="tw-h-6"></i-icon>
+        </button>
+      </div>
+      <ng-container *ngIf="isLoaded">
+        <div class="tw-flex-1" [@slideInOut]>
+          <div #cardContainer class="card-container tw-transition-transform tw-duration-500">
+            <div class="aboutSliderItem">
+              <div class="_title">
+                <h4 class="">{{aboutUsData[currentPage].title}}</h4>
+                <span class="_arrowName">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="124" height="134" viewBox="0 0 124 134" fill="none">
+                    <path
+                      d="M13.7772 33.5143C14.9553 39.5504 17.6179 43.7941 22.1613 47.9231C22.5545 48.7716 21.206 48.2334 20.8279 48.1286C17.5006 47.0797 14.9526 43.4228 13.1288 40.4092C13.8185 50.2433 16.4054 61.6072 22.859 69.1692C30.1613 78.0789 43.6108 83.2945 54.2603 77.4851C52.3582 70.1877 51.9469 61.7658 55.551 54.8972C61.0224 46.4971 70.2648 51.7894 69.9829 61.3541C69.7528 69.1116 65.1322 76.2231 58.9196 80.7427C70.6862 108.781 103.017 110.318 122.743 89.391C122.766 89.3643 122.795 89.3427 122.827 89.3273C122.859 89.312 122.893 89.3033 122.929 89.3019C122.964 89.3004 123 89.3062 123.033 89.3188C123.066 89.3315 123.096 89.3507 123.121 89.3754C123.148 89.3979 123.169 89.4253 123.185 89.4562C123.2 89.4871 123.21 89.5208 123.212 89.5553C123.215 89.5898 123.21 89.6245 123.199 89.6573C123.188 89.69 123.17 89.7203 123.147 89.7462C103.418 112.576 69.254 111.063 56.0514 82.4601C48.0835 86.6438 38.1849 85.6752 30.527 81.3088C16.7086 73.6544 10.3412 55.6268 11.5551 40.4553C10.3945 41.6082 9.71001 43.1648 8.55839 44.3195C7.20952 45.6702 3.97161 47.009 4.37108 45.708C5.63828 44.3909 6.80251 42.9784 7.85352 41.483C8.94258 39.99 10.1261 38.2696 11.1434 36.7281L11.33 36.4305L13.2548 33.4375C13.2839 33.3892 13.3267 33.3506 13.3777 33.3265C13.4287 33.3024 13.4857 33.2939 13.5415 33.3021C13.5974 33.3103 13.6495 33.3348 13.6914 33.3726C13.7334 33.4104 13.7632 33.4597 13.7772 33.5143ZM63.8535 66.8782C68.7837 57.7378 61.3535 49.5328 57.7208 59.623C56.2808 64.7838 56.138 70.2204 57.3052 75.4496C60.1169 73.1329 62.3575 70.2 63.8535 66.8782Z"
+                      fill="#46433F" />
+                    <path
+                      d="M85.3379 109.59C85.3481 109.555 85.3495 109.518 85.3419 109.483C85.3343 109.448 85.318 109.415 85.2944 109.388C85.2709 109.36 85.2408 109.339 85.207 109.327C85.1732 109.314 85.1368 109.31 85.101 109.315C78.5782 110.194 71.3851 107.137 67.7531 102.564C67.721 102.523 67.6743 102.495 67.6225 102.487C67.5707 102.479 67.5178 102.49 67.4744 102.52C67.4312 102.55 67.3992 102.593 67.3833 102.644C67.3674 102.694 67.3686 102.748 67.3867 102.797C69.7858 109.264 78.8818 111.317 85.0333 109.862C85.1038 109.846 85.1686 109.811 85.2209 109.762C85.2732 109.712 85.3112 109.649 85.3306 109.579L85.3379 109.59Z"
+                      fill="#46433F" />
+                    <path
+                      d="M66.1853 46.7234C64.384 43.3137 59.0401 44.0687 57.4299 47.3534C57.4184 47.3752 57.4146 47.4003 57.4191 47.4245C57.4237 47.4488 57.4363 47.4708 57.4549 47.487C57.4735 47.5031 57.4971 47.5125 57.5217 47.5136C57.5464 47.5147 57.5707 47.5074 57.5907 47.493C60.1794 45.736 63.3139 45.0465 66.0241 46.8639C66.0441 46.8789 66.0687 46.8865 66.0937 46.8856C66.1187 46.8847 66.1426 46.8752 66.1614 46.8588C66.1803 46.8423 66.1929 46.8199 66.1973 46.7953C66.2016 46.7707 66.1974 46.7453 66.1853 46.7234Z"
+                      fill="#46433F" />
+                    <path
+                      d="M87.3711 109.087C87.5204 109.355 87.7641 109.556 88.0545 109.653C88.2675 109.731 88.4992 109.744 88.7192 109.688C88.9319 109.634 89.1231 109.516 89.2676 109.351C89.4642 109.127 89.5871 108.848 89.6195 108.552C89.4052 108.369 89.1558 108.232 88.8866 108.148C88.7057 108.091 88.5125 108.086 88.3288 108.133C88.1451 108.18 87.9783 108.278 87.8471 108.415C87.6588 108.616 87.4987 108.843 87.3711 109.087Z"
+                      fill="#46433F" />
+                    <path
+                      d="M55.981 48.8538C55.9943 48.841 56.0032 48.8244 56.0063 48.8062C56.0095 48.788 56.0068 48.7693 55.9986 48.7528C55.9904 48.7362 55.9772 48.7228 55.9608 48.7143C55.9444 48.7058 55.9258 48.7027 55.9076 48.7055C55.7129 48.7309 55.5256 48.7959 55.3571 48.8965C55.13 49.0338 54.9313 49.2135 54.772 49.4257C54.6132 49.6371 54.4979 49.8778 54.4327 50.134C54.3818 50.3236 54.3707 50.5216 54.4 50.7157C54.4035 50.7331 54.412 50.7491 54.4245 50.7617C54.4369 50.7743 54.4529 50.7829 54.4702 50.7865C54.4876 50.79 54.5056 50.7884 54.5221 50.7818C54.5385 50.7751 54.5526 50.7638 54.5626 50.7492C54.6558 50.5888 54.7474 50.4489 54.839 50.309C54.9632 50.1198 55.0946 49.9412 55.226 49.7626C55.3574 49.5841 55.4924 49.4108 55.6444 49.2339C55.7468 49.11 55.8537 48.9869 55.981 48.8538Z"
+                      fill="#46433F" />
+                    <path
+                      d="M27.9916 69.7512C24.1559 66.3271 20.3481 60.2415 19.741 55.1041C19.7412 55.0922 19.7365 55.0807 19.7282 55.0721C19.7198 55.0636 19.7084 55.0587 19.6965 55.0586C19.6845 55.0584 19.673 55.063 19.6645 55.0714C19.656 55.0797 19.6511 55.0911 19.6509 55.1031C18.9976 60.3187 23.3559 67.3986 27.9386 69.8221C27.9481 69.8267 27.9588 69.8279 27.969 69.8254C27.9792 69.823 27.9882 69.817 27.9945 69.8086C28.0008 69.8002 28.0039 69.7899 28.0034 69.7794C28.0028 69.7689 27.9987 69.759 27.9916 69.7512Z"
+                      fill="#46433F" />
+                  </svg>
+                </span>
+              </div>
+              <div class="_tags">
+                <p class="tw-text-xl tw-leading-8" *ngFor="let item of aboutUsData[currentPage].hashtags">
+                  <span>#{{ item }}</span>
+                </p>
+                <span class="_arrowTags">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="141" height="149" viewBox="0 0 141 149" fill="none">
+                    <path
+                      d="M128.307 68.5283C123.488 64.7077 118.706 63.2141 112.569 63.0302C111.719 62.6411 113.093 62.1734 113.449 62.0073C116.659 60.6412 120.972 61.7635 124.317 62.8677C117.4 55.8437 108.047 48.8905 98.2268 47.34C86.886 45.3171 73.2758 50.0974 68.9604 61.435C75.1497 65.7434 80.9373 71.8753 82.6639 79.4375C83.9674 89.3773 73.504 91.3643 67.5002 83.9133C62.632 77.8692 61.5198 69.4617 63.3023 61.9886C36.1337 48.3329 10.5678 68.1828 9.18352 96.9087C9.18321 96.9441 9.17567 96.979 9.16139 97.0114C9.1471 97.0438 9.12636 97.073 9.10042 97.0971C9.07449 97.1212 9.04391 97.1398 9.01056 97.1517C8.9772 97.1636 8.94178 97.1685 8.90644 97.1663C8.87183 97.1663 8.83756 97.1595 8.80561 97.1462C8.77367 97.1329 8.74471 97.1133 8.72041 97.0887C8.69611 97.0641 8.67696 97.0348 8.66409 97.0027C8.65122 96.9706 8.64487 96.9362 8.64544 96.9016C8.7953 66.7284 35.7386 45.6682 64.3652 58.819C67.6998 50.4602 75.851 44.7611 84.5084 43.1005C99.9845 39.9335 116.542 49.4924 125.483 61.8096C125.615 60.1791 125.123 58.5513 125.248 56.9252C125.395 55.022 126.985 51.8998 127.527 53.148C127.42 54.9727 127.454 56.8028 127.627 58.6223C127.771 60.4648 127.99 62.5414 128.219 64.3741L128.271 64.7216L128.754 68.2471C128.763 68.3027 128.756 68.3599 128.732 68.4113C128.709 68.4628 128.672 68.5063 128.624 68.5364C128.576 68.5664 128.52 68.5817 128.464 68.5802C128.408 68.5788 128.353 68.5607 128.307 68.5283ZM68.5665 75.7311C70.7624 85.8815 81.7423 87.2858 77.943 77.2571C75.6822 72.3996 72.2564 68.1758 67.97 64.9611C67.3396 68.5493 67.5437 72.2345 68.5665 75.7311Z"
+                      fill="#46433F" />
+                    <path
+                      d="M24.4749 57.2444C24.4896 57.2773 24.5124 57.306 24.5411 57.3279C24.5698 57.3498 24.6035 57.3641 24.6392 57.3696C24.6749 57.375 24.7114 57.3714 24.7453 57.359C24.7792 57.3467 24.8095 57.3261 24.8333 57.299C29.2183 52.3906 36.6716 50.0376 42.4041 51.151C42.4555 51.1616 42.5089 51.1523 42.5536 51.1248C42.5983 51.0974 42.6308 51.0539 42.6445 51.0033C42.6578 50.9525 42.6539 50.8986 42.6334 50.8501C42.6128 50.8017 42.5768 50.7614 42.531 50.7357C36.5041 47.3817 28.2575 51.7347 24.529 56.8391C24.486 56.8972 24.4594 56.9658 24.452 57.0377C24.4447 57.1096 24.4569 57.1822 24.4873 57.2477L24.4749 57.2444Z"
+                      fill="#46433F" />
+                    <path
+                      d="M79.8967 92.5616C83.4821 93.9815 87.0518 89.9337 86.14 86.391C86.1345 86.367 86.1211 86.3455 86.1019 86.33C86.0827 86.3145 86.0588 86.306 86.0341 86.3058C86.0095 86.3056 85.9854 86.3138 85.966 86.329C85.9466 86.3442 85.9329 86.3655 85.9271 86.3895C85.1022 89.4075 83.1687 91.9691 79.9278 92.3501C79.9029 92.3517 79.8793 92.3618 79.8609 92.3788C79.8425 92.3958 79.8305 92.4185 79.8268 92.4432C79.8232 92.468 79.8281 92.4932 79.8409 92.5148C79.8536 92.5363 79.8733 92.5528 79.8967 92.5616Z"
+                      fill="#46433F" />
+                    <path
+                      d="M23.2556 58.9468C22.9684 58.8408 22.652 58.8459 22.3683 58.961C22.1557 59.0402 21.9718 59.1816 21.8407 59.3668C21.7144 59.5464 21.6455 59.76 21.6433 59.9796C21.6392 60.2773 21.7271 60.5691 21.8949 60.815C22.1768 60.815 22.4557 60.7573 22.7146 60.6457C22.8891 60.5715 23.0393 60.4499 23.1483 60.2947C23.2573 60.1395 23.3207 59.9569 23.3313 59.7676C23.3431 59.4918 23.3177 59.2157 23.2556 58.9468Z"
+                      fill="#46433F" />
+                    <path
+                      d="M86.2665 84.3094C86.2647 84.3277 86.2688 84.3462 86.2782 84.362C86.2877 84.3779 86.3019 84.3904 86.3188 84.3976C86.3358 84.4048 86.3546 84.4065 86.3726 84.4023C86.3906 84.3981 86.4067 84.3883 86.4187 84.3743C86.5501 84.2285 86.6502 84.0573 86.7129 83.8714C86.7962 83.6194 86.8303 83.3537 86.8134 83.0888C86.7966 82.825 86.7277 82.5672 86.6108 82.3301C86.5262 82.153 86.4058 81.9952 86.2574 81.8668C86.2435 81.8558 86.2266 81.8492 86.209 81.8478C86.1913 81.8463 86.1736 81.8501 86.1581 81.8587C86.1426 81.8673 86.1299 81.8802 86.1217 81.896C86.1136 81.9117 86.1102 81.9295 86.1121 81.9471C86.1456 82.1296 86.1669 82.2954 86.1883 82.4613C86.2169 82.6858 86.2331 82.9069 86.2494 83.128C86.2656 83.3491 86.2756 83.5685 86.2752 83.8018C86.278 83.9625 86.2767 84.1255 86.2665 84.3094Z"
+                      fill="#46433F" />
+                    <path
+                      d="M93.949 50.2347C99.0895 50.343 105.939 52.4917 109.74 56.0007C109.748 56.0099 109.759 56.0156 109.771 56.0167C109.783 56.0177 109.795 56.014 109.804 56.0064C109.813 55.9987 109.819 55.9877 109.82 55.9758C109.821 55.9639 109.817 55.9521 109.809 55.9429C106.915 51.5551 99.0009 49.0087 93.9431 50.1464C93.933 50.149 93.924 50.1551 93.9179 50.1636C93.9117 50.1721 93.9088 50.1825 93.9095 50.193C93.9102 50.2035 93.9145 50.2134 93.9217 50.221C93.9289 50.2286 93.9386 50.2334 93.949 50.2347Z"
+                      fill="#46433F" />
+                  </svg>
+                </span>
+              </div>
+              <div class="_imgBlock">
+                <img class="tw-max-w-full tw-w-[455px] max-md:tw-w-[280px]" src="./assets/images/pages/about/{{ aboutUsData[currentPage].image }}">
+              </div>
+            </div>
+            <!-- <div class="tw-grid tw-grid-cols-3 tw-items-center tw-gap-[52px] max-lg:tw-gap-5 max-md:tw-grid-cols-1">
+              <div
+                class="tw-text-right tw--mt-[296px] tw--mr-[105px] max-lg:tw-mr-0 tw-relative tw-z-50 max-xl:tw--mt-[230px] max-lg:tw--mt-[160px] max-md:tw--mt-[85px] max-md:tw-text-center">
+                <p class="tw-text-[32px] tw-font-bold tw-leading-[50px] max-lg:tw-text-2xl max-md:tw-text-lg tw-text-stone-900"> {{aboutUsData[currentPage].title}} </p>
+              </div>
+              <div class="">
+                <img class="tw-max-w-full tw-w-[455px] max-md:tw-w-[280px]" src="./assets/images/pages/about/{{ aboutUsData[currentPage].image }}">
+              </div>
+              <div class="tw-text-xl tw-leading-8 max-xl:tw-text-base tw-text-stone-900 max-md:tw-text-center">
+                <p *ngFor="let item of aboutUsData[currentPage].hashtags">
+                  <span>#{{ item }}</span>
+                </p>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </ng-container>
+      <div class="tw-grow-0 tw-shrink-0">
+        <button cgButton="default" id="meet-team-next" [iconButton]="true" size="xl" [rounded]="'full'" [disabled]="!isLoaded || currentPage >= (aboutUsData.length - 1)" (click)="nextChangePage('next')">
+          <i-icon name="arrow-right" width="tw-w-6" height="tw-h-6"></i-icon>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="tw-pt-[clamp(3rem,6vw,6.3rem)]">
+  <div class="tw-container">
+    <div class="tw-text-center tw-mb-9">
+      <h2 class="tw-text-center tw-text-stone-900 tw-text-[clamp(1.5rem,10vw,2.25rem)] tw-font-bold tw-leading-tight tw-mb-3">
+        Why CookinGenie?</h2>
+      <p class="tw-text-stone-500 tw-text-xl tw-leading-normal">Are you in doubt? Don't worry! We have alot of reasons
+        for you to book us</p>
+    </div>
+    <div class="tw-flex tw-justify-center tw-flex-wrap tw-gap-6 tw-mt-10">
+      <ng-container *ngFor="let item of data">
+        <div class="tw-w-full md:tw-w-[calc(50%-1.5rem)] lg:tw-w-[270px] 2xl:tw-w-[350px]">
+          <cg-icon-card [IconName]="item.iconName" [Title]="item.title" [Content]="item.content"></cg-icon-card>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+<section class="tw-py-[clamp(3rem,6vw,6rem)]">
+  <div class="tw-container">
+    <div class="tw-rounded-3xl tw-border tw-border-solid tw-bg-white tw-w-full tw-border-slate-200 tw-px-[42px] tw-py-[30px] tw-bg-rectangle-custom">
+      <div class="tw-flex tw-justify-between tw-items-start max-sm:tw-flex-wrap ">
+        <div>
+          <h1 class="tw-font-bold  tw-text-slate-700 tw-text-[26px] tw-leading-[42px]">
+            Confused? No problem
+          </h1>
+          <p class="tw-text-[14px] font-semibold leading-[22px] tw-text-slate-700">
+            We've answered some of the most common questions that will help you better understand how you can<br /> join
+            cookingenie
+          </p>
+        </div>
+        <a cgButton="primary" id="contact-us-button" [routerLink]="['/contact-us']" class="tw-mt-[12px] tw-w-[214px]">
+          Contact us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

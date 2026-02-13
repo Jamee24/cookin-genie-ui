@@ -1,0 +1,472 @@
+<div class="orderDetailWrapper">
+  <div class="orderDetail">
+    <div class="orderDetail__header">
+      <div class="row justify-content-between">
+        <div class="col-auto">
+          <h2>
+            <a href="javascript:void(0);" class="closeButton me-3" (click)="toggleBar()" id="close_dialog">
+              <em class="icon-plus-circle-o p-t2"></em>
+            </a>
+            <span id="header_order_detail">Order Detail</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+    <div class="orderDetail__body">
+      <div class="row mb-4"
+        *ngIf="thankyou?.itemList || (thankyou?.itemListGroupByCategory && thankyou?.itemListGroupByCategory.length > 0) || (thankyou?.comboItemList && thankyou?.comboItemList.length > 0) || (thankyou?.mealPrepItemList && thankyou?.mealPrepItemList.length > 0)">
+        <div class="col-12 col-lg-5">
+          <h4 class="orderDetail__genieInfoTitle">Genie info:</h4>
+          <div class="orderDetail__genieInfo">
+            <span class="orderDetail__genieImage">
+              <a href="javascript:void(0);" (click)="genieProfile(thankyou?.chefId)" id="img-genie-profile-link">
+                <img [src]="thankyou?.imagePath ? thankyou?.imagePath : './assets/images/user_default.png'" alt="" class="img-fluid" />
+              </a>
+            </span>
+            <div>
+              <h5>
+                <a href="javascript:void(0);" (click)="genieProfile(thankyou?.chefId)" class="_hoverLink" 
+                id="genie-profile-link">
+                  {{ thankyou?.chefName }}
+                </a>
+              </h5>
+              <p class="f15 mb-2" id="order_no">Order No. #{{ thankyou?.orderNo }}</p>
+              <span class="status" id="order_status">{{ thankyou?.status }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="mb-4">
+            <h4 class="orderDetail__genieInfoTitle mb-2">Cooking Date & Time</h4>
+            <div class="orderDetail__genieInfoDateTime">
+              <span class="cookingDate mb-1" id="order_scheduleDate">
+                {{ thankyou?.scheduleDate | date : 'longDate' }} |
+                {{
+                thankyou?.fromTime
+                | slice : 0 : thankyou?.fromTime?.length - 2
+                }}{{ thankyou?.fromTime | slice : -2 }} -
+                {{ thankyou?.toTime | slice : 0 : thankyou?.toTime?.length - 2
+                }}{{ thankyou?.toTime | slice : -2 }}
+              </span>
+            </div>
+          </div>
+          <div class="mb-2">
+            <h4 class="orderDetail__genieInfoTitle mb-2">
+              Dietary Restrictions
+            </h4>
+            <div class="orderDetail__genieInfoDateTime" *ngIf="dietaryCollection && dietaryCollection.length > 0">
+              <ng-container *ngFor="let item of getSelectedDietaryItems() | slice : 0 : 2;let i =index">
+                <span class="cookingDate mb-1 me-1" *ngIf="item.name !== 'other'" id="order_dieatary_{{i}}">
+                  {{ item.name | titlecase }}
+                </span>
+                <span class="cookingDate mb-1 me-1" *ngIf="item.name === 'other'">
+                  <strong class="fw600" id="order_dieatary_other_{{i}}">{{ item.name | titlecase }}:</strong>
+                  {{ item.otherDescription | slice : 0 : 60 }}<ng-container *ngIf="item.otherDescription.length > 60">
+                    ...
+                    <label class="viewButton fw500" containerClass="dietaryPopover" [popover]="item.otherDescription" triggers="mouseenter:mouseleave">View All</label>
+                  </ng-container>
+                </span>
+              </ng-container>
+              <ng-container *ngIf="getSelectedDietaryItems().length > 2">
+                <span class="cookingDate mb-1 me-1 cursorPointer" [popover]="popDietaryTemplate" placement="right" containerClass="dietaryPopover"
+                  triggers="mouseenter:mouseleave">+{{ getSelectedDietaryItems().length - 2 }}</span>
+              </ng-container>
+              <ng-template #popDietaryTemplate>
+                <ul>
+                  <ng-container *ngFor="let item of getSelectedDietaryItems() | slice : 2">
+                    <li class="py-1" *ngIf="item.name !== 'other' && item.isSelected">
+                      {{ item.name | titlecase }}
+                    </li>
+                    <li class="py-1" *ngIf="item.name === 'other' && item.isSelected">
+                      <strong class="fw600">{{ item.name | titlecase }}:
+                      </strong>
+                      {{ item.otherDescription }}
+                    </li>
+                  </ng-container>
+                </ul>
+              </ng-template>
+            </div>
+            <span *ngIf="!dietaryCollection">N/A</span>
+          </div>
+        </div>
+        <div class="col-12 col-lg-3">
+          <h4 class="orderDetail__genieInfoTitle mb-1">Customer:</h4>
+          <h6 class="mb-3 fontsize-16 fw600">
+            <a (click)="customerProfile(thankyou?.customerId)" class="_hoverLink" id="customer-profile-link">
+              {{ thankyou?.customerName | titlecase }}
+            </a>
+          </h6>
+          <h4 class="orderDetail__genieInfoTitle mb-1">Cooking Address</h4>
+          <p [innerHTML]="thankyou?.customerAddress" id="order_address"></p>
+          <p *ngIf="thankyou?.addressInstruction" class="mb-0">
+            <b>Instruction</b> :
+            <i>{{ thankyou?.addressInstruction }}</i>
+          </p>
+        </div>
+      </div>
+
+
+      <div class="orderDetail__dishesWrap orderDetail__sections" *ngIf="thankyou?.comboItemList && thankyou?.comboItemList.length > 0">
+        <h4 class="orderDetail__genieInfoTitle mb-0">Chef Specials</h4>
+
+        <div class="orderDetail__dishItem" *ngFor="let item of thankyou?.comboItemList; let i = index">
+          <div class="row gutters-10 align-items-center">
+            <div class="col-12 col-md">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemImage">
+                    <img [src]="item.comboBannerImage" alt="" class="img-fluid" />
+                  </span>
+                </div>
+                <div class="col">
+                  <h4 id="combo_name_{{i}}">{{ item?.comboName }}</h4>
+                  <a class="fw500 mb-0 mt-2 moreDishesLink d-inline-block" (click)="toggleCollapesible(i)" [ngClass]="{ opened: collapesSection == i }" id="view_combo_dishes_{{i}}">
+                    <span class="">View Dishes</span><em class="icon-angle-down d-inline-block color-brown ms-2 p-t2"></em>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemPortion" id="combo_portion_{{i}}">
+                    <em class="icon-people1 me-2 p-t2"></em>
+                    {{ item.portionSize }}
+                  </span>
+                </div>
+                <div class="col">
+                  <label class="orderDetail__dishItemPrice mb-0" id="combo_price_{{i}}">{{
+                    item.price | currency
+                    }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comboDishItemSection" *ngIf="collapesSection === i" [@fadeIn]>
+            <ng-container *ngFor="
+                let comboCategory of item.categoryCollection;
+                let m = index
+              ">
+              <div class="item py-2">
+                <h6 class="fontsize-12 mb-2 color-gray text-uppercase fw600" id="combo_{{i}}_category_{{m}}">
+                  {{ comboCategory.categoryName }}
+                </h6>
+
+                <div class="row gutters-5 align-items-center mb-3" *ngFor="let comboDish of comboCategory.collection">
+                  <div class="col-auto">
+                    <span class="orderDetail__dishItemImage">
+                      <img [src]="comboDish.dishImagePath ? comboDish.dishImagePath : './assets/images/dish_default.png'" alt="" class="img-fluid" />
+                    </span>
+                  </div>
+                  <div class="col text-truncate">
+                    <h4 class="mb-0 fw600 text-truncate" id="combo_{{i}}_dishName_{{m}}">
+                      {{ comboDish.dishName }}
+                    </h4>
+                  </div>
+                  <div class="col-auto" *ngIf="comboDish.isExtraDish">
+                    <label class="mb-0 color-grey fw500" id="combo_{{i}}_dishPrice_{{m}}">+{{ comboDish.price | currency }}</label>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+      <div class="orderDetail__dishesWrap orderDetail__sections" *ngIf="
+          thankyou?.mealPrepItemList && thankyou?.mealPrepItemList.length > 0
+        ">
+        <h4 class="orderDetail__genieInfoTitle mb-0">Meal Prep</h4>
+
+        <div class="orderDetail__dishItem" *ngFor="let item of thankyou?.mealPrepItemList; let i = index">
+          <div class="row gutters-10 align-items-center">
+            <div class="col-12 col-md">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemImage">
+                    <img [src]="item.bannerImage" alt="" class="img-fluid" />
+                  </span>
+                </div>
+                <div class="col">
+                  <h4 class="mb-0" id="mealprep_name_{{i}}">{{ item?.itemName }}</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemPortion" id="mealprep_portion_{{i}}">
+                    <em class="icon-people1 me-2 p-t2"></em>
+                    {{ item.portionSize }}
+                  </span>
+                </div>
+                <div class="col">
+                  <label class="orderDetail__dishItemPrice mb-0" id="mealprep_price_{{i}}">{{
+                    item.price | currency
+                    }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orderDetail__dishesWrap orderDetail__sections" *ngIf="thankyou?.itemListGroupByCategory && thankyou?.itemListGroupByCategory.length > 0">
+        <h4 class="orderDetail__genieInfoTitle mb-0">Order Dishes</h4>
+        <div class="orderDetail__dishItem" *ngFor="let cat of thankyou?.itemListGroupByCategory; let i = index">
+          <h4 id="dish_category_{{i}}">{{ cat?.categoryName }}</h4>
+          <div class="orderDetail__dishItem" *ngFor="let item of cat.dishList; let j = index">
+            <div class="row gutters-10 align-items-center">
+              <div class="col-12 col-md">
+                <div class="row gutters-10">
+                  <div class="col-auto">
+                    <span class="orderDetail__dishItemImage">
+                      <img [src]="item.itemImage ? item.itemImage : './assets/images/dish_default.png'" alt="" class="img-fluid" />
+                    </span>
+                  </div>
+                  <div class="col">
+                    <h4 id="dish_category_{{i}}_dish_{{j}}">{{ item?.itemName }}</h4>
+                    <p class="small mb-2">Special Instruction</p>
+                    <p *ngIf="item.instruction">{{ item?.instruction }}</p>
+                    <p *ngIf="!item.instruction">No Special Instructions</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-auto">
+                <div class="row gutters-10 align-items-center">
+                  <div class="col-auto">
+                    <span class="orderDetail__dishItemPortion" id="dish_category_{{i}}_dishPortion_{{j}}">
+                      <em class="icon-people1 me-2 p-t2"></em>
+                      {{ item.portion }}
+                    </span>
+                  </div>
+                  <div class="col">
+                    <label class="orderDetail__dishItemPrice mb-0" id="dish_category_{{i}}_dishPrice_{{j}}">{{item.price | currency}}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orderDetail__dishesWrap orderDetail__sections" *ngIf="(thankyou?.itemList && thankyou?.itemList.length > 0) && !thankyou?.itemListGroupByCategory">
+        <h4 class="orderDetail__genieInfoTitle mb-0">Order Dishes</h4>
+
+        <div class="orderDetail__dishItem" *ngFor="let item of thankyou?.itemList; let i = index">
+          <div class="row gutters-10 align-items-center">
+            <div class="col-12 col-md">
+              <div class="row gutters-10">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemImage">
+                    <img [src]="item.itemImage ? item.itemImage : './assets/images/dish_default.png'" alt="" class="img-fluid">
+                  </span>
+                </div>
+                <div class="col">
+                  <h4 id="dish_name_{{i}}">{{item?.itemName}}</h4>
+                  <p class="small mb-2">Special Instruction</p>
+                  <p *ngIf="item.instruction">{{item?.instruction}}</p>
+                  <p *ngIf="!item.instruction">No Special Instructions</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemPortion" id="dish_portion_{{i}}">
+                    <em class="icon-people1 mr-2 p-t2"></em> {{item.portion}}
+                  </span>
+                </div>
+                <div class="col">
+                  <label class="orderDetail__dishItemPrice mb-0" id="dish_price_{{i}}">{{item.price| currency}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orderDetail__giftsWrap orderDetail__sections pb-2" *ngIf="thankyou?.giftItemList.length > 0" [ngClass]="{'borderTop pt-3': !thankyou?.itemListGroupByCategory}">
+        <h4 class="orderDetail__genieInfoTitle mb-0">
+          <em class="icon-gift-card me-2"></em> Gift Cards
+        </h4>
+
+        <ng-container *ngFor="let item of thankyou?.giftItemList; let i = index">
+          <div class="orderDetail__dishItem">
+            <div class="row gutters-10 align-items-center">
+              <div class="col-12 col-md">
+                <div class="row gutters-10">
+                  <div class="col-auto">
+                    <span class="orderDetail__dishItemImage">
+                      <img [src]="item.itemImage ? item.itemImage : './assets/images/dish_default.png'" alt="" class="img-fluid" />
+                    </span>
+                  </div>
+                  <div class="col">
+                    <h4 id="giftName_{{i}}">{{ item.giftName }}</h4>
+                    <div class="row gutters-5" *ngIf="item.recipientName && item.recipientCommunication">
+                      <div class="col-12 col-md-5 pb-2">
+                        <h6>Recipient Name</h6>
+                        <p id="gift_recipientName_{{i}}">{{ item.recipientName }}</p>
+                      </div>
+                      <div class="col-12 col-md-7">
+                        <h6>Recipient Email</h6>
+                        <p id="gift_recipientEmail_{{i}}">{{ item.recipientCommunication }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-auto">
+                <div class="row gutters-10 align-items-center">
+                  <div class="col">
+                    <label class="orderDetail__dishItemPrice mb-0" id="gift_price_{{i}}">{{item.price | currency}}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Service Style -->
+      <div class="orderDetail__dishesWrap orderDetail__sections pb-2 pt-3 borderTop" *ngIf="thankyou?.serviceStyle && thankyou?.serviceStyle.length > 0">
+        <h4 class="orderDetail__genieInfoTitle mb-0">Service Style</h4>
+        <div class="orderDetail__dishItem">
+          <div class="row gutters-10 align-items-center">
+            <div class="col-12 col-md">
+              <div class="row gutters-10 align-items-center">
+                <div class="col">
+                  <p id="service_type">
+                    {{ thankyou?.serviceType }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-auto">
+              <div class="row gutters-10 align-items-center">
+                <div class="col-auto">
+                  <span class="orderDetail__dishItemPortion" id="service_style_portion">
+                    <em class="icon-people1 me-2 p-t2"></em>
+                    {{ thankyou?.servicePortion }}
+                  </span>
+                </div>
+                <div class="col">
+                  <label class="orderDetail__dishItemPrice mb-0" id="service_style_price">{{thankyou?.serviceStylePrice | currency}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-end my-4" id="cartTotal">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable" id="cartTotal_title">Cart Total:</h6>
+        </div>
+        <div class="col-auto"> 
+          <label class="orderDetail__payPrice mb-0" id="cartTotal_price">{{thankyou?.orderAmount + thankyou?.serviceStylePrice | currency}}</label>
+        </div>
+      </div>
+
+      <ng-container *ngIf="thankyou?.serviceFee!==0">
+        <div class="row justify-content-end my-4" id="processingFee">
+          <div class="col-auto">
+            <h6 class="orderDetail__payLable" id="processingFee_title">Processing Fee <span>({{serviceFeePercent}}%) </span>:</h6>
+          </div>
+          <div class="col-auto">
+            <label class="orderDetail__payPrice mb-0" id="processingFee_price">{{thankyou?.serviceFee | currency}}</label>
+          </div>
+        </div>
+      </ng-container>
+
+      <div class="row justify-content-end mb-4" *ngIf="thankyou?.giftCode" id="giftCardDiscount">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable" id="giftCard_title">
+            Gift Card: <br />{{ thankyou?.giftCode | mask : '0000-0000-0000' }}
+          </h6>
+        </div>
+        <div class="col-auto">
+          <label class="orderDetail__payPrice mb-0" id="giftCard_discount">-{{ thankyou?.giftCardDiscount | currency }}</label>
+        </div>
+      </div>
+
+      <div class="row justify-content-end mb-4" *ngIf="thankyou?.couponCode" id="couponDiscount">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable" id="couponCode_title">
+            Coupon Discount: <br />({{ thankyou?.couponCode }})
+          </h6>
+        </div>
+        <div class="col-auto">
+          <label class="orderDetail__payPrice mb-0" id="couponCode_price">-{{ thankyou?.couponDiscount | currency }}</label>
+        </div>
+      </div>
+      <div class="row justify-content-end mb-4" *ngIf="thankyou?.cgWallet" id="walletDiscount">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable" id="wallet_title">CG Wallet: <br /></h6>
+        </div>
+        <div class="col-auto">
+          <label class="orderDetail__payPrice mb-0" id="wallet_price">-{{ thankyou?.cgWallet | currency }}</label>
+        </div>
+      </div>
+
+      <!--<div class="row justify-content-end mb-4" *ngIf="thankyou?.tipForGenie">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable">Tip: <br></h6>
+        </div>
+        <div class="col-auto">
+          <label class="orderDetail__payPrice mb-0">{{thankyou?.tipForGenie.price | currency}}</label>
+        </div>
+      </div>-->
+
+      <div class="row justify-content-end mb-4" *ngIf="thankyou?.payLaterAmount"  id="payLaterAmount">
+        <div class="col-auto">
+          <h6 class="orderDetail__payLable" id="paylater_title">Pay Later: <br /></h6>
+        </div>
+        <div class="col-auto">
+          <label class="orderDetail__payPrice mb-0"  id="paylater_price">{{
+            thankyou?.payLaterAmount | currency
+            }}</label>
+        </div>
+      </div>
+
+      <div class="orderDetail__billTotal pt-4 mb-3">
+        <div class="row justify-content-end">
+          <div class="col-auto">
+            <div class="d-flex justify-content-between" id="orderTotal">
+              <h5 class="mb-3 custom-ps-30"  id="orderTotal_title">Order Total</h5>
+              <label class="orderDetail__payPrice orderDetail__payPrice--final mb-0" id="orderTotal_price">
+                {{
+                thankyou?.actualAmount +thankyou?.serviceFee -
+                (thankyou?.giftCardDiscount +
+                thankyou?.couponDiscount +
+                thankyou?.cgWallet) | currency
+                }}
+              </label>
+            </div>
+            <div class="d-flex justify-content-between mb-4" *ngIf="thankyou?.tipForGenie" id="tipForGenie">
+              <h6 class="orderDetail__payLable custom-ps-30" id="tip_title">Tip: <br></h6>
+              <label class="orderDetail__payPrice mb-0" id="tip_price"><small>({{ thankyou?.tipForGenie.percentage }}%)</small> {{ thankyou?.tipForGenie.price | currency }}</label>
+            </div>
+            
+            <div class="d-flex justify-content-between" *ngFor="let transaction of thankyou?.transactionCards" id="cardPayment">
+              <h6 *ngIf="transaction?.cardNumber" class="orderDetail__payLable custom-ps-30" id="cardNumber_title">
+                Paid Via Credit Card: <br />****-****-****-{{
+                transaction?.cardNumber
+                }}
+              </h6>
+              <span class="price fw600" id="card_payment_amount">{{
+                transaction?.cardPayment | currency
+                }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div id="thanksPage" *ngIf="thankyou != null">
+    <div id="print-section"></div>
+  </div>
+</div>

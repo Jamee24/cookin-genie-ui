@@ -1,0 +1,463 @@
+<section class="dishModalWrapper" [ngClass]="{ dishModalMobWrapper: isMobileView }" *ngIf="!isMoreCombos" #moreDishesWrapper>
+  <div class="dishModalWrapper__header py-3" *ngIf="!isMobileView && !isMoreCombos">
+    <div class="row gutters-10 align-items-center">
+      <div class="col-auto">
+        <a href="javascript:void(0);" class="backButton mb-2 fw500" (click)="goBack()" id="go_back">
+          <em class="icon-arrow-prev p-t2 me-2"></em> Back to order
+        </a>
+      </div>
+      <div class="col">
+        <div class="form-group mb-2">
+          <input type="text" placeholder="Search by dish or cuisine" class="form-control" [(ngModel)]="searchTextModel" (ngModelChange)="searchModelChange(searchTextModel)" id="search_dish"/>
+        </div>
+      </div>
+      <!-- <div class="col-auto">
+        <span class="result mb-2 fw500">{{ filterMetadata?.count }} dishes found</span>
+      </div> -->
+    </div>
+  </div>
+
+  <nav class="dishModalWrapper__nav py-4" *ngIf="!isMoreCombos">
+    <div class="row">
+      <div class="col-auto" *ngIf="allComboCollection.length > 0">
+        <div class="item">
+          <a href="javascript:void(0);" (click)="handleShowMenuType(menuType.chefSpecial)" [ngClass]="{ active: hasShowMenuType === menuType.chefSpecial }" id="nav_combo">Chef Special
+            ({{allComboCollection.length}})</a>
+        </div>
+      </div>
+      <div class="col-auto" *ngIf="allDishesCollection.length > 0">
+        <div class="item">
+          <a href="javascript:void(0);" (click)="handleShowMenuType(menuType.aLaCarte)" [ngClass]="{ active: hasShowMenuType === menuType.aLaCarte }" id="nav_alacarte">À la carte
+            ({{allDishesCollection.length}})</a>
+        </div>
+      </div>
+      <div class="col-auto" *ngIf="allMealPrepCollection.length > 0">
+        <div class="item">
+          <a href="javascript:void(0);" (click)="handleShowMenuType(menuType.mealPrep)" [ngClass]="{ active: hasShowMenuType === menuType.mealPrep }" id="nav_mealprep">Meal Prep
+            ({{allMealPrepCollection.length}})</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dishModalWrapper__dishesWrap" *ngIf="!isMoreCombos">
+    <div class="row" [ngClass]="{ 'gutters-10': isMobileView }" *ngIf="hasShowMenuType === menuType.chefSpecial">
+      <ng-container *ngFor="let item of allComboCollection | searchFilter : searchTextModel : filterMetadata : 'dishName'; let i = index;">
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card mb-2">
+            <div class="itemImgBlockSection">
+              <div class="itemImgBlock">
+                <img [src]="
+                item.imagePath != null && item.imagePath != ''
+                  ? item.imagePath
+                  : './assets/images/dish_default.png'
+              " [alt]="item.name_cookingenie" class="img-fluid" [id]="'combo_img_'+i" />
+                <span class="addedDishIcon" *ngIf="item?.isSelected">
+                  <em class="icon-cart p-t2"></em>
+                </span>
+              </div>
+              <div class="cusineTags" *ngIf="item.tagList != null && item.tagList.length > 0">
+                <span *ngFor="let item of item.tagList | slice : 0 : 4;let j = index" [tooltip]="item.name" placement="right" [id]="'combo_tag_'+i+'_'+j">
+                  <img [src]="item.filePath" [alt]="item.tagName_cookingenie" class="img-fluid" />
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="portionPriceWrap">
+            <div class="portionPriceWrap">
+              <div class="portionPriceBlock">
+                <div class="row gutters-10 align-items-center">
+                  <div class="col">
+                    <div class="d-flex align-items-center combo" (click)="addmorecombos(item)" id="add_combo_{{i}}">
+                      <h6 class="fw600" *ngIf="!item?.isSelected">
+                        Add this Chef Special
+                      </h6>
+                      <h6 class="fw600" *ngIf="item?.isSelected">
+                        {{ item.selectedCartPortion }}
+                        {{
+                        item.selectedCartPortion > 1 ? ' Dishes' : ' Dish'
+                        }}
+                        Selected
+                      </h6>
+                      <em class="icon-arrow-next color-brown" *ngIf="!item?.isSelected"></em>
+                    </div>
+                  </div>
+                  <div class="col-auto text-end">
+                    <h5 class="mb-0 portionPrice" [id]="'combo_price_'+i">
+                      {{ item.showPrice | currency }}
+                    </h5>
+                    <p class="mb-0 pricePerPerson" [id]="'combo_pricePerPerson_'+i">
+                      {{
+                      item?.showPrice / item?.showPortion | currency
+                      }}/Person
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="portiondetailBlock d-flex justify-content-between mt-2" *ngIf="item?.isSelected">
+                <div class="col">
+                  <em class="icon-check check me-2"></em>
+                  {{ item.selectedCartPortion }} Persons
+                  <span class="color-grey me-1">•</span>
+                  <span class="fw400" [id]="'combo_cartPrice_'+i">Total {{ item.selectedCartPrice | currency }}</span>
+                </div>
+                <div class="auto">
+                  <a (click)="addmorecombos(item)" href="javascript:void(0)"><span class="color-brown" id="edit_combo_{{i}}">Edit</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 text-center">
+            <h3 class="mt-1" [id]="'combo_dishName_'+i">{{ item.dishName }}</h3>
+            <h6 *ngIf="!item.isCombo" [id]="'combo_cuisine_'+i">{{ item.cuisine }}</h6>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="row" [ngClass]="{ 'gutters-10': isMobileView }" *ngIf="hasShowMenuType === menuType.aLaCarte">
+      <ng-container *ngFor="let item of allDishesCollection | searchFilter : searchTextModel : filterMetadata : 'dishName' : 'cuisine'; let i = index;">
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card mb-2">
+            <div class="itemImgBlockSection">
+              <div class="itemImgBlock">
+                <img [src]="
+                    item.imagePath != null && item.imagePath != ''
+                      ? item.imagePath
+                      : './assets/images/dish_default.png'
+                  " [alt]="item.name_cookingenie" class="img-fluid" [id]="'dish_img_'+i" />
+                <span class="addedDishIcon" *ngIf="item?.isSelected">
+                  <em class="icon-cart p-t2"></em>
+                </span>
+              </div>
+              <div class="cusineTags" *ngIf="item.tagList != null && item.tagList.length > 0">
+                <span *ngFor="let item of item.tagList | slice : 0 : 4;let j = index" [tooltip]="item.name" placement="right" [id]="'dish_tag_'+i+'_'+j">
+                  <img [src]="item.filePath" [alt]="item.tagName_cookingenie" class="img-fluid" />
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="portionPriceWrap">
+            <div class="portionPriceBlock">
+              <div class="row gutters-10 align-items-center">
+                <div class="col">
+                  <div class="d-flex align-items-center">
+                    <button type="button" class="button button-theme" (click)="decreasePortion(item)" [id]="'dish_decrease_portion_'+i">
+                      <em class="icon-minus p-t1"></em>
+                    </button>
+                    <div class="portionCount" [id]="'dish_portion_'+i">{{ item?.showPortion }}</div>
+                    <button type="button" class="button button-theme" (click)="increasePortion(item)" [id]="'dish_increase_portion_'+i">
+                      <em class="icon-plus p-t1"></em>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-auto text-end">
+                  <h5 class="mb-0 portionPrice" [id]="'dish_price_'+i">
+                    {{ item?.showPrice | currency }}
+                  </h5>
+                  <p class="mb-0 pricePerPerson" [id]="'dish_perPersonPrice_'+i">
+                    {{ item?.showPrice / item?.showPortion | currency }}/person
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="portionButtonBlock mt-2">
+              <button type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="!item?.isSelected"
+                (click)="addMenuItem(item, item.showPrice, item.showPortion, item.categorySequence)" id="add_dish_{{i}}">
+                Add this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+              <button id="edit_dish_{{i}}" type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="item?.isSelected" (click)="
+                  addMenuItem(
+                    item,
+                    item.showPrice,
+                    item.showPortion,
+                    item.categorySequence
+                  )
+                " [disabled]="!item.showPrice">
+                Edit this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 text-center">
+            <h3 class="mt-1" [id]="'dish_name_'+i">{{ item.dishName }}</h3>
+            <h6 *ngIf="!item.isCombo" [id]="'dish_cuisine_'+i">{{ item.cuisine }}</h6>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="row" [ngClass]="{ 'gutters-10': isMobileView }" *ngIf="hasShowMenuType === menuType.mealPrep">
+      <ng-container *ngFor="let item of allMealPrepCollection | searchFilter : searchTextModel : filterMetadata : 'dishName'; let i = index">
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card mb-2">
+            <div class="itemImgBlockSection">
+              <div class="itemImgBlock">
+                <img [src]="
+                    item.imagePath != null && item.imagePath != ''
+                      ? item.imagePath
+                      : './assets/images/dish_default.png'
+                  " [alt]="item.name_cookingenie" class="img-fluid" [id]="'mealPrep_img_'+i">
+                <span class="addedDishIcon" *ngIf="item?.isSelected">
+                  <em class="icon-cart p-t2"></em>
+                </span>
+              </div>
+              <div class="cusineTags" *ngIf="item.tagList != null && item.tagList.length > 0">
+                <span *ngFor="let item of item.tagList | slice : 0 : 4;let j = index" [tooltip]="item.name" placement="right" [id]="'mealPrep_tag_'+i+'_'+j">
+                  <img [src]="item.filePath" [alt]="item.tagName_cookingenie" class="img-fluid" />
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="portionPriceWrap">
+            <div class="portionPriceBlock">
+              <div class="row gutters-10 align-items-center">
+                <div class="col">
+                  <div class="d-flex align-items-center">
+                    <button type="button" class="button button-theme" (click)="decreasePortion(item)" [id]="'mealPrep_decrease_portion_'+i">
+                      <em class="icon-minus p-t1"></em>
+                    </button>
+                    <div class="portionCount" [id]="'mealPrep_portion_'+i">{{ item?.showPortion }}</div>
+                    <button type="button" class="button button-theme" (click)="increasePortion(item)" [id]="'mealPrep_increase_portion_'+i">
+                      <em class="icon-plus p-t1"></em>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-auto text-end">
+                  <h5 class="mb-0 portionPrice" [id]="'mealPrep_price_'+i">
+                    {{ item?.showPrice | currency }}
+                  </h5>
+                  <p class="mb-0 pricePerPerson" [id]="'mealPrep_perPersonPrice_'+i">
+                    {{ item?.showPrice / item?.showPortion | currency }}/person
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="portionButtonBlock mt-2">
+              <button type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="!item?.isSelected" (click)="addMenuItem(item, item.showPrice, item.showPortion, item.categorySequence)" [disabled]="!item.showPrice || (isMealPrepAddDisabled && item?.isMealPrep)" [id]="'add_mealPrep_'+i">
+                Add this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+              <button type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="item?.isSelected" (click)="
+                  addMenuItem(
+                    item,
+                    item.showPrice,
+                    item.showPortion,
+                    item.categorySequence
+                  )
+                " [disabled]="!item.showPrice" [id]="'edit_mealPrep_'+i">
+                Edit this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 text-center">
+            <h3 class="mt-1" [id]="'mealPrep_dishName'+i">{{ item.dishName }}</h3>
+            <h6 *ngIf="!item.isCombo" [id]="'mealPrep_cuisine'+i">{{ item.cuisine }}</h6>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- <nav class="dishModalWrapper__nav py-4" *ngIf="!isMoreCombos">
+    <ngx-slick-carousel [config]="slideConfig" #slickModel>
+      <div class="item" ngxSlickItem>
+        <a
+          href="javascript:void(0);"
+          (click)="filterByCategory('all')"
+          [ngClass]="{ active: activeCategory == 'all' }"
+          >All</a
+        >
+      </div>
+      <div class="item" ngxSlickItem *ngFor="let item of getCategoryNames">
+        <a
+          href="javascript:void(0);"
+          (click)="filterByCategory(item)"
+          [ngClass]="{ active: activeCategory == item }"
+          >{{ item }}</a
+        >
+      </div>
+    </ngx-slick-carousel>
+  </nav> -->
+  <!-- <div class="dishModalWrapper__dishesWrap" *ngIf="!isMoreCombos">
+    <div class="row" [ngClass]="{ 'gutters-10': isMobileView }">
+      <ng-container *ngFor="
+          let item of menuCollection
+            | searchFilter
+              : searchTextModel
+              : filterMetadata
+              : 'dishName'
+              : 'cuisine';
+          let i = index
+        ">
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card mb-2">
+            <div class="itemImgBlockSection">
+              <div class="itemImgBlock">
+                <img [src]="
+                    item.imagePath != null && item.imagePath != ''
+                      ? item.imagePath
+                      : './assets/images/dish_default.png'
+                  " [alt]="item.name_cookingenie" class="img-fluid" />
+                <span class="addedDishIcon" *ngIf="item?.isSelected">
+                  <em class="icon-cart p-t2"></em>
+                </span>
+              </div>
+              <div class="cusineTags" *ngIf="item.tagList != null && item.tagList.length > 0">
+                <span *ngFor="let item of item.tagList | slice : 0 : 4" [tooltip]="item.name" placement="right">
+                  <img [src]="item.filePath" [alt]="item.tagName_cookingenie" class="img-fluid" />
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="portionPriceWrap">
+            <div *ngIf="!item.isCombo" class="portionPriceBlock">
+              <div class="row gutters-10 align-items-center">
+                <div class="col">
+                  <div class="d-flex align-items-center">
+                    <button type="button" class="button button-theme" (click)="decreasePortion(item)">
+                      <em class="icon-minus p-t1"></em>
+                    </button>
+                    <div class="portionCount">{{ item?.showPortion }}</div>
+                    <button type="button" class="button button-theme" (click)="increasePortion(item)">
+                      <em class="icon-plus p-t1"></em>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-auto text-end">
+                  <h5 class="mb-0 portionPrice">
+                    {{ item?.showPrice | currency }}
+                  </h5>
+                  <p class="mb-0 pricePerPerson">
+                    {{ item?.showPrice / item?.showPortion | currency }}/person
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="item.isCombo" class="portionPriceWrap">
+              <div class="portionPriceBlock">
+                <div class="row gutters-10 align-items-center">
+                  <div class="col">
+                    <div class="d-flex align-items-center combo" (click)="addmorecombos(item)">
+                      <h6 class="fw600" *ngIf="!item?.isSelected">
+                        Select Dishes
+                      </h6>
+                      <h6 class="fw600" *ngIf="item?.isSelected">
+                        {{ item.selectedCartPortion }}
+                        {{
+                        item.selectedCartPortion > 1 ? ' Dishes' : ' Dish'
+                        }}
+                        Selected
+                      </h6>
+                      <em class="icon-arrow-next color-brown" *ngIf="!item?.isSelected"></em>
+                    </div>
+                  </div>
+                  <div class="col-auto text-end">
+                    <h5 class="mb-0 portionPrice">
+                      {{ item.showPrice | currency }}
+                    </h5>
+                    <p class="mb-0 pricePerPerson">
+                      {{
+                      item?.showPrice / item?.showPortion | currency
+                      }}/Person
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="portionButtonBlock mt-2" *ngIf="!item?.isSelected">
+                <button type="button" class="button disabled button-block button-rounded fw500 text-white">
+                  Add this Chef Special
+                </button>
+              </div>
+              <div class="portiondetailBlock d-flex justify-content-between mt-2" *ngIf="item?.isSelected">
+                <div class="col">
+                  <em class="icon-check check me-2"></em>
+                  {{ item.selectedCartPortion }} Persons
+                  <span class="color-grey me-1">•</span>
+                  <span class="fw400">Total {{ item.selectedCartPrice | currency }}</span>
+                </div>
+                <div class="auto">
+                  <a (click)="addmorecombos(item)" href="javascript:void(0)"><span class="color-brown">Edit</span></a>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!item.isCombo" class="portionButtonBlock mt-2">
+              <button type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="!item?.isSelected" (click)="
+                  addMenuItem(
+                    item,
+                    item.showPrice,
+                    item.showPortion,
+                    item.categorySequence
+                  )
+                " [disabled]="
+                  !item.showPrice || (isMealPrepAddDisabled && item?.isMealPrep)
+                ">
+                Add this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+              <button type="button" class="button button-theme button-block button-rounded fw500 px-2" *ngIf="item?.isSelected" (click)="
+                  addMenuItem(
+                    item,
+                    item.showPrice,
+                    item.showPortion,
+                    item.categorySequence
+                  )
+                " [disabled]="!item.showPrice">
+                Edit this {{ item?.categoryName }} &middot; Total
+                <span class="fw600">{{ item.showPrice | currency }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 text-center">
+            <h3 class="mt-1">{{ item.dishName }}</h3>
+            <h6 *ngIf="!item.isCombo">{{ item.cuisine }}</h6>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div> -->
+  <ng-container *ngIf="!isMoreCombos">
+    <div class="dishModalWrapper__back" *ngIf="!detectScroll" [@slideUp]>
+      <div class="row justify-content-center gutters-5">
+        <div class="col-auto">
+          <button type="button" class="button button-orange button-block button-pill fw500 button-min-200" id="back_to_order" (click)="goBack()">
+            Back to Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</section>
+<ng-container *ngIf="isMoreCombos">
+  <section class="editOrderModal__menusWrap" [ngClass]="{ 'editOrderModal__menusWrap--Modal': isMobileView }" [@slideUp] (scroll)="onElementScroll($event)">
+    <div class="editOrderModal__genieInfo" *ngIf="isMobileView">
+      <div class="row gutters-5 align-items-center">
+        <div class="col-auto">
+          <div class="editOrderModal__genieInfoImage text-center">
+            <span class="mx-auto">
+              <img [src]="
+                  orderDetail?.imagePath != null && orderDetail?.imagePath != ''
+                    ? orderDetail?.imagePath
+                    : './assets/images/defaul_user.jpg'
+                " class="img-fluid" />
+            </span>
+          </div>
+        </div>
+        <div class="col">
+          <h3>{{ orderDetail?.chefName }}</h3>
+          <div class="tags">
+            <ng-container *ngFor="let item of getCuisineNames | slice : 0 : 1">
+              <span>{{ item }}</span>
+            </ng-container>
+            <ng-container *ngIf="getCuisineNames?.length > 1">
+              <span>+{{ getCuisineNames?.length - 1 }}</span>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-more-combo-modal (showcombodetails)="showmoredishesmodal($event)" [orderdata]="data" [combo]="selectedCombo"></app-more-combo-modal>
+  </section>
+</ng-container>

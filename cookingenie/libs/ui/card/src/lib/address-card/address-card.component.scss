@@ -1,0 +1,33 @@
+.addressCard {
+  @apply tw-relative tw-flex tw-w-full tw-min-h-full;
+  .cardBlock {
+    @apply tw-relative tw-bg-white tw-rounded-xl tw-border tw-border-stone-100 tw-flex tw-gap-4 tw-items-start tw-py-5 tw-px-4 tw-cursor-pointer tw-flex-1;
+
+    h5 {
+      @apply tw-text-stone-500 tw-font-normal tw-leading-tight tw-text-base tw-mb-2;
+    }
+    p {
+      @apply tw-text-stone-400 tw-text-xs tw-font-normal tw-leading-tight;
+    }
+  }
+  & > input[type='radio'] {
+    &:checked {
+      & + .cardBlock,
+      & ~ .cardBlock {
+        @apply tw-border-secondary-900 tw-bg-secondary-50;
+        h5 {
+          @apply tw-text-stone-900 tw-font-semibold;
+        }
+        p {
+          @apply tw-text-stone-500 tw-font-medium;
+        }
+      }
+    }
+    &:disabled {
+      & + .cardBlock,
+      & ~ .cardBlock {
+        @apply tw-pointer-events-none tw-cursor-default;
+      }
+    }
+  }
+}

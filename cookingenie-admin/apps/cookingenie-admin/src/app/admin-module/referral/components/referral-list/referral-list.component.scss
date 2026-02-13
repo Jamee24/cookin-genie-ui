@@ -1,0 +1,567 @@
+@import './base';
+
+.referralListWrapper {
+  &__ {
+    &widgetBlock {
+      @include padding(1);
+      @include gradient-directional(
+        45deg,
+        $white,
+        lighten($theme-warning, 40%),
+        lighten($theme-warning, 10%)
+      );
+      @include radius(10px);
+      @include box-shadow(0 6px 12px rgba($black, 0.1));
+
+      &.block2 {
+        @include gradient-directional(
+          45deg,
+          $white,
+          lighten(#3dc0aa, 30%),
+          #3dc0aa
+        );
+
+        .widgetBlockInner {
+          @include gradient-directional(
+            45deg,
+            $white,
+            $white,
+            $white,
+            $white,
+            lighten(#3dc0aa, 10%)
+          );
+
+          .icon {
+            background-color: #3dc0aa;
+          }
+        }
+      }
+
+      &.block3 {
+        @include gradient-directional(
+          45deg,
+          $white,
+          lighten($base-danger-light, 40%),
+          lighten($base-danger-light, 5%)
+        );
+
+        .widgetBlockInner {
+          @include gradient-directional(
+            45deg,
+            $white,
+            $white,
+            $white,
+            $white,
+            lighten($base-danger-light, 25%)
+          );
+
+          .icon {
+            background-color: lighten($base-danger-light, 10%);
+          }
+        }
+      }
+
+      .widgetBlockInner {
+        @include padding(10 15);
+        @include radius(10px);
+        @include gradient-directional(
+          45deg,
+          $white,
+          $white,
+          $white,
+          $white,
+          lighten($theme-warning, 20%)
+        );
+        background-color: $white;
+
+        .icon {
+          @include square(60px);
+          @include fontsize(30);
+          @include radius(20px);
+          @include flex(60px 0 0);
+          text-align: center;
+          color: $white;
+          background-color: lighten($theme-warning, 10%);
+          line-height: 60px;
+        }
+
+        h5 {
+          @include fontsize(16);
+          font-weight: 600;
+          color: $theme;
+        }
+
+        h3 {
+          color: $theme;
+          font-weight: 600;
+          @include fontsize(30);
+        }
+      }
+    }
+
+    &dataPick {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-right(40);
+      }
+
+      em {
+        @include pos(ab, 0 8px 0 null);
+        @include fontsize(24);
+        @include square(24px);
+        margin: $auto;
+        cursor: pointer;
+      }
+
+      .bsDrpContainer {
+        transform: translateX(0);
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  .refHeader {
+    @include display-grid;
+    @include grid-template-columns(430px 1fr);
+    gap: 10px;
+
+    ._searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    ._filterDropdown {
+      display: $ib;
+      @include pos(r, null);
+
+      & > a {
+        display: $b;
+        border: 1px solid darken($white, 20%);
+        line-height: 44px;
+        background-color: $white;
+        @include padding(0 10);
+        @include radius(5px);
+      }
+
+      .dropdown-menu {
+        // @include experimental-value(min-width, calc(100vw - (230px + 430px)));
+        min-width: 400px;
+
+        .form-group {
+          @include margin-bottom(25);
+
+          .control-label {
+            display: $b;
+            font-weight: 500;
+            @include margin-bottom(5);
+            @include fontsize(13);
+          }
+
+          .form-control {
+            height: 55px;
+            background-color: darken($white, 5%);
+            border-color: darken($white, 5%);
+
+            &:focus {
+              border-color: $theme;
+              background-color: $white;
+              @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+            }
+          }
+        }
+
+        .filterButton {
+          height: 55px;
+          line-height: 53px;
+        }
+      }
+    }
+
+    ._appliedFilter {
+      h6 {
+        @include fontsize(12);
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      span {
+        color: $base-orange;
+        font-weight: 500;
+        display: $ib;
+        background-color: darken($white, 7%);
+        @include fontsize(11);
+        @include padding(4 7);
+        @include margin(5 5 5 0);
+        @include radius(2px);
+        @include display-flex(inline-flex);
+        @include align-items(center);
+
+        a {
+          color: darken($theme-grey, 10%);
+          @include fontsize(10);
+        }
+      }
+
+      .clearFilterButton {
+        color: $theme;
+        font-weight: 600;
+        display: $ib;
+        @include fontsize(15);
+
+        &:hover {
+          color: $base-danger;
+        }
+
+        em {
+          color: $base-danger;
+        }
+      }
+    }
+  }
+
+  .refMain {
+    @include display-flex;
+    background-color: $white;
+
+    .refColumnLeft {
+      @include flex(0 0 430px);
+
+      @include media('<=1599px') {
+        @include flex(0 0 320px);
+      }
+    }
+
+    .refColumnRight {
+      @include flex(1);
+      @include experimental-value(max-width, calc(100% - 430px));
+
+      @include media('<=1599px') {
+        @include experimental-value(max-width, calc(100% - 320px));
+      }
+    }
+
+    .referralListWrap {
+      border: 1px solid rgba($black, 0.2);
+
+      &__ {
+        &listItem {
+          @include padding(15 15 15 20);
+          @include pos(r, null);
+          border-bottom: 1px solid rgba($black, 0.2);
+          cursor: pointer;
+
+          @include media('<1500px') {
+            @include padding(10 10 10 15);
+          }
+
+          &:before {
+            content: '';
+            @include pos(ab, 0 null 0 0);
+            width: 4px;
+            background-color: transparent;
+          }
+
+          &:hover {
+            background-color: darken($white, 5%);
+          }
+
+          &.active {
+            background-color: darken($white, 5%);
+
+            &:before {
+              background-color: $theme;
+            }
+          }
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &:first-child {
+            border-bottom: 1px solid rgba($black, 0.2);
+          }
+
+          .userInfo {
+            @include display-grid;
+            @include grid-template-columns(35px 1fr);
+            @include align-items(center);
+            gap: 5px;
+
+            .initials {
+              @include square(35px);
+              @include fontsize(12);
+              @include radius(50%);
+              font-weight: 600;
+              line-height: 35px;
+              text-align: center;
+              text-transform: uppercase;
+              background-color: rgba(255, 160, 97, 0.2);
+            }
+
+            h6 {
+              @include fontsize(16);
+            }
+          }
+
+          ._item {
+            @include fontsize(13);
+            color: $theme;
+            line-height: 1.3;
+
+            & > span {
+              display: $ib;
+              vertical-align: middle;
+              @include margin(5 10 5 0);
+              @include padding-right(10);
+
+              & > em {
+                @include fontsize(16);
+              }
+
+              strong {
+                font-weight: 600;
+              }
+
+              &.text-green {
+                color: $theme-success;
+              }
+
+              &.text-orange {
+                color: $base-orange;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .referralMainWrap {
+      border: 1px solid rgba($black, 0.2);
+      border-left: $n;
+
+      &__ {
+        &header {
+          @include padding(20 30);
+
+          .userInfo {
+            @include display-grid;
+            @include grid-template-columns(35px 1fr);
+            @include align-items(center);
+            gap: 5px;
+
+            .initials {
+              @include square(35px);
+              @include fontsize(12);
+              @include radius(50%);
+              font-weight: 600;
+              line-height: 35px;
+              text-align: center;
+              text-transform: uppercase;
+              background-color: rgba(255, 160, 97, 0.2);
+            }
+
+            h6 {
+              @include fontsize(16);
+            }
+          }
+
+          p {
+            @include fontsize(12);
+
+            strong {
+              font-weight: 600;
+            }
+          }
+        }
+
+        &widget {
+          @include padding(20 30);
+          background-color: darken($white, 7%);
+          border-top: 1px solid rgba($black, 0.2);
+          border-bottom: 1px solid rgba($black, 0.2);
+
+          @include media('<1500px') {
+            @include padding(10 15);
+          }
+
+          .widgetBlock {
+            @include display-flex;
+            @include align-items(flex-start);
+
+            .widgetIcon {
+              @include fontsize(22);
+              @include square(52px);
+              @include radius(50%);
+              @include flex(0 0 52px);
+              @include margin-right(15);
+              line-height: 52px;
+              text-align: center;
+              color: $white;
+              background-color: $theme-dark-grey;
+
+              &.g1 {
+                @include gradient-vertical(#8abff6, #64a1e7);
+              }
+
+              &.g2 {
+                @include gradient-vertical(#5ad9da, #25bed9);
+              }
+
+              &.g3 {
+                @include gradient-vertical(#81e2ba, #21dc94);
+                @include fontsize(30);
+              }
+            }
+
+            .widgetBlock_content {
+              p {
+                @include fontsize(13);
+                @include margin(0);
+              }
+
+              h6 {
+                @include fontsize(14);
+                @include margin(10 0 0);
+                font-weight: 600;
+              }
+            }
+          }
+        }
+
+        &tableWrap {
+          @include padding(20 30);
+
+          @include media('<1500px') {
+            @include padding(10 15);
+          }
+        }
+
+        &tableItem {
+          & > h4 {
+            @include fontsize(15);
+            @include margin-bottom(15);
+            font-weight: 600;
+          }
+
+          .table {
+            // border: 1px solid $theme-grey;
+
+            thead {
+              th {
+                // background-color: darken($white, 4%);
+                font-weight: 500;
+                // border-bottom-width: 1px;
+                // border-color: $theme-grey;
+                border: none;
+                @include fontsize(14);
+                @include padding(10 15);
+              }
+            }
+
+            tbody {
+              & > tr {
+                &:nth-child(odd) {
+                  td {
+                    background-color: darken($white, 4%);
+                  }
+                }
+
+                &:nth-child(even) {
+                  td {
+                    .userInfo {
+                      .initials {
+                        background-color: rgba(105, 176, 231, 0.2);
+                      }
+                    }
+                  }
+                }
+
+                & > td {
+                  @include fontsize(13);
+                  vertical-align: middle;
+                  border: none;
+                  // border-bottom: 1px solid $theme-grey;
+
+                  .userInfo {
+                    @include display-grid;
+                    @include grid-template-columns(35px 1fr);
+                    @include align-items(center);
+                    gap: 5px;
+
+                    .initials {
+                      @include square(35px);
+                      @include fontsize(12);
+                      @include radius(50%);
+                      font-weight: 600;
+                      line-height: 35px;
+                      text-align: center;
+                      text-transform: uppercase;
+                      background-color: rgba(255, 160, 97, 0.2);
+                    }
+                  }
+
+                  .icon {
+                    @include square(30px);
+                    @include radius(50%);
+                    @include fontsize(15);
+                    background-color: darken($white, 8%);
+                    color: $theme;
+                    text-align: center;
+                    line-height: 30px;
+                    display: $ib;
+                  }
+
+                  h6 {
+                    @include fontsize(13);
+                    font-weight: 500;
+                  }
+
+                  p {
+                    @include margin-bottom(0);
+
+                    &.small {
+                      @include fontsize(12);
+                    }
+
+                    a {
+                      color: lighten($theme-primary, 20%);
+                    }
+
+                    &.status-success {
+                      color: $theme-success-light;
+                    }
+
+                    &.status-pending {
+                      color: $theme-warning;
+                    }
+                    &.status-error {
+                      color: $theme-danger;
+                    }
+                  }
+
+                  ._print {
+                    @include fontsize(20);
+                    color: $base-orange;
+
+                    &:hover {
+                      color: $theme;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

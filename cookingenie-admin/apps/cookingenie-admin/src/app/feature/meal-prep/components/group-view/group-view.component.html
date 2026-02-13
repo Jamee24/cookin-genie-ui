@@ -1,0 +1,254 @@
+<div class="mealPrepGroupViewWrapper">
+  <div class="mainTableWrapper table-responsive">
+    <table aria-describedby="table list" class="table">
+      <thead>
+        <tr>
+          <th scope="col" class="w40">&nbsp;</th>
+          <th scope="col" class="minW150">Genie</th>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Amount</th>
+          <th scope="col">
+            <ng-container *ngIf="activeTab == 3">Status</ng-container>
+          </th>
+          <th scope="col" class="minW250">&nbsp;</th>
+        </tr>
+      </thead>
+      <ng-container
+        *ngFor="let groupItem of mealPrepData.genieCollection; let i = index"
+      >
+        <tbody *ngIf="groupItem?.mealPrepCollection.length > 0">
+          <tr class="groupRow">
+            <td>
+              <a
+                href="javascript:void(0);"
+                class="toggleButton"
+                (click)="toggleGenieGroup(i)"
+                [ngClass]="{ active: activeGroupIndex == i }"
+                [id]="'toggle_genie_'+i"
+              >
+                <em class="icon-angle-down p-t2"></em>
+              </a>
+            </td>
+            <td>
+              <div class="userInfo align-items-center">
+                <span class="initials">
+                  <img
+                    class="img-fluid"
+                    *ngIf="groupItem.genieImagePath"
+                    [src]="groupItem.genieImagePath"
+                    alt="Abdul Rehman"
+                  />
+                  <img
+                    class="img-fluid"
+                    *ngIf="!groupItem.genieImagePath"
+                    src="./assets/images/defaul_user.jpg"
+                    alt="Abdul Rehman"
+                  />
+                </span>
+                <div class="userInfoContent">
+                  <h6 class="mb-0">{{ groupItem.genieName }}</h6>
+                </div>
+              </div>
+            </td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>&nbsp;</td>
+          </tr>
+          <ng-container *ngIf="activeGroupIndex == i">
+            <tr *ngFor="let item of groupItem.mealPrepCollection;let j = index">
+              <td></td>
+              <td>-</td>
+              <td>
+                <div class="coverImage">
+                  <img [id]="'genie_'+i+'_mealprep_Img_'+j" src="{{ item.bannerImage }}" alt="" class="img-fluid" />
+                </div>
+              </td>
+              <td [id]="'genie_'+i+'_combo_name_'+j">{{ item.name }}</td>
+              <td>
+                <div
+                [id]="'genie_'+i+'_combo_description_'+j"
+                  *ngIf="
+                    item.description != null && item.description.length > 0
+                  "
+                  title="{{ item.description }}"
+                >
+                  {{
+                    item.description.length > 25
+                      ? (item.description | slice : 0 : 25) + '...'
+                      : item.description
+                  }}
+                </div>
+              </td>
+              <td [id]="'genie_'+i+'_mealprep_price_'+j">
+                <ng-container *ngIf="item.fixedPortionPrice">
+                  {{ item.fixedPortionPrice.price | currency }}
+                </ng-container>
+                <ng-container
+                  *ngIf="
+                    item.rangePortionPrice && item.rangePortionPrice?.length > 0
+                  "
+                >
+                  <a
+                    class="viewPriceRange text-nowrap color-orange fw500"
+                    container="body"
+                    [popover]="mealPrepPriceRangePopTemplate"
+                    #instructionPop="bs-popover"
+                    [outsideClick]="true"
+                    [adaptivePosition]="true"
+                    placement="left"
+                    containerClass="rangePricePopover"
+                    [id]="'genie_'+i+'_mealprep_priceRange_'+j"
+                  >
+                    View Price Range
+                  </a>
+                  <ng-template #mealPrepPriceRangePopTemplate>
+                    <table class="table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Person Range</th>
+                          <th>Price</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let r of item.rangePortionPrice">
+                          <td>{{ r.minPortion }} - {{ r.maxPortion }}</td>
+                          <td>{{ r.price | currency }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </ng-template>
+                </ng-container>
+              </td>
+              <td [id]="'genie_'+i+'_mealprep_status_'+j">
+                <span
+                  *ngIf="item.statusId == 1"
+                  class="text-nowrap text-success"
+                  >Draft</span
+                >
+                <span
+                  *ngIf="item.statusId == 2"
+                  class="text-nowrap text-success"
+                  >Pending</span
+                >
+                <span
+                  *ngIf="item.statusId == 3"
+                  class="text-nowrap text-success"
+                  >Approved</span
+                >
+                <span
+                  *ngIf="item.statusId == 4"
+                  class="text-nowrap text-success"
+                  >Online</span
+                >
+                <span *ngIf="item.statusId == 5" class="text-nowrap text-danger"
+                  >Offline</span
+                >
+                <span
+                  *ngIf="item.statusId == 6"
+                  class="text-nowrap text-success"
+                  >InReview</span
+                >
+              </td>
+              <td>
+                <div class="actionButtons">
+                  <!-- <ng-container *ngIf="item.statusId != 3">
+                    <button type="button" class="button button-theme button-xs fw500 ms-3" (click)="changeStatus(item.mealPrepId)">Approve</button>
+                  </ng-container> -->
+                  <div class="ms-1">
+                    <button
+                      mat-icon-button
+                      [matMenuTriggerFor]="menu"
+                      class="mtMinus5"
+                      [id]="'genie_'+i+'_mealprep_details_'+j"
+                    >
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <ng-container *ngIf="item.statusId == 2">
+                        <button
+                          mat-menu-item
+                          class="fw500"
+                          (click)="resumeDraft(item.mealPrepId)"
+                          [id]="'genie_'+i+'_mealprep_resume_'+j"
+                        >
+                          <img
+                            src="./assets/images/icons/edit-pencil.svg"
+                            alt="edit"
+                            class="me-3"
+                          />
+                          <span>Resume Meal Prep Creation</span>
+                        </button>
+                      </ng-container>
+                      <ng-container *ngIf="item.statusId != 2">
+                        <button
+                          mat-menu-item
+                          class="fw500"
+                          (click)="edit(item.mealPrepId)"
+                          [id]="'genie_'+i+'_mealprep_edit_'+j"
+                        >
+                          <img
+                            src="./assets/images/icons/edit-pencil.svg"
+                            alt="edit"
+                            class="me-3"
+                          />
+                          <span>Edit</span>
+                        </button>
+                      </ng-container>
+                      <!-- <button mat-menu-item class="fw500" (click)="delete(item)">
+                        <img src="./assets/images/icons/delete.svg" alt="delete" class="me-3">
+                        <span>Delete</span>
+                      </button> -->
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        *ngIf="item.statusId == 4"
+                        (click)="changeStatusToOffline(item.mealPrepId)"
+                        [id]="'genie_'+i+'_mealprep_offline_'+j"
+                      >
+                        <mat-icon class="text-danger">highlight_off</mat-icon>
+                        <span class="text-danger">Keep Offline</span>
+                      </button>
+                      <button
+                        mat-menu-item
+                        class="fw500"
+                        *ngIf="item.statusId == 5"
+                        (click)="changeStatusToOnline(item.mealPrepId)"
+                        [id]="'genie_'+i+'_mealprep_online_'+j"
+                      >
+                        <mat-icon class="text-success"
+                          >check_circle_outline</mat-icon
+                        >
+                        <span class="text-success">Keep Online</span>
+                      </button>
+                    </mat-menu>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </ng-container>
+      <ng-container *ngIf="!mealPrepData">
+        <tbody>
+          <tr>
+            <td colspan="9">
+              <div class="noRecordFoundWrapper text-center">
+                <img
+                  src="./assets/images/no-data-found.png"
+                  alt=""
+                  class="img-fluid mx-auto max220"
+                />
+                <h5 class="mb-0 mt-4">No Data Found.</h5>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+  </div>
+</div>

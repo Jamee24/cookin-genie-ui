@@ -1,0 +1,113 @@
+<div class="ag_filterBlock">
+  <h2 class="admin_head mb-3" id="header_disbursement">Disbursement</h2>
+
+  <div>
+    <app-dashboard-filter (dboardFilter)="getDataFilter($event)"></app-dashboard-filter>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xs-12 col-md-12">
+    <section class="dibursementDetailWrapper">
+      <div class="row">
+        <div class="col-12">
+          <nav class="dibursementDetailWrapper__tabNav">
+            <ul>
+              <li>
+                <a
+                  href="javascript:void(0);"
+                  [ngClass]="{ active: hasActiveTabIndex == 1 }"
+                  (click)="navTabChange(1)"
+                  id="pending_disbursement"
+                  >Pending</a
+                >
+              </li>
+              <li>
+                <a
+                  href="javascript:void(0);"
+                  [ngClass]="{ active: hasActiveTabIndex == 2 }"
+                  (click)="navTabChange(2)"
+                  id="completed_disbursement"
+                  >Completed</a
+                >
+              </li>
+              <li>
+                <a
+                  href="javascript:void(0);"
+                  [ngClass]="{ active: hasActiveTabIndex == 3 }"
+                  (click)="navTabChange(3)"
+                  id="rejected_disbursement"
+                  >Rejected</a
+                >
+              </li>
+            </ul>
+          </nav>
+          <div class="dibursementDetailWrapper__tabContent">
+            <ng-container *ngIf="hasActiveTabIndex == 1">
+              <app-disbursement
+                [filterModel]="filterModel"
+                #pendingList
+                (emitDisbursmentList)="onFilterChange($event)"
+              ></app-disbursement>
+            </ng-container>
+
+            <ng-container *ngIf="hasActiveTabIndex == 2">
+              <app-completed-disbursement
+                [dataList]="dataList"
+                (onPaginationChange)="onPageChange($event)"
+              ></app-completed-disbursement>
+            </ng-container>
+            <ng-container *ngIf="hasActiveTabIndex == 3">
+              <app-rejected-disbursement
+                [dataList]="dataList"
+              ></app-rejected-disbursement>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!--<div class="nAd_tblP col-xs-6 col-md-3">
+    <p class="nAd_sCH">SUMMARY</p>
+    <div class="nAd_tblP row align-items-center">
+      <div class="nAd_tblP col-xs-6 col-md-3" style="background-color:#889968;border-radius:10px;padding: 12px;">
+        <img class="align-items-center" src="./assets/icons/dollar.svg">
+      </div>
+      <div class="col px-md-5">
+        <div class="row text mb-2">Total Orders Completed</div>
+        <div class="row text" style="color:#889968;
+font-size: 18px;
+line-height: 18px;
+">{{dataList?.disbursementSummary.totalOrderCompleted|currency}}</div>
+      </div>
+    </div>
+
+    <div class="nAd_tblP row align-items-center">
+      <div class="nAd_tblP col-xs-6 col-md-3" style="background: #4483E1;border-radius:10px;padding: 12px;">
+        <img src="./assets/icons/disbursed.svg">
+      </div>
+      <div class="col px-md-5">
+        <div class="row text mb-2">Total Disbursed</div>
+        <div class="row text" style="color: #4483E1;
+font-size: 18px;
+line-height: 18px;
+">{{dataList?.disbursementSummary.totalDisbursed |currency}}</div>
+      </div>
+    </div>
+
+    <div class="nAd_tblP row align-items-center">
+      <div class="nAd_tblP col-xs-6 col-md-3" style="background: #D48C6A;
+      ;border-radius:10px;padding: 12px;">
+        <img src="./assets/icons/pending.svg">
+      </div>
+      <div class="col px-md-5">
+        <div class="row text mb-2">Pending</div>
+        <div class="row text" style="color: #D48C6A;
+;
+font-size: 18px;
+line-height: 18px;
+">{{dataList?.disbursementSummary.totalPending|currency}}</div>
+      </div>
+    </div>
+  </div>-->
+</div>

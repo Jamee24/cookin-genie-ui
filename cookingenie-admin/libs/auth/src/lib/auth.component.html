@@ -1,0 +1,67 @@
+<div class="h-100 w-11 adminLogin">
+  <div class="admin_login_block shadow-lg">
+    <div class="admin_logo mb-4">
+      <img src="./assets/images/brand/cookingenie.svg" alt="Genie" id="cg_image" />
+    </div>
+    <h5 class="mb-4">Welcome, Admin</h5>
+    <form
+      class="admin_from"
+      [formGroup]="adminLoginForm"
+      (ngSubmit)="onSubmit()"
+    >
+      <div class="form-group mb-4">
+        <label for="email">Email</label>
+        <input
+          formControlName="email"
+          type="text"
+          class="form-control form-control-sm"
+          id="email"
+        />
+        <div *ngIf="submitted && f['email'].errors" class="admin_error">
+          <div *ngIf="f['email'].errors['required']">Email is required</div>
+          <div *ngIf="f['email'].errors['pattern']">Not a valid email address</div>
+        </div>
+      </div>
+      <div class="form-group mb-4 position-relative">
+        <label for="password">Password</label>
+        <div class="input_icons position-relative">
+          <input
+            formControlName="password"
+            [type]="passHideShow"
+            class="form-control form-control-sm"
+            id="password"
+          />
+          <span
+            *ngIf="passHideShow === 'password'"
+            class="ii_favP"
+            (click)="myPassword(true)"
+          >
+            <i class="fa fa-eye" aria-hidden="true"></i
+          ></span>
+          <span
+            *ngIf="passHideShow === 'text'"
+            class="ii_favP"
+            (click)="myPassword(false)"
+          >
+            <i class="fa fa-eye-slash" aria-hidden="true"></i
+          ></span>
+          <div *ngIf="submitted && f['password'].errors" class="admin_error">
+            <div *ngIf="f['password'].errors['required']">Password is required</div>
+            <div *ngIf="f['password'].errors['minlength']">
+              Password must be at least 4 characters
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pt-3">
+        <button class="admin_lBtn" type="submit" id="login_btn">Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="a_footer" class="py-2">
+  <p class="text-center">
+   CookinGenie &copy; {{ currentYear }}. All
+    rights reserved
+  </p>
+</div>

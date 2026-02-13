@@ -1,0 +1,198 @@
+<ng-container *ngIf="((isLoaded$ | async) === false) || ((records$ | async) || 0) > 0; else noResults">
+  <div class="tw-inline-flex tw-flex-row tw-gap-x-6 tw-w-full" *ngIf="!showNewExploreChef; else showNexExploreChefTemp">
+    <div class="tw-w-[354px] tw-flex-none">
+      <ng-container *ngIf="filterState.loaded; else loadingFilter">
+        <cg-filter-card class="tw-sticky tw-top-[107px] tw-block" [ngStyle]="{ 'max-height': '89vh', 'overflow-y': 'auto'}" [filters]="filterState.filters"
+          [selectedFilters]="filterState.selectedFilters" (filterChanged)="onFilterChnage($event)" (filterCleared)="onFilterClear($event)">
+        </cg-filter-card>
+      </ng-container>
+    </div>
+    <div class="tw-w-[calc(100%-378px)] tw-inline-flex tw-flex-col tw-gap-y-10">
+      <ng-content *ngIf="isMenu; then dishList; else chefList"></ng-content>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #dishList>
+  <!-- <cg-dish-list [isLoaded]="(isLoaded$ | async) || false" [searchInfo]="searchInfo" [menu]="menu$ | async" [totalCount]="(records$ | async) || 0" [showChefInfo]="true">
+  </cg-dish-list> -->
+</ng-template>
+
+<ng-template #chefList>
+  <cg-chef-list [newExplorChefUI]="showNewExploreChef" [isLoaded]="(isLoaded$ | async) || false" [chefList]="chefs$ | async" [userId]="userId"></cg-chef-list>
+</ng-template>
+
+<ng-template #noResults>
+  <ng-container *ngIf="(nextAvailability$ | async) as nextAvailability">
+    <ng-container *ngIf="nextAvailability.length; else noGenieInCoverageArea">
+      <div class="tw-flex tw-flex-col tw-gap-6">
+        <div class="tw-text-center tw-rounded-[17px] tw-border tw-border-dashed tw-border-orange-500 tw-pt-12 tw-pb-16">
+          <div class="tw-flex tw-justify-center tw-items-center tw-mb-8">
+            <img src="./assets/images/illustrations/no_chefs.png" width="109" height="134" alt="No chefs">
+          </div>
+          <div>
+            <div class="tw-text-stone-900 tw-text-2xl tw-font-medium tw-leading-[38px] tw-mb-4">
+              Sorry! All chefs in your area are busy on the date you selected.
+            </div>
+            <div class="tw-text-2xl tw-font-normal tw-leading-[38px] tw-mb-6">
+              <span class="tw-text-stone-500">
+                Please choose from the dates below or
+              </span>
+              <a class="tw-text-primary-900 tw-underline" [routerLink]="['/contact-us']" id="explore-chef-contact-us">
+                Contact Us
+              </a>
+            </div>
+            <div class="tw-inline-flex tw-gap-4">
+              <ng-container *ngFor="let na of nextAvailability; let i = index">
+                <a class="tw-w-[236px]" cgButton="secondary" (click)="changeSelectedDate(na.nextAvailablity)" id="explore-chef-available-date-{{ i }}">
+                  {{na.nextAvailablity | date: 'longDate'}}
+                </a>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <ng-container *ngIf="wonderfullChefs$ | async; let chefs">
+          <cg-chef-list class="tw-mb-10" [isLoaded]="chefs.collection? chefs.collection.length > 0 : false" [chefList]="chefs.collection.slice(0, 8)"></cg-chef-list>
+          <div class="tw-text-center">
+            <button cgButton="primary" (click)="clearSearchFilters()" id="explore-chef-all-chefs-button">Explore all chefs</button>
+          </div>
+        </ng-container>
+      </div>
+    </ng-container>
+  </ng-container>
+</ng-template>
+
+<ng-template #noGenieInCoverageArea>
+  <div class="tw-flex-col tw-justify-center tw-gap-8 tw-flex tw-w-full">
+    <div class="tw-flex-col tw-justify-center tw-items-center tw-gap-3 tw-flex">
+      <div class="tw-text-center tw-text-stone-900 tw-text-[48px] tw-font-bold tw-leading-[76px]">
+        No chefs currently <br />available in your area
+      </div>
+      <div class="tw-text-center tw-text-stone-500 tw-text-[18px] tw-font-medium tw-leading-relaxed">
+        Try changing the zip code. Or tell us your name/email to be notified when <br />we arrive in your area.
+      </div>
+    </div>
+    <div class="tw-flex-1 tw-flex max-lg:tw-flex-wrap tw-items-start tw-gap-10">
+      <div class="tw-grid tw-grid-cols-1 tw-gap-6 tw-basis-full lg:tw-basis-3/4 xl:tw-basis-1/2">
+        <form [formGroup]="contactUsform" (ngSubmit)="submitContactForm()">
+          <div class="tw-grid tw-grid-cols-2 tw-mb-0 max-md:tw-block tw-gap-6">
+            <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+              <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['name'].errors && (control['name'].touched || control['name'].dirty)}" placeholder
+                id="name" formControlName="name" autocomplete="off">
+              <label class="cg-floating-label" for="name">Full name<sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="(control['name']?.touched || control['name']?.dirty)  && control['name']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['name']?.errors?.['required']">
+                  Enter
+                  your full name.
+                </ng-container>
+              </div>
+            </div>
+            <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+              <input type="text" class="cg-floating-control" prefix="+1  " mask="(000) 000-0000"
+                [ngClass]="{'is-invalid': control['phone'].errors && (control['phone'].touched || control['phone'].dirty)}" placeholder id="phone" formControlName="phone"
+                autocomplete="off">
+              <label class="cg-floating-label" for="phone">
+                Phone
+                number<sup>*</sup>
+              </label>
+              <div class="cg-floating-invalid" *ngIf="(control['phone']?.touched || control['phone']?.dirty)  && control['phone']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['phone']?.errors?.['required']">
+                  Enter
+                  your phone number.
+                </ng-container>
+                <ng-container *ngIf="control['phone']?.errors?.['pattern']">
+                  Please
+                  enter valid phone number.
+                </ng-container>
+              </div>
+            </div>
+            <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+              <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['email'].errors && (control['email'].touched || control['email'].dirty)}" placeholder
+                id="email" formControlName="email" autocomplete="off">
+              <label class="cg-floating-label" for="email">Email<sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="(control['email']?.touched || control['email']?.dirty)  && control['email']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['email']?.errors?.['required']">
+                  Enter
+                  your email.
+                </ng-container>
+                <ng-container *ngIf="control['email']?.errors?.['pattern']">
+                  Please
+                  enter valid email.
+                </ng-container>
+              </div>
+            </div>
+            <div class="cg-floating-group tw-mb-0  max-md:tw-mb-4">
+              <input type="text" class="cg-floating-control" [ngClass]="{'is-invalid': control['zipcode'].errors && (control['zipcode'].touched || control['zipcode'].dirty)}"
+                placeholder id="zipcode" mask="000000||00000" formControlName="zipcode" autocomplete="off">
+              <label class="cg-floating-label" for="zipcode">Zip code<sup>*</sup></label>
+              <div class="cg-floating-invalid" *ngIf="(control['zipcode']?.touched || control['zipcode']?.dirty)  && control['zipcode']?.errors">
+                <i-icon name="info-filled"></i-icon>
+                <ng-container *ngIf="control['zipcode']?.errors?.['required']">
+                  Enter
+                  your zip code.
+                </ng-container>
+                <ng-container *ngIf="control['zipcode']?.errors?.['mask']">
+                  Please
+                  enter valid zip code.
+                </ng-container>
+              </div>
+            </div>
+            <div class="cg-floating-group tw-col-span-2">
+              <textarea type="text" class="cg-floating-control  !tw-h-full" placeholder id="description" formControlName="description" autocomplete="off" rows="3"></textarea>
+              <label class="cg-floating-label" for="description">Message for us</label>
+            </div>
+            <div class="tw-col-span-2 ">
+              <div class="tw-mt-8 tw-flex tw-justify-end">
+                <a class=" ">
+                  <button type="submit" cgButton="primary" class="tw-w-48 !tw-text-sm !tw-font-normal">
+                    Contact
+                    us
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class=" tw-bg-surface-100  tw-rounded-3xl">
+          <div></div>
+        </div>
+      </div>
+      <div class="tw-basis-full lg:tw-basis-3/12 xl:tw-basis-1/2 xl:tw-text-end tw-text-center">
+        <div class="tw-inline-block max-lg:tw-absolute max-lg:tw-bottom-0 max-lg:tw-left-0 max-lg:tw-w-44 tw-z-[-1] xl:tw-mr-14">
+          <img src="./assets/images/illustrations/no_chef_found.png" alt="map_grid" class="tw-max-w-full tw-h-auto tw-block tw-mx-auto">
+        </div>
+        <div class="mapGrid tw-absolute tw-right-0 tw-bottom-0 tw-z-[-2]">
+          <img src="./assets/images/illustrations/map_grid.webp" alt="map_grid" class="tw-w-full tw-h-auto tw-block">
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #loadingFilter>
+  <div class="tw-flex tw-flex-col tw-gap-12 tw-p-4 tw-border tw-border-stone-100 tw-rounded-2xl">
+    <ng-container *ngFor="let item of [].constructor(12);">
+      <cg-skeleton-loader class="!tw-h-4 !tw-w-full !tw-rounded-full"></cg-skeleton-loader>
+    </ng-container>
+  </div>
+</ng-template>
+
+
+<ng-template #showNexExploreChefTemp>
+  <div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between">
+    <h2 class="tw-text-stone-900 tw-text-[32px] tw-font-semibold tw-leading-[50px] tw-mb-5" id="explore-chefs-title">
+      Explore our chefs <span id="explore-chefs-total-records">({{ records$ | async }})</span>
+    </h2>
+    <div class="tw-mb-5">
+      <div class="tw-z-[51] tw-relative">
+        <cg-filter-card class="tw-block" [filterStyleType]="'dropdown'" [filters]="filterState.filters" [selectedFilters]="filterState.selectedFilters"
+          [allCheckboxDisabled]="!filterState.loaded" (filterChanged)="onFilterChnage($event)" (filterCleared)="onFilterClear($event)">
+        </cg-filter-card>
+      </div>
+    </div>
+  </div>
+  <ng-content *ngIf="isMenu; then dishList; else chefList"></ng-content>
+</ng-template>

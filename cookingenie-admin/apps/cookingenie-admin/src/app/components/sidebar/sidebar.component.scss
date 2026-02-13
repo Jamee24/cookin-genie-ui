@@ -1,0 +1,307 @@
+@import './base';
+
+.asideWrapper {
+  width: 260px;
+  background-color: $theme-grey2;
+  min-height: 100%;
+  @include display-grid;
+  @include grid-template-columns(1fr);
+  @include grid-template-rows(auto 1fr auto);
+  gap: 10px;
+
+  &__ {
+    &brand {
+      @include padding(20 0);
+
+      a {
+        display: $ib;
+        max-width: 65px;
+        width: 100%;
+      }
+    }
+
+    &nav {
+      @include pos(r, null);
+    }
+
+    &navItem {
+      @include pos(r, null);
+      @include margin(1 0);
+    }
+
+    &navLink {
+      @include fontsize(15);
+      @include padding(15 15);
+      @include display-flex;
+      @include align-items(center);
+      @include flex-wrap(wrap);
+      @include pos(r, null);
+      color: $theme;
+      border-left: 4px solid transparent;
+      text-decoration: none !important;
+
+      &.active {
+        border-left-color: $theme;
+        background-color: rgba($theme, 0.2);
+      }
+
+      &:hover {
+        background-color: rgba($theme, 0.2);
+      }
+
+      & > .icon-angle-down {
+        @include pos(ab, 0 10px 0 null);
+        @include square(14px);
+        @include fontsize(12);
+        margin: $auto;
+      }
+    }
+
+    &navLink--navDropdownLink {
+      @include padding-right(30);
+    }
+
+    &navLink--navSubLink {
+      text-indent: 40px;
+      background-color: transparent;
+      border-color: transparent;
+
+      &.active,
+      &:hover {
+        color: $white;
+        background-color: transparent;
+        border-color: transparent;
+      }
+    }
+
+    &navItemIcon {
+      line-height: 20px;
+      @include fontsize(20);
+      @include margin-right(15);
+    }
+
+    &navDropdown {
+      position: relative !important;
+      transform: translate(0) !important;
+      background-color: transparent;
+      border: $n;
+      width: 100%;
+      background-color: rgba($theme, 0.4);
+      @include box-shadow-none;
+      @include padding(0);
+    }
+
+    &loggedUserBlock {
+      @include pos(r, null);
+      @include padding(10);
+    }
+
+    &loggedUserBlockDropdown {
+      background-color: rgba($theme, 0.2);
+      font-weight: 500;
+      color: $theme;
+      text-decoration: none !important;
+      @include fontsize(13);
+      @include padding(10);
+      @include radius(10px);
+      @include display-grid;
+      @include grid-template-columns(35px 1fr auto);
+      @include align-items(center);
+      gap: 10px;
+
+      p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    &loggedUserImage {
+      @include square(35px);
+      @include radius(50%);
+      border: 2px solid $white;
+      overflow: hidden;
+    }
+  }
+}
+
+.logo_admin {
+  text-align: center;
+  padding: 30px 0;
+
+  img {
+    max-width: 70px;
+    max-height: 50px;
+    width: 100%;
+  }
+}
+
+::ng-deep .mat-expansion-panel-body {
+  padding: 0px !important;
+}
+
+.a_link_icons {
+  width: 20px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+// .link_g {
+//     background: #d8ebf2;
+//     background: -moz-linear-gradient(left, #d8ebf2 0%, #ffffff 100%);
+//     background: -webkit-linear-gradient(left, #d8ebf2 0%, #ffffff 100%);
+//     background: linear-gradient(to right, #d8ebf2 0%, #ffffff 100%);
+//     filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='#d8ebf2', endColorstr='#ffffff', GradientType=1);
+// }
+
+ul.admin_side_ul {
+  display: grid;
+  grid-template-rows: 1fr;
+  grid-template-columns: auto;
+  grid-row-gap: 0px;
+
+  > li {
+    padding: 1rem 0px;
+
+    a {
+      display: block;
+      padding-left: 3em;
+    }
+  }
+
+  // >li.is-active {
+  //     @extend .link_g;
+  // }
+}
+
+.admin_side_ul_blank {
+  li {
+    &.is-active {
+      & > a {
+        background: #3171ee;
+      }
+    }
+
+    a {
+      padding: 0 10px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    a.is-active {
+      // @extend .link_g;
+      color: #ffffff;
+    }
+  }
+}
+
+::ng-deep {
+  .mat-expansion-panel:not([class*='mat-elevation-z']) {
+    box-shadow: none;
+  }
+
+  .mat-expansion-indicator::after {
+    position: relative;
+    top: -3px;
+  }
+
+  .mat-expansion-panel {
+    background: none;
+  }
+
+  .mat-expansion-panel-header-title {
+    color: #fff;
+  }
+
+  .mat-expansion-indicator::after {
+    color: #fff;
+  }
+
+  .mat-content {
+    flex: inherit !important;
+  }
+}
+
+a {
+  color: #22647a;
+  text-decoration: none;
+  background-color: transparent;
+  font-size: 14px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.ad_new_sBar {
+  padding: 20px 0 0 20px;
+
+  a {
+    color: #ffffff;
+  }
+
+  p {
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: 25px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ad_py_3 {
+    padding: 13px 0;
+  }
+
+  .ad_py_3s {
+    padding: 5px 0;
+  }
+}
+
+::ng-deep {
+  .mat-expansion-panel-body {
+    a {
+      color: #99bcff;
+    }
+
+    li.is-active {
+      a {
+        color: #fff;
+      }
+    }
+  }
+}
+
+ul.admin_side_ul {
+  margin: 0;
+
+  li {
+    padding: 0;
+  }
+}
+
+// li.is-active {
+//     background-color: #3171ee;
+//     border-bottom-right-radius: 30px;
+//     border-top-right-radius: 30px;
+// }
+::ng-deep {
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not(
+      [aria-disabled='true']
+    ).cdk-keyboard-focused,
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not([aria-disabled='true']).cdk-program-focused,
+  .mat-expansion-panel:not(.mat-expanded)
+    .mat-expansion-panel-header:not([aria-disabled='true']):hover {
+    background: transparent;
+  }
+}
+
+::ng-deep {
+  .mat-expansion-panel.mat-expanded.mat-expansion-panel-spacing {
+    background: #3171ee;
+    padding-bottom: 17px;
+  }
+}

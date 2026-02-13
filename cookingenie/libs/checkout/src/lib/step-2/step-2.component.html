@@ -1,0 +1,36 @@
+<div class="tw-mb-4 tw-bg-surface-200 tw-rounded-3xl tw-p-6" *ngIf="isServiceStyleVisible">
+  <cg-service-style-form
+    *ngIf="serviceStyleId"
+    [genieId]="genieId"
+    [serviceStyleId]="serviceStyleId"
+    [serviceStylePortion]="serviceStylePortion"
+    #serviceStyleElementRef>
+  </cg-service-style-form>
+</div>
+
+<div class="tw-mb-4 tw-bg-surface-200 tw-rounded-3xl tw-p-6">
+  <cg-dietary
+    #dietaryFormComponentRef
+    [title]="'Dietary restriction'"
+    [subTitle]="''"
+    [dietaryCollection]="dietaryCollection"
+  >
+  </cg-dietary>
+</div>
+
+<cg-dialog
+  [isOpen]="showDietaryDialog"
+  size="md"
+  dialogTitle="Oops!"
+>
+  <p>Please enter other description</p>
+
+  <div class="tw-flex tw-gap-6" footer>
+    <button
+      cgButton="primary"
+      [block]="true"
+      (click)="setDietaryDialog(false)">
+      Ok
+    </button>
+  </div>
+</cg-dialog>

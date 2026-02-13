@@ -1,0 +1,24 @@
+<label class="billingCard">
+  <input type="radio" [name]="name" [formControl]="formControl" [value]="controlValue" [attr.disabled]="isDisabled" #inputElement class="tw-absolute tw-opacity-0 tw-invisible"
+    [id]="'billing-card-'+index">
+  <div class="billingCard_block">
+    <i-icon name="card-swap" height="tw-h-6" width="tw-w-6"></i-icon>
+    <div class="tw-flex-1">
+      <h5 class="tw-text-stone-900 tw-text-base tw-font-semibold tw-leading-tight tw-mb-2" [id]="'billing-card-name-'+index">{{controlValue.cardName}}</h5>
+      <h6 class="tw-text-stone-900 tw-text-sm tw-font-medium tw-leading-snug" [id]="'billing-card-number-'+index">**** **** **** {{controlValue.number}}</h6>
+    </div>
+    <div class="tw-justify-end tw-items-start tw-gap-3  !tw-pointer-events-auto tw-flex-col">
+      <div class="tw-inline-flex">
+        <ng-container *ngIf="isEditable">
+          <button type="button" cgButton="link" [iconButton]="true" size="sm" (click)="onCardChange(controlValue, 'edit')" title="Edit" [id]="'billing-card-edit-'+index">
+            <i-icon name="edit" height="tw-h-5" width="tw-w-5"></i-icon>
+          </button>
+          <button type="button" cgButton="link" [iconButton]="true" size="sm" (click)="onCardChange(controlValue, 'delete')" title="Delete" [id]="'billing-card-delete-'+index">
+            <i-icon name="delete" height="tw-h-5" width="tw-w-5"></i-icon>
+          </button>
+        </ng-container>
+      </div>
+      <div class="tw-text-stone-500 tw-text-xs tw-font-medium tw-leading-snug tw-mt-1" [id]="'billing-card-zip-'+index">{{controlValue.addressZipCode}}</div>
+    </div>
+  </div>
+</label>

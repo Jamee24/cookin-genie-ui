@@ -1,0 +1,22 @@
+{
+  "name": "cookingenie-admin-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/cookingenie-admin-e2e/src",
+  "projectType": "application",
+  "targets": {
+    "e2e": {
+      "executor": "@angular-devkit/build-angular:protractor",
+      "options": {
+        "protractorConfig": "apps/cookingenie-admin-e2e/protractor.conf.js",
+        "devServerTarget": "cookingenie-admin:serve"
+      },
+      "configurations": {
+        "production": {
+          "devServerTarget": "cookingenie-admin:serve:production"
+        }
+      }
+    }
+  },
+  "implicitDependencies": ["cookingenie-admin"],
+  "tags": []
+}

@@ -1,0 +1,34 @@
+<section class="foodPreferenceWrap">
+  <h3 class="tw-text-stone-900 tw-text-lg tw-font-semibold tw-leading-relaxed" *ngIf="title">{{title}}</h3>
+  <!--<p class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug tw-mt-1" *ngIf="subTitle">{{subTitle}}</p>-->
+
+  <form class="tw-mt-4" [formGroup]="foodPreferenceForm">
+    <div class="tw-mb-3 tw-relative">
+      <div class="cg-floating-group tw-mb-0">
+        <input type="text" class="cg-floating-control" placeholder="For e.g. Tacos, chicken burger. Press Enter to add tags." maxlength="40" id="foodPreferences"
+          formControlName="preference" pattern="^[a-zA-Z \-\']+" (keydown)="handleInput($event)" (keyup.enter)="addTagOnEnter($event)">
+        <button type="submit" cgButton="primary" [iconButton]="true" rounded="full" [disabled]="!getControl['preference'].value" (click)="addTagOnSubmit()" id="addFoodPreferences"
+          class="tw-absolute tw-right-2 tw-top-2">
+          <i-icon name="plus" class="!tw-block" height="tw-h-5" width="tw-w-5"></i-icon>
+        </button>
+      </div>
+      <p *ngIf="(foodPreferenceForm.get('preference')?.touched )  && foodPreferenceForm.get('preference')?.errors" class="text-danger isInvalidMessage">
+        <span *ngIf="foodPreferenceForm.get('preference')?.errors?.['pattern']"> Your food preferences is not valid!</span>
+      </p>
+      <p class="tw-text-xs tw-mt-1 tw-text-stone-300 tw-flex tw-justify-between tw-item-center"><span>Max 40 characters</span>
+        <span>{{foodPreferenceForm.get('preference')?.value?.length || 0}}/40</span></p>
+    </div>
+
+    <div class="tw-mb-3 tw-flex tw-items-center tw-gap-3">
+      <ng-container *ngFor="let item of foodPreferences; let i = index;">
+        <label
+          class="tw-px-3 tw-py-2 tw-bg-secondary-600 tw-bg-opacity-5 tw-rounded-lg tw-border tw-border-teal-600 tw-text-stone-900 tw-text-sm tw-font-medium tw-leading-snug tw-justify-start tw-items-center tw-gap-3 tw-inline-flex" id="preference-{{i}}">
+          <span>{{item}}</span>
+          <a href="javascript:void(0);" class="tw-w-4 tw-h-4 tw-relative" (click)="removeTag(i);" id="removePreference-{{i}}">
+            <i-icon name="close" class="!tw-block" height="tw-h-4" width="tw-w-4"></i-icon>
+          </a>
+        </label>
+      </ng-container>
+    </div>
+  </form>
+</section>

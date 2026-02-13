@@ -1,0 +1,98 @@
+<section class="enquiryWrapper">
+  <h1 class="pageTitle mb-4" id="header_enquiries">Enquiries</h1>
+
+  <div class="row justify-content-end mb-3">
+    <div class="col-auto">
+      <div class="pageTotalResultCountWrap text-end">
+        Total enquiries found
+        <span class="br fw600" id="total_enquiries_record">{{ dataList?.totalRecords }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="enquiryWrapper__tableWrap mainTableWrapper">
+        <div class="table-responsive pb-4 px-1">
+          <table class="table" aria-describedby="Enquiry Listing">
+            <thead>
+              <tr>
+                <th scope="col" class="minW200">Name</th>
+                <th scope="col" class="minW200">Email</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Zip Code</th>
+                <th scope="col">Description</th>
+                <th scope="col">Enquiry Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container
+                *ngFor="let item of dataList?.collection; let i = index"
+              >
+                <tr>
+                  <td [id]="'enquiry_name_'+i">{{ item.name | titlecase }}</td>
+                  <td [id]="'enquiry_email_'+i">{{ item.email }}</td>
+                  <td class="noWrap" [id]="'enquiry_phone_'+i">
+                    {{ item.phone | mask : '(000) 000-0000' }}
+                  </td>
+                  <td class="noWrap" [id]="'enquiry_zipcode_'+i">
+                    {{ item.zipCode ? item.zipCode : 'N/A' }}
+                  </td>
+                  <td [id]="'enquiry_description_'+i">{{ item.description }}</td>
+                  <td class="noWrap" [id]="'enquiry_createdon_'+i">
+                    {{ item.createdDate | date : 'longDate' }}
+                  </td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="dataList?.collection.length == 0">
+                <tr>
+                  <td colspan="6" class="border-0">
+                    <div class="noRecordFoundWrapper text-center">
+                      <img
+                        src="./assets/images/no-data-found.png"
+                        alt=""
+                        class="img-fluid mx-auto max220"
+                      />
+                      <h5 class="mb-0 mt-4" id="enquiries_no_record">No Data Found!</h5>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <div class="row">
+          <div class="col-12 mb-2">
+            <div
+              *ngIf="dataList?.collection.length > 0"
+              class="d-flex justify-content-end align-items-center"
+            >
+              <app-total-records-display
+              [prefix]="'enquiry-'"
+                [pagingModel]="dataList?.pagingModel"
+                *ngIf="dataList?.totalRecords != undefined"
+              >
+              </app-total-records-display>
+              <div class="d-flex ms-3">
+                <pagination
+                id="enquiry-pagination"
+                  [totalItems]="dataList?.totalRecords"
+                  [maxSize]="5"
+                  previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+                  [disabled]="pagingDisabled"
+                  [boundaryLinks]="true"
+                  [rotate]="true"
+                  [(ngModel)]="dataList?.pagingModel.currentPage"
+                  (pageChanged)="loadPage($event.page)"
+                  class="ms-auto"
+                  *ngIf="dataList?.collection.length"
+                >
+                </pagination>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

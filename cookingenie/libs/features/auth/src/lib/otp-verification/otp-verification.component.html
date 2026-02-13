@@ -1,0 +1,50 @@
+<div class="authWrapper">
+  <button type="button" cgButton="secondary" [iconButton]="true" [size]="'lg'" [rounded]="'full'" class="tw-absolute tw-top-5 tw-left-5 tw-z-10" [routerLink]="['/auth/register']">
+    <i-icon [name]="'arrow-left'"></i-icon>
+  </button>
+  <div class="authInner">
+    <div class="tw-text-center tw-mb-5">
+      <a href="javascript:void(0);" class="tw-inline-block" [routerLink]="['/']">
+        <img src="./assets/images/brand/cookingenie_logo_name.svg" alt="CookinGenie">
+      </a>
+    </div>
+    <div class="tw-text-center tw-mb-10">
+      <h1 class="tw-text-gray-900 tw-text-4xl tw-font-semibold tw-font-sans tw-leading-10 tw-mb-2">Verify your account</h1>
+      <p class="tw-text-stone-500 tw-text-base tw-font-normal tw-font-sans tw-leading-snug">
+        Enter 4-digits code we sent to your phone number or email address
+      </p>
+    </div>
+
+
+    <div class="tw-mb-5 tw-relative">
+
+      <div class="tw-rounded-lg tw-px-3 tw-py-3 tw-bg-alert-100 tw-border tw-border-alert-700 tw-text-alert-500 tw-mb-5 tw-text-sm tw-text-center" *ngIf="expiredOTP">{{expiredOTP}}
+      </div>
+
+      <div class="tw-mb-8">
+        <cg-otp-input [value]="otpValue" [isOtpInvalid]="isOtpInvalid" (keydown.enter)="onOtpConfirmation()" (valueChange)="onOtpInputValueChange($event)"></cg-otp-input>
+      </div>
+
+      <button type="submit" [cgButton]="'primary'" [block]="true" (click)="onOtpConfirmation()" [disabled]="buttonDisabled">Verify</button>
+
+      <div class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug tw-text-center tw-mt-5">
+        Resend verification code
+        <span *ngIf="display">in <span class="tw-text-orange-500 tw-font-bold">{{display}}</span></span>
+        <a href="javascript:void(0);" class="tw-text-orange-500 tw-font-semibold hover:tw-underline" (click)="resendCode();" *ngIf="!display">
+          &nbsp;Now
+        </a>
+      </div>
+
+      <ng-container *ngIf="isLogin">
+        <div class="tw-justify-center tw-items-center tw-flex tw-my-6 tw-text-center tw-gap-1">
+          <span class="tw-w-24 tw-h-px tw-bg-stone-200 tw-border-b tw-border-gray-300"></span>
+          <span class="text-stone-600 tw-text-base tw-font-medium tw-leading-tight">OR</span>
+          <span class="tw-w-24 tw-h-px tw-bg-stone-200 tw-border-b tw-border-gray-300"></span>
+        </div>
+
+        <button type="button" [cgButton]="'secondary'" [block]="true" (click)="goBackToLoginPage()" [routerLink]="['/auth/login']" [queryParams]="{auth:1}">Go back to login</button>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

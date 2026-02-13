@@ -1,0 +1,101 @@
+<section class="ordersWrapper">
+  <div class="tw-flex tw-w-full tw-items-center tw-mb-[22px]">
+    <div class="tw-flex-1">
+      <h1 class="tw-text-stone-900 tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-3xl tw-font-semibold tw-tracking-[-1px]">Order history</h1>
+    </div>
+    <div class="tw-basis-0 tw-w-full tw-flex tw-items-center tw-gap-5" [hidden]="orderList.length === 0 && !isFilterApplied">
+      <div class="tw-relative" (cgClickOutside)="onFilterDropdownClose()">
+        <button type="button" id="filter-btn" (click)="showFilters = !showFilters" class="filterButton" [ngClass]="{'active': showFilters}">
+          <span class="tw-h-5 tw-w-5 tw-rounded-full tw-text-center tw-leading-5 tw-text-white tw-bg-secondary-800 tw-text-xs tw-font-normal"
+            *ngIf="filterCount > 0" id="filter-applied-count">{{filterCount}}</span>
+          <span>Filter</span>
+          <span class="tw-w-6 tw-h-6">
+            <i-icon name="filter"></i-icon>
+          </span>
+        </button>
+        <div class="tw-w-80 tw-z-20 tw-p-5 tw-mt-2 tw-absolute tw-right-0 tw-top-full tw-bg-white tw-rounded-xl tw-shadow tw-border tw-border-stone-100 tw-overflow-hidden"
+          *ngIf="showFilters" [@slideUpDown]>
+          <h5 class="tw-text-stone-900 tw-text-sm tw-font-semibold tw-leading-snug tw-mb-2.5">Order Status</h5>
+          <cg-checkbox-group [namePrefix]="'orderStatus-'" [options]="filterOrderStatusList" [direction]="'vertical'" [checkBoxAlignment]="'end'" [spaceBetween]="true"
+            [labelClasses]="'tw-flex-row-reverse tw-justify-between'" [optionSelectAll]="'All'" [state]="orderStatusAllOptionInItState"
+            (checkboxGroupValues)="onFilterOrderStatusChange($event)"></cg-checkbox-group>
+          <h5 class="tw-text-stone-900 tw-text-sm tw-font-semibold tw-leading-snug tw-mb-2.5 tw-mt-4">Order Type</h5>
+          <cg-checkbox-group [namePrefix]="'orderType-'" [options]="filterOrderItemTypeList" [direction]="'vertical'" [checkBoxAlignment]="'end'" [spaceBetween]="true"
+            [labelClasses]="'tw-flex-row-reverse tw-justify-between'" [optionSelectAll]="'All'" [state]="orderTypeAllOptionInItState"
+            (checkboxGroupValues)="onFilterOrderTypeChange($event)"></cg-checkbox-group>
+          <div class="tw-border-t tw-border-stone-200 tw-border-dashed tw-my-4"></div>
+          <div class="tw-flex tw-items-center tw-justify-between tw-mb-3">
+            <h5 class="tw-text-stone-900 tw-text-sm tw-font-semibold tw-leading-snug">Filter by order date</h5>
+            <a href="javascript:void(0);" class="tw-text-xs tw-text-alert-400 tw-font-semibold tw-transition-all hover:tw-underline hover:tw-text-alert-500"
+              *ngIf="selectedFilterByDateOption" (click)="resetFilterDate(); orderDateFilters.radioGroupFrom.reset();">Reset dates</a>
+          </div>
+          <cg-radio-group #orderDateFilters [options]="filterOrderByDateList" [direction]="'vertical'" [labelClasses]="'tw-flex-row-reverse tw-justify-between'" [labelIdPrefix]="'filter-date-'"
+            (emitRadioChangeValue)="onFilterRadioChange($event)"></cg-radio-group>
+          <button type="button" id="search-btn" cgButton="success" [block]="true" class="tw-mt-5" (click)="filterSearch()">Search</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="orderListBlock">
+    <ng-container *ngIf="showSkeletonLoader; else showListTemplate">
+      <ng-container *ngFor="let item of [].constructor(8);">
+        <cg-skeleton-loader [class]="'!tw-h-20 !tw-rounded-2xl'"></cg-skeleton-loader>
+      </ng-container>
+    </ng-container>
+    <ng-template #showListTemplate>
+      <ng-container *ngIf="orderList.length > 0; else noDataFoundTemplate">
+        <ng-container *ngFor="let item of orderList; let i = index; let first = first; let last = last;">
+          <cg-order-item [customerId]="customerId" [data]="item" [cartData]="cart" (emitReload)="getAllOrders()" (emitReorder)="onInitReorder($event);" [index]="i"
+            [@fadeIn]></cg-order-item>
+        </ng-container>
+      </ng-container>
+    </ng-template>
+    <div class="mt-4" *ngIf="orderList && orderList.length > 0">
+      <cg-pagination [totalRecords]="totalRecords" [pageSize]="pagingModel.pageSize" [currentPage]="pagingModel.currentPage" (pageChanged)="onPageChanged($event)"></cg-pagination>
+    </div>
+  </div>
+</section>
+<ng-template #noDataFoundTemplate>
+  <div class="tw-flex tw-flex-col tw-gap-8 tw-items-center tw-my-10">
+    <div class="tw-w-[275px]">
+      <img src="./assets/images/illustrations/no_orders.webp" alt="address" class="tw-max-w-full tw-h-auto tw-block" />
+    </div>
+    <ng-container *ngIf="isFilterApplied">
+      <h4 class="tw-text-center tw-text-xl tw-font-semibold tw-text-stone-900">No order history found.</h4>
+    </ng-container>
+    <ng-container *ngIf="!isFilterApplied">
+      <button type="button" cgButton="success" class="tw-min-w-[210px]" [routerLink]="['/explore/chef']" routerLinkActive="router-link-active"><i-icon
+          name="kitchen-outline"></i-icon> Explore Chef</button>
+    </ng-container>
+  </div>
+</ng-template>
+<cg-dialog [isOpen]="isSwapGenie" size="md" dialogTitle="Override cart?" dialogHeaderContent="Order from {{ cart?.genieName }} or swap to {{ reorderItemData.genieName }}"
+  (closed)="dialogClosed()">
+  <div class="tw-flex tw-justify-evenly tw-items-center">
+    <cg-avatar [imagePath]="cart?.imagePath || ''" size="lg"></cg-avatar>
+    <i-icon width="tw-w-6" height="tw-h-6" name="swap-circle"></i-icon>
+    <cg-avatar [imagePath]="reorderItemData.genieImagePath || ''" size="lg"></cg-avatar>
+  </div>
+  <div class="tw-flex tw-gap-6" footer>
+    <button cgButton="secondary" [block]="true" (click)="swapGenie()">
+      Swap Chef
+    </button>
+    <button cgButton="primary" [block]="true" (click)="dialogClosed()">
+      Stay with current Chef
+    </button>
+  </div>
+</cg-dialog>
+<cg-dialog [isOpen]="isOverrideCart" size="md" dialogTitle="Override cart?" (closed)="dialogClosed()">
+  <div class="tw-text-base tw-font-medium tw-text-stone-400 text-center" *ngIf="overrideMessage">
+    <p>{{overrideMessage}}</p>
+    <p class="tw-mt-1">Are you sure you want to override cart?</p>
+  </div>
+  <div class="tw-flex tw-gap-6" footer>
+    <button cgButton="secondary" [block]="true" (click)="dialogClosed()">
+      Cancel
+    </button>
+    <button cgButton="primary" [block]="true" (click)="onOverrideCart()">
+      Yes, Override Cart
+    </button>
+  </div>
+</cg-dialog>

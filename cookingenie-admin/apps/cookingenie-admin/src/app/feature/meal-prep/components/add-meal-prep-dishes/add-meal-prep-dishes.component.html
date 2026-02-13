@@ -1,0 +1,108 @@
+<div class="mealPrepMenusModal">
+  <div class="mealPrepMenusModal__header">
+    <h2 class="d-flex align-items-center">
+      <button
+        type="button"
+        class="closeButton me-3 p-t2"
+        (click)="closeComponent()"
+        id="add_dish_dialog"
+      >
+        <em class="icon-close"></em>
+      </button>
+      Add dish for day {{ dayNumber }}
+    </h2>
+  </div>
+
+  <div class="mealPrepMenusModal__body flex-fill">
+    <ng-container *ngFor="let item of mealPrepCategories; let i = index">
+      <div class="categoryBlock mb-2">
+        <div class="row gutters-10">
+          <div class="col d-flex justify-content-between align-items-center">
+            <div>
+              <h3>{{ item.mealPrepCategoryName }}</h3>
+              <ng-container *ngIf="showDishesIndex !== i">
+                <p class="mb-0">{{ item.dishes.length }} dishes added</p>
+              </ng-container>
+            </div>
+            <ng-container *ngIf="showDishesIndex === i">
+              <div class="w-50">
+                <app-search-box
+                  (customerSearch)="onSearch($event)"
+                  [styles]="styles"
+                  [placeholder]="'Search Dish'"
+                ></app-search-box>
+              </div>
+            </ng-container>
+          </div>
+          <ng-container *ngIf="showDishesIndex !== i">
+            <div class="col-auto">
+              <a
+                href="javascript:void(0);"
+                class="_addButton"
+                (click)="openDishesComponent(i)"
+                [id]="'addDishes'+i"
+              >
+                <span class="_icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"
+                    />
+                  </svg>
+                </span>
+                <span>Add dishes</span>
+              </a>
+            </div>
+          </ng-container>
+        </div>
+        <div
+          class="mt-2"
+          *ngIf="item.dishes && item.dishes.length > 0 && showDishesIndex !== i"
+        >
+          <app-meal-prep-dishes-list
+          [index]="i"
+            [dishes]="item.dishes"
+            [disableCheckBoxes]="true"
+          ></app-meal-prep-dishes-list>
+        </div>
+        <div class="mt-2" *ngIf="showDishesIndex === i">
+          <app-meal-prep-dishes-list
+          [index]="i"
+            [dishes]="mealPrepDishesCollection"
+            [searchTerm]="searchTerm"
+            [keyToFilter]="['name']"
+            (emitDish)="onSelectDish($event)"
+          ></app-meal-prep-dishes-list>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="mealPrepMenusModal__footer">
+    <div class="row gutters-7">
+      <div class="col-12 col-md-6">
+        <button
+          type="button"
+          class="button button-theme button-border button-block button-sm button-text-sm fw500 mt-2"
+          (click)="closeComponent()"
+          id="cancel_dish_dialog"
+        >
+          Cancel
+        </button>
+      </div>
+      <div class="col-12 col-md-6">
+        <button
+          type="button"
+          class="button button-theme button-block button-sm button-text-sm fw500 mt-2"
+          (click)="addCategory()"
+          id="save_dish_dialog"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

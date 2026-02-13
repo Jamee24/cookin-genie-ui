@@ -1,0 +1,15 @@
+<div class="adminCustomerPageSearch">
+  <input
+    type="text"
+    [ngStyle]="styles?.height ? { height: styles?.height } : {}"
+    [placeholder]="placeholder"
+    class="form-control"
+    [(ngModel)]="CustomerSearch"
+    (ngModelChange)="emitCustomerSearch($event)"
+    id="search"
+  />
+  <em
+    class="icon-search"
+    [ngStyle]="styles?.top ? { top: styles?.top } : {}"
+  ></em>
+</div>

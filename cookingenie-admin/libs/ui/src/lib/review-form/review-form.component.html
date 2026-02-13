@@ -1,0 +1,57 @@
+<div class="reviewFormWrap" [formGroup]="form">
+  <div formArrayName="reviewQuestionResponse">
+    <div class="w-100">
+      <ng-container *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+        <div class="mb-4">
+          <label class="_formLabel" *ngIf="item.value.questionName" [htmlFor]="item.value.questionName">
+            {{item.value.questionName}} <sup class="text-danger" *ngIf="item.value.isRequired">*</sup>
+          </label>
+          <label class="_formLabel" *ngIf="!item.value.questionName && item.value.questionType === questionType.Text" [htmlFor]="item.value.questionName">
+            Write a review for {{genieName?genieName:customerName}} <sup class="text-danger" *ngIf="item.value.isRequired">*</sup>
+          </label>
+          <div class="startRatingWrapper" *ngIf="item.value.questionType === questionType.Rating">
+            <ng-container *ngFor="let item of ratings; let j = index">
+              <input [id]="'rate_'+item+'_'+i" type="radio" value="{{item}}" formControlName="response" />
+              <label class="ratingLabel" [htmlFor]="'rate_'+item+'_'+i" title="{{item}} stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                  <path
+                    d="M6.95083 21.5C6.53783 21.5 6.12781 21.37 5.77683 21.114C5.17083 20.67 4.87381 19.937 5.00283 19.199L5.69883 15.189C5.72482 15.04 5.67383 14.889 5.56381 14.783L2.60783 11.943C2.06382 11.422 1.86882 10.652 2.09882 9.937C2.33082 9.21401 2.94483 8.69699 3.70182 8.58899L8.15183 7.74299L9.97882 4.091C10.3158 3.41801 10.9958 3 11.7538 3C12.5118 3 13.1918 3.41801 13.5288 4.091L15.3568 7.74199C15.4258 7.88099 15.5608 7.97801 15.7178 7.99999L19.8058 8.58899C20.5628 8.69699 21.1768 9.21401 21.4088 9.937C21.6388 10.652 21.4428 11.422 20.8988 11.943L17.9428 14.783C17.8328 14.889 17.7828 15.04 17.8088 15.188L18.5058 19.199C18.6338 19.938 18.3368 20.671 17.7298 21.114C17.1148 21.565 16.3138 21.626 15.6348 21.272L11.9818 19.379C11.8388 19.305 11.6678 19.305 11.5248 19.379L7.87182 21.273C7.57981 21.425 7.26483 21.5 6.95083 21.5Z"
+                    fill="currentColor"></path>
+                </svg>
+              </label>
+            </ng-container>
+
+            <!-- <input [id]="'rate_4_'+i" type="radio" value="4" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_4_'+i" title="4 stars">
+              <em class="icon-star-fill"></em>
+            </label>
+            <input [id]="'rate_3_'+i" type="radio" value="3" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_3_'+i" title="3 stars">
+              <em class="icon-star-fill"></em>
+            </label>
+            <input [id]="'rate_2_'+i" type="radio" value="2" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_2_'+i" title="2 stars">
+              <em class="icon-star-fill"></em>
+            </label>
+            <input [id]="'rate_1_'+i" type="radio" value="1" formControlName="response" />
+            <label class="ratingLabel" [htmlFor]="'rate_1_'+i" title="1 star">
+              <em class="icon-star-fill"></em>
+            </label> -->
+          </div>
+          <ng-container *ngIf="item.value.questionType === questionType.Text">
+            <div class="formText">
+              <textarea class="form-control" placeholder=" " formControlName="response" maxlength="500" rows="3"></textarea>
+            </div>
+            <p class="d-flex align-items-center justify-content-between _noteText">
+              <span>Max 500 characters</span>
+              <span>{{item.get('response')?.value?.length || 0}}/500</span>
+            </p>
+          </ng-container>
+          <div class="text-danger fontsize-12 fw500" *ngIf="(item.get('response')?.touched || item.get('response')?.dirty)  && item.get('response')?.errors">
+            <ng-container *ngIf="item.get('response')?.errors?.['required']">{{item.value.questionType === questionType.Text ? 'Review' : 'Rating'}} is required</ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

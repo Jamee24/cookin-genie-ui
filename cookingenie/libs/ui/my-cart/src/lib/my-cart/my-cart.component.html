@@ -1,0 +1,21 @@
+<div class="myCart" (cgClickOutside)="onCartDropdownClose()">
+  <button type="button" class="myCartButton" id="my-cart-toggle-button" [ngClass]="{'cartEnabled': cartItems}" (click)="onToggleMyCart();">
+    <span class="tw-relative">
+      <i-icon [name]="cartItems ? 'cart-filled' : 'cart-outline'" [height]="'tw-h-5'" [width]="'tw-w-5'" class="!tw-block"></i-icon>
+      <ng-container *ngIf="cartItems">
+        <span class="_count">{{cartItems}}</span>
+      </ng-container>
+    </span>
+    <span>Cart</span>
+  </button>
+  <div class="myCartDropdown" *ngIf="isShowMyCart" [@slideUpDown]>
+    <ng-container *ngIf="cart">
+      <cg-cart-card [cartGenieInfo]="cart" [menuList]="cart.basketDetails || []" [comboList]="cart.comboItemList || []" [mealPrepList]="cart.mealPrepCollection || []" [giftCardList]="cart.basketGiftDetailModel || []" [isDisabled]="true"
+        [price]="cart.totalAmount || 0" [serviceInfo]="serviceStyle" (cartChanges)="handleCartChanges($event)"></cg-cart-card>
+      <!-- <cg-order-summary class="tw-sticky tw-top-[107px] tw-max-h-[85vh] !tw-overflow-y-auto" [arrivalDate]="cart?.availablityDate || ''" [arrivalTime]="cart?.fromTime || ''"
+        [mealReadyTime]="cart?.toTime || ''" [chefName]="cart?.genieName || ''" [menuList]="cart?.basketDetails || []" [comboList]="cart?.comboItemList || []"  [isLoaded]="true"
+        [giftCardList]="cart?.basketGiftDetailModel || []" [price]="cart?.totalAmount || 0" [showCheckout]="true" [minOrderValue]="cart?.minimumOrderValue || 0">
+      </cg-order-summary> -->
+    </ng-container>
+  </div>
+</div>

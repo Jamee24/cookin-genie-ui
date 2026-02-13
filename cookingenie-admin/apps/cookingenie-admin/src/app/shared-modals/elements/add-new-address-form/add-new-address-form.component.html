@@ -1,0 +1,194 @@
+<form [formGroup]="addNewAddressForm" (ngSubmit)="onSubmitAddressForm()">
+  <div class="form-group mb-3">
+    <div class="row gutters-10">
+      <div class="col-auto" *ngFor="let type of addressTypes">
+        <label class="ch-radio ch-radio-border-theme mb-2">
+          <input type="radio" name="AddressType" [value]="type.value" formControlName="AddressType" id="address_type" />
+          <span class="ps-4">
+            <div class="ps-2">{{ type.text }}</div>
+          </span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="row gutters-10">
+    <div class="col-12">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">Address Line 1 <sup class="text-danger">*</sup></label>
+        <app-google-location-search [value]="control['AddressLine1'].value" [name]="'addressLine1'" [placeholder]="'Address line 1'"
+          (emitValue)="handleAddressValue($event)" (emitData)="getGoogleSearchData($event)" #googleSearchComp></app-google-location-search>
+        <input class="form-control" formControlName="AddressLine1" placeholder="Address line 1" hidden />
+        <div *ngIf="control['AddressLine1'].errors && control['AddressLine1'].touched" class="errorMsg text-danger">
+          <div *ngIf="control['AddressLine1'].errors.required">{{ getError('houseNo') }}</div>
+        </div>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>Address Line 1</mat-label>
+          <input matInput (keyup.enter)="setZipCode()" [options]='options' formControlName="AddressLine1" ngx-google-places-autocomplete #placesRef="ngx-places" (onAddressChange)="handleAddressChange($event)" required />
+          <mat-error *ngIf="addNewAddressForm.get('AddressLine1').errors">
+            <mat-error
+              *ngIf="addNewAddressForm.get('AddressLine1').errors.required"
+            >
+              {{ getError('houseNo') }}
+            </mat-error>
+          </mat-error>
+        </mat-form-field> -->
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">Address Line 2 <small class="text-body-tertiary">(Optional)</small></label>
+        <input class="form-control" formControlName="AddressLine2" placeholder="Address line 2" id="address_line2"/>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>Address Line 2 (Optional)</mat-label>
+          <input matInput formControlName="AddressLine2" />
+          <mat-error *ngIf="addNewAddressForm.get('AddressLine2').errors">
+            <mat-error
+              *ngIf="addNewAddressForm.get('AddressLine2').errors.required"
+            >
+              {{ getError('street') }}
+            </mat-error>
+          </mat-error>
+        </mat-form-field> -->
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">City <sup class="text-danger">*</sup></label>
+        <input class="form-control" formControlName="CityName" placeholder="City" readonly="readonly" id="city"/>
+        <div *ngIf="control['CityName'].errors && control['CityName'].touched" class="errorMsg text-danger">
+          <div *ngIf="control['CityName'].errors.required">{{ getError('cityId') }}</div>
+        </div>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>City</mat-label>
+          <input
+            matInput
+            formControlName="CityName"
+            required
+            readonly="readonly"
+            style="cursor: not-allowed"
+          />
+          <mat-error *ngIf="addNewAddressForm.get('CityName').errors">
+            <p *ngIf="addNewAddressForm.get('CityName').errors.required">
+              {{ getError('cityId') }}
+            </p>
+          </mat-error>
+        </mat-form-field> -->
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">State <sup class="text-danger">*</sup></label>
+        <input class="form-control" formControlName="StateName" placeholder="State" readonly="readonly" id="state"/>
+        <div *ngIf="control['StateName'].errors && control['StateName'].touched" class="errorMsg text-danger">
+          <div *ngIf="control['StateName'].errors.required">{{ getError('StateId') }}</div>
+        </div>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>State</mat-label>
+          <input
+            matInput
+            formControlName="StateName"
+            required
+            readonly="readonly"
+            style="cursor: not-allowed"
+          />
+          <mat-error *ngIf="addNewAddressForm.get('StateName').errors">
+            <p *ngIf="addNewAddressForm.get('StateName').errors.required">
+              {{ getError('StateId') }}
+            </p>
+          </mat-error>
+        </mat-form-field> -->
+      </div>
+    </div>
+    <div class="col-12 col-sm-4">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">Zip Code <sup class="text-danger">*</sup></label>
+        <input class="form-control" formControlName="ZipCode" placeholder="Zip Code" mask="00000||000000" readonly="readonly" id="zipcode" />
+        <div *ngIf="control['ZipCode'].errors && control['ZipCode'].touched" class="errorMsg text-danger">
+          <div *ngIf="control['ZipCode'].errors.required">{{ getError('zipCode') }}</div>
+        </div>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>Zip Code</mat-label>
+          <input
+            matInput
+            formControlName="ZipCode"
+            type="tel"
+            mask="00000"
+            appInputNumber
+            required
+            readonly="readonly"
+            style="cursor: not-allowed"
+          />
+          <mat-error *ngIf="addNewAddressForm.get('ZipCode').errors">
+            <p *ngIf="addNewAddressForm.get('ZipCode').errors.required">
+              {{ getError('zipCode') }}
+            </p>
+            <p *ngIf="addNewAddressForm.get('ZipCode').errors.maxlength">
+              {{ getError('zipCodemax') }}
+            </p>
+            <p *ngIf="addNewAddressForm.get('ZipCode').errors.minlength">
+              {{ getError('zipCodemin') }}
+            </p>
+            <p
+              *ngIf="
+                !addNewAddressForm.get('ZipCode').errors.minlength &&
+                !addNewAddressForm.get('ZipCode').errors.maxlength &&
+                !addNewAddressForm.get('ZipCode').errors.required &&
+                addNewAddressForm.get('ZipCode').errors?.notValidZipCode
+              "
+            >
+              Please enter valid ZipCode
+            </p>
+          </mat-error>
+        </mat-form-field> -->
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="form-group mb-4">
+        <label class="mb-1 fw500">Special Instruction</label>
+        <textarea rows="4" class="form-control" formControlName="SpecialInstruction" placeholder="Enter special instruction" id="instruction"></textarea>
+        <!-- <mat-form-field appearance="outline" class="w-100 matField-md">
+          <mat-label>Special Instruction</mat-label>
+          <textarea
+            matInput
+            rows="4"
+            formControlName="SpecialInstruction"
+          ></textarea>
+        </mat-form-field> -->
+      </div>
+    </div>
+  </div>
+  <mat-error *ngIf="addNewAddressForm.get('ZipCode').errors">
+    <p class="zip_errO" *ngIf="
+        !addNewAddressForm.get('ZipCode').errors.required &&
+        addNewAddressForm.get('ZipCode').errors.genieNotServe
+      ">
+      The address entered is outside the service area for this Genie. Either
+      enter a valid address that is within {{ genieCoverageArea }} miles of
+      {{ zipcode }} or a Genie that is close to your area.
+    </p>
+  </mat-error>
+  <div class="row gutters-10 justify-content-end" *ngIf="!isMobileView">
+    <div class="col-auto">
+      <button type="button" class="button button-theme button-block button-transparent fw600 mt-2" (click)="goBackToList()" id="go_back_btn">
+        Back To List
+      </button>
+    </div>
+    <div class="col col-md-auto">
+      <button type="submit" id="add_newaddress" class="button button-theme button-block fw600 mt-2" [disabled]="isSubmitDisabled" id="save_address">
+        Save Address
+      </button>
+    </div>
+  </div>
+  <div class="row gutters-5 justify-content-end" *ngIf="isMobileView">
+    <div class="col-auto">
+      <button type="button" class="button button-grey-light button-pill fw500" (click)="goBackToList()" id="go_back_btn">
+        Back To List
+      </button>
+    </div>
+    <div class="col col-md-auto">
+      <button type="submit" class="button button-orange button-block button-pill fw500" id="save_address" [disabled]="isSubmitDisabled">
+        Save Address
+      </button>
+    </div>
+  </div>
+</form>

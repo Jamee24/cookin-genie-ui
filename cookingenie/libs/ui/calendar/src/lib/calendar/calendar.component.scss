@@ -1,0 +1,63 @@
+.cgCalendarWrapper {
+  @apply tw-relative;
+
+  .cgDatePickerWrap {
+    @apply tw-bg-white;
+  }
+
+  .cgDatePicker {
+    &- {
+      &Nav {
+        @apply tw-mb-4;
+      }
+
+      &Table {
+      }
+      &WeekdaysRow {
+        @apply tw-relative;
+        // &:before, &:after{
+        //   @apply tw-content-[''] tw-block tw-h-4;
+        // }
+      }
+      &Weekday {
+        @apply tw-p-2 tw-rounded-lg tw-text-center tw-text-stone-900 tw-font-medium tw-leading-normal;
+        & > abbr[title] {
+          @apply tw-border-none tw-no-underline;
+        }
+      }
+
+      &DayCell {
+        @apply tw-text-center;
+      }
+      &Day {
+        @apply max-md:tw-py-1.5 max-md:tw-px-1.5 md:tw-py-2.5 md:tw-px-2.5 tw-bg-white tw-rounded-lg tw-text-center tw-text-stone-900 tw-font-normal tw-leading-normal tw-border tw-border-transparent tw-inline-block tw-transition-all tw-cursor-pointer hover:tw-text-secondary-800;
+        &--Disabled {
+          @apply tw-text-stone-200 tw-line-through tw-pointer-events-none;
+        }
+        &--Today {
+          &:not(.cgDatePicker-Day--Disabled) {
+            @apply tw-text-secondary-800 tw-font-semibold;
+          }
+        }
+        &--Selected {
+          @apply tw-border-secondary-900 tw-bg-secondary-900 tw-bg-opacity-5;
+        }
+      }
+    }
+  }
+}
+
+.variationLabel {
+  @apply tw-inline-flex tw-items-center tw-relative tw-cursor-pointer;
+  input[type='radio'] {
+    @apply tw-opacity-0 tw-absolute;
+    &:checked {
+      & + span {
+        @apply tw-border-secondary-900 tw-bg-secondary-900 tw-bg-opacity-5;
+      }
+    }
+  }
+  & > span {
+    @apply tw-rounded-lg tw-border tw-border-stone-200 tw-bg-white tw-text-stone-800 tw-text-xs md:tw-text-sm tw-px-1.5 tw-py-2 tw-min-w-[50px] md:tw-min-w-[70px] tw-gap-0.5 tw-flex tw-items-center tw-justify-center tw-cursor-pointer tw-font-medium tw-whitespace-nowrap;
+  }
+}

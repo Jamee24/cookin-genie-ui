@@ -1,0 +1,20 @@
+<section class="myProfileWrapper">
+  <h1 class="tw-text-stone-900 tw-text-lg lg:tw-text-xl xl:tw-text-2xl 2xl:tw-text-3xl tw-font-semibold tw-leading-loose tw-tracking-tight tw-mb-7">Dietary choices</h1>
+
+  <cg-dietary
+    #dietaryFormComponentRef
+    [title]="'Allergies & restrictions'"
+    [subTitle]="'Please let us know if you have any specific Allergies & restrictions. This will help us to customize your menu.'"
+    [dietaryCollection]="dietaryCollection">
+  </cg-dietary>
+
+  <div class="tw-mt-3">
+    <cg-food-preference [title]="'Food Preferences'" [subTitle]="'Add your food preferences below. Based on that we will always filter dishes for you.'"
+      (emitFoodPreferenceData)="getFoodPreferenceData($event)"></cg-food-preference>
+  </div>
+
+  <div class="tw-flex tw-items-center tw-justify-end tw-gap-3 tw-mt-10">
+    <!-- <button type="button" cgButton="secondary" class="tw-min-w-[170px]">Cancel</button> -->
+    <button type="button" cgButton="primary" class="tw-min-w-[170px]" id="saveDietaryChoices" (click)="onSubmit();">Save changes</button>
+  </div>
+</section>

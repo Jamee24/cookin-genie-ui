@@ -1,0 +1,13 @@
+.ag_filterBlock {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-column-gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+  p {
+    font-weight: 500;
+    color: #545e62;
+    font-size: 15px;
+  }
+}

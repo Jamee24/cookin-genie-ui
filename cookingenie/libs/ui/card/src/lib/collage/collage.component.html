@@ -1,0 +1,19 @@
+<ng-container *ngFor="let col of collageList; index as colIdx">
+  <div class="tw-flex tw-flex-col tw-gap-2 tw-h-[320px] tw-w-full">
+    <ng-container *ngFor="let image of col; index as rowIdx">
+      <div [ngClass]="{
+                'tw-h-[320px]': colIdx === 0 || col.length === 1,
+                'tw-h-[160px]': colIdx > 0 && col.length === 2
+                }">
+                <img class="tw-h-full tw-object-cover tw-w-full" [src]="image" alt="" />
+        <!-- <img class="tw-h-full tw-object-cover" [ngClass]="{
+                        'tw-w-[618px]': colIdx === 0 && collageList.length === 3,
+                        'tw-w-[492px]': colIdx === 1 && collageList.length === 3,
+                        'tw-w-[354px]': colIdx === 2 && collageList.length === 3,
+                        'tw-w-[738px]': collageList.length === 2,
+                        'tw-w-[1488px]': collageList.length === 1,
+                        }" [src]="image" /> -->
+      </div>
+    </ng-container>
+  </div>
+</ng-container>

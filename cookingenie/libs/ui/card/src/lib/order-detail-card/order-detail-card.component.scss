@@ -1,0 +1,89 @@
+.orderCart {
+  .orderCartCategory {
+    @apply tw-border-b tw-border-stone-75 tw-py-3;
+  }
+
+  .orderItem {
+    @apply tw-grid tw-grid-cols-12 tw-gap-3 tw-py-1.5 max-md:tw-gap-1;
+
+    &--name {
+      @apply tw-col-start-1 tw-col-span-7 tw-text-sm tw-font-bold max-md:tw-col-span-12;
+    }
+
+    &--dishname {
+      @apply tw-col-start-1 tw-col-span-7 tw-text-sm max-md:tw-col-span-12;
+    }
+
+    &--portion {
+      @apply tw-col-span-2 tw-text-sm tw-font-normal max-md:tw-col-start-1 max-md:tw-col-span-4 max-md:tw-row-span-2 max-md:tw-row-start-2;
+    }
+
+    &--price {
+      @apply tw-col-span-3 tw-text-sm tw-font-normal tw-text-right max-md:tw-col-span-8 max-md:tw-row-start-2;
+    }
+
+    &--instruction {
+      @apply tw-col-start-1 tw-col-span-7 tw-text-xs tw-font-normal max-md:tw-col-span-12;
+    }
+  }
+  .dailyMenu {
+    @apply tw-pt-2 tw-pb-2 tw-pl-4 tw-relative;
+    .title {
+      min-width: 70px;
+    }
+    &:before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px;
+      left: 0;
+      margin-right: 4px;
+      background-color: #ccc;
+      z-index: 1;
+    }
+    &:after {
+      content: "";
+      width: 1px;
+      display: inline-block;
+      background-color: #ccc;
+      position: absolute;
+      left: 6px;
+      top: 27px;
+      position: absolute;
+      bottom: 6px;
+    }
+
+    &.last-day:after {
+      display: none !important;
+    }
+  }
+}
+
+.orderPriceBreakup {
+  @apply tw-border-b tw-border-stone-200 tw-py-3;
+
+  &--item {
+    @apply tw-flex tw-items-center tw-justify-between tw-gap-5 tw-py-2;
+
+    label,
+    h6 {
+      @apply tw-text-sm tw-font-normal;
+    }
+  }
+}
+
+.orderCardPayment {
+  @apply tw-flex tw-items-center tw-justify-between tw-gap-5 tw-py-5;
+
+  &--card {
+    @apply tw-inline-flex tw-items-center tw-text-sm tw-font-normal;
+  }
+
+  h5 {
+    @apply tw-text-base tw-font-semibold;
+  }
+}

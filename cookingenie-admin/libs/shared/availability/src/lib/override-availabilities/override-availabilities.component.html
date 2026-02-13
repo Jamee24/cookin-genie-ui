@@ -1,0 +1,51 @@
+<section class="overrideAvailability">
+  <div class="mt-4 pt-2">
+    <table class="table overrideTable">
+      <tbody>
+        <ng-container *ngFor="let item of overrideData">
+          <tr>
+            <td>
+              <h6 class="mb-0">
+                {{ item.availableDate | date : 'mediumDate' }}
+              </h6>
+            </td>
+            <td>
+              <ng-container *ngIf="item.interval; else noIntervalTempRef">
+                <h6 class="mb-0 _time" *ngFor="let slot of item.interval">
+                  <span>{{ formatTime(slot.startTime) }}</span>
+                  <span class="text-center">&nbsp; &#8212; &nbsp;</span>
+                  <span>{{ formatTime(slot.endTime) }}</span>
+                </h6>
+              </ng-container>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="remove"
+                (click)="onRemoveOrderRide(item)"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M6 18 18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<ng-template #noIntervalTempRef>
+  <h6 class="mb-0 _unavailable">Unavailable</h6>
+</ng-template>

@@ -1,0 +1,87 @@
+<div class="tw-flex tw-gap-6">
+  <div class="tw-inline-flex tw-flex-1 tw-flex-col tw-gap-2">
+    <h4 class="tw-text-grey-900 tw-text-xl tw-font-semibold tw-leading-loose" [id]="id+'-title'">
+      {{title}}
+    </h4>
+    <cg-read-more class="tw-text-stone-500 tw-text-base tw-font-normal" [text]="description" [clipLength]="180" [clipMaxLimit]="230" id="{{id}}-about'">
+    </cg-read-more>
+    <div class="tw-text-stone-500 tw-text-[14px] tw-font-normal tw-leading-[22px]" id="{{id}}-ingredients'">
+      <ng-container *ngFor="let val of ingredientsCollection; let last = last; let first = first; let i = index;">
+        <span class="tw-inline-block" id="{{id}}-ingredient-{{i}}'">{{val}}<ng-container *ngIf="!last">&nbsp;|&nbsp;</ng-container></span>
+      </ng-container>
+    </div>
+  </div>
+  <div class="tw-flex-grow-0 tw-flex-shrink-0 tw-basis-[255px] tw-flex tw-justify-end">
+    <div class="tw-inline-flex tw-flex-col tw-items-end tw-gap-2">
+      <cg-ppdropdown [options]="priceOptions" [dishAddedToCart]="isAddedToCart" [defaultOption]="getDefaultOption()" (selectionChange)="onPriceSelectionChange($event)"
+        [id]="'alacarte-pp-'+id">
+      </cg-ppdropdown>
+      <button *ngIf="!isAddedToCart" class="tw-w-[126px]" cgButton="secondary-alt" size="md" (click)="onAddClicked()" [disabled]="isDisabled" [id]="'add-alacarte-'+id">
+        Add
+      </button>
+      <div class="tw-whitespace-nowrap">
+        <button *ngIf="isAddedToCart && !showEditInstrutions" class="tw-text-secondary-900 !tw-px-2" cgButton="link-alt" size="md" (click)="showInstructions(true,false)"
+          [id]="'add-edit-instruction-button-'+id">
+          <i-icon width="tw-w-5" height="tw-h-5" [name]="addedInstructions ? 'edit' : 'plus'"></i-icon>
+          {{addedInstructions ? 'Edit Instruction' : 'Any Instructions?'}}
+        </button>
+
+        <button *ngIf="isAddedToCart && addedInstructions && !showEditInstrutions" class="tw-text-secondary-900 !tw-px-2" cgButton="link-alt" size="md"
+          (click)="removeInstructions()" [disabled]="isDisabled" [id]="'remove-instruction-button-'+id">
+          <i-icon width="tw-w-5" height="tw-h-5" name="delete"></i-icon>
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tw-flex tw-gap-2" *ngIf="dishCount >= dishCountThreshold">
+  <div class="tw-flex tw-justify-center tw-items-center">
+    <div class="tw-bg-stone-200 tw-rounded-full" [ngStyle]="{ 'width': '6px', 'height': '6px' }"></div>
+  </div>
+  <p class="tw-text-[12px] tw-leading-[20px] tw-text-stone-400">
+    The dish has been ordered <span class="tw-font-semibold"> {{ dishCount }} times </span>
+  </p>
+</div>
+
+<div *ngIf="showChefInfo" class="tw-h-[52px] tw-items-center tw-gap-3 tw-inline-flex tw-cursor-pointer" (click)="onAvatarClick()">
+  <cg-avatar class="tw-w-[42px] tw-h-[42px] tw-rounded-full" [imagePath]="chefImagePath">
+  </cg-avatar>
+  <div class="tw-flex-col tw-gap-1 tw-inline-flex">
+    <div class="tw-items-center tw-gap-1 tw-inline-flex">
+      <div class="tw-text-grey-900 tw-text-base tw-font-medium tw-leading-relaxed">
+        {{chef}}
+      </div>
+      <div class="tw-rounded tw-items-center tw-gap-0.5 tw-flex">
+        <i-icon name="star" height="tw-h-3" width="tw-w-3"></i-icon>
+        <div class="tw-text-grey-700 tw-text-xs tw-font-normal tw-leading-none">
+          {{chefRating | number : '1.1-2'}}
+        </div>
+      </div>
+    </div>
+    <div class="tw-inline-flex tw-gap-1">
+      <i-icon name="calendar-outline" height="tw-h-4" width="tw-w-4"></i-icon>
+      <div class="tw-text-stone-500 tw-text-sm tw-font-normal tw-leading-snug">
+        Available from
+        <span class="tw-font-semibold"> {{ chefNextAvailability | date: 'L MMMM, (EEEE)' }} </span>
+        onwards
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showEditInstrutions" class="tw-inline-flex tw-flex-col tw-gap-6 tw-items-end">
+  <textarea #instructionCtrl="ngModel" [(ngModel)]="instructions" required cgNoWhitespaceOnly class="tw-w-full tw-border tw-border-stone-300 tw-rounded-xl tw-p-3"
+    [id]="'input-instruction-'+id">
+    </textarea>
+
+  <div class="tw-inline-flex tw-gap-5">
+    <button cgButton="link" size="md" (click)="showInstructions(false, true)" [id]="'cancel-instruction-btn-'+id">
+      Cancel
+    </button>
+    <button cgButton="primary" size="md" [disabled]="!!instructionCtrl.invalid" (click)="addInstructions()" [id]="'save-instruction-btn-'+id">
+      Save
+    </button>
+  </div>
+</div>

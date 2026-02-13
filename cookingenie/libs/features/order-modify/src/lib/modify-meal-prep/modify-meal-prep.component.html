@@ -1,0 +1,4 @@
+<ng-container *ngIf="mealPrep">
+  <cg-meal-prep-card [name]="mealPrep.itemName" [description]="mealPrep.description" [dishImagePath]="mealPrep.bannerImage" [priceOptions]="mealPrep.mealPrepPortionPriceJson"
+    [mealPrepDishes]="mealPrep.dayCollection" [isAddedToCart]="true" (addToCart)="updateMealPrep($event, mealPrep)"></cg-meal-prep-card>
+</ng-container>

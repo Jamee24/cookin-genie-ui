@@ -1,0 +1,170 @@
+@import './base';
+
+.gProfileModal {
+  @include pos(r, null);
+
+  &__ {
+    // &header {
+    //   background-color: $base-green-light;
+    //   color: $theme;
+    //   @include padding(15 30);
+
+    //   h2 {
+    //     font-size: 18px;
+    //     font-weight: 600;
+    //   }
+
+    //   ._close {
+    //     &:hover {
+    //       color: $base-orange;
+    //     }
+    //   }
+    // }
+
+    &body {
+      @include pos(r, null);
+      @include padding(25 30);
+
+      .spoonacularSearch {
+        @include pos(r, null);
+
+        ._spinner {
+          @include pos(ab, 10px 5px null null);
+          color: $base-green-medium;
+        }
+
+        .closeIcon {
+          @include pos(ab, 0 0 null null);
+          @include padding(0 10);
+          line-height: 47px;
+          font-size: 10px;
+        }
+      }
+
+      .form-control {
+        &:disabled {
+          background-color: #f9f9f9;
+        }
+
+        &.highlighted {
+          border-color: $theme-success-light;
+          background-color: $theme-tint-green;
+
+          option {
+            background-color: $white;
+          }
+        }
+      }
+
+      .portionPriceBlock {
+        border: 1px solid $theme-light-grey;
+
+        .col_head {
+          background-color: $theme-light-grey;
+          @include padding(10 15);
+        }
+
+        .portionButtons {
+          width: 30px;
+          height: 30px;
+          line-height: 28px;
+
+          &.disabled {
+            cursor: not-allowed;
+            @include opacity(0.6);
+            pointer-events: none;
+          }
+        }
+      }
+
+      .input-group {
+        .input-group-text {
+          background-color: $theme-grey;
+          border: none;
+        }
+      }
+
+      ._ingredientsBlock {
+        .button-circle {
+          @include square(40px);
+          @include padding(0);
+          @include radius(50%);
+          font-size: 12px;
+          line-height: 38px;
+        }
+
+        .tagLabel {
+          @include radius(6px);
+          @include padding(5 5 5 10);
+          @include fontsize(13);
+          @include display-flex(inline-flex);
+          @include align-items(center);
+          @include margin(0 10 10 0);
+          font-weight: 500;
+          border: 1px solid darken($theme-platinum, 5%);
+          background-color: $theme-tint-fawn;
+          word-break: break-word;
+
+          &.disabled {
+            cursor: not-allowed;
+            border-color: $theme-platinum;
+            background-color: $theme-tint-grey;
+
+            & > a {
+              pointer-events: none;
+            }
+          }
+
+          &.highlighted {
+            border-color: $theme-success-light;
+            background-color: $theme-tint-green;
+          }
+
+          & > a {
+            @include square(16px);
+            @include radius(50%);
+            @include fontsize(7);
+            line-height: 16px;
+            text-align: center;
+            background-color: $white;
+
+            &:hover {
+              background-color: $base-orange;
+              color: $white;
+            }
+          }
+        }
+
+        .highlighted {
+          .tagLabel {
+            border-color: $theme-success-light;
+            background-color: $theme-tint-green;
+          }
+        }
+
+        .max-characters {
+          display: flex;
+          justify-content: space-between;
+          color: $theme-grey;
+          font-size: 12px;
+          width: 100%;
+        }
+      }
+    }
+
+    &label {
+      font-size: 12px;
+      font-weight: 600;
+
+      & > sup {
+        color: $theme-danger;
+      }
+    }
+
+    &secHeading {
+      @include fontsize(14);
+      font-weight: 500;
+      color: $base-orange;
+    }
+  }
+}

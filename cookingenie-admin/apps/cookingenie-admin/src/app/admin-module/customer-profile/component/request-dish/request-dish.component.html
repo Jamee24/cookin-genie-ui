@@ -1,0 +1,68 @@
+<div class="admin_body">
+  <div class="admin_row">
+    <table class="admin_BordTable">
+      <thead>
+        <tr>
+          <th scope="col">Dish Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Date of Request</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <ng-container *ngIf="dataList?.collection.length > 0">
+        <tbody *ngFor="let item of dataList?.collection; let i = index">
+          <tr>
+            <td [id]="'customer_requested_dishName_'+i">{{ item.dish }}</td>
+            <td [id]="'customer_requested_dishDescription_'+i">{{ item.description }}</td>
+            <td [id]="'customer_requested_date_'+i">{{ item.requestDate | date : 'longDate' }}</td>
+            <td [id]="'customer_requested_dishStatus_'+i">
+              <span *ngIf="item.status === 'Pending'" class="warning">{{
+                item.status
+              }}</span>
+              <span *ngIf="item.status === 'Added to Menu'" class="success">{{
+                item.status
+              }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </ng-container>
+      <ng-container *ngIf="dataList?.collection.length === 0">
+        <tbody>
+          <tr>
+            <td colspan="4">No Record Found</td>
+          </tr>
+        </tbody>
+      </ng-container>
+    </table>
+    <div class="row">
+      <div class="col-12 mb-2">
+        <div
+          *ngIf="totalRecords > 10"
+          class="d-flex justify-content-end align-items-center"
+        >
+          <app-total-records-display [pagingModel]="dataList?.pagingModel" [prefix]="'customer-request-dish-'">
+          </app-total-records-display>
+          <div class="d-flex ms-3">
+            <pagination
+              [totalItems]="totalRecords"
+              [maxSize]="5"
+              previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"
+              [disabled]="pagingDisabled"
+              [boundaryLinks]="true"
+              [rotate]="true"
+              [(ngModel)]="dataList?.pagingModel.currentPage"
+              (pageChanged)="loadPage($event.page)"
+              class="ms-auto"
+            >
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sideBar__Admin" [ngClass]="{ ad_bar_open: orderViewBar == true }">
+  <div class="sideBar__Admin_orderView_block">
+    <app-order-detail-view *ngIf="orderViewBar"></app-order-detail-view>
+  </div>
+</div>

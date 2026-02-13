@@ -1,0 +1,315 @@
+@import './base';
+@import './../../../admin.scss';
+
+.matSidenavContainer {
+  background-color: $white;
+
+  .matSidenavWrapper {
+    background-color: $theme-grey2;
+  }
+
+  .matMainContainer {
+    z-index: initial;
+  }
+}
+
+.mainLayoutWrapper {
+  @include experimental-value(min-height, calc(100vh));
+
+  .bodyLayoutWrapper {
+    @include experimental-value(min-height, calc(100vh - 32px));
+    @include padding(30);
+  }
+}
+
+.mat-drawer {
+  // width: 220px;
+  // color: #717171;
+  // height: 100%;
+  // min-height: 100%;
+}
+
+.mat-drawer-container {
+  // background: #f2f8ff;
+  // height: 100%;
+  // min-height: 100vh;
+}
+
+.mat-drawer-content {
+  // position: relative;
+  // display: block;
+  // z-index: 999 !important;
+  // height: 100vh !important;
+  // overflow: auto;
+}
+
+.admin_layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: auto;
+  grid-row-gap: 10px;
+  padding: 0rem 2rem;
+  height: 100%;
+}
+
+.header_lay {
+  padding: 1rem 0rem;
+}
+
+.star_rating_btn {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+}
+
+.rat_btns {
+  background: transparent;
+  border: 0px;
+  padding: 0;
+  line-height: 0;
+  margin-right: 5px;
+
+  .fa {
+    font-size: 25px;
+    color: #f8b21c;
+  }
+}
+
+// bs-daterangepicker-container {
+//   margin-left: -290px;
+// }
+
+// .bs-datepicker-body {
+//   padding: 10px !important;
+//   border-radius: 0 0 3px 3px;
+//   min-height: 232px;
+//   min-width: 278px;
+//   border: 1px solid #e9edf0;
+// }
+
+// .bs-datepicker-body table td,
+// .bs-datepicker-body table th,
+// .bs-datepicker-body table {
+//   border-width: 0px;
+// }
+
+// .bs-datepicker-body table td:before,
+// .bs-datepicker-body table td span:before {
+//   content: "";
+//   top: 0px;
+//   bottom: 0px;
+// }
+
+// .bs-datepicker-body table td span[class*="select-"],
+// .bs-datepicker-body table td[class*="select-"] span {
+//   border-radius: 0%;
+// }
+
+// .bs-datepicker-head button {
+//   color: #fff;
+// }
+
+.theme-green .bs-datepicker-body table td span.selected {
+  background-color: #5cb85c !important;
+}
+
+.filterMatInput {
+  &.ng-select {
+    &.ng-select-focused {
+      .ng-select-container {
+        &.ng-appearance-outline {
+          &:after {
+            border-color: #4b6584;
+          }
+        }
+      }
+    }
+
+    .ng-select-container {
+      &.ng-appearance-outline {
+        @include min-height-auto;
+
+        .ng-value-container {
+          padding: 0.6em 0px;
+        }
+      }
+    }
+  }
+}
+
+#matDrawerContainer {
+  &.whiteBg {
+    background: $white;
+  }
+}
+
+.drpContainerWrap {
+  & > .bottom {
+    left: auto !important;
+    right: 0;
+    top: 100% !important;
+    transform: none !important;
+  }
+}
+
+.ngSelectDefaultLg {
+  &.ng-select-opened {
+    .ng-select-container {
+      border-color: $theme;
+      background-color: $white;
+      @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+    }
+  }
+
+  &.ng-select-multiple {
+    .ng-select-container {
+      .ng-value-container {
+        .ng-placeholder {
+          top: 16px;
+        }
+      }
+    }
+  }
+
+  .ng-select-container {
+    min-height: 55px;
+    // background-color: darken($white, 5%);
+    // border-color: darken($white, 5%);
+  }
+
+  &.ng-select {
+    &.ng-select-single {
+      .ng-select-container {
+        .ng-value-container {
+          .ng-input {
+            top: 15px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.ngSelectDefault-lg {
+  &.ng-select-disabled {
+    cursor: not-allowed;
+    .ng-select-container {
+      cursor: not-allowed;
+
+      .ng-value-container {
+        .ng-input {
+          & > input {
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+  &.ng-select-opened {
+    .ng-select-container {
+      border-color: $theme;
+      background-color: $white;
+      @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+    }
+  }
+
+  &.ng-select-multiple {
+    .ng-select-container {
+      .ng-value-container {
+        .ng-placeholder {
+          top: 13px;
+        }
+      }
+    }
+  }
+
+  .ng-select-container {
+    min-height: 46px;
+    // background-color: darken($white, 5%);
+    // border-color: darken($white, 5%);
+  }
+
+  &.ng-select-single {
+    .ng-select-container {
+      .ng-value-container {
+        .ng-input {
+          top: 11px;
+        }
+      }
+
+      .ng-clear-wrapper {
+        .ng-clear {
+          line-height: 1.5;
+        }
+      }
+    }
+  }
+}
+
+.ngSelectDefault-md {
+  &.ng-select-opened {
+    .ng-select-container {
+      border-color: $theme;
+      background-color: $white;
+      @include box-shadow(0 0 0 5px darken($white, 5%) !important);
+    }
+  }
+
+  &.ng-select-multiple {
+    .ng-select-container {
+      .ng-value-container {
+        .ng-placeholder {
+          top: 8px;
+        }
+      }
+    }
+
+    &.ng-select-disabled {
+      & > .ng-select-container {
+        .ng-value-container {
+          .ng-value {
+            background-color: #ddd;
+            border-color: #ddd;
+          }
+        }
+      }
+    }
+  }
+
+  .ng-select-container {
+    min-height: 40px;
+    // background-color: darken($white, 5%);
+    // border-color: darken($white, 5%);
+  }
+
+  &.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    border-color: #444f34;
+    box-shadow: 0 0 0 5px #f2f2f2 !important;
+  }
+}
+
+.ng-select {
+  &.highlighted {
+    .ng-select-container {
+      border-color: $theme-success-light;
+      background-color: $theme-tint-green;
+    }
+  }
+}
+
+.bsDrpClearButtonContainer {
+  .clearDateButton {
+    @include pos(ab, 365px 15px null null);
+    z-index: 1090;
+  }
+
+  .bs-datepicker {
+    .bs-datepicker-container {
+      @include padding-bottom(55);
+    }
+  }
+}
+
+.admin_sideBar .mat-expansion-panel-header {
+  padding: 0 10px;
+}

@@ -1,0 +1,62 @@
+@import './base';
+
+.cgcWrapper {
+  @include pos(r, null);
+
+  &__ {
+    &heading {
+      @include fontsize(22);
+      font-weight: 700;
+      color: $theme;
+    }
+
+    &headingSub {
+      color: $base-orange;
+      font-weight: 600;
+      @include fontsize(18);
+    }
+
+    &searchBlock {
+      @include pos(r, null);
+
+      .form-control {
+        @include padding-left(35);
+      }
+
+      em {
+        @include pos(ab, 15px null null 10px);
+      }
+    }
+
+    &totalRecords {
+      @include fontsize(10);
+
+      span {
+        @include fontsize(20);
+      }
+    }
+
+    &controlLabel {
+      font-weight: 500;
+    }
+  }
+
+  .records {
+    font-size: 15px;
+  }
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: #212529;
+}
+
+.mainTableWrapper thead {
+  background: #f2f2f2;
+}
+
+.input-group-text {
+  background-color: #e9ecef !important;
+  border: 1px solid #ced4da !important;
+}
